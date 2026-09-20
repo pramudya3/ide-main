@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
   getChild, setChild, addPlayRecord, getHistory, getPlayedIdsLast7Days,
-  getPlayCountThisMonth, getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON,
+  getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON,
   getTodayPrefs, setTodayPrefs
 } from './storage'
 
