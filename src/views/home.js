@@ -1,5 +1,5 @@
 import { getChild, getDailyOffers, pushDailyOffer, getPlayedIdsLast7Days } from '../lib/storage'
-import { computeAgeMonths, ageBucketFor, eligibleActivities, ENERGY_META, SKILL_META } from '../data/activities'
+import { computeAgeMonths, ageBucketFor, eligibleActivities, ENERGY_META, SKILL_META, ACTIVITY_EMOJI } from '../data/activities'
 import { dailyRecommendation, nextAlternative } from '../lib/recommend'
 import { renderLayout } from '../components/layout'
 import { createIcons } from 'lucide'
@@ -38,7 +38,7 @@ const cardFor = (activity, changed = false) => {
   })
   return `
     <div data-activity="${activity.id}" class="rounded-2xl border-2 border-black bg-[#FACC15] shadow-[4px_4px_0_#111] p-5">
-      <div class="text-4xl">${activity.emoji ?? '🧸'}</div>
+      <div class="text-4xl">${ACTIVITY_EMOJI[activity.id] ?? '🧸'}</div>
       <h2 class="mt-2 text-xl font-bold leading-tight">${activity.title}</h2>
       <div class="mt-1 flex flex-wrap items-center gap-2 text-sm font-medium">
         <span class="inline-flex items-center gap-1">

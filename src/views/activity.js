@@ -1,4 +1,4 @@
-import { ACTIVITIES, computeAgeMonths, ageBucketFor, ENERGY_META, SKILL_META } from '../data/activities'
+import { ACTIVITIES, computeAgeMonths, ageBucketFor, ENERGY_META, SKILL_META, ACTIVITY_EMOJI } from '../data/activities'
 import { addPlayRecord } from '../lib/storage'
 import { renderLayout } from '../components/layout'
 import { shareActivity } from './share'
@@ -38,7 +38,7 @@ export const renderActivity = (id) => {
         <i data-lucide="ArrowLeft" class="w-4 h-4"></i> Kembali
       </a>
       <div class="mt-3 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0_#111] p-5">
-        <div class="text-4xl">${activity.emoji ?? '🧸'}</div>
+        <div class="text-4xl">${ACTIVITY_EMOJI[activity.id] ?? '🧸'}</div>
         <div class="mt-2 flex items-start justify-between gap-3">
           <h1 class="text-2xl font-bold leading-tight">${activity.title}</h1>
           <button data-share="${activity.id}"

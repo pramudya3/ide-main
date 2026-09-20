@@ -453,3 +453,27 @@ export const SKILL_META = {
   'sosial-emosional': { label: 'Sosial-emosional' },
   sensorik: { label: 'Sensorik' }
 }
+
+export const ACTIVITY_EMOJI = {
+  'masuk-keluar': '🟠',
+  'dorong-kardus': '📦',
+  'cari-pasangan-kaos-kaki': '🧦',
+  'cilukba-saputangan': '🙈',
+  'menyusun-gelas': '🥛',
+  'bola-masuk-keranjang': '🏀',
+  'main-tepuk': '👏',
+  'lihat-cermin': '🪞',
+  'merobek-kertas': '📄',
+  'celup-celup-air': '🪣',
+  'dorong-bola-bolak-balik': '⚽',
+  'tutup-buka-kotak': '🎁',
+  'telepon-gelas': '🥫',
+  'menyortir-benda': '🧺',
+  'obstacle-tali-rendah': '🪢',
+  'tarik-kereta-kain': '🚂',
+  'mengisi-botol': '🍼',
+  'tepuk-hujan': '🌧️',
+  'gelang-bunyi': '🔔',
+  'lihat-mainan-warna': '🌈',
+  'merangkak-belajar': '🧸'
+}
