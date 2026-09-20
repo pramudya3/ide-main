@@ -29,12 +29,6 @@ export const getPlayedIdsLast7Days = (isoNow = isoToday()) => {
   return new Set(getHistory().filter((r) => last7.has(r.date)).map((r) => r.activityId))
 }
 
-export const getMonthlyPlayDates = (isoNow = isoToday()) => {
-  const month = isoNow.slice(0, 7)
-  return new Set(getHistory().filter((r) => r.date.startsWith(month)).map((r) => r.date))
-}
-export const getPlayCountThisMonth = (isoNow = isoToday()) => getMonthlyPlayDates(isoNow).size
-
 export const getDailyOffers = (isoNow = isoToday()) => read(DAILY_KEY, {})[isoNow] ?? []
 export const pushDailyOffer = (isoNow, activityId) => {
   const offers = read(DAILY_KEY, {})
