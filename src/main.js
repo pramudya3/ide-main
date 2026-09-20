@@ -44,8 +44,7 @@ const renderInstallBanner = () => {
   if (!deferredPrompt || bootCount < 2 || isStandalone() || getChild()) return
   const btn = document.createElement('button')
   btn.id = 'install-banner'
-  btn.className =
-    'fixed bottom-20 inset-x-4 max-w-md mx-auto z-10 rounded-xl border-2 border-black bg-[#FACC15] px-4 py-3 min-h-[44px] font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none'
+  btn.className = 'btn btn-yellow fixed bottom-20 inset-x-4 max-w-md mx-auto z-10'
   btn.textContent = 'Pasang aplikasi'
   btn.onclick = async () => {
     await deferredPrompt.prompt()

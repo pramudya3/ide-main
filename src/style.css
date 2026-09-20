@@ -1,9 +1,146 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Fredoka", ui-sans-serif, system-ui, sans-serif;
-  --color-paper: #FFFDF5;
-  --color-ink: #111111;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+  --color-paper: #FFF6EE;
+  --color-ink: #2D2A26;
+  --color-candy-peach: #FFC7A6;
+  --color-candy-lime: #D7F5A8;
+  --color-candy-sky: #A8DFF7;
+  --color-candy-lav: #E2CCFF;
+  --color-candy-pink: #FFC7D3;
+  --color-candy-yellow: #FFE28A;
+  --color-candy-mint: #BAF0DD;
+}
+
+@layer base {
+  body {
+    background: var(--color-paper);
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border-radius: 1rem;
+    border: 2px solid var(--color-ink);
+    background: #fff;
+    color: var(--color-ink);
+    font-weight: 800;
+    min-height: 48px;
+    padding-inline: 1rem;
+    padding-block: 0.625rem;
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0 0 0 0 var(--color-ink);
+  }
+  .btn-full { width: 100%; }
+  .btn-white { background: #fff; }
+  .btn-yellow { background: var(--color-candy-yellow); }
+  .btn-pink { background: var(--color-candy-pink); }
+  .btn-mint { background: var(--color-candy-mint); }
+  .btn-lime { background: var(--color-candy-lime); }
+  .btn-peach { background: var(--color-candy-peach); }
+  .btn-sky { background: var(--color-candy-sky); }
+  .btn-lav { background: var(--color-candy-lav); }
+
+  .checkin-option {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    border: 2px solid var(--color-ink);
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    min-height: 44px;
+    padding-inline: 0.75rem;
+    padding-block: 0.625rem;
+    box-shadow: 3px 3px 0 0 var(--color-ink);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  .checkin-option:active {
+    transform: translate(1px, 1px);
+    box-shadow: 0 0 0 0 var(--color-ink);
+  }
+  .checkin-option.is-selected {
+    background: var(--color-candy-yellow);
+  }
+
+  .card {
+    border-radius: 1.5rem;
+    border: 2px solid var(--color-ink);
+    background: #fff;
+    box-shadow: 4px 4px 0 0 var(--color-ink);
+    padding: 1.25rem;
+  }
+  .card.band-candy-peach { box-shadow: inset 0 10px 0 0 var(--color-candy-peach), 4px 4px 0 0 var(--color-ink); }
+  .card.band-candy-lime { box-shadow: inset 0 10px 0 0 var(--color-candy-lime), 4px 4px 0 0 var(--color-ink); }
+  .card.band-candy-sky { box-shadow: inset 0 10px 0 0 var(--color-candy-sky), 4px 4px 0 0 var(--color-ink); }
+  .card.band-candy-lav { box-shadow: inset 0 10px 0 0 var(--color-candy-lav), 4px 4px 0 0 var(--color-ink); }
+  .card.band-candy-pink { box-shadow: inset 0 10px 0 0 var(--color-candy-pink), 4px 4px 0 0 var(--color-ink); }
+  .card.band-candy-yellow { box-shadow: inset 0 10px 0 0 var(--color-candy-yellow), 4px 4px 0 0 var(--color-ink); }
+  .card.band-candy-mint { box-shadow: inset 0 10px 0 0 var(--color-candy-mint), 4px 4px 0 0 var(--color-ink); }
+  .card.card-candy-peach { background: var(--color-candy-peach); }
+  .card.card-candy-lime { background: var(--color-candy-lime); }
+  .card.card-candy-sky { background: var(--color-candy-sky); }
+  .card.card-candy-lav { background: var(--color-candy-lav); }
+  .card.card-candy-pink { background: var(--color-candy-pink); }
+  .card.card-candy-yellow { background: var(--color-candy-yellow); }
+  .card.card-candy-mint { background: var(--color-candy-mint); }
+
+  .chip {
+    display: inline-block;
+    border-radius: 9999px;
+    border: 2px solid var(--color-ink);
+    background: #fff;
+    padding: 0.25rem 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 2px solid var(--color-ink);
+    background: #fff;
+    padding: 0.625rem 0.75rem;
+    min-height: 44px;
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  .input:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--color-candy-yellow);
+  }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card-enter {
+  animation: card-in 300ms ease-out both;
+}
+
+@keyframes kid-sway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+.emoji-kid {
+  display: inline-block;
+  animation: kid-sway 3s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -11,8 +148,4 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-.checkin-option.is-selected {
-  background-color: var(--color-amber-400, #facc15);
 }

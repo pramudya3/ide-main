@@ -15,66 +15,66 @@ export const renderActivity = (id) => {
     { icon: 'Zap', text: ENERGY_META[activity.energy]?.label ?? activity.energy },
     { icon: 'MapPin', text: activity.location === 'outdoor' ? 'Di luar' : 'Di dalam' }
   ].map((m) => `
-    <span class="inline-flex items-center gap-1.5 text-sm font-medium">
+    <span class="inline-flex items-center gap-1.5 text-sm font-semibold">
       <i data-lucide="${m.icon}" class="w-4 h-4"></i>${m.text}
     </span>`).join(' ')
 
   const materials = activity.materials.length
-    ? activity.materials.map((m) => `<span class="inline-block rounded-full border-2 border-black bg-[#FBCFE8] px-2.5 py-1 text-xs font-semibold">${m}</span>`).join(' ')
+    ? activity.materials.map((m) => `<span class="chip">${m}</span>`).join(' ')
     : '<span class="text-sm">Tanpa bahan</span>'
 
   const steps = activity.steps.map((s, i) => `
     <li class="flex gap-3">
-      <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-black bg-[#FACC15] text-sm font-bold">${i + 1}</span>
-      <span class="font-medium">${s}</span>
+      <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-sm font-extrabold">${i + 1}</span>
+      <span class="font-semibold">${s}</span>
     </li>`).join('')
 
-  const skills = activity.skills.map((s) => `<span class="inline-block rounded-full border-2 border-black bg-white px-2.5 py-1 text-xs font-semibold">${SKILL_META[s]?.label ?? s}</span>`).join(' ')
+  const skills = activity.skills.map((s) => `<span class="chip">${SKILL_META[s]?.label ?? s}</span>`).join(' ')
 
   return renderLayout({
     active: 'home',
     children: `
-      <a href="#/home" class="inline-flex items-center gap-1 text-sm font-semibold text-black/60">
+      <a href="#/home" class="inline-flex items-center gap-1 text-sm font-bold text-ink/60">
         <i data-lucide="ArrowLeft" class="w-4 h-4"></i> Kembali
       </a>
-      <div class="mt-3 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0_#111] p-5">
-        <div class="text-4xl">${ACTIVITY_EMOJI[activity.id] ?? '🧸'}</div>
+      <div class="card mt-3! card-enter">
+        <div class="emoji-kid text-4xl">${ACTIVITY_EMOJI[activity.id] ?? '🧸'}</div>
         <div class="mt-2 flex items-start justify-between gap-3">
-          <h1 class="text-2xl font-bold leading-tight">${activity.title}</h1>
+          <h1 class="text-2xl font-extrabold leading-tight">${activity.title}</h1>
           <button data-share="${activity.id}"
-            class="shrink-0 rounded-xl border-2 border-black bg-white p-2 text-black/60 shadow-[3px_3px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+            class="btn btn-white shrink-0 p-2 min-h-[44px] text-ink/60">
             <i data-lucide="Share2" class="w-5 h-5"></i>
             <span class="sr-only">Bagikan</span>
           </button>
         </div>
         <div class="mt-2 flex flex-wrap gap-3">${meta}</div>
         <div class="mt-4">
-          <p class="text-xs font-bold uppercase tracking-wide text-black/50">Melatih</p>
+          <p class="text-xs font-extrabold uppercase tracking-wide text-ink/50">Melatih</p>
           <div class="mt-1.5 flex flex-wrap gap-2">${skills}</div>
         </div>
         <div class="mt-4">
-          <p class="text-xs font-bold uppercase tracking-wide text-black/50">Bahan</p>
+          <p class="text-xs font-extrabold uppercase tracking-wide text-ink/50">Bahan</p>
           <div class="mt-1.5 flex flex-wrap gap-2">${materials}</div>
         </div>
       </div>
-      <div class="mt-4 rounded-2xl border-2 border-black bg-[#FEF3C7] shadow-[4px_4px_0_#111] p-5">
-        <h2 class="font-bold">Cara bermain</h2>
+      <div class="card band-candy-peach mt-4! card-enter">
+        <h2 class="text-lg font-extrabold">Cara bermain</h2>
         <ol class="mt-2 space-y-2.5">${steps}</ol>
       </div>
-      <div class="mt-4 rounded-2xl border-2 border-black bg-[#FCE7F3] shadow-[4px_4px_0_#111] p-5">
-        <h2 class="font-bold">Yang bisa dikatakan</h2>
-        <ul class="mt-2 space-y-1 text-sm font-medium">
-          ${activity.parentScript.map((p) => `<li class="rounded-lg border-2 border-dashed border-black/40 px-3 py-1.5">${p}</li>`).join('')}
+      <div class="card band-candy-pink mt-4! card-enter">
+        <h2 class="text-lg font-extrabold">Yang bisa dikatakan</h2>
+        <ul class="mt-2 space-y-1 text-sm font-semibold">
+          ${activity.parentScript.map((p) => `<li class="rounded-lg border-2 border-dashed border-ink/40 px-3 py-1.5">${p}</li>`).join('')}
         </ul>
       </div>
-      <div class="mt-4 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0_#111] p-5">
-        <h2 class="font-bold">Kalau si kecil tidak mau</h2>
-        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm font-medium">
+      <div class="card band-candy-sky mt-4! card-enter">
+        <h2 class="text-lg font-extrabold">Kalau si kecil tidak mau</h2>
+        <ul class="mt-2 list-disc space-y-1 pl-5 text-sm font-semibold">
           ${activity.ifNotInterested.map((x) => `<li>${x}</li>`).join('')}
         </ul>
         ${activity.variation ? `<p class="mt-3 text-sm"><span class="font-bold">Variasi:</span> ${activity.variation}</p>` : ''}
       </div>
-      <button id="done-btn" class="mt-5 w-full rounded-xl border-2 border-black bg-[#BBF7D0] px-4 py-3 min-h-[48px] font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+      <button id="done-btn" class="btn btn-mint btn-full mt-5!">
         Selesai bermain ✓
       </button>
     `

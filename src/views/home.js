@@ -18,8 +18,7 @@ const LOCATIONS = [{ v: 'dalam', label: 'Di dalam' }, { v: 'luar', label: 'Di lu
 const PREFERENCES = [{ v: 'tenang', label: 'Tenang' }, { v: 'aktif', label: 'Aktif' }, { v: 'bebas', label: 'Bebas' }]
 
 const optionBtn = (group, value, label) => `
-  <button type="button" data-checkin="${group}" data-value="${value}"
-    class="checkin-option rounded-xl border-2 border-black bg-white px-3 py-2.5 min-h-[44px] text-sm font-semibold shadow-[3px_3px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+  <button type="button" data-checkin="${group}" data-value="${value}" class="checkin-option">
     ${label}
   </button>`
 
@@ -29,18 +28,17 @@ const checkinCard = () => {
   const loc = LOCATIONS.map((o) => optionBtn('location', o.v, o.label)).join('')
   const pre = PREFERENCES.map((o) => optionBtn('preference', o.v, o.label)).join('')
   return `
-    <div id="checkin-card" class="rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0_#111] p-5">
-      <h2 class="text-lg font-bold">Bagaimana suasana si kecil?</h2>
-      <p class="text-sm text-black/60">Pilih yang paling mendekati — rekomendasi akan menyesuaikan.</p>
+    <div id="checkin-card" class="card card-enter">
+      <h2 class="text-lg font-extrabold">Bagaimana suasana si kecil?</h2>
+      <p class="text-sm text-ink/60">Pilih yang paling mendekati — rekomendasi akan menyesuaikan.</p>
       <div class="mt-4 space-y-4">
-        <div><p class="text-xs font-bold uppercase tracking-wide text-black/50 mb-1.5">Mood</p><div class="grid grid-cols-2 gap-2">${mood}</div></div>
-        <div><p class="text-xs font-bold uppercase tracking-wide text-black/50 mb-1.5">Waktu main</p><div class="grid grid-cols-4 gap-2">${dur}</div></div>
-        <div><p class="text-xs font-bold uppercase tracking-wide text-black/50 mb-1.5">Lokasi</p><div class="grid grid-cols-3 gap-2">${loc}</div></div>
-        <div><p class="text-xs font-bold uppercase tracking-wide text-black/50 mb-1.5">Jenis</p><div class="grid grid-cols-3 gap-2">${pre}</div></div>
+        <div><p class="text-xs font-extrabold uppercase tracking-wide text-ink/50 mb-1.5">Mood</p><div class="grid grid-cols-2 gap-2">${mood}</div></div>
+        <div><p class="text-xs font-extrabold uppercase tracking-wide text-ink/50 mb-1.5">Waktu main</p><div class="grid grid-cols-4 gap-2">${dur}</div></div>
+        <div><p class="text-xs font-extrabold uppercase tracking-wide text-ink/50 mb-1.5">Lokasi</p><div class="grid grid-cols-3 gap-2">${loc}</div></div>
+        <div><p class="text-xs font-extrabold uppercase tracking-wide text-ink/50 mb-1.5">Jenis</p><div class="grid grid-cols-3 gap-2">${pre}</div></div>
       </div>
-      <button id="checkin-go" disabled
-        class="mt-4 w-full rounded-xl border-2 border-black bg-[#FBCFE8] px-4 py-3 min-h-[48px] font-bold shadow-[4px_4px_0_#111] disabled:opacity-40 disabled:shadow-none">Lihat ide hari ini</button>
-      <button id="checkin-skip" class="mt-2 w-full rounded-xl border-2 border-black bg-white px-4 py-2 min-h-[44px] text-sm font-semibold">Lewati</button>
+      <button id="checkin-go" disabled class="btn btn-pink btn-full mt-4 disabled:opacity-40 disabled:shadow-none">Lihat ide hari ini</button>
+      <button id="checkin-skip" class="btn btn-white btn-full mt-2! text-sm font-bold">Lewati</button>
     </div>`
 }
 
@@ -68,14 +66,14 @@ const pickToday = () => {
 }
 
 const skillChips = (skills) => skills
-  .map((s) => `<span class="inline-block rounded-full border-2 border-black bg-white px-2.5 py-1 text-xs font-semibold">${SKILL_META[s]?.label ?? s}</span>`)
+  .map((s) => `<span class="chip">${SKILL_META[s]?.label ?? s}</span>`)
   .join(' ')
 
 const cardFor = (activity, changed = false) => {
   if (!activity) {
     return `
-      <div class="rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0_#111] p-5 text-center">
-        <p class="text-2xl">🌙</p>
+      <div class="card card-enter text-center">
+        <div class="emoji-kid text-2xl">🌙</div>
         <p class="mt-2 font-bold">Semua aktivitas sudah dimainkan akhir-akhir ini.</p>
         <p class="mt-1 text-sm">Istirahat sebentar — besok ada ide baru!</p>
       </div>`
@@ -88,26 +86,26 @@ const cardFor = (activity, changed = false) => {
     currentId: activity.id
   })
   return `
-    <div data-activity="${activity.id}" class="rounded-2xl border-2 border-black bg-[#FACC15] shadow-[4px_4px_0_#111] p-5">
-      <div class="text-4xl">${ACTIVITY_EMOJI[activity.id] ?? '🧸'}</div>
-      <h2 class="mt-2 text-xl font-bold leading-tight">${activity.title}</h2>
-      <div class="mt-1 flex flex-wrap items-center gap-2 text-sm font-medium">
+    <div data-activity="${activity.id}" class="card card-candy-yellow card-enter">
+      <div class="emoji-kid text-4xl">${ACTIVITY_EMOJI[activity.id] ?? '🧸'}</div>
+      <h2 class="mt-2 text-xl font-extrabold leading-tight">${activity.title}</h2>
+      <div class="mt-1 flex flex-wrap items-center gap-2 text-sm font-semibold">
         <span class="inline-flex items-center gap-1">
-          <i data-lucide="Clock"></i> ${activity.durationMin} mnt
+          <i data-lucide="Clock" class="w-4 h-4"></i> ${activity.durationMin} mnt
         </span>
         <span class="inline-flex items-center gap-1">
-          <i data-lucide="Zap"></i> ${ENERGY_META[activity.energy]?.label ?? activity.energy}
+          <i data-lucide="Zap" class="w-4 h-4"></i> ${ENERGY_META[activity.energy]?.label ?? activity.energy}
         </span>
       </div>
       <div class="mt-3 flex flex-wrap gap-2">${skillChips(activity.skills)}</div>
       <div class="mt-4 flex gap-3">
         <a href="#/activity/${activity.id}"
-          class="flex-1 rounded-xl border-2 border-black bg-[#FBCFE8] px-4 py-3 min-h-[48px] text-center font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+          class="btn btn-pink flex-1">
           Mulai bermain
         </a>
         ${changed || !hasAlt ? '' : `
         <button id="idea-btn"
-          class="inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-black bg-white px-3 py-3 min-h-[48px] font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+          class="btn btn-white px-3">
           <i data-lucide="RefreshCw" class="w-5 h-5"></i>
           <span class="text-sm">Ide lain</span>
         </button>`}
@@ -135,24 +133,24 @@ export const renderHome = () => {
   const played7 = getPlayedIdsLast7Days(isoNow).size
   const header = `
     <header class="mb-4">
-      <p class="text-sm font-medium text-black/60">Selamat datang 👋</p>
-      <h1 class="text-2xl font-bold">Hai, ${child.name}!</h1>
-      <p class="text-sm font-medium">Umur ${bucketLabel(child.bucket)}</p>
+      <p class="text-sm font-semibold text-ink/60">Selamat datang 👋</p>
+      <h1 class="text-3xl font-extrabold">Hai, ${child.name}!</h1>
+      <p class="text-sm font-semibold text-ink/60">Umur ${bucketLabel(child.bucket)}</p>
     </header>`
   if (!prefs) {
-    return renderLayout({ active: 'home', children: `${header}<p class="mb-2 text-sm font-semibold">Sebelum ide hari ini</p><div id="checkin-card-wrap">${checkinCard()}</div>` })
+    return renderLayout({ active: 'home', children: `${header}<p class="mb-2 text-sm font-extrabold uppercase tracking-wide text-ink/50">Sebelum ide hari ini</p><div id="checkin-card-wrap">${checkinCard()}</div>` })
   }
   return renderLayout({
     active: 'home',
     children: `
       ${header}
-      <div class="mb-2 flex items-center justify-between rounded-xl border-2 border-black bg-[#FCF4D4] px-3 py-2 text-sm font-semibold shadow-[3px_3px_0_#111]">
+      <div class="card band-candy-sky mb-4! flex items-center justify-between gap-2 text-sm font-bold">
         <span data-prefs-summary>${prefsSummary(prefs)}</span>
-        <button id="prefs-edit" class="rounded-lg border-2 border-black bg-white px-2 py-1 text-xs font-bold">Ubah</button>
+        <button id="prefs-edit" class="btn btn-white px-2 py-1 min-h-[36px] text-xs font-extrabold">Ubah</button>
       </div>
-      <p class="mb-2 text-sm font-semibold">Ide untuk hari ini</p>
+      <p class="mb-2 text-sm font-extrabold uppercase tracking-wide text-ink/50">Ide untuk hari ini</p>
       <div id="idea-slot">${cardFor(rec)}</div>
-      <div class="mt-4 flex items-center gap-2 rounded-xl border-2 border-black bg-white px-4 py-3 shadow-[4px_4px_0_#111] text-sm font-semibold">
+      <div class="card band-candy-mint mt-4! flex items-center gap-2 text-sm font-bold">
         <i data-lucide="Sprout" class="w-5 h-5"></i>
         ${played7} aktivitas dimainkan 7 hari terakhir
       </div>`

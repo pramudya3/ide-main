@@ -8,28 +8,28 @@ export const renderProfile = () => {
     active: 'profil',
     children: `
       <header class="mb-4">
-        <h1 class="text-2xl font-bold">Profil</h1>
+        <h1 class="text-3xl font-extrabold">Profil</h1>
       </header>
-      <div class="rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0_#111] p-5">
+      <div class="card card-enter">
         <div class="flex items-center gap-4">
-          <div class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-black bg-[#FACC15] text-2xl font-bold">${child.name[0]?.toUpperCase() ?? '?'}</div>
+          <div class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-2xl font-extrabold">${child.name[0]?.toUpperCase() ?? '?'}</div>
           <div>
-            <p class="text-lg font-bold">${child.name}</p>
-            <p class="text-sm font-medium text-black/60">${bucketLabel(child.bucket)}</p>
+            <p class="text-lg font-extrabold">${child.name}</p>
+            <p class="text-sm font-semibold text-ink/60">${bucketLabel(child.bucket)}</p>
           </div>
         </div>
       </div>
       <div class="mt-4 space-y-3">
-        <button id="export-btn" class="w-full rounded-xl border-2 border-black bg-[#FCF4D4] px-4 py-3 min-h-[44px] text-left font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">Export backup</button>
-        <label class="block w-full cursor-pointer rounded-xl border-2 border-black bg-[#FCF4D4] px-4 py-3 min-h-[44px] font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+        <button id="export-btn" class="btn btn-yellow btn-full justify-start text-left">Export backup</button>
+        <label class="btn btn-yellow btn-full justify-start text-left cursor-pointer">
           Import backup
           <input id="import-file" type="file" accept="application/json,.json" class="hidden">
         </label>
-        <a href="#/onboarding" class="block w-full rounded-xl border-2 border-black bg-white px-4 py-3 min-h-[44px] text-left font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">Ubah data anak</a>
-        <button id="reset-btn" class="w-full rounded-xl border-2 border-red-600 bg-white px-4 py-3 min-h-[44px] text-left font-bold text-red-600">Hapus semua data</button>
+        <a href="#/onboarding" class="btn btn-white btn-full justify-start text-left">Ubah data anak</a>
+        <button id="reset-btn" class="btn btn-white btn-full justify-start text-left text-red-600">Hapus semua data</button>
       </div>
       <p id="backup-msg" class="mt-3 hidden text-sm font-semibold"></p>
-      <p class="mt-6 text-xs font-medium text-black/40">Data tersimpan hanya di perangkat ini. Ekspor berkala untuk berjaga-jaga.</p>
+      <p class="mt-6 text-xs font-semibold text-ink/40">Data tersimpan hanya di perangkat ini. Ekspor berkala untuk berjaga-jaga.</p>
     `
   })
 }

@@ -22,28 +22,28 @@ export const renderProgress = () => {
     active: 'progress',
     children: `
       <header class="mb-4">
-        <h1 class="text-2xl font-bold">Progress</h1>
+        <h1 class="text-3xl font-extrabold">Progress</h1>
       </header>
       ${lastPlayed ? `
-      <div class="mb-4 rounded-2xl border-2 border-black bg-[#FCE7F3] shadow-[4px_4px_0_#111] p-4">
+      <div class="card card-candy-pink mb-4! card-enter">
         <p class="font-bold">Baru selesai main "${lastPlayed.title}"?</p>
-        <button id="share-played" class="mt-3 w-full rounded-xl border-2 border-black bg-[#FBCFE8] px-4 py-3 min-h-[48px] font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
-          <i data-lucide="Share2" class="w-5 h-5 inline"></i> Kirim ke Bunda lain
+        <button id="share-played" class="btn btn-white btn-full mt-3!">
+          <i data-lucide="Share2" class="w-5 h-5"></i> Kirim ke Bunda lain
         </button>
       </div>` : ''}
-      <div class="rounded-2xl border-2 border-black bg-[#DCFCE7] shadow-[4px_4px_0_#111] p-5 text-center">
-        <div class="text-6xl">${stage.emoji}</div>
-        <p class="mt-2 font-bold">${stage.label}</p>
-        <p class="mt-1 text-sm font-medium">${child.name} sudah bermain ${count}× bulan ini.</p>
+      <div class="card card-candy-mint card-enter text-center">
+        <div class="emoji-kid text-6xl">${stage.emoji}</div>
+        <p class="mt-2 text-lg font-extrabold">${stage.label}</p>
+        <p class="mt-1 text-sm font-semibold">${child.name} sudah bermain ${count}× bulan ini.</p>
       </div>
-      <div class="mt-4 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0_#111] p-5">
-        <div class="flex justify-between text-sm font-semibold">
+      <div class="card band-candy-yellow mt-4! card-enter">
+        <div class="flex justify-between text-sm font-bold">
           <span>Kebiasaan bermain</span><span>${count}/30 hari</span>
         </div>
-        <div class="mt-2 h-5 rounded-full border-2 border-black bg-white overflow-hidden">
-          <div class="h-full bg-[#FACC15] transition-all" style="width: ${pct}%"></div>
+        <div class="mt-2 h-5 rounded-full border-2 border-ink bg-white overflow-hidden">
+          <div class="h-full bg-candy-yellow transition-all" style="width: ${pct}%"></div>
         </div>
-        <p class="mt-3 text-sm font-medium text-black/60">
+        <p class="mt-3 text-sm font-semibold text-ink/60">
           Konsisten bermain itu yang penting. ${pct >= 100 ? 'Bulan ini luar biasa!' : 'Semangat terus ya!'}
         </p>
       </div>
