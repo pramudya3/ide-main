@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import {
   getChild, setChild, addPlayRecord, getHistory, getPlayedIdsLast7Days,
   getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON,
-  getTodayPrefs, setTodayPrefs
+  getTodayPrefs, setTodayPrefs, getMonthlyPlayRecords
 } from './storage'
 
 const ISO = (d) => d.toISOString().slice(0, 10)
@@ -29,6 +29,20 @@ describe('play history', () => {
   it('cap 400 entri (drop tertua)', () => {
     for (let i = 0; i < 405; i++) addPlayRecord('a')
     expect(getHistory().length).toBe(400)
+  })
+
+  it('addPlayRecord menyimpan respons (mood + behaviors)', () => {
+    addPlayRecord('masuk-keluar', { mood: 'tertarik', behaviors: ['meniru', 'tertawa'] })
+    expect(getHistory()[0].mood).toBe('tertarik')
+    expect(getHistory()[0].behaviors).toEqual(['meniru', 'tertawa'])
+  })
+
+  it('getMonthlyPlayRecords hanya mengambil record bulan yang diminta', () => {
+    addPlayRecord('masuk-keluar')
+    const thisMonth = ISO(new Date()).slice(0, 7)
+    expect(getMonthlyPlayRecords(`${thisMonth}-20`).length).toBe(1)
+    const wrongMonth = thisMonth === '2026-01' ? '2026-02' : '2026-01'
+    expect(getMonthlyPlayRecords(`${wrongMonth}-01`)).toEqual([])
   })
 })
 

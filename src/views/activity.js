@@ -3,6 +3,21 @@ import { getChild, addPlayRecord } from '../lib/storage'
 import { renderLayout } from '../components/layout'
 import { shareActivity } from './share'
 
+const MOODS = [
+  { v: 'sangat-tertarik', label: 'Sangat tertarik', emoji: '😊' },
+  { v: 'tertarik', label: 'Tertarik', emoji: '🙂' },
+  { v: 'biasa', label: 'Biasa saja', emoji: '😐' },
+  { v: 'tidak-tertarik', label: 'Tidak tertarik', emoji: '😴' }
+]
+const BEHAVIORS = [
+  { v: 'mengikuti', label: 'Mengikuti' },
+  { v: 'mencoba-sendiri', label: 'Mencoba sendiri' },
+  { v: 'meniru', label: 'Meniru' },
+  { v: 'menunjuk', label: 'Menunjuk' },
+  { v: 'mengulang', label: 'Mengulang aktivitas' },
+  { v: 'tertawa', label: 'Tertawa/antusias' }
+]
+
 const childBucket = () => getChild()?.bucket ?? null
 
 export const renderActivity = (id) => {
@@ -77,19 +92,62 @@ export const renderActivity = (id) => {
       <button id="done-btn" class="btn btn-mint btn-full mt-5!">
         Selesai bermain ✓
       </button>
+      <div id="response-panel" class="card card-candy-mint mt-4! card-enter hidden">
+        <div class="emoji-kid text-3xl">🎉</div>
+        <h2 class="mt-1 text-lg font-extrabold">Selesai bermain!</h2>
+        <p class="mt-1 text-sm text-ink/60">Bagaimana respons si kecil? Catatan ini untukmu, bukan penilaian.</p>
+        <div class="mt-3">
+          <p class="text-xs font-extrabold uppercase tracking-wide text-ink/50 mb-1.5">Respons</p>
+          <div class="grid grid-cols-2 gap-2">
+            ${MOODS.map((o) => `
+              <button type="button" data-mood="${o.v}" class="checkin-option font-bold">${o.emoji} ${o.label}</button>`).join('')}
+          </div>
+        </div>
+        <div class="mt-3">
+          <p class="text-xs font-extrabold uppercase tracking-wide text-ink/50 mb-1.5">Si kecil tadi...</p>
+          <div class="flex flex-wrap gap-2">
+            ${BEHAVIORS.map((o) => `
+              <button type="button" data-behavior="${o.v}" class="checkin-option">${o.label}</button>`).join('')}
+          </div>
+        </div>
+        <button id="save-response" class="btn btn-yellow btn-full mt-4!">Simpan catatan</button>
+        <button id="skip-response" class="btn btn-white btn-full mt-2! text-sm font-bold">Lewati catatan</button>
+      </div>
     `
   })
 }
 
+const respondAndGo = (extras) => {
+  const id = parseRouteId()
+  if (id) {
+    addPlayRecord(id, extras)
+    localStorage.setItem('hima:lastPlayed', id)
+  }
+  location.hash = '#/progress'
+}
+
 export const initActivity = () => {
-  document.getElementById('done-btn')?.addEventListener('click', () => {
-    const id = parseRouteId()
-    if (id) {
-      addPlayRecord(id)
-      localStorage.setItem('hima:lastPlayed', id)
-    }
-    location.hash = '#/progress'
+  const panel = document.getElementById('response-panel')
+  const done = document.getElementById('done-btn')
+  done?.addEventListener('click', () => {
+    done.classList.add('hidden')
+    panel?.classList.remove('hidden')
   })
+  document.querySelectorAll('[data-mood]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-mood]').forEach((b) => b.classList.remove('is-selected'))
+      btn.classList.add('is-selected')
+    })
+  })
+  document.querySelectorAll('[data-behavior]').forEach((btn) => {
+    btn.addEventListener('click', () => btn.classList.toggle('is-selected'))
+  })
+  document.getElementById('save-response')?.addEventListener('click', () => {
+    const mood = document.querySelector('[data-mood].is-selected')?.dataset.mood
+    const behaviors = [...document.querySelectorAll('[data-behavior].is-selected')].map((b) => b.dataset.behavior)
+    respondAndGo(mood ? { mood, behaviors } : { behaviors })
+  })
+  document.getElementById('skip-response')?.addEventListener('click', () => respondAndGo())
   document.querySelector('[data-share]')?.addEventListener('click', (e) => {
     const activity = ACTIVITIES.find((a) => a.id === e.currentTarget.dataset.share)
     if (activity) shareActivity(activity)

@@ -1,5 +1,6 @@
-import { getChild, getMonthlyPlayDates } from '../lib/storage'
+import { getChild, getMonthlyPlayDates, getMonthlyPlayRecords } from '../lib/storage'
 import { ACTIVITIES } from '../data/activities'
+import { countSkillPlays } from '../lib/skillStats'
 import { renderLayout } from '../components/layout'
 import { shareActivity } from './share'
 
@@ -17,6 +18,12 @@ export const renderProgress = () => {
   const stage = stageFor(count)
   const pct = Math.min(100, Math.round((count / 30) * 100))
   const lastPlayed = ACTIVITIES.find((a) => a.id === localStorage.getItem('hima:lastPlayed'))
+  const focus = countSkillPlays(getMonthlyPlayRecords(isoNow))
+  const focusRows = focus.map((s) => `
+    <li class="flex items-center justify-between text-sm font-semibold">
+      <span>${s.label}</span>
+      <span class="font-extrabold">${s.count}×</span>
+    </li>`).join('')
 
   return renderLayout({
     active: 'progress',
@@ -47,6 +54,12 @@ export const renderProgress = () => {
           Konsisten bermain itu yang penting. ${pct >= 100 ? 'Bulan ini luar biasa!' : 'Semangat terus ya!'}
         </p>
       </div>
+      ${focusRows ? `
+      <div class="card band-candy-lav mt-4! card-enter">
+        <h2 class="text-lg font-extrabold">Fokus bulan ini</h2>
+        <p class="text-sm text-ink/60">Sidean aktivitas yang paling sering dimainkan.</p>
+        <ul class="mt-3 space-y-2">${focusRows}</ul>
+      </div>` : ''}
     `
   })
 }

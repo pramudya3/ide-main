@@ -13,9 +13,12 @@ export const getChild = () => read(CHILD_KEY, null)
 export const setChild = (child) => write(CHILD_KEY, child)
 
 export const getHistory = () => read(HISTORY_KEY, [])
-export const addPlayRecord = (activityId) => {
+export const addPlayRecord = (activityId, extras = {}) => {
   const history = getHistory()
-  history.push({ date: isoToday(), activityId })
+  const record = { date: isoToday(), activityId }
+  if (typeof extras.mood === 'string') record.mood = extras.mood
+  if (Array.isArray(extras.behaviors)) record.behaviors = extras.behaviors
+  history.push(record)
   while (history.length > MAX_HISTORY) history.shift()
   write(HISTORY_KEY, history)
 }
@@ -29,10 +32,11 @@ export const getPlayedIdsLast7Days = (isoNow = isoToday()) => {
   return new Set(getHistory().filter((r) => last7.has(r.date)).map((r) => r.activityId))
 }
 
-export const getMonthlyPlayDates = (isoNow = isoToday()) => {
-  const month = isoNow.slice(0, 7)
-  return new Set(getHistory().filter((r) => r.date.startsWith(month)).map((r) => r.date))
-}
+export const getMonthlyPlayRecords = (isoNow = isoToday()) =>
+  getHistory().filter((r) => r.date.startsWith(isoNow.slice(0, 7)))
+
+export const getMonthlyPlayDates = (isoNow = isoToday()) =>
+  new Set(getMonthlyPlayRecords(isoNow).map((r) => r.date))
 
 export const getDailyOffers = (isoNow = isoToday()) => read(DAILY_KEY, {})[isoNow] ?? []
 export const pushDailyOffer = (isoNow, activityId) => {
