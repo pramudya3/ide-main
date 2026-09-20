@@ -1,0 +1,63 @@
+const CHILD_KEY = 'hima:child'
+const HISTORY_KEY = 'hima:history'
+const DAILY_KEY = 'hima:dailyOffers'
+const MAX_HISTORY = 400
+const isoToday = () => new Date().toISOString().slice(0, 10)
+
+const read = (key, fallback) => {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback }
+}
+const write = (key, value) => localStorage.setItem(key, JSON.stringify(value))
+
+export const getChild = () => read(CHILD_KEY, null)
+export const setChild = (child) => write(CHILD_KEY, child)
+
+export const getHistory = () => read(HISTORY_KEY, [])
+export const addPlayRecord = (activityId) => {
+  const history = getHistory()
+  history.push({ date: isoToday(), activityId })
+  while (history.length > MAX_HISTORY) history.shift()
+  write(HISTORY_KEY, history)
+}
+
+export const getPlayedIdsLast7Days = (isoNow = isoToday()) => {
+  const last7 = new Set()
+  const now = new Date(isoNow)
+  for (let i = 0; i < 7; i++) {
+    last7.add(new Date(now.getTime() - i * 86400000).toISOString().slice(0, 10))
+  }
+  return new Set(getHistory().filter((r) => last7.has(r.date)).map((r) => r.activityId))
+}
+
+export const getMonthlyPlayDates = (isoNow = isoToday()) => {
+  const month = isoNow.slice(0, 7)
+  return new Set(getHistory().filter((r) => r.date.startsWith(month)).map((r) => r.date))
+}
+export const getPlayCountThisMonth = (isoNow = isoToday()) => getMonthlyPlayDates(isoNow).size
+
+export const getDailyOffers = (isoNow = isoToday()) => read(DAILY_KEY, {})[isoNow] ?? []
+export const pushDailyOffer = (isoNow, activityId) => {
+  const offers = read(DAILY_KEY, {})
+  offers[isoNow] = [...new Set([...(offers[isoNow] ?? []), activityId])]
+  write(DAILY_KEY, offers)
+}
+
+export const exportBackupJSON = () =>
+  JSON.stringify({ version: 1, child: getChild(), history: getHistory(), exportedAt: isoToday() }, null, 2)
+
+export const importBackupJSON = (text) => {
+  try {
+    const data = JSON.parse(text)
+    if (!data || data.version !== 1 || !data.child || !Array.isArray(data.history)) {
+      return { ok: false, error: 'Format backup tidak dikenali.' }
+    }
+    if (typeof data.child.name !== 'string' || typeof data.child.birthDate !== 'string') {
+      return { ok: false, error: 'Data profil tidak valid.' }
+    }
+    write(CHILD_KEY, data.child)
+    write(HISTORY_KEY, data.history.slice(0, MAX_HISTORY))
+    return { ok: true }
+  } catch {
+    return { ok: false, error: 'File backup rusak atau bukan JSON.' }
+  }
+}
