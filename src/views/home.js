@@ -175,8 +175,8 @@ export const initHome = () => {
   document.querySelectorAll('[data-checkin]').forEach((btn) => {
     btn.addEventListener('click', () => {
       selected[btn.dataset.checkin] = btn.dataset.value
-      document.querySelectorAll(`[data-checkin="${btn.dataset.checkin}"]`).forEach((b) => b.classList.remove('bg-[#FACC15]'))
-      btn.classList.add('bg-[#FACC15]')
+      document.querySelectorAll(`[data-checkin="${btn.dataset.checkin}"]`).forEach((b) => b.classList.remove('is-selected'))
+      btn.classList.add('is-selected')
       refreshGo()
     })
   })

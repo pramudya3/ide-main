@@ -12,3 +12,7 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+.checkin-option.is-selected {
+  background-color: var(--color-amber-400, #facc15);
+}

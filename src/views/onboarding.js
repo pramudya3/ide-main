@@ -42,8 +42,8 @@ export const initOnboarding = () => {
   document.querySelectorAll('[data-bucket]').forEach((btn) => {
     btn.addEventListener('click', () => {
       selected = btn.dataset.bucket
-      document.querySelectorAll('[data-bucket]').forEach((b) => b.classList.remove('bg-[#FACC15]'))
-      btn.classList.add('bg-[#FACC15]')
+      document.querySelectorAll('[data-bucket]').forEach((b) => b.classList.remove('is-selected'))
+      btn.classList.add('is-selected')
     })
   })
   document.getElementById('onboard-form').addEventListener('submit', (e) => {
