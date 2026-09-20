@@ -7,6 +7,7 @@ import { renderHome, initHome } from './views/home'
 import { renderActivity, initActivity } from './views/activity'
 import { renderProgress, initProgress } from './views/progress'
 import { renderProfile, initProfile } from './views/profile'
+import { renderLibrary, initLibrary } from './views/library'
 
 const app = document.querySelector('#app')
 
@@ -24,6 +25,7 @@ const render = () => {
       break
     case 'progress': html = renderProgress(); init = initProgress; break
     case 'profil': html = renderProfile(); init = initProfile; break
+    case 'library': html = renderLibrary(); init = initLibrary; break
   }
   app.innerHTML = html
   refreshIcons()

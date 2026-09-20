@@ -1,4 +1,4 @@
-const ICONS = { home: 'House', progress: 'Sprout', profil: 'UserRound' }
+const ICONS = { home: 'House', library: 'LayoutGrid', progress: 'Sprout', profil: 'UserRound' }
 export const navItem = ({ name, label, active }) => `
   <a href="#/${name}" class="flex flex-col items-center gap-0.5 py-1 px-4 min-h-[44px] justify-center ${
     active ? 'text-ink' : 'text-ink/50'
@@ -14,8 +14,9 @@ export const renderLayout = ({ children, active = 'home', hideNav = false }) => 
     ${
       hideNav
         ? ''
-        : `<nav class="fixed bottom-3 inset-x-3 z-20 max-w-md mx-auto rounded-3xl border-2 border-ink bg-white shadow-[4px_4px_0_var(--color-ink)] flex justify-around px-2 py-1.5">
+        : `<nav class="fixed bottom-3 inset-x-3 z-20 max-w-md mx-auto rounded-3xl border-2 border-ink bg-white shadow-[4px_4px_0_var(--color-ink)] flex justify-between px-1 py-1.5">
             ${navItem({ name: 'home', label: 'Home', active: active === 'home' })}
+            ${navItem({ name: 'library', label: 'Koleksi', active: active === 'library' })}
             ${navItem({ name: 'progress', label: 'Progress', active: active === 'progress' })}
             ${navItem({ name: 'profil', label: 'Profil', active: active === 'profil' })}
           </nav>`
