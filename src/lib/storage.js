@@ -42,6 +42,16 @@ export const pushDailyOffer = (isoNow, activityId) => {
   write(DAILY_KEY, offers)
 }
 
+const PREFS_KEY = 'hima:todayPrefs'
+
+export const getTodayPrefs = (isoNow = isoToday()) => read(PREFS_KEY, {})[isoNow] ?? null
+export const setTodayPrefs = (isoNow, prefs) => {
+  const all = read(PREFS_KEY, {})
+  if (prefs === null) delete all[isoNow]
+  else all[isoNow] = prefs
+  write(PREFS_KEY, all)
+}
+
 export const exportBackupJSON = () =>
   JSON.stringify({ version: 1, child: getChild(), history: getHistory(), exportedAt: isoToday() }, null, 2)
 

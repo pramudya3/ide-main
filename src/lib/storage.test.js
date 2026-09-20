@@ -1,7 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
   getChild, setChild, addPlayRecord, getHistory, getPlayedIdsLast7Days,
-  getPlayCountThisMonth, getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON
+  getPlayCountThisMonth, getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON,
+  getTodayPrefs, setTodayPrefs
 } from './storage'
 
 const ISO = (d) => d.toISOString().slice(0, 10)
@@ -41,6 +42,23 @@ describe('daily offers', () => {
   it('terpisah per tanggal', () => {
     pushDailyOffer('2026-01-01', 'a')
     expect(getDailyOffers('2026-01-02')).toEqual([])
+  })
+})
+
+describe('today prefs', () => {
+  it('set & get per tanggal', () => {
+    const p = { mood: 'ceria', duration: '10', location: 'dalam', preference: 'aktif' }
+    setTodayPrefs('2026-01-15', p)
+    expect(getTodayPrefs('2026-01-15')).toEqual(p)
+  })
+  it('kosong bila belum di-set / tanggal beda', () => {
+    setTodayPrefs('2026-01-15', { mood: 'ceria' })
+    expect(getTodayPrefs('2026-01-16')).toBeNull()
+  })
+  it('setTodayPrefs null menghapus', () => {
+    setTodayPrefs('2026-01-15', { mood: 'ceria' })
+    setTodayPrefs('2026-01-15', null)
+    expect(getTodayPrefs('2026-01-15')).toBeNull()
   })
 })
 
