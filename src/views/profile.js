@@ -1,10 +1,9 @@
 import { getChild, exportBackupJSON, importBackupJSON } from '../lib/storage'
-import { computeAgeMonths } from '../data/activities'
 import { renderLayout } from '../components/layout'
+import { bucketLabel } from './onboarding'
 
 export const renderProfile = () => {
   const child = getChild()
-  const months = computeAgeMonths(child.birthDate)
   return renderLayout({
     active: 'profil',
     children: `
@@ -16,7 +15,7 @@ export const renderProfile = () => {
           <div class="flex h-14 w-14 items-center justify-center rounded-full border-2 border-black bg-[#FACC15] text-2xl font-bold">${child.name[0]?.toUpperCase() ?? '?'}</div>
           <div>
             <p class="text-lg font-bold">${child.name}</p>
-            <p class="text-sm font-medium text-black/60">${months} bulan • lahir ${child.birthDate}</p>
+            <p class="text-sm font-medium text-black/60">${bucketLabel(child.bucket)}</p>
           </div>
         </div>
       </div>

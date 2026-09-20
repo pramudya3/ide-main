@@ -1,9 +1,9 @@
-import { ACTIVITIES, computeAgeMonths, ageBucketFor, ENERGY_META, SKILL_META, ACTIVITY_EMOJI } from '../data/activities'
+import { ACTIVITIES, ENERGY_META, SKILL_META, ACTIVITY_EMOJI } from '../data/activities'
 import { getChild, addPlayRecord } from '../lib/storage'
 import { renderLayout } from '../components/layout'
 import { shareActivity } from './share'
 
-const childBucket = () => ageBucketFor(computeAgeMonths(getChild()?.birthDate))
+const childBucket = () => getChild()?.bucket ?? null
 
 export const renderActivity = (id) => {
   const activity = ACTIVITIES.find((a) => a.id === id)

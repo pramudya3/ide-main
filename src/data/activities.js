@@ -1,18 +1,3 @@
-export const ageBucketFor = (months) => {
-  if (months >= 6 && months < 9) return '6-9'
-  if (months >= 9 && months < 12) return '9-12'
-  if (months >= 12 && months < 18) return '12-18'
-  if (months >= 18 && months <= 24) return '18-24'
-  return null
-}
-
-export const computeAgeMonths = (birthDateISO, now = new Date()) => {
-  const birth = new Date(birthDateISO)
-  let months = (now.getFullYear() - birth.getFullYear()) * 12
-  months += now.getMonth() - birth.getMonth()
-  return months
-}
-
 export const ACTIVITIES = [
   {
     id: 'masuk-keluar',

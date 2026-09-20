@@ -1,16 +1,20 @@
 import { getChild, getDailyOffers, pushDailyOffer, getPlayedIdsLast7Days } from '../lib/storage'
-import { computeAgeMonths, ageBucketFor, eligibleActivities, ENERGY_META, SKILL_META, ACTIVITY_EMOJI } from '../data/activities'
+import { eligibleActivities, ENERGY_META, SKILL_META, ACTIVITY_EMOJI } from '../data/activities'
 import { dailyRecommendation, nextAlternative } from '../lib/recommend'
 import { renderLayout } from '../components/layout'
 import { refreshIcons } from '../lib/icons'
+import { bucketLabel } from './onboarding'
 
 const isoToday = () => new Date().toISOString().slice(0, 10)
 
+const poolForBucket = () => {
+  const b = getChild()?.bucket
+  return b ? eligibleActivities(b) : []
+}
+
 const pickToday = () => {
-  const child = getChild()
   const isoNow = isoToday()
-  const bucket = ageBucketFor(computeAgeMonths(child.birthDate))
-  const pool = bucket ? eligibleActivities(bucket) : []
+  const pool = poolForBucket()
   const playedIds = getPlayedIdsLast7Days(isoNow)
   const offeredIds = getDailyOffers(isoNow)
   return dailyRecommendation({ pool, playedIds, offeredIds, isoNow })
@@ -30,7 +34,7 @@ const cardFor = (activity, changed = false) => {
       </div>`
   }
   const hasAlt = !!nextAlternative({
-    pool: eligibleActivities(ageBucketFor(computeAgeMonths(getChild().birthDate))),
+    pool: poolForBucket(),
     playedIds: getPlayedIdsLast7Days(isoToday()),
     offeredIds: getDailyOffers(isoToday()),
     isoNow: isoToday(),
@@ -56,19 +60,17 @@ const cardFor = (activity, changed = false) => {
         </a>
         ${changed || !hasAlt ? '' : `
         <button id="idea-btn"
-          class="rounded-xl border-2 border-black bg-white px-3 min-h-[48px] font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+          class="inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-black bg-white px-3 py-3 min-h-[48px] font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
           <i data-lucide="RefreshCw" class="w-5 h-5"></i>
-          <span class="sr-only">Ide lain</span>
+          <span class="text-sm">Ide lain</span>
         </button>`}
       </div>
     </div>`
 }
 
 const changeIdea = (view) => {
-  const child = getChild()
   const isoNow = isoToday()
-  const bucket = ageBucketFor(computeAgeMonths(child.birthDate))
-  const pool = bucket ? eligibleActivities(bucket) : []
+  const pool = poolForBucket()
   const playedIds = getPlayedIdsLast7Days(isoNow)
   const offeredIds = getDailyOffers(isoNow)
   const current = view.querySelector('[data-activity]')?.dataset.activity
@@ -83,14 +85,13 @@ export const renderHome = () => {
   const rec = pickToday()
   const isoNow = isoToday()
   const playedThisMonth = getPlayedIdsLast7Days(isoNow).size
-  const months = computeAgeMonths(child.birthDate)
   return renderLayout({
     active: 'home',
     children: `
       <header class="mb-4">
         <p class="text-sm font-medium text-black/60">Selamat datang 👋</p>
         <h1 class="text-2xl font-bold">Hai, ${child.name}!</h1>
-        <p class="text-sm font-medium">Umur ${months} bulan</p>
+        <p class="text-sm font-medium">Umur ${bucketLabel(child.bucket)}</p>
       </header>
       <p class="mb-2 text-sm font-semibold">Ide untuk hari ini</p>
       <div id="idea-slot">${cardFor(rec)}</div>

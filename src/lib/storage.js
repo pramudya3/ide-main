@@ -45,13 +45,15 @@ export const pushDailyOffer = (isoNow, activityId) => {
 export const exportBackupJSON = () =>
   JSON.stringify({ version: 1, child: getChild(), history: getHistory(), exportedAt: isoToday() }, null, 2)
 
+const VALID_BUCKETS = ['6-9', '9-12', '12-18', '18-24']
+
 export const importBackupJSON = (text) => {
   try {
     const data = JSON.parse(text)
     if (!data || data.version !== 1 || !data.child || !Array.isArray(data.history)) {
       return { ok: false, error: 'Format backup tidak dikenali.' }
     }
-    if (typeof data.child.name !== 'string' || typeof data.child.birthDate !== 'string') {
+    if (typeof data.child.name !== 'string' || typeof data.child.bucket !== 'string' || !VALID_BUCKETS.includes(data.child.bucket)) {
       return { ok: false, error: 'Data profil tidak valid.' }
     }
     write(CHILD_KEY, data.child)

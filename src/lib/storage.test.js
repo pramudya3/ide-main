@@ -8,8 +8,8 @@ const ISO = (d) => d.toISOString().slice(0, 10)
 
 describe('child profile', () => {
   it('set & get child', () => {
-    setChild({ name: 'Raka', birthDate: '2025-01-15' })
-    expect(getChild()).toEqual({ name: 'Raka', birthDate: '2025-01-15' })
+    setChild({ name: 'Raka', bucket: '12-18' })
+    expect(getChild()).toEqual({ name: 'Raka', bucket: '12-18' })
   })
   it('getChild null bila kosong', () => {
     expect(getChild()).toBeNull()
@@ -46,19 +46,23 @@ describe('daily offers', () => {
 
 describe('export/import', () => {
   it('menghasilkan JSON yang bisa diimport kembali', () => {
-    setChild({ name: 'Raka', birthDate: '2025-01-15' })
+    setChild({ name: 'Raka', bucket: '12-18' })
     addPlayRecord('masuk-keluar')
     const json = exportBackupJSON()
     localStorage.clear()
     const res = importBackupJSON(json)
     expect(res.ok).toBe(true)
-    expect(getChild()).toEqual({ name: 'Raka', birthDate: '2025-01-15' })
+    expect(getChild()).toEqual({ name: 'Raka', bucket: '12-18' })
     expect(getHistory().length).toBe(1)
   })
   it('menolak JSON rusak tanpa menimpa data', () => {
-    setChild({ name: 'Lama', birthDate: '2025-01-15' })
+    setChild({ name: 'Lama', bucket: '12-18' })
     const res = importBackupJSON('{rusak')
     expect(res.ok).toBe(false)
     expect(getChild().name).toBe('Lama')
+  })
+  it('menolak backup dengan bucket tidak valid', () => {
+    const res = importBackupJSON(JSON.stringify({ version: 1, child: { name: 'X', birthDate: '2025-01-15' }, history: [] }))
+    expect(res.ok).toBe(false)
   })
 })
