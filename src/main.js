@@ -1,7 +1,7 @@
 import './style.css'
-import { createIcons } from 'lucide'
 import { parseRoute } from './lib/router'
 import { getChild } from './lib/storage'
+import { refreshIcons } from './lib/icons'
 import { renderOnboarding, initOnboarding } from './views/onboarding'
 import { renderHome, initHome } from './views/home'
 import { renderActivity, initActivity } from './views/activity'
@@ -26,7 +26,7 @@ const render = () => {
     case 'profil': html = renderProfile(); init = initProfile; break
   }
   app.innerHTML = html
-  createIcons()
+  refreshIcons()
   init?.()
 }
 

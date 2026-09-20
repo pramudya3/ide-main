@@ -2,7 +2,7 @@ import { getChild, getDailyOffers, pushDailyOffer, getPlayedIdsLast7Days } from 
 import { computeAgeMonths, ageBucketFor, eligibleActivities, ENERGY_META, SKILL_META, ACTIVITY_EMOJI } from '../data/activities'
 import { dailyRecommendation, nextAlternative } from '../lib/recommend'
 import { renderLayout } from '../components/layout'
-import { createIcons } from 'lucide'
+import { refreshIcons } from '../lib/icons'
 
 const isoToday = () => new Date().toISOString().slice(0, 10)
 
@@ -75,7 +75,7 @@ const changeIdea = (view) => {
   const next = nextAlternative({ pool, playedIds, offeredIds, isoNow, currentId: current })
   if (next) pushDailyOffer(isoNow, next.id)
   view.innerHTML = cardFor(next, true)
-  createIcons()
+  refreshIcons()
 }
 
 export const renderHome = () => {
