@@ -1,6 +1,7 @@
 import { ACTIVITIES, computeAgeMonths, ageBucketFor, ENERGY_META, SKILL_META } from '../data/activities'
 import { addPlayRecord } from '../lib/storage'
 import { renderLayout } from '../components/layout'
+import { shareActivity } from './share'
 
 const childBucket = () => ageBucketFor(computeAgeMonths(new Date().toISOString().slice(0, 10)))
 
@@ -38,7 +39,14 @@ export const renderActivity = (id) => {
       </a>
       <div class="mt-3 rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0_#111] p-5">
         <div class="text-4xl">${activity.emoji ?? '🧸'}</div>
-        <h1 class="mt-2 text-2xl font-bold leading-tight">${activity.title}</h1>
+        <div class="mt-2 flex items-start justify-between gap-3">
+          <h1 class="text-2xl font-bold leading-tight">${activity.title}</h1>
+          <button data-share="${activity.id}"
+            class="shrink-0 rounded-xl border-2 border-black bg-white p-2 text-black/60 shadow-[3px_3px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+            <i data-lucide="Share2" class="w-5 h-5"></i>
+            <span class="sr-only">Bagikan</span>
+          </button>
+        </div>
         <div class="mt-2 flex flex-wrap gap-3">${meta}</div>
         <div class="mt-4">
           <p class="text-xs font-bold uppercase tracking-wide text-black/50">Melatih</p>
@@ -76,8 +84,15 @@ export const renderActivity = (id) => {
 export const initActivity = () => {
   document.getElementById('done-btn')?.addEventListener('click', () => {
     const id = parseRouteId()
-    if (id) addPlayRecord(id)
+    if (id) {
+      addPlayRecord(id)
+      localStorage.setItem('hima:lastPlayed', id)
+    }
     location.hash = '#/progress'
+  })
+  document.querySelector('[data-share]')?.addEventListener('click', (e) => {
+    const activity = ACTIVITIES.find((a) => a.id === e.currentTarget.dataset.share)
+    if (activity) shareActivity(activity)
   })
 }
 

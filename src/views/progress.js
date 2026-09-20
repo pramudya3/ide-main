@@ -1,5 +1,7 @@
 import { getChild, getMonthlyPlayDates } from '../lib/storage'
+import { ACTIVITIES } from '../data/activities'
 import { renderLayout } from '../components/layout'
+import { shareActivity } from './share'
 
 const stageFor = (count) => {
   if (count >= 30) return { emoji: '🌸', label: 'Taman Mekar' }
@@ -14,6 +16,7 @@ export const renderProgress = () => {
   const count = getMonthlyPlayDates(isoNow).size
   const stage = stageFor(count)
   const pct = Math.min(100, Math.round((count / 30) * 100))
+  const lastPlayed = ACTIVITIES.find((a) => a.id === localStorage.getItem('hima:lastPlayed'))
 
   return renderLayout({
     active: 'progress',
@@ -21,6 +24,13 @@ export const renderProgress = () => {
       <header class="mb-4">
         <h1 class="text-2xl font-bold">Progress</h1>
       </header>
+      ${lastPlayed ? `
+      <div class="mb-4 rounded-2xl border-2 border-black bg-[#FCE7F3] shadow-[4px_4px_0_#111] p-4">
+        <p class="font-bold">Baru selesai main "${lastPlayed.title}"?</p>
+        <button id="share-played" class="mt-3 w-full rounded-xl border-2 border-black bg-[#FBCFE8] px-4 py-3 min-h-[48px] font-bold shadow-[4px_4px_0_#111] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none">
+          <i data-lucide="Share2" class="w-5 h-5 inline"></i> Kirim ke Bunda lain
+        </button>
+      </div>` : ''}
       <div class="rounded-2xl border-2 border-black bg-[#DCFCE7] shadow-[4px_4px_0_#111] p-5 text-center">
         <div class="text-6xl">${stage.emoji}</div>
         <p class="mt-2 font-bold">${stage.label}</p>
@@ -38,5 +48,13 @@ export const renderProgress = () => {
         </p>
       </div>
     `
+  })
+}
+
+export const initProgress = () => {
+  document.getElementById('share-played')?.addEventListener('click', () => {
+    const id = localStorage.getItem('hima:lastPlayed')
+    const activity = ACTIVITIES.find((a) => a.id === id)
+    if (activity) shareActivity(activity)
   })
 }
