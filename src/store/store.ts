@@ -155,8 +155,9 @@ export const getActiveChildren = (): Child[] => state.activeIds
 
 export const getChild = (): Child | null => getActiveChildren()[0] ?? null
 
-export const addChild = (input: { name: string; bucket: Bucket; defaultDuration?: string; items?: string[] }): Child => {
+export const addChild = (input: { name: string; bucket: Bucket; birthDate?: string; defaultDuration?: string; items?: string[] }): Child => {
   const child: Child = { id: newChildId(), name: input.name, bucket: input.bucket }
+  if (typeof input.birthDate === 'string') child.birthDate = input.birthDate
   if (typeof input.defaultDuration === 'string') child.defaultDuration = input.defaultDuration
   if (Array.isArray(input.items)) child.items = input.items
   const children = [...state.children, child]

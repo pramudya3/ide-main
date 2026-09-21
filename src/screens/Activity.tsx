@@ -3,7 +3,9 @@ import { AppShell } from '../components/AppShell'
 import { Btn, Card, Chip, SectionLabel } from '../components/Ui'
 import { DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META } from '../data/activities'
+import { childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
+import { isoToday } from '../store/store'
 import { useChild } from '../store/useStore'
 import { shareActivity } from './share'
 
@@ -20,7 +22,8 @@ export const Activity = ({ id }: { id: string }) => {
   const [running, setRunning] = useState(false)
 
   const activity = ACTIVITIES.find((a) => a.id === id) ?? null
-  const allowed = activity && child && activity.ageBuckets.includes(child.bucket)
+  const bucket = child ? childBucket(child, isoToday()) : null
+  const allowed = activity && bucket && activity.ageBuckets.includes(bucket)
 
   useEffect(() => {
     if (!allowed) navigate('#/home')

@@ -2,11 +2,11 @@ import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, Field, PageHeader, SectionLabel } from '../components/Ui'
-import { BUCKETS, bucketLabel } from '../lib/child'
+import { bucketLabel, bucketForMonths, birthDateRange, monthsBetween } from '../lib/child'
 import { DURATIONS, DurationPills, HOME_ITEMS, ItemsGrid } from '../components/ChildDefaults'
-import type { Bucket, Child } from '../lib/types'
+import type { Child } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
-import { addChild, clearAllData, exportBackupJSON, importBackupJSON, removeChild, updateChild } from '../store/store'
+import { addChild, clearAllData, exportBackupJSON, importBackupJSON, isoToday, removeChild, updateChild } from '../store/store'
 import { useActiveChildren, useChildren } from '../store/useStore'
 
 export const Profile = () => {
@@ -17,7 +17,7 @@ export const Profile = () => {
   const [msgOk, setMsgOk] = useState(true)
   const [showAdd, setShowAdd] = useState(false)
   const [name, setName] = useState('')
-  const [bucket, setBucket] = useState<Bucket | null>(null)
+  const [birthDate, setBirthDate] = useState('')
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editDuration, setEditDuration] = useState('10')
   const [editItems, setEditItems] = useState<string[]>([])
@@ -61,13 +61,18 @@ export const Profile = () => {
 
   const submitAdd = (e: FormEvent) => {
     e.preventDefault()
-    if (!name.trim() || !bucket) {
-      showMsg('Lengkap nama dan pilih umur ya, Bunda.', false)
+    if (!name.trim() || !birthDate) {
+      showMsg('Lengkapi nama dan tanggal lahir ya, Bunda.', false)
       return
     }
-    addChild({ name: name.trim(), bucket })
+    const bucket = bucketForMonths(monthsBetween(birthDate, isoToday()))
+    if (!bucket) {
+      showMsg('Umur si kecil belum masuk rentang 6–24 bulan.', false)
+      return
+    }
+    addChild({ name: name.trim(), bucket, birthDate })
     setName('')
-    setBucket(null)
+    setBirthDate('')
     setShowAdd(false)
     showMsg('Anak berhasil ditambahkan.', true)
   }
@@ -117,7 +122,7 @@ export const Profile = () => {
                   <div className="flex-1 min-w-0">
                     <p className="font-extrabold leading-tight">{c.name}</p>
                     <p className="text-sm font-semibold text-ink/60">
-                      {bucketLabel(c.bucket)}
+                      {c.birthDate ? `Umur ${monthsBetween(c.birthDate, isoToday())} bulan` : bucketLabel(c.bucket)}
                       {active.some((a) => a.id === c.id) ? ' · Ikut main' : ''}
                     </p>
                     {line ? <p className="text-xs font-semibold text-ink/50">Bawaan: {line}</p> : null}
@@ -169,7 +174,7 @@ export const Profile = () => {
         </ul>
         {showAdd ? (
           <form onSubmit={submitAdd} className="mt-4 space-y-3 border-t-2 border-ink/10 pt-4">
-            <Field label="Nama si kecil">
+            <Field label="Siapa nama si kecil?">
               <input
                 id="profile-child-name"
                 type="text"
@@ -179,22 +184,17 @@ export const Profile = () => {
                 onChange={(e) => setName(e.target.value)}
               />
             </Field>
-            <div>
-              <SectionLabel>Umur si kecil</SectionLabel>
-              <div className="grid grid-cols-2 gap-2 mt-1.5">
-                {BUCKETS.map((b) => (
-                  <button
-                    key={b}
-                    type="button"
-                    data-bucket={b}
-                    onClick={() => setBucket(b)}
-                    className={`checkin-option w-full font-bold${bucket === b ? ' is-selected' : ''}`}
-                  >
-                    {bucketLabel(b)}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <Field label="Kapan tanggal lahirnya?">
+              <input
+                id="profile-child-birthdate"
+                type="date"
+                min={birthDateRange(isoToday()).min}
+                max={birthDateRange(isoToday()).max}
+                className="input"
+                value={birthDate}
+                onChange={(e) => setBirthDate(e.target.value)}
+              />
+            </Field>
             <Btn color="pink" full type="submit">
               Simpan anak
             </Btn>

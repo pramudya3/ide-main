@@ -3,8 +3,9 @@ import { AppShell } from '../components/AppShell'
 import { Btn, Card, PageHeader, SectionLabel } from '../components/Ui'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META } from '../data/activities'
 import { filterActivities } from '../lib/filter'
-import { bucketLabel, BUCKETS } from '../lib/child'
+import { bucketLabel, BUCKETS, childBucket } from '../lib/child'
 import type { Activity, Bucket } from '../lib/types'
+import { isoToday } from '../store/store'
 import { useChild } from '../store/useStore'
 
 const Pill = ({ selected, onClick, label }: { selected: boolean; onClick: () => void; label: string }) => (
@@ -31,7 +32,7 @@ const ResultCard = ({ a }: { a: Activity }) => (
 
 export const Library = () => {
   const child = useChild()
-  const defaultBucket = child?.bucket ?? ''
+  const defaultBucket = (child ? childBucket(child, isoToday()) : null) ?? ''
   const [bucket, setBucket] = useState<Bucket | ''>(defaultBucket)
   const [material, setMaterial] = useState('')
   const [duration, setDuration] = useState('')

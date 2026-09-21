@@ -5,9 +5,8 @@ import { Btn, Card, Field } from '../components/Ui'
 import { DurationPills, ItemsGrid, OnboardingBg } from '../components/ChildDefaults'
 import { Durasi } from '../components/icons/Durasi'
 import { DalamRumah } from '../components/icons/DalamRumah'
-import { BUCKETS, bucketLabel } from '../lib/child'
-import type { Bucket } from '../lib/types'
-import { addChild } from '../store/store'
+import { birthDateRange, bucketForMonths, formatBirthDateID, monthsBetween } from '../lib/child'
+import { addChild, isoToday } from '../store/store'
 
 const TOTAL_STEPS = 5
 const SWIPE_MIN = 50
@@ -46,14 +45,21 @@ const Swipeable = ({ forward, back, children, className = '' }: { forward: () =>
 export const Onboarding = () => {
   const [step, setStep] = useState(0)
   const [name, setName] = useState('')
-  const [bucket, setBucket] = useState<Bucket | null>(null)
+  const [birthDate, setBirthDate] = useState('')
   const [duration, setDuration] = useState('10')
   const [items, setItems] = useState<string[]>([])
   const [error, setError] = useState('')
 
+  const profileMonths = birthDate ? monthsBetween(birthDate, isoToday()) : null
+  const profileBucket = profileMonths === null ? null : bucketForMonths(profileMonths)
+
   const nextFromProfile = (): boolean => {
-    if (!name.trim() || !bucket) {
-      setError('Lengkap nama dan pilih umur ya, Bunda.')
+    if (!name.trim() || !birthDate) {
+      setError('Lengkapi nama dan tanggal lahir ya, Bunda.')
+      return false
+    }
+    if (!profileBucket) {
+      setError('Umur si kecil belum masuk rentang 6–24 bulan.')
       return false
     }
     setStep(2)
@@ -69,10 +75,11 @@ export const Onboarding = () => {
     setItems((prev) => (prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v]))
 
   const finish = () => {
-    if (!bucket) return
+    if (!profileBucket) return
     addChild({
       name: name.trim(),
-      bucket,
+      bucket: profileBucket,
+      birthDate,
       defaultDuration: duration,
       items: items.length ? items : undefined
     })
@@ -187,12 +194,14 @@ export const Onboarding = () => {
     )
   }
 
+  const { min, max } = birthDateRange(isoToday())
+
   return (
     <AppShell active="home" hideNav>
       <Swipeable forward={goForward} back={goBack}>
       <OnboardingBg>
         <form onSubmit={submitProfile} className="flex flex-1 flex-col space-y-4">
-            <Field label="Nama si kecil">
+            <Field label="Siapa nama si kecil?">
               <input
                 id="child-name"
                 type="text"
@@ -203,23 +212,23 @@ export const Onboarding = () => {
                 onChange={(e) => setName(e.target.value)}
               />
             </Field>
-            <fieldset>
-              <legend className="font-semibold">Umur si kecil</legend>
-              <p className="text-sm text-ink/60 mb-2">Pilih rentang yang paling dekat.</p>
-              <div className="grid grid-cols-2 gap-3">
-                {BUCKETS.map((b) => (
-                  <button
-                    key={b}
-                    type="button"
-                    data-bucket={b}
-                    onClick={() => setBucket(b)}
-                    className={`checkin-option w-full min-h-[56px] text-base font-bold${bucket === b ? ' is-selected' : ''}`}
-                  >
-                    {bucketLabel(b)}
-                  </button>
-                ))}
+            <Field label="Kapan tanggal lahirnya?">
+              <input
+                id="child-birthdate"
+                type="date"
+                required
+                min={min}
+                max={max}
+                className="input min-h-[56px] text-lg"
+                value={birthDate}
+                onChange={(e) => setBirthDate(e.target.value)}
+              />
+            </Field>
+            {name.trim() && profileMonths !== null && profileMonths >= 0 ? (
+              <div className="card band-candy-mint p-3 text-center">
+                <p className="font-extrabold">{name.trim()} sekarang umur {profileMonths} bulan{birthDate ? ` (${formatBirthDateID(birthDate)})` : ''}</p>
               </div>
-            </fieldset>
+            ) : null}
             {error ? <p className="text-sm font-bold text-red-600">{error}</p> : null}
             <div className="mt-auto pt-6 sticky bottom-4">
               <Btn color="yellow" full className="min-h-[60px] text-lg" type="submit">

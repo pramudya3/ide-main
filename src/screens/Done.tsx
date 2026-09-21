@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, SectionLabel } from '../components/Ui'
 import { ACTIVITIES, ACTIVITY_EMOJI } from '../data/activities'
+import { childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
-import { addPlayRecord, setLastPlayedId } from '../store/store'
+import { addPlayRecord, isoToday, setLastPlayedId } from '../store/store'
 import { useChild } from '../store/useStore'
 
 const MOODS = [
@@ -28,7 +29,8 @@ export const Done = ({ id }: { id: string }) => {
   const [behaviors, setBehaviors] = useState<string[]>([])
 
   const activity = ACTIVITIES.find((a) => a.id === id) ?? null
-  const allowed = activity && child && activity.ageBuckets.includes(child.bucket)
+  const bucket = child ? childBucket(child, isoToday()) : null
+  const allowed = activity && bucket && activity.ageBuckets.includes(bucket)
 
   useEffect(() => {
     if (!allowed) navigate('#/home')

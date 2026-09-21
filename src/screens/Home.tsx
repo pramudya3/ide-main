@@ -3,16 +3,19 @@ import { AppShell } from '../components/AppShell'
 import { Btn, Card, Chip } from '../components/Ui'
 import { DalamRumah, Durasi, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META, eligibleActivities } from '../data/activities'
-import { bucketLabel } from '../lib/child'
+import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyRecommendation, applyDefaults, jointPool, nextAlternative, quickPlayPicker } from '../lib/recommend'
-import type { Activity, Child } from '../lib/types'
+import type { Activity, Bucket, Child } from '../lib/types'
 import { getActiveChildren, getDailyOffers, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
 import { useActiveChildren, useChildren } from '../store/useStore'
 
 const todayPool = (): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
   const active = getActiveChildren()
   if (!active.length) return { pool: [], relaxed: false, constrained: false }
-  const { pool: joint, relaxed } = jointPool(active.map((c) => eligibleActivities(c.bucket)))
+  const iso = isoToday()
+  const buckets = active.map((c) => childBucket(c, iso)).filter((b): b is Bucket => !!b)
+  if (!buckets.length) return { pool: [], relaxed: false, constrained: false }
+  const { pool: joint, relaxed } = jointPool(buckets.map((b) => eligibleActivities(b)))
   let out = joint
   for (const c of active) {
     out = applyDefaults(out, { duration: c.defaultDuration, items: c.items }).pool
@@ -87,8 +90,8 @@ const pickQuickPlay = (mode: QpMode): Activity | null => {
 
 const namesLine = (active: Child[]): string => {
   const names = active.map((c) => c.name).join(' & ')
-  const buckets = [...new Set(active.map((c) => bucketLabel(c.bucket)))].join(', ')
-  return `${names} · Umur ${buckets}`
+  const ages = active.map((c) => (c.birthDate ? `${monthsBetween(c.birthDate, isoToday())} bulan` : bucketLabel(c.bucket)))
+  return `${names} · Umur ${[...new Set(ages)].join(', ')}`
 }
 
 export const Home = () => {

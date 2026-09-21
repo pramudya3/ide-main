@@ -4,6 +4,7 @@ export interface Child {
   id: string
   name: string
   bucket: Bucket
+  birthDate?: string
   defaultDuration?: string
   items?: string[]
 }
