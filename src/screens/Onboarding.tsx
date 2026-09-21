@@ -12,12 +12,6 @@ import { addChild } from '../store/store'
 const TOTAL_STEPS = 5
 const SWIPE_MIN = 50
 
-const Back = ({ onClick }: { onClick: () => void }) => (
-  <button type="button" onClick={onClick} className="inline-flex items-center min-h-[44px] text-sm font-bold text-ink/60 self-start">
-    ‹ Kembali
-  </button>
-)
-
 const StepDots = ({ step }: { step: number }) => (
   <div className="mt-3 flex justify-center gap-2" aria-hidden="true">
     {Array.from({ length: TOTAL_STEPS }, (_, i) => (
@@ -104,17 +98,11 @@ export const Onboarding = () => {
             <img
               src="/img/onboarding-pertama.jpg"
               alt="Ibu bermain susun balok bersama si kecil"
-              className="w-full h-auto object-contain"
+              className="w-full h-auto max-h-[52dvh] object-contain"
               loading="eager"
             />
             <div className="absolute inset-x-0 bottom-0 pt-10 pb-1 text-center bg-gradient-to-t from-paper via-paper/70 to-transparent">
-              <img
-                src="/icons/icon-192.png"
-                alt="Logo Ide Main"
-                className="w-16 h-16 mx-auto rounded-2xl border-2 border-ink"
-                loading="eager"
-              />
-              <h1 className="mt-2 text-3xl font-extrabold">Ide Main 🧸</h1>
+              <h1 className="text-3xl font-extrabold">Ide Main 🧸</h1>
               <p className="mt-1 font-semibold">Yuk cari ide bermain yang cocok untuk si kecil.</p>
             </div>
           </div>
@@ -154,7 +142,6 @@ export const Onboarding = () => {
       <AppShell active="home" hideNav>
         <Swipeable forward={goForward} back={goBack}>
           <OnboardingBg>
-            <Back onClick={() => setStep(1)} />
             <div className="text-center">
               <Durasi className="w-12 h-12 mx-auto" />
               <h1 className="mt-2 text-2xl font-extrabold leading-tight">Biasanya punya waktu bermain berapa lama?</h1>
@@ -180,13 +167,12 @@ export const Onboarding = () => {
       <AppShell active="home" hideNav>
         <Swipeable forward={goForward} back={goBack}>
           <OnboardingBg>
-            <Back onClick={() => setStep(2)} />
             <div className="text-center">
               <DalamRumah className="w-12 h-12 mx-auto" />
               <h1 className="mt-2 text-2xl font-extrabold leading-tight">Apa yang biasanya ada di rumah?</h1>
               <p className="mt-1 text-sm font-semibold text-ink/60">Pilih semua yang ada — bisa diubah di Profil.</p>
             </div>
-            <div className="mt-4">
+            <div data-items-scroll className="mt-4 flex-1 min-h-0 overflow-y-auto max-h-[38dvh]">
               <ItemsGrid values={items} onToggle={toggleItem} />
             </div>
             <div className="mt-auto pt-6 sticky bottom-4">
@@ -204,12 +190,8 @@ export const Onboarding = () => {
   return (
     <AppShell active="home" hideNav>
       <Swipeable forward={goForward} back={goBack}>
-        <OnboardingBg>
-          <Card solid="yellow" className="mb-6">
-            <h1 className="text-2xl font-extrabold">Ide Main 🧸</h1>
-            <p className="mt-1 font-semibold">Setiap hari, satu ide bermain untuk si kecil.</p>
-          </Card>
-          <form onSubmit={submitProfile} className="flex flex-1 flex-col space-y-4">
+      <OnboardingBg>
+        <form onSubmit={submitProfile} className="flex flex-1 flex-col space-y-4">
             <Field label="Nama si kecil">
               <input
                 id="child-name"
