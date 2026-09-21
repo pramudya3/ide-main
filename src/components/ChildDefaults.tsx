@@ -1,4 +1,4 @@
-import { Balok, Bola, Buku, Gelas, Kain, Kardus, Boneka, Sendok, TanpaAlat, Kertas, Balon, Plastik, Wadah, Bantal, Botol } from './icons'
+import { Balok, Bola, Buku, Gelas, Kain, Kardus, Boneka, Sendok, TanpaAlat, Kertas, Balon, Plastik, Wadah, Bantal, Botol, Beras } from './icons'
 import type { IconProps } from './icons'
 import type { ComponentType } from 'react'
 
@@ -24,6 +24,7 @@ export const HOME_ITEMS: Array<{ v: string; label: string; Icon: ComponentType<I
   { v: 'wadah', label: 'Wadah', Icon: Wadah },
   { v: 'bantal', label: 'Bantal', Icon: Bantal },
   { v: 'botol', label: 'Botol', Icon: Botol },
+  { v: 'beras', label: 'Beras', Icon: Beras },
   { v: 'none', label: 'Tidak ada alat khusus', Icon: TanpaAlat }
 ]
 

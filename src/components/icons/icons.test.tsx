@@ -1,8 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { Bola, Buku, DalamRumah, Durasi, Gelas, Home, Jelajah, Kardus, LuarRumah, MainSekarang, Profil, Progress, Sendok, Kain, Boneka, Balok, TanpaAlat, Kertas, Balon, Plastik, Wadah, Bantal, Botol } from './index'
+import { Bola, Buku, DalamRumah, Durasi, Gelas, Home, Jelajah, Kardus, LuarRumah, MainSekarang, Profil, Progress, Sendok, Kain, Boneka, Balok, TanpaAlat, Kertas, Balon, Plastik, Wadah, Bantal, Botol, Beras } from './index'
 
-const icons = { Bola, Buku, DalamRumah, Durasi, Gelas, Home, Jelajah, Kardus, LuarRumah, MainSekarang, Profil, Progress, Sendok, Kain, Boneka, Balok, TanpaAlat, Kertas, Balon, Plastik, Wadah, Bantal, Botol }
+const icons = { Bola, Buku, DalamRumah, Durasi, Gelas, Home, Jelajah, Kardus, LuarRumah, MainSekarang, Profil, Progress, Sendok, Kain, Boneka, Balok, TanpaAlat, Kertas, Balon, Plastik, Wadah, Bantal, Botol, Beras }
 
 describe('icons', () => {
   for (const [name, Icon] of Object.entries(icons)) {

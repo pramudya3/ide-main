@@ -4751,6 +4751,84 @@ export const ACTIVITIES: Activity[] = [
       "Gunakan gelas berwarna kontras mencolok"
     ],
     "variation": "Masukkan mainan kecil ke dalam gelas terbawah sebagai hadiah kejutan saat dirobohkan."
+  },
+  {
+    "id": "tuang-beras-gelas",
+    "title": "Menuang Beras",
+    "ageBuckets": [
+      "12-18",
+      "18-24"
+    ],
+    "durationMin": 10,
+    "energy": "chill",
+    "location": "indoor",
+    "materials": [
+      "beras",
+      "gelas plastik",
+      "nampan"
+    ],
+    "prep": "minimal",
+    "steps": [
+      "Tuang segenggam beras ke gelas plastik di atas nampan, dampingi si kecil selalu.",
+      "Contohkan menuang beras perlahan ke gelas kosong satunya.",
+      "Minta si kecil mencoba menuang sendiri, tahan gelasnya bila perlu.",
+      "Pungut bersama beras yang tumpah dan masukkan kembali ke gelas."
+    ],
+    "parentScript": [
+      "\"Tuang pelan-pelan ya.\"",
+      "\"Bunyi kresek-kreseknya seru!\"",
+      "\"Tumpah sedikit tidak apa-apa.\"",
+      "\"Jangan masuk mulut, untuk main saja.\""
+    ],
+    "skills": [
+      "motorik-halus",
+      "sensorik",
+      "sebab-akibat"
+    ],
+    "ifNotInterested": [
+      "Biarkan meraba dan meremas beras pakai tangan dulu",
+      "Gunakan gelas yang lebih besar dan ringan",
+      "Ganti isi dengan kacang merah atau kancing besar"
+    ],
+    "variation": "Tuang beras lewat corong atau botol leher kecil."
+  },
+  {
+    "id": "raba-beras-nampan",
+    "title": "Meraba Beras di Nampan",
+    "ageBuckets": [
+      "9-12",
+      "12-18"
+    ],
+    "durationMin": 10,
+    "energy": "calm",
+    "location": "indoor",
+    "materials": [
+      "beras",
+      "nampan"
+    ],
+    "prep": "minimal",
+    "steps": [
+      "Tebar selapis tipis beras di atas nampan besar, awasi si kecil setiap saat.",
+      "Ajak si kecil menyentuh dan menggeser beras dengan telapak tangan.",
+      "Sembunyikan mainan kecil favorit di balik beras untuk ditemukan.",
+      "Akhiri dengan menuang beras kembali ke wadahnya bersama-sama."
+    ],
+    "parentScript": [
+      "\"Pegang berasnya, halus ya.\"",
+      "\"Geser ke kiri, geser ke kanan.\"",
+      "\"Ada apa ya di balik beras ini?\"",
+      "\"Jangan masuk mulut, untuk main saja.\""
+    ],
+    "skills": [
+      "sensorik",
+      "motorik-halus"
+    ],
+    "ifNotInterested": [
+      "Biarkan menepuk-nepuk beras tanpa arahan dulu",
+      "Campur sedikit air agar teksturnya berubah",
+      "Pindah ke wadah yang lebih kecil seperti mangkuk"
+    ],
+    "variation": "Tambahkan tetes pewarna makanan ke beras untuk variasi warna."
   }
 ]
 
@@ -4917,5 +4995,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "tarik-pita-dari-lubang-wadah": "🎀",
   "bermain-cilukba-cermin": "🪞",
   "menggoyangkan-gelang-gemerincing": "🔔",
-  "meraih-gelas-plastik-susun": "🥤"
+  "meraih-gelas-plastik-susun": "🥤",
+  "tuang-beras-gelas": "🍚",
+  "raba-beras-nampan": "🍚"
 }
