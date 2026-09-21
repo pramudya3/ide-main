@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Activity } from './Activity'
-import { getHistory, setChild, storeReady, resetStore } from '../store/store'
+import { setChild, storeReady, resetStore } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 
 beforeEach(async () => {
@@ -28,18 +28,11 @@ describe('Activity', () => {
     expect(host.textContent).toBe('')
   })
 
-  it('selesai bermain menyimpan catatan lalu ke progress', () => {
+  it('selesai bermain pindah ke halaman catatan', () => {
     location.hash = '#/activity/masuk-keluar'
     const host = renderScreen(<Activity id="masuk-keluar" />)
     const doneBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Selesai bermain'))
     clickOn(doneBtn!)
-    expect(host.textContent).toContain('Selesai bermain!')
-    clickOn(host.querySelector('[data-mood="tertarik"]')!)
-    clickOn(host.querySelector('[data-behavior="meniru"]')!)
-    const saveBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Simpan catatan'))
-    clickOn(saveBtn!)
-    expect(getHistory()).toHaveLength(1)
-    expect(getHistory()[0].mood).toBe('tertarik')
-    expect(location.hash).toBe('#/progress')
+    expect(location.hash).toBe('#/selesai/masuk-keluar')
   })
 })

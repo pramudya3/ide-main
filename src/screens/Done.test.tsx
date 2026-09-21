@@ -1,0 +1,45 @@
+import { describe, it, expect, beforeEach } from 'vitest'
+import { Done } from './Done'
+import { getHistory, setChild, storeReady, resetStore } from '../store/store'
+import { clickOn, renderScreen } from '../test/render'
+
+beforeEach(async () => {
+  document.body.innerHTML = ''
+  await storeReady
+  await resetStore()
+  setChild({ name: 'Raka', bucket: '12-18' })
+})
+
+describe('Done', () => {
+  it('menampilkan halaman catatan selesai bermain', () => {
+    const host = renderScreen(<Done id="masuk-keluar" />)
+    expect(host.textContent).toContain('Selesai bermain!')
+    expect(host.textContent).toContain('Simpan catatan')
+  })
+
+  it('id tak dikenal tidak render apa-apa', () => {
+    const host = renderScreen(<Done id="tidak-ada" />)
+    expect(host.textContent).toBe('')
+  })
+
+  it('simpan catatan menyimpan respons lalu ke progress', () => {
+    location.hash = '#/selesai/masuk-keluar'
+    const host = renderScreen(<Done id="masuk-keluar" />)
+    clickOn(host.querySelector('[data-mood="tertarik"]')!)
+    clickOn(host.querySelector('[data-behavior="meniru"]')!)
+    const saveBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Simpan catatan'))
+    clickOn(saveBtn!)
+    expect(getHistory()).toHaveLength(1)
+    expect(getHistory()[0].mood).toBe('tertarik')
+    expect(location.hash).toBe('#/progress')
+  })
+
+  it('lewati menyimpan tanpa respons lalu ke progress', () => {
+    const host = renderScreen(<Done id="masuk-keluar" />)
+    const skipBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Lewati'))
+    clickOn(skipBtn!)
+    expect(getHistory()).toHaveLength(1)
+    expect(getHistory()[0].mood).toBeUndefined()
+    expect(location.hash).toBe('#/progress')
+  })
+})

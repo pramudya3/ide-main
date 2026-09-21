@@ -4,6 +4,7 @@ import type { Route } from '../lib/types'
 export const parseRoute = (hash: string = location.hash): Route => {
   const [name, id] = hash.replace(/^#\//, '').split('/')
   if (name === 'activity') return { name: 'activity', id }
+  if (name === 'selesai') return { name: 'selesai', id }
   if (name === 'home' || name === 'progress' || name === 'profil' || name === 'onboarding' || name === 'library') return { name }
   return { name: 'home' }
 }

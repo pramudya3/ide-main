@@ -39,7 +39,7 @@ export interface TodayPrefs {
   preference?: string
 }
 
-export type RouteName = 'home' | 'progress' | 'profil' | 'onboarding' | 'library' | 'activity'
+export type RouteName = 'home' | 'progress' | 'profil' | 'onboarding' | 'library' | 'activity' | 'selesai'
 
 export interface Route {
   name: RouteName

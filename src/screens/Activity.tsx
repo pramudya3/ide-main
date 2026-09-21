@@ -4,25 +4,8 @@ import { Btn, Card, Chip, SectionLabel } from '../components/Ui'
 import { DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META } from '../data/activities'
 import { navigate } from '../router/useHashRoute'
-import { addPlayRecord, setLastPlayedId } from '../store/store'
 import { useChild } from '../store/useStore'
 import { shareActivity } from './share'
-
-const MOODS = [
-  { v: 'sangat-tertarik', label: 'Sangat tertarik', emoji: '😊' },
-  { v: 'tertarik', label: 'Tertarik', emoji: '🙂' },
-  { v: 'biasa', label: 'Biasa saja', emoji: '😐' },
-  { v: 'tidak-tertarik', label: 'Tidak tertarik', emoji: '😴' }
-]
-
-const BEHAVIORS = [
-  { v: 'mengikuti', label: 'Mengikuti' },
-  { v: 'mencoba-sendiri', label: 'Mencoba sendiri' },
-  { v: 'meniru', label: 'Meniru' },
-  { v: 'menunjuk', label: 'Menunjuk' },
-  { v: 'mengulang', label: 'Mengulang aktivitas' },
-  { v: 'tertawa', label: 'Tertawa/antusias' }
-]
 
 const fmt = (total: number): string => {
   const m = Math.floor(total / 60).toString().padStart(2, '0')
@@ -32,11 +15,9 @@ const fmt = (total: number): string => {
 
 export const Activity = ({ id }: { id: string }) => {
   const child = useChild()
-  const [mode, setMode] = useState<'detail' | 'play' | 'done'>('detail')
+  const [mode, setMode] = useState<'detail' | 'play'>('detail')
   const [remaining, setRemaining] = useState(0)
   const [running, setRunning] = useState(false)
-  const [mood, setMood] = useState<string | null>(null)
-  const [behaviors, setBehaviors] = useState<string[]>([])
 
   const activity = ACTIVITIES.find((a) => a.id === id) ?? null
   const allowed = activity && child && activity.ageBuckets.includes(child.bucket)
@@ -64,15 +45,10 @@ export const Activity = ({ id }: { id: string }) => {
 
   if (!allowed || !activity) return null
 
-  const finish = (extras?: { mood?: string; behaviors?: string[] }) => {
-    if (extras) addPlayRecord(activity.id, extras)
-    else addPlayRecord(activity.id)
-    setLastPlayedId(activity.id)
-    navigate('#/progress')
+  const goDone = () => {
+    setRunning(false)
+    navigate(`#/selesai/${activity.id}`)
   }
-
-  const toggleBehavior = (v: string) =>
-    setBehaviors((prev) => (prev.includes(v) ? prev.filter((b) => b !== v) : [...prev, v]))
 
   return (
     <AppShell active="home">
@@ -160,7 +136,7 @@ export const Activity = ({ id }: { id: string }) => {
           <Btn color="yellow" full onClick={() => setMode('play')}>
             Mulai Bermain (Fokus)
           </Btn>
-          <Btn color="mint" full onClick={() => setMode('done')}>
+          <Btn color="mint" full onClick={goDone}>
             Selesai bermain
           </Btn>
         </div>
@@ -207,56 +183,10 @@ export const Activity = ({ id }: { id: string }) => {
               </ol>
             </Card>
           </div>
-          <Btn color="mint" full className="mt-4 max-w-md mx-auto w-full" onClick={() => { setRunning(false); setMode('done') }}>
+          <Btn color="mint" full className="mt-4 max-w-md mx-auto w-full" onClick={goDone}>
             Selesai Bermain
           </Btn>
         </div>
-      ) : null}
-
-      {mode === 'done' ? (
-        <Card solid="mint" className="mt-4">
-          <p className="emoji-kid text-3xl">🎉</p>
-          <h2 className="mt-1 text-lg font-extrabold">Selesai bermain!</h2>
-          <p className="mt-1 text-sm text-ink/60">Bagaimana respons si kecil? Catatan ini untukmu, bukan penilaian.</p>
-          <div className="mt-3">
-            <SectionLabel>Respons</SectionLabel>
-            <div className="grid grid-cols-2 gap-2 mt-1.5">
-              {MOODS.map((o) => (
-                <button
-                  key={o.v}
-                  type="button"
-                  data-mood={o.v}
-                  onClick={() => setMood(o.v)}
-                  className={`checkin-option font-bold${mood === o.v ? ' is-selected' : ''}`}
-                >
-                  {o.emoji} {o.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="mt-3">
-            <SectionLabel>Si kecil tadi...</SectionLabel>
-            <div className="flex flex-wrap gap-2 mt-1.5">
-              {BEHAVIORS.map((o) => (
-                <button
-                  key={o.v}
-                  type="button"
-                  data-behavior={o.v}
-                  onClick={() => toggleBehavior(o.v)}
-                  className={`checkin-option${behaviors.includes(o.v) ? ' is-selected' : ''}`}
-                >
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <Btn color="yellow" full className="mt-4" onClick={() => finish(mood ? { mood, behaviors } : { behaviors })}>
-            Simpan catatan
-          </Btn>
-          <Btn color="white" full className="mt-2 text-sm font-bold" onClick={() => finish()}>
-            Lewati catatan
-          </Btn>
-        </Card>
       ) : null}
     </AppShell>
   )

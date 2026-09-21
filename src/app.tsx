@@ -7,6 +7,7 @@ import { useChild } from './store/useStore'
 const Onboarding = lazy(() => import('./screens/Onboarding').then((m) => ({ default: m.Onboarding })))
 const Home = lazy(() => import('./screens/Home').then((m) => ({ default: m.Home })))
 const Activity = lazy(() => import('./screens/Activity').then((m) => ({ default: m.Activity })))
+const Done = lazy(() => import('./screens/Done').then((m) => ({ default: m.Done })))
 const Library = lazy(() => import('./screens/Library').then((m) => ({ default: m.Library })))
 const Progress = lazy(() => import('./screens/Progress').then((m) => ({ default: m.Progress })))
 const Profile = lazy(() => import('./screens/Profile').then((m) => ({ default: m.Profile })))
@@ -37,6 +38,7 @@ export default function App() {
       {route.name === 'onboarding' ? <Onboarding /> : null}
       {route.name === 'home' ? <Home /> : null}
       {route.name === 'activity' && route.id ? <Activity id={route.id} /> : null}
+      {route.name === 'selesai' && route.id ? <Done id={route.id} /> : null}
       {route.name === 'library' ? <Library /> : null}
       {route.name === 'progress' ? <Progress /> : null}
       {route.name === 'profil' ? <Profile /> : null}
