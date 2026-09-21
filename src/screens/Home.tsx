@@ -20,6 +20,13 @@ const pickToday = (): Activity | null => {
   return dailyRecommendation({ pool: todayPool(), playedIds: getPlayedIdsLast7Days(isoNow), offeredIds: getDailyOffers(isoNow), isoNow })
 }
 
+export const greetingForHour = (h: number): string => {
+  if (h < 11) return 'Selamat pagi'
+  if (h < 15) return 'Selamat siang'
+  if (h < 19) return 'Selamat sore'
+  return 'Selamat malam'
+}
+
 const IdeaCard = ({ activity, onOther }: { activity: Activity | null; onOther: (() => void) | null }) => {
   if (!activity) {
     return (
@@ -124,9 +131,9 @@ export const Home = () => {
   return (
     <AppShell active="home">
       <header className="mb-4">
-        <p className="text-sm font-semibold text-ink/60">Selamat datang 👋</p>
-        <h1 className="text-3xl font-extrabold">Hai, {child.name}!</h1>
-        <p className="text-sm font-semibold text-ink/60">Umur {bucketLabel(child.bucket)}</p>
+        <p className="text-sm font-semibold text-ink/60">{greetingForHour(new Date().getHours())}, Bunda! 👋</p>
+        <h1 className="text-3xl font-extrabold">Main apa hari ini?</h1>
+        <p className="text-sm font-semibold text-ink/60">{child.name} · Umur {bucketLabel(child.bucket)}</p>
       </header>
 
       <div className="flex items-center justify-between mb-2">

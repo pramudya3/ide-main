@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { Home } from './Home'
+import { Home, greetingForHour } from './Home'
 import { setChild, storeReady, resetStore } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 
@@ -11,9 +11,11 @@ beforeEach(async () => {
 })
 
 describe('Home', () => {
-  it('menampilkan sapaan, rekomendasi, dan tombol Main Sekarang', () => {
+  it('menyapa Bunda dan menampilkan konteks anak', () => {
     const host = renderScreen(<Home />)
-    expect(host.textContent).toContain('Hai, Raka!')
+    expect(host.textContent).toContain(', Bunda!')
+    expect(host.textContent).not.toContain('Hai, Raka!')
+    expect(host.textContent).toContain('Raka')
     expect(host.textContent).toContain('Ide untuk hari ini')
     expect(host.textContent).toContain('Mulai bermain')
     expect(host.textContent).toContain('Main Sekarang')
@@ -27,5 +29,14 @@ describe('Home', () => {
     expect(btnNone).not.toBeNull()
     clickOn(btnNone!)
     expect(host.textContent).toContain('Main Ini Sekarang')
+  })
+})
+
+describe('greetingForHour', () => {
+  it('pagi/siang/sore/malam sesuai jam', () => {
+    expect(greetingForHour(6)).toBe('Selamat pagi')
+    expect(greetingForHour(12)).toBe('Selamat siang')
+    expect(greetingForHour(16)).toBe('Selamat sore')
+    expect(greetingForHour(21)).toBe('Selamat malam')
   })
 })
