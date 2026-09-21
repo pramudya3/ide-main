@@ -25,18 +25,18 @@ export const Onboarding = () => {
   if (step === 0) {
     return (
       <AppShell active="home" hideNav>
-        <div className="rounded-3xl border-2 border-ink overflow-hidden mt-8">
+        <div className="relative mt-8">
           <img
             src="/img/onboarding-pertama.jpg"
             alt="Ibu bermain susun balok bersama si kecil"
-            className="w-full aspect-[4/3] object-cover"
+            className="w-full h-auto max-h-[62dvh] object-contain"
             loading="eager"
           />
+          <div className="absolute inset-x-0 bottom-0 pt-10 pb-1 text-center bg-gradient-to-t from-paper via-paper/70 to-transparent">
+            <h1 className="text-3xl font-extrabold">Hari Ini Main Apa? 🧸</h1>
+            <p className="mt-1 font-semibold">Yuk cari ide bermain yang cocok untuk si kecil.</p>
+          </div>
         </div>
-        <Card solid="yellow" className="text-center mt-4">
-          <h1 className="text-3xl font-extrabold">Hari Ini Main Apa? 🧸</h1>
-          <p className="mt-2 font-semibold">Yuk cari ide bermain yang cocok untuk si kecil.</p>
-        </Card>
         <Btn color="pink" full className="mt-6" onClick={() => setStep(1)}>
           Mulai
         </Btn>

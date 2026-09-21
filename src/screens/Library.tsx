@@ -34,17 +34,23 @@ export const Library = () => {
   const defaultBucket = child?.bucket ?? ''
   const [bucket, setBucket] = useState<Bucket | ''>(defaultBucket)
   const [material, setMaterial] = useState('')
+  const [duration, setDuration] = useState('')
+  const [energy, setEnergy] = useState('')
   const [focus, setFocus] = useState('')
 
   const list = filterActivities(ACTIVITIES, {
     bucket: bucket || undefined,
     skill: focus || undefined,
-    material: material || undefined
+    material: material || undefined,
+    maxDuration: duration ? Number(duration) : undefined,
+    energy: energy || undefined
   })
 
   const reset = () => {
     setBucket(defaultBucket)
     setMaterial('')
+    setDuration('')
+    setEnergy('')
     setFocus('')
   }
 
@@ -69,6 +75,24 @@ export const Library = () => {
               <Pill label="Gelas" selected={material === 'gelas'} onClick={() => setMaterial('gelas')} />
               <Pill label="Kain" selected={material === 'kain'} onClick={() => setMaterial('kain')} />
               <Pill label="Semua" selected={material === ''} onClick={() => setMaterial('')} />
+            </div>
+          </div>
+          <div>
+            <SectionLabel>Durasi</SectionLabel>
+            <div className="flex flex-wrap gap-2 mt-1.5">
+              <Pill label="5 mnt" selected={duration === '5'} onClick={() => setDuration('5')} />
+              <Pill label="10 mnt" selected={duration === '10'} onClick={() => setDuration('10')} />
+              <Pill label="15 mnt" selected={duration === '15'} onClick={() => setDuration('15')} />
+              <Pill label="Semua" selected={duration === ''} onClick={() => setDuration('')} />
+            </div>
+          </div>
+          <div>
+            <SectionLabel>Energi</SectionLabel>
+            <div className="flex flex-wrap gap-2 mt-1.5">
+              <Pill label="Tenang" selected={energy === 'calm'} onClick={() => setEnergy('calm')} />
+              <Pill label="Santai" selected={energy === 'chill'} onClick={() => setEnergy('chill')} />
+              <Pill label="Aktif" selected={energy === 'active'} onClick={() => setEnergy('active')} />
+              <Pill label="Semua" selected={energy === ''} onClick={() => setEnergy('')} />
             </div>
           </div>
           <div>
