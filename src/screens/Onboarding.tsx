@@ -25,7 +25,15 @@ export const Onboarding = () => {
   if (step === 0) {
     return (
       <AppShell active="home" hideNav>
-        <Card solid="yellow" className="text-center mt-8">
+        <div className="rounded-3xl border-2 border-ink overflow-hidden mt-8">
+          <img
+            src="/img/onboarding-pertama.jpg"
+            alt="Ibu bermain susun balok bersama si kecil"
+            className="w-full aspect-[4/3] object-cover"
+            loading="eager"
+          />
+        </div>
+        <Card solid="yellow" className="text-center mt-4">
           <h1 className="text-3xl font-extrabold">Hari Ini Main Apa? 🧸</h1>
           <p className="mt-2 font-semibold">Yuk cari ide bermain yang cocok untuk si kecil.</p>
         </Card>

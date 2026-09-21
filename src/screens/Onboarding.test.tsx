@@ -13,6 +13,7 @@ describe('Onboarding', () => {
   it('langkah sambutan menampilkan tombol Mulai', () => {
     const host = renderScreen(<Onboarding />)
     expect(host.textContent).toContain('Yuk cari ide bermain yang cocok')
+    expect(host.querySelector('img[alt="Ibu bermain susun balok bersama si kecil"]')).not.toBeNull()
     clickOn(host.querySelector('button')!)
     expect(host.textContent).toContain('Nama si kecil')
   })
