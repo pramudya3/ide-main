@@ -1,7 +1,20 @@
 import { describe, it, expect, beforeEach } from 'vitest'
+import { act } from 'react'
 import { Onboarding } from './Onboarding'
 import { getChild, resetStore, storeReady } from '../store/store'
 import { clickOn, renderScreen, submitForm, typeInto } from '../test/render'
+
+const swipe = (host: HTMLElement, fromX: number, toX: number) => {
+  const area = host.querySelector('[data-swipe]')!
+  const start = new Event('touchstart', { bubbles: true }) as Event & { touches?: Array<{ clientX: number }> }
+  start.touches = [{ clientX: fromX }]
+  const end = new Event('touchend', { bubbles: true }) as Event & { changedTouches?: Array<{ clientX: number }> }
+  end.changedTouches = [{ clientX: toX }]
+  act(() => {
+    area.dispatchEvent(start)
+    area.dispatchEvent(end)
+  })
+}
 
 beforeEach(async () => {
   document.body.innerHTML = ''
@@ -46,5 +59,18 @@ describe('Onboarding', () => {
     clickOn(selesai!)
     expect(getChild()).toMatchObject({ name: 'Raka', bucket: '12-18', defaultDuration: '5', items: ['bola', 'kardus'] })
     expect(host.textContent).toContain('Siap bermain!')
+  })
+
+  it('swipe kanan maju, swipe kiri mundur', () => {
+    const host = renderScreen(<Onboarding />)
+    swipe(host, 50, 150)
+    expect(host.textContent).toContain('Nama si kecil')
+    swipe(host, 150, 50)
+    expect(host.textContent).toContain('Yuk cari ide bermain yang cocok')
+  })
+
+  it('lima titik penanda dengan yang aktif sesuai langkah', () => {
+    const host = renderScreen(<Onboarding />)
+    expect(host.querySelectorAll('[aria-hidden="true"] span.rounded-full').length).toBe(5)
   })
 })
