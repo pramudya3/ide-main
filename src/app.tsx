@@ -40,7 +40,7 @@ export default function App() {
 
   if (!ready) {
     return (
-      <AppShell active={tabFor(route.name)}>
+      <AppShell active={tabFor(route.name)} hideNav={route.name === 'onboarding'}>
         <LoadingSpinner />
       </AppShell>
     )
@@ -49,7 +49,7 @@ export default function App() {
   return (
     <Suspense
       fallback={
-        <AppShell active={tabFor(route.name)}>
+        <AppShell active={tabFor(route.name)} hideNav={route.name === 'onboarding'}>
           <LoadingSpinner />
         </AppShell>
       }
