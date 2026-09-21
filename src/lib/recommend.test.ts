@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { dailyRecommendation, hashStr, nextAlternative, filterByPrefs, quickPlayPicker } from './recommend'
+import { dailyRecommendation, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool } from './recommend'
 import { ACTIVITIES } from '../data/activities'
 import type { Bucket } from './types'
 
@@ -87,8 +87,7 @@ describe('filterByPrefs', () => {
   })
 })
 
-describe('quickPlayPicker', () => {
-  it('mengembalikan aktivitas yang cocok dengan durasi dan material', () => {
+describe('quickPlayPicker', () => {  it('mengembalikan aktivitas yang cocok dengan durasi dan material', () => {
     const act = quickPlayPicker({ pool, duration: '5', material: 'none', seed: 42 })
     expect(act).not.toBeNull()
     expect(act!.durationMin).toBeLessThanOrEqual(5)
@@ -108,5 +107,28 @@ describe('quickPlayPicker', () => {
   it('toleran/fallback jika kriteria terlalu ketat', () => {
     const act = quickPlayPicker({ pool, duration: '5', condition: 'aktif', material: 'kardus', seed: 1 })
     expect(act).not.toBeNull()
+  })
+})
+
+describe('jointPool', () => {
+  const byBucket = (b: Bucket) => ACTIVITIES.filter((a) => a.ageBuckets.includes(b))
+  it('satu anak mengembalikan pool bucket itu tanpa relaxed', () => {
+    const { pool: p, relaxed } = jointPool([byBucket('9-12')])
+    expect(relaxed).toBe(false)
+    expect(p.length).toBe(byBucket('9-12').length)
+  })
+  it('irisan bucket dekat tidak relaxed', () => {
+    const { pool: p, relaxed } = jointPool([byBucket('9-12'), byBucket('12-18')])
+    expect(relaxed).toBe(false)
+    expect(p.length).toBeGreaterThan(0)
+    expect(p.every((a) => a.ageBuckets.includes('9-12') && a.ageBuckets.includes('12-18'))).toBe(true)
+  })
+  it('irisan kosong fallback ke gabungan dengan relaxed', () => {
+    const { pool: p, relaxed } = jointPool([byBucket('6-9'), byBucket('18-24')])
+    expect(relaxed).toBe(true)
+    expect(p.length).toBeGreaterThan(0)
+  })
+  it('pool kosong menghasilkan kosong', () => {
+    expect(jointPool([])).toEqual({ pool: [], relaxed: false })
   })
 })

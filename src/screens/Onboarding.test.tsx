@@ -32,7 +32,7 @@ describe('Onboarding', () => {
     typeInto(host.querySelector('#child-name') as HTMLInputElement, 'Raka')
     clickOn(host.querySelector('[data-bucket="12-18"]')!)
     submitForm(host.querySelector('form')!)
-    expect(getChild()).toEqual({ name: 'Raka', bucket: '12-18' })
+    expect(getChild()).toMatchObject({ name: 'Raka', bucket: '12-18' })
     expect(host.textContent).toContain('Siap bermain!')
   })
 })

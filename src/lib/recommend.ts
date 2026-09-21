@@ -111,3 +111,13 @@ export const quickPlayPicker = ({ pool, duration, condition, material, seed = Da
   const idx = hashStr(String(seed)) % sorted.length
   return sorted[idx]
 }
+
+export const jointPool = (pools: Activity[][]): { pool: Activity[]; relaxed: boolean } => {
+  if (!pools.length) return { pool: [], relaxed: false }
+  const [first, ...rest] = pools
+  const inter = first.filter((a) => rest.every((p) => p.some((b) => b.id === a.id)))
+  if (inter.length) return { pool: inter, relaxed: false }
+  const seen = new Set<string>()
+  const union = pools.flat().filter((a) => (seen.has(a.id) ? false : (seen.add(a.id), true)))
+  return { pool: union, relaxed: union.length > 0 }
+}

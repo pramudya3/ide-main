@@ -1,8 +1,10 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
-  getChild, setChild, addPlayRecord, getHistory, getPlayedIdsLast7Days,
+  getChild, getChildren, getActiveChildren, getActiveIds, setActiveIds, toggleActiveId,
+  addChild, removeChild, addPlayRecord, getHistory,
+  getPlayedIdsLast7Days, getMonthlyPlayRecords,
   getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON,
-  getTodayPrefs, setTodayPrefs, getMonthlyPlayRecords, initStore, resetStore
+  getTodayPrefs, setTodayPrefs, initStore, resetStore
 } from './store'
 
 const ISO = (d: Date): string => d.toISOString().slice(0, 10)
@@ -11,47 +13,113 @@ beforeEach(async () => {
   await resetStore()
 })
 
-describe('child profile', () => {
-  it('set & get child', () => {
-    setChild({ name: 'Raka', bucket: '12-18' })
-    expect(getChild()).toEqual({ name: 'Raka', bucket: '12-18' })
+describe('children', () => {
+  it('tambah anak pertama langsung aktif', () => {
+    const c = addChild({ name: 'Raka', bucket: '12-18' })
+    expect(c.id).toBeTruthy()
+    expect(getChildren()).toHaveLength(1)
+    expect(getActiveIds()).toEqual([c.id])
+    expect(getChild()).toEqual(c)
+  })
+  it('tambah anak kedua tidak mengubah yang aktif', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    const b = addChild({ name: 'Dinda', bucket: '6-9' })
+    expect(getChildren()).toHaveLength(2)
+    expect(getActiveIds()).toEqual([a.id])
+    expect(getActiveChildren()).toEqual([a])
+    expect(b.id).not.toBe(a.id)
   })
   it('getChild null bila kosong', () => {
     expect(getChild()).toBeNull()
+  })
+  it('toggle menambah dan melepas anak', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    const b = addChild({ name: 'Dinda', bucket: '6-9' })
+    toggleActiveId(b.id)
+    expect(getActiveIds()).toEqual([a.id, b.id])
+    toggleActiveId(a.id)
+    expect(getActiveIds()).toEqual([b.id])
+  })
+  it('anak terakhir yang aktif tidak bisa dilepas', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    toggleActiveId(a.id)
+    expect(getActiveIds()).toEqual([a.id])
+  })
+  it('setActiveIds menolak daftar kosong dan id tak dikenal', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    setActiveIds([])
+    expect(getActiveIds()).toEqual([a.id])
+    setActiveIds(['ghost'])
+    expect(getActiveIds()).toEqual([a.id])
+  })
+  it('hapus anak ikut menghapus catatannya', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    const b = addChild({ name: 'Dinda', bucket: '6-9' })
+    setActiveIds([a.id, b.id])
+    addPlayRecord('masuk-keluar')
+    expect(getHistory()).toHaveLength(2)
+    removeChild(a.id)
+    expect(getChildren()).toHaveLength(1)
+    expect(getHistory()).toHaveLength(1)
+    expect(getHistory()[0].childId).toBe(b.id)
+    expect(getActiveIds()).toEqual([b.id])
   })
 })
 
 describe('play history', () => {
   it('addPlayRecord menyimpan dengan tanggal hari ini', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
     addPlayRecord('masuk-keluar')
     const h = getHistory()
     expect(h.length).toBe(1)
     expect(h[0].activityId).toBe('masuk-keluar')
+    expect(h[0].childId).toBe(a.id)
     expect(h[0].date).toBe(ISO(new Date()))
   })
 
+  it('mode bersama mencatat ke semua anak yang ikut', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    const b = addChild({ name: 'Dinda', bucket: '6-9' })
+    setActiveIds([a.id, b.id])
+    addPlayRecord('masuk-keluar', { mood: 'tertarik' })
+    const h = getHistory()
+    expect(h.length).toBe(2)
+    expect(h.map((r) => r.childId).sort()).toEqual([a.id, b.id].sort())
+    expect(h.every((r) => r.mood === 'tertarik')).toBe(true)
+  })
+
   it('cap 400 entri (drop tertua)', () => {
+    addChild({ name: 'Raka', bucket: '12-18' })
     for (let i = 0; i < 405; i++) addPlayRecord('a')
     expect(getHistory().length).toBe(400)
   })
 
   it('addPlayRecord menyimpan respons (mood + behaviors)', () => {
+    addChild({ name: 'Raka', bucket: '12-18' })
     addPlayRecord('masuk-keluar', { mood: 'tertarik', behaviors: ['meniru', 'tertawa'] })
     expect(getHistory()[0].mood).toBe('tertarik')
     expect(getHistory()[0].behaviors).toEqual(['meniru', 'tertawa'])
   })
 
-  it('getMonthlyPlayRecords hanya mengambil record bulan yang diminta', () => {
+  it('getMonthlyPlayRecords bisa difilter per anak', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    const b = addChild({ name: 'Dinda', bucket: '6-9' })
+    setActiveIds([a.id, b.id])
     addPlayRecord('masuk-keluar')
     const thisMonth = ISO(new Date()).slice(0, 7)
-    expect(getMonthlyPlayRecords(`${thisMonth}-20`).length).toBe(1)
+    expect(getMonthlyPlayRecords(`${thisMonth}-20`, [a.id]).length).toBe(1)
+    expect(getMonthlyPlayRecords(`${thisMonth}-20`, [b.id]).length).toBe(1)
     const wrongMonth = thisMonth === '2026-01' ? '2026-02' : '2026-01'
     expect(getMonthlyPlayRecords(`${wrongMonth}-01`)).toEqual([])
   })
 
-  it('getPlayedIdsLast7Days membaca dari riwayat', () => {
+  it('getPlayedIdsLast7Days bisa difilter per anak', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    const b = addChild({ name: 'Dinda', bucket: '6-9' })
     addPlayRecord('masuk-keluar')
-    expect(getPlayedIdsLast7Days(ISO(new Date())).has('masuk-keluar')).toBe(true)
+    const iso = ISO(new Date())
+    expect(getPlayedIdsLast7Days(iso, [a.id]).has('masuk-keluar')).toBe(true)
+    expect(getPlayedIdsLast7Days(iso, [b.id]).has('masuk-keluar')).toBe(false)
   })
 })
 
@@ -86,18 +154,30 @@ describe('today prefs', () => {
 })
 
 describe('export/import', () => {
-  it('menghasilkan JSON yang bisa diimport kembali', () => {
-    setChild({ name: 'Raka', bucket: '12-18' })
+  it('backup v2 bisa diimport kembali', async () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    addChild({ name: 'Dinda', bucket: '6-9' })
+    setActiveIds(getChildren().map((c) => c.id))
     addPlayRecord('masuk-keluar')
     const json = exportBackupJSON()
-    localStorage.clear()
+    expect(JSON.parse(json).version).toBe(2)
+    await resetStore()
     const res = importBackupJSON(json)
     expect(res.ok).toBe(true)
-    expect(getChild()).toEqual({ name: 'Raka', bucket: '12-18' })
-    expect(getHistory().length).toBe(1)
+    expect(getChildren()).toHaveLength(2)
+    expect(getActiveIds()).toEqual([a.id, getChildren()[1].id])
+    expect(getHistory().length).toBe(2)
+  })
+  it('backup v1 lama tetap bisa diimport', () => {
+    const v1 = JSON.stringify({ version: 1, child: { name: 'Raka', bucket: '12-18' }, history: [{ date: '2026-01-10', activityId: 'x' }] })
+    const res = importBackupJSON(v1)
+    expect(res.ok).toBe(true)
+    expect(getChildren()).toHaveLength(1)
+    expect(getChild()!.name).toBe('Raka')
+    expect(getHistory()[0].childId).toBe(getChildren()[0].id)
   })
   it('menolak JSON rusak tanpa menimpa data', () => {
-    setChild({ name: 'Lama', bucket: '12-18' })
+    addChild({ name: 'Lama', bucket: '12-18' })
     const res = importBackupJSON('{rusak')
     expect(res.ok).toBe(false)
     expect(getChild()!.name).toBe('Lama')
@@ -109,23 +189,24 @@ describe('export/import', () => {
 })
 
 describe('migrasi localStorage', () => {
-  it('menyalin hima:* lama ke store saat init', async () => {
+  it('profil tunggal lama menjadi satu anak', async () => {
     localStorage.setItem('hima:child', JSON.stringify({ name: 'Lama', bucket: '6-9' }))
     localStorage.setItem('hima:history', JSON.stringify([{ date: '2026-01-10', activityId: 'x' }]))
     await initStore()
-    expect(getChild()).toEqual({ name: 'Lama', bucket: '6-9' })
-    expect(getHistory()).toEqual([{ date: '2026-01-10', activityId: 'x' }])
+    expect(getChildren()).toHaveLength(1)
+    expect(getChild()).toEqual({ id: getChildren()[0].id, name: 'Lama', bucket: '6-9' })
+    expect(getHistory()).toEqual([{ date: '2026-01-10', activityId: 'x', childId: getChildren()[0].id }])
   })
   it('idempoten: init kedua tidak menduplikasi', async () => {
     localStorage.setItem('hima:child', JSON.stringify({ name: 'Lama', bucket: '6-9' }))
     await initStore()
     await initStore()
-    expect(getChild()).toEqual({ name: 'Lama', bucket: '6-9' })
+    expect(getChildren()).toHaveLength(1)
   })
   it('data store menang atas localStorage lama', async () => {
-    setChild({ name: 'Baru', bucket: '12-18' })
+    const a = addChild({ name: 'Baru', bucket: '12-18' })
     localStorage.setItem('hima:child', JSON.stringify({ name: 'Lama', bucket: '6-9' }))
     await initStore()
-    expect(getChild()).toEqual({ name: 'Baru', bucket: '12-18' })
+    expect(getChildren()).toEqual([a])
   })
 })

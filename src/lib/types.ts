@@ -1,6 +1,7 @@
 export type Bucket = '6-9' | '9-12' | '12-18' | '18-24'
 
 export interface Child {
+  id: string
   name: string
   bucket: Bucket
 }
@@ -28,6 +29,7 @@ export interface Activity {
 export interface PlayRecord {
   date: string
   activityId: string
+  childId?: string
   mood?: string
   behaviors?: string[]
 }

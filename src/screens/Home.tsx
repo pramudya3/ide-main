@@ -4,20 +4,21 @@ import { Btn, Card, Chip } from '../components/Ui'
 import { DalamRumah, Durasi, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel } from '../lib/child'
-import { dailyRecommendation, nextAlternative, quickPlayPicker } from '../lib/recommend'
-import type { Activity } from '../lib/types'
-import { getChild, getDailyOffers, getPlayedIdsLast7Days, isoToday, pushDailyOffer } from '../store/store'
-import { useChild } from '../store/useStore'
+import { dailyRecommendation, jointPool, nextAlternative, quickPlayPicker } from '../lib/recommend'
+import type { Activity, Child } from '../lib/types'
+import { getActiveChildren, getDailyOffers, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
+import { useActiveChildren, useChildren } from '../store/useStore'
 
-const todayPool = (): Activity[] => {
-  const child = getChild()
-  if (!child?.bucket) return []
-  return eligibleActivities(child.bucket)
+const todayPool = (): { pool: Activity[]; relaxed: boolean } => {
+  const active = getActiveChildren()
+  if (!active.length) return { pool: [], relaxed: false }
+  return jointPool(active.map((c) => eligibleActivities(c.bucket)))
 }
 
 const pickToday = (): Activity | null => {
   const isoNow = isoToday()
-  return dailyRecommendation({ pool: todayPool(), playedIds: getPlayedIdsLast7Days(isoNow), offeredIds: getDailyOffers(isoNow), isoNow })
+  const { pool } = todayPool()
+  return dailyRecommendation({ pool, playedIds: getPlayedIdsLast7Days(isoNow), offeredIds: getDailyOffers(isoNow), isoNow })
 }
 
 export const greetingForHour = (h: number): string => {
@@ -71,22 +72,29 @@ const IdeaCard = ({ activity, onOther }: { activity: Activity | null; onOther: (
 type QpMode = 'none' | 'household'
 
 const pickQuickPlay = (mode: QpMode): Activity | null => {
-  const child = getChild()
-  const pool = child?.bucket ? eligibleActivities(child.bucket) : ACTIVITIES
-  if (mode === 'none') return quickPlayPicker({ pool, material: 'none', seed: Date.now() })
-  const withMaterials = pool.filter((a) => a.materials.length > 0)
-  const target = withMaterials.length ? withMaterials : pool
+  const { pool } = todayPool()
+  const base = pool.length ? pool : ACTIVITIES
+  if (mode === 'none') return quickPlayPicker({ pool: base, material: 'none', seed: Date.now() })
+  const withMaterials = base.filter((a) => a.materials.length > 0)
+  const target = withMaterials.length ? withMaterials : base
   return target[Math.floor(Math.random() * target.length)] ?? null
 }
 
+const namesLine = (active: Child[]): string => {
+  const names = active.map((c) => c.name).join(' & ')
+  const buckets = [...new Set(active.map((c) => bucketLabel(c.bucket)))].join(', ')
+  return `${names} · Umur ${buckets}`
+}
+
 export const Home = () => {
-  const child = useChild()
+  const children = useChildren()
+  const active = useActiveChildren()
   const [overrideId, setOverrideId] = useState<string | null>(null)
   const [changed, setChanged] = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
   const [qpResult, setQpResult] = useState<Activity | null>(null)
 
-  if (!child) {
+  if (!active.length) {
     return (
       <AppShell active="home">
         <Card className="text-center">
@@ -100,10 +108,11 @@ export const Home = () => {
   }
 
   const isoNow = isoToday()
+  const { pool, relaxed } = todayPool()
   const rec = overrideId ? (ACTIVITIES.find((a) => a.id === overrideId) ?? null) : pickToday()
   const hasAlt = rec
     ? !!nextAlternative({
-        pool: todayPool(),
+        pool,
         playedIds: getPlayedIdsLast7Days(isoNow),
         offeredIds: getDailyOffers(isoNow),
         isoNow,
@@ -115,7 +124,7 @@ export const Home = () => {
   const changeIdea = () => {
     if (!rec) return
     const next = nextAlternative({
-      pool: todayPool(),
+      pool,
       playedIds: getPlayedIdsLast7Days(isoNow),
       offeredIds: getDailyOffers(isoNow),
       isoNow,
@@ -133,8 +142,30 @@ export const Home = () => {
       <header className="mb-4">
         <p className="text-sm font-semibold text-ink/60">{greetingForHour(new Date().getHours())}, Bunda! 👋</p>
         <h1 className="text-3xl font-extrabold">Main apa hari ini?</h1>
-        <p className="text-sm font-semibold text-ink/60">{child.name} · Umur {bucketLabel(child.bucket)}</p>
+        <p className="text-sm font-semibold text-ink/60">{namesLine(active)}</p>
       </header>
+
+      {children.length > 1 ? (
+        <div className="mb-3">
+          <p className="text-xs font-extrabold uppercase tracking-wide text-ink/50 mb-1.5">Siapa yang main?</p>
+          <div className="flex flex-wrap gap-2">
+            {children.map((c) => {
+              const on = active.some((a) => a.id === c.id)
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  data-child={c.id}
+                  onClick={() => toggleActiveId(c.id)}
+                  className={`checkin-option${on ? ' is-selected' : ''}`}
+                >
+                  {c.name}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      ) : null}
 
       <div className="flex items-center justify-between mb-2">
         <p className="text-sm font-extrabold uppercase tracking-wide text-ink/50">Ide untuk hari ini</p>
@@ -150,6 +181,16 @@ export const Home = () => {
         </button>
       </div>
       <div id="idea-slot">
+        {active.length > 1 ? (
+          <p className="mb-2 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-1 text-xs font-extrabold">
+            Main bersama: {active.map((a) => a.name).join(' & ')}
+          </p>
+        ) : null}
+        {relaxed ? (
+          <p className="mb-2 text-xs font-semibold text-ink/60">
+            Usia berjauhan — tidak ada yang pas untuk semuanya, ini gabungan. Dampingi sesuai umur masing-masing ya.
+          </p>
+        ) : null}
         <IdeaCard activity={rec} onOther={!changed && hasAlt ? changeIdea : null} />
       </div>
       <Card band="mint" className="mt-4 flex items-center gap-2 text-sm font-bold">

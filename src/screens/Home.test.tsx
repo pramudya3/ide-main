@@ -1,13 +1,12 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Home, greetingForHour } from './Home'
-import { setChild, storeReady, resetStore } from '../store/store'
+import { addChild, storeReady, resetStore } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
-
 beforeEach(async () => {
   document.body.innerHTML = ''
   await storeReady
   await resetStore()
-  setChild({ name: 'Raka', bucket: '9-12' })
+  addChild({ name: 'Raka', bucket: '9-12' })
 })
 
 describe('Home', () => {
@@ -38,5 +37,28 @@ describe('greetingForHour', () => {
     expect(greetingForHour(12)).toBe('Selamat siang')
     expect(greetingForHour(16)).toBe('Selamat sore')
     expect(greetingForHour(21)).toBe('Selamat malam')
+  })
+})
+
+describe('main bersama', () => {
+  it('memilih dua anak menampilkan badge bersama', () => {
+    addChild({ name: 'Dinda', bucket: '6-9' })
+    const host = renderScreen(<Home />)
+    const dinda = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Dinda')
+    clickOn(dinda!)
+    expect(host.textContent).toContain('Raka & Dinda')
+    expect(host.textContent).toContain('Main bersama')
+  })
+
+  it('usia berjauhan menampilkan catatan gabungan', () => {
+    addChild({ name: 'Kecil', bucket: '6-9' })
+    addChild({ name: 'Besar', bucket: '18-24' })
+    const host = renderScreen(<Home />)
+    const byName = (n: string) => [...host.querySelectorAll('button')].find((b) => b.textContent === n)!
+    clickOn(byName('Kecil'))
+    clickOn(byName('Raka'))
+    clickOn(byName('Besar'))
+    expect(host.textContent).toContain('Kecil & Besar')
+    expect(host.textContent).toContain('Usia berjauhan')
   })
 })

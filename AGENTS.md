@@ -109,10 +109,10 @@ Semua animasi **wajib** dihormati oleh `prefers-reduced-motion` (sudah global di
 
 ## Data & Aturan Bisnis
 
-- Child: `{ name: string, bucket: string }`, bucket ∈ `['6-9','9-12','12-18','18-24']` (konstanta `BUCKETS` + `bucketLabel` di `src/lib/child.ts`).
-- Rekomendasi harian: `dailyRecommendation` di `src/lib/recommend.ts` — deterministik (hash tanggal). Jangan ubah logika engine.
+- Child: `{ id: string, name: string, bucket: string }`, bucket ∈ `['6-9','9-12','12-18','18-24']` (konstanta `BUCKETS` + `bucketLabel` di `src/lib/child.ts`). Anak tersimpan sebagai daftar (`getChildren`); yang ikut main via `activeIds` (1 = solo, >1 = main bersama).
+- Rekomendasi harian: `dailyRecommendation` di `src/lib/recommend.ts` — deterministik (hash tanggal). Jangan ubah logika engine. Pool bersama = `jointPool` (irisan bucket, fallback gabungan bila kosong).
 - Preferensi harian: `getTodayPrefs`/`setTodayPrefs` per tanggal (`hima:todayPrefs`); `setTodayPrefs(isoNow, null)` menghapus.
-- Backup: `version: 1`, validasi bucket saat impor.
+- Backup: `version: 2` (`children` + `activeIds` + `history`); impor `version: 1` lama tetap diterima. Validasi bucket saat impor.
 - Routing: hash `#/route` / `#/activity/{id}` via `useHashRoute`.
 
 ## Struktur

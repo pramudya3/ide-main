@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import { getChild, getHistory, getLastPlayedId, getTodayPrefs, getVersion, storeReady, subscribe } from './store'
+import { getActiveChildren, getChild, getChildren, getHistory, getLastPlayedId, getTodayPrefs, getVersion, storeReady, subscribe } from './store'
 import type { Child, PlayRecord, TodayPrefs } from '../lib/types'
 
 export { storeReady }
@@ -7,6 +7,16 @@ export { storeReady }
 export const useChild = (): Child | null => {
   useSyncExternalStore(subscribe, getVersion)
   return getChild()
+}
+
+export const useChildren = (): Child[] => {
+  useSyncExternalStore(subscribe, getVersion)
+  return getChildren()
+}
+
+export const useActiveChildren = (): Child[] => {
+  useSyncExternalStore(subscribe, getVersion)
+  return getActiveChildren()
 }
 
 export const useHistory = (): PlayRecord[] => {

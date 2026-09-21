@@ -1,16 +1,22 @@
 import { useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import { AppShell } from '../components/AppShell'
-import { Btn, Card, PageHeader } from '../components/Ui'
-import { bucketLabel } from '../lib/child'
+import { Btn, Card, Field, PageHeader, SectionLabel } from '../components/Ui'
+import { BUCKETS, bucketLabel } from '../lib/child'
+import type { Bucket } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
-import { clearAllData, exportBackupJSON, importBackupJSON } from '../store/store'
-import { useChild } from '../store/useStore'
+import { addChild, clearAllData, exportBackupJSON, importBackupJSON, removeChild } from '../store/store'
+import { useActiveChildren, useChildren } from '../store/useStore'
 
 export const Profile = () => {
-  const child = useChild()
+  const children = useChildren()
+  const active = useActiveChildren()
   const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
   const [msgOk, setMsgOk] = useState(true)
+  const [showAdd, setShowAdd] = useState(false)
+  const [name, setName] = useState('')
+  const [bucket, setBucket] = useState<Bucket | null>(null)
 
   const showMsg = (text: string, ok: boolean) => {
     setMsg(text)
@@ -49,19 +55,91 @@ export const Profile = () => {
     void clearAllData().then(() => navigate('#/onboarding'))
   }
 
+  const submitAdd = (e: FormEvent) => {
+    e.preventDefault()
+    if (!name.trim() || !bucket) {
+      showMsg('Lengkap nama dan pilih umur ya, Bunda.', false)
+      return
+    }
+    addChild({ name: name.trim(), bucket })
+    setName('')
+    setBucket(null)
+    setShowAdd(false)
+    showMsg('Anak berhasil ditambahkan.', true)
+  }
+
+  const onRemove = (id: string, childName: string) => {
+    if (!window.confirm(`Hapus ${childName} beserta catatannya?`)) return
+    const wasLast = children.length <= 1
+    removeChild(id)
+    if (wasLast) navigate('#/onboarding')
+  }
+
   return (
     <AppShell active="profil">
       <PageHeader title="Profil" />
       <Card>
-        <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-2xl font-extrabold">
-            {child?.name[0]?.toUpperCase() ?? '?'}
-          </div>
-          <div>
-            <p className="text-lg font-extrabold">{child?.name ?? '—'}</p>
-            <p className="text-sm font-semibold text-ink/60">{child ? bucketLabel(child.bucket) : '—'}</p>
-          </div>
-        </div>
+        <SectionLabel>Anak</SectionLabel>
+        <ul className="mt-2 space-y-2">
+          {children.map((c) => (
+            <li key={c.id} className="flex items-center gap-3">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-xl font-extrabold">
+                {c.name[0]?.toUpperCase() ?? '?'}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="font-extrabold leading-tight">{c.name}</p>
+                <p className="text-sm font-semibold text-ink/60">
+                  {bucketLabel(c.bucket)}
+                  {active.some((a) => a.id === c.id) ? ' · Ikut main' : ''}
+                </p>
+              </div>
+              <Btn
+                color="white"
+                className="px-3 min-h-[44px] text-sm text-red-600"
+                onClick={() => onRemove(c.id, c.name)}
+              >
+                Hapus
+              </Btn>
+            </li>
+          ))}
+        </ul>
+        {showAdd ? (
+          <form onSubmit={submitAdd} className="mt-4 space-y-3 border-t-2 border-ink/10 pt-4">
+            <Field label="Nama si kecil">
+              <input
+                id="profile-child-name"
+                type="text"
+                placeholder="mis. Dinda"
+                className="input"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </Field>
+            <div>
+              <SectionLabel>Umur si kecil</SectionLabel>
+              <div className="grid grid-cols-2 gap-2 mt-1.5">
+                {BUCKETS.map((b) => (
+                  <button
+                    key={b}
+                    type="button"
+                    data-bucket={b}
+                    onClick={() => setBucket(b)}
+                    className={`checkin-option w-full font-bold${bucket === b ? ' is-selected' : ''}`}
+                  >
+                    {bucketLabel(b)}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <Btn color="pink" full type="submit">
+              Simpan anak
+            </Btn>
+          </form>
+        ) : (
+          <Btn color="white" full className="mt-4" onClick={() => setShowAdd(true)}>
+            Tambah anak
+          </Btn>
+        )}
       </Card>
       <div className="mt-4 space-y-3">
         <Btn color="yellow" full className="justify-start text-left" onClick={onExport}>
@@ -77,9 +155,6 @@ export const Profile = () => {
           className="hidden"
           onChange={(e) => onImportFile(e.target.files?.[0])}
         />
-        <Btn color="white" full className="justify-start text-left" href="#/onboarding">
-          Ubah data anak
-        </Btn>
         <Btn color="white" full className="justify-start text-left text-red-600" onClick={onReset}>
           Hapus semua data
         </Btn>

@@ -1,13 +1,13 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Activity } from './Activity'
-import { setChild, storeReady, resetStore } from '../store/store'
+import { addChild, storeReady, resetStore } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 
 beforeEach(async () => {
   document.body.innerHTML = ''
   await storeReady
   await resetStore()
-  setChild({ name: 'Raka', bucket: '12-18' })
+  addChild({ name: 'Raka', bucket: '12-18' })
 })
 
 describe('Activity', () => {

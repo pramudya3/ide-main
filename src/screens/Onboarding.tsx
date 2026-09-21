@@ -4,7 +4,7 @@ import { AppShell } from '../components/AppShell'
 import { Btn, Card, Field } from '../components/Ui'
 import { BUCKETS, bucketLabel } from '../lib/child'
 import type { Bucket } from '../lib/types'
-import { setChild } from '../store/store'
+import { addChild } from '../store/store'
 
 export const Onboarding = () => {
   const [step, setStep] = useState(0)
@@ -18,7 +18,7 @@ export const Onboarding = () => {
       setError('Lengkap nama dan pilih umur ya, Bunda.')
       return
     }
-    setChild({ name: name.trim(), bucket })
+    addChild({ name: name.trim(), bucket })
     setStep(2)
   }
 

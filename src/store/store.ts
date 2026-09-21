@@ -1,8 +1,10 @@
-import { BUCKETS } from '../lib/child'
+import { BUCKETS, newChildId } from '../lib/child'
 import type { Bucket, Child, PlayRecord, TodayPrefs } from '../lib/types'
 import { idbClear, idbGet, idbSet } from './idb'
 
 const CHILD_KEY = 'hima:child'
+const CHILDREN_KEY = 'hima:children'
+const ACTIVE_KEY = 'hima:active'
 const HISTORY_KEY = 'hima:history'
 const DAILY_KEY = 'hima:dailyOffers'
 const PREFS_KEY = 'hima:todayPrefs'
@@ -12,14 +14,15 @@ const MAX_HISTORY = 400
 export const isoToday = (): string => new Date().toISOString().slice(0, 10)
 
 interface State {
-  child: Child | null
+  children: Child[]
+  activeIds: string[]
   history: PlayRecord[]
   dailyOffers: Record<string, string[]>
   todayPrefs: Record<string, TodayPrefs>
   lastPlayedId: string | null
 }
 
-let state: State = { child: null, history: [], dailyOffers: {}, todayPrefs: {}, lastPlayedId: null }
+let state: State = { children: [], activeIds: [], history: [], dailyOffers: {}, todayPrefs: {}, lastPlayedId: null }
 let version = 0
 const listeners = new Set<() => void>()
 
@@ -39,6 +42,11 @@ const persist = (key: string, value: unknown): void => {
   idbSet(key, value).catch(() => {})
 }
 
+const persistChildren = (): void => {
+  persist(CHILDREN_KEY, state.children)
+  persist(ACTIVE_KEY, state.activeIds)
+}
+
 const readLocal = (key: string): unknown => {
   try {
     const raw = localStorage.getItem(key)
@@ -50,26 +58,41 @@ const readLocal = (key: string): unknown => {
 
 const isBucket = (v: unknown): v is Bucket => typeof v === 'string' && (BUCKETS as string[]).includes(v)
 
+const isChild = (v: unknown): v is Child => {
+  if (!v || typeof v !== 'object') return false
+  const c = v as { id?: unknown; name?: unknown; bucket?: unknown }
+  return typeof c.id === 'string' && typeof c.name === 'string' && isBucket(c.bucket)
+}
+
+const withChildIds = (history: PlayRecord[], fallbackId: string | null): PlayRecord[] =>
+  fallbackId ? history.map((r) => (r.childId ? r : { ...r, childId: fallbackId })) : history
+
 export const initStore = async (): Promise<void> => {
-  const [child, history, dailyOffers, todayPrefs] = await Promise.all([
+  const [children, activeIds, legacyChild, history, dailyOffers, todayPrefs] = await Promise.all([
+    idbGet(CHILDREN_KEY),
+    idbGet(ACTIVE_KEY),
     idbGet(CHILD_KEY),
     idbGet(HISTORY_KEY),
     idbGet(DAILY_KEY),
     idbGet(PREFS_KEY)
   ])
   const next: State = {
-    child: (child as Child | null) ?? null,
+    children: Array.isArray(children) ? (children as Child[]).filter(isChild) : [],
+    activeIds: Array.isArray(activeIds) ? (activeIds as string[]).filter((id) => typeof id === 'string') : [],
     history: Array.isArray(history) ? (history as PlayRecord[]) : [],
     dailyOffers: (dailyOffers as Record<string, string[]>) ?? {},
     todayPrefs: (todayPrefs as Record<string, TodayPrefs>) ?? {},
     lastPlayedId: null
   }
+  next.activeIds = next.activeIds.filter((id) => next.children.some((c) => c.id === id))
   const migrated: Array<[string, unknown]> = []
-  if (next.child === null) {
-    const legacy = readLocal(CHILD_KEY) as Child | null | undefined
+  if (next.children.length === 0) {
+    const legacy = (legacyChild as Child | null) ?? (readLocal(CHILD_KEY) as Child | null | undefined)
     if (legacy && typeof legacy.name === 'string' && isBucket(legacy.bucket)) {
-      next.child = { name: legacy.name, bucket: legacy.bucket }
-      migrated.push([CHILD_KEY, next.child])
+      const only: Child = { id: typeof legacy.id === 'string' ? legacy.id : newChildId(), name: legacy.name, bucket: legacy.bucket }
+      next.children = [only]
+      next.activeIds = [only.id]
+      migrated.push([CHILDREN_KEY, next.children], [ACTIVE_KEY, next.activeIds])
     }
   }
   if (next.history.length === 0) {
@@ -79,6 +102,7 @@ export const initStore = async (): Promise<void> => {
       migrated.push([HISTORY_KEY, next.history])
     }
   }
+  next.history = withChildIds(next.history, next.children[0]?.id ?? null).slice(0, MAX_HISTORY)
   if (Object.keys(next.dailyOffers).length === 0) {
     const legacy = readLocal(DAILY_KEY)
     if (legacy && typeof legacy === 'object') {
@@ -117,45 +141,105 @@ export const storeReady: Promise<void> = initStore().catch(() => {})
 export const resetStore = async (): Promise<void> => {
   await idbClear()
   localStorage.clear()
-  state = { child: null, history: [], dailyOffers: {}, todayPrefs: {}, lastPlayedId: null }
+  state = { children: [], activeIds: [], history: [], dailyOffers: {}, todayPrefs: {}, lastPlayedId: null }
   commit()
 }
 
-export const getChild = (): Child | null => state.child
+export const getChildren = (): Child[] => state.children
 
-export const setChild = (child: Child): void => {
-  state = { ...state, child }
-  persist(CHILD_KEY, child)
+export const getActiveIds = (): string[] => state.activeIds
+
+export const getActiveChildren = (): Child[] => state.activeIds
+  .map((id) => state.children.find((c) => c.id === id))
+  .filter((c): c is Child => !!c)
+
+export const getChild = (): Child | null => getActiveChildren()[0] ?? null
+
+export const addChild = (input: { name: string; bucket: Bucket }): Child => {
+  const child: Child = { id: newChildId(), name: input.name, bucket: input.bucket }
+  const children = [...state.children, child]
+  const activeIds = state.children.length === 0 ? [child.id] : state.activeIds
+  state = { ...state, children, activeIds }
+  persistChildren()
+  commit()
+  return child
+}
+
+export const setActiveIds = (ids: string[]): void => {
+  const clean = ids.filter((id) => state.children.some((c) => c.id === id))
+  if (!clean.length) return
+  state = { ...state, activeIds: clean }
+  persistChildren()
+  commit()
+}
+
+export const toggleActiveId = (id: string): void => {
+  if (!state.children.some((c) => c.id === id)) return
+  if (state.activeIds.includes(id)) {
+    if (state.activeIds.length <= 1) return
+    setActiveIds(state.activeIds.filter((x) => x !== id))
+  } else {
+    setActiveIds([...state.activeIds, id])
+  }
+}
+
+export const removeChild = (id: string): void => {
+  if (!state.children.some((c) => c.id === id)) return
+  const children = state.children.filter((c) => c.id !== id)
+  const history = state.history.filter((r) => r.childId !== id)
+  let activeIds = state.activeIds.filter((x) => x !== id)
+  if (!activeIds.length && children.length) activeIds = [children[0].id]
+  state = { ...state, children, activeIds, history }
+  persistChildren()
+  persist(HISTORY_KEY, history)
   commit()
 }
 
 export const getHistory = (): PlayRecord[] => state.history
 
-export const addPlayRecord = (activityId: string, extras: { mood?: string; behaviors?: string[] } = {}): void => {
-  const record: PlayRecord = { date: isoToday(), activityId }
-  if (typeof extras.mood === 'string') record.mood = extras.mood
-  if (Array.isArray(extras.behaviors)) record.behaviors = extras.behaviors
-  const history = [...state.history, record]
+export const getHistoryFor = (ids: string[]): PlayRecord[] => {
+  const set = new Set(ids)
+  return state.history.filter((r) => r.childId && set.has(r.childId))
+}
+
+export const addPlayRecord = (
+  activityId: string,
+  extras: { mood?: string; behaviors?: string[] } = {},
+  childIds: string[] = getActiveIds()
+): void => {
+  const targets = childIds.length ? childIds : getActiveIds()
+  let history = state.history
+  for (const childId of targets) {
+    const record: PlayRecord = { date: isoToday(), activityId, childId }
+    if (typeof extras.mood === 'string') record.mood = extras.mood
+    if (Array.isArray(extras.behaviors)) record.behaviors = extras.behaviors
+    history = [...history, record]
+  }
   while (history.length > MAX_HISTORY) history.shift()
   state = { ...state, history }
   persist(HISTORY_KEY, history)
   commit()
 }
 
-export const getPlayedIdsLast7Days = (isoNow: string = isoToday()): Set<string> => {
+export const getPlayedIdsLast7Days = (isoNow: string = isoToday(), ids: string[] = getActiveIds()): Set<string> => {
   const last7 = new Set<string>()
   const now = new Date(isoNow)
   for (let i = 0; i < 7; i++) {
     last7.add(new Date(now.getTime() - i * 86400000).toISOString().slice(0, 10))
   }
-  return new Set(state.history.filter((r) => last7.has(r.date)).map((r) => r.activityId))
+  const set = new Set(ids)
+  return new Set(
+    state.history.filter((r) => last7.has(r.date) && (!r.childId || set.has(r.childId))).map((r) => r.activityId)
+  )
 }
 
-export const getMonthlyPlayRecords = (isoNow: string = isoToday()): PlayRecord[] =>
-  state.history.filter((r) => r.date.startsWith(isoNow.slice(0, 7)))
+export const getMonthlyPlayRecords = (isoNow: string = isoToday(), ids: string[] = getActiveIds()): PlayRecord[] => {
+  const set = new Set(ids)
+  return state.history.filter((r) => r.date.startsWith(isoNow.slice(0, 7)) && (!r.childId || set.has(r.childId)))
+}
 
-export const getMonthlyPlayDates = (isoNow: string = isoToday()): Set<string> =>
-  new Set(getMonthlyPlayRecords(isoNow).map((r) => r.date))
+export const getMonthlyPlayDates = (isoNow: string = isoToday(), ids: string[] = getActiveIds()): Set<string> =>
+  new Set(getMonthlyPlayRecords(isoNow, ids).map((r) => r.date))
 
 export const getDailyOffers = (isoNow: string = isoToday()): string[] => state.dailyOffers[isoNow] ?? []
 
@@ -181,7 +265,11 @@ export const setTodayPrefs = (isoNow: string, prefs: TodayPrefs | null): void =>
 }
 
 export const exportBackupJSON = (): string =>
-  JSON.stringify({ version: 1, child: getChild(), history: getHistory(), exportedAt: isoToday() }, null, 2)
+  JSON.stringify(
+    { version: 2, children: getChildren(), activeIds: getActiveIds(), history: getHistory(), exportedAt: isoToday() },
+    null,
+    2
+  )
 
 export const getLastPlayedId = (): string | null => state.lastPlayedId
 
@@ -193,19 +281,34 @@ export const setLastPlayedId = (id: string): void => {
 
 export const importBackupJSON = (text: string): { ok: boolean; error?: string } => {
   try {
-    const data = JSON.parse(text) as { version?: unknown; child?: unknown; history?: unknown }
-    if (!data || data.version !== 1 || !data.child || !Array.isArray(data.history)) {
+    const data = JSON.parse(text) as { version?: unknown; child?: unknown; children?: unknown; activeIds?: unknown; history?: unknown }
+    if (!data || !Array.isArray(data.history)) {
+      return { ok: false, error: 'Format backup tidak dikenali.' }
+    }
+    const history = (data.history as PlayRecord[]).slice(0, MAX_HISTORY)
+    if (data.version === 2 && Array.isArray(data.children)) {
+      const children = (data.children as unknown[]).filter(isChild)
+      if (!children.length) return { ok: false, error: 'Data profil tidak valid.' }
+      const known = new Set(children.map((c) => c.id))
+      const wanted = Array.isArray(data.activeIds) ? (data.activeIds as unknown[]).filter((id): id is string => typeof id === 'string' && known.has(id)) : []
+      const activeIds = wanted.length ? wanted : [children[0].id]
+      state = { ...state, children, activeIds, history: withChildIds(history, children[0].id) }
+      persistChildren()
+      persist(HISTORY_KEY, state.history)
+      commit()
+      return { ok: true }
+    }
+    if (data.version !== 1 || !data.child) {
       return { ok: false, error: 'Format backup tidak dikenali.' }
     }
     const child = data.child as { name?: unknown; bucket?: unknown }
     if (typeof child.name !== 'string' || !isBucket(child.bucket)) {
       return { ok: false, error: 'Data profil tidak valid.' }
     }
-    const clean: Child = { name: child.name, bucket: child.bucket }
-    const history = (data.history as PlayRecord[]).slice(0, MAX_HISTORY)
-    state = { ...state, child: clean, history }
-    persist(CHILD_KEY, clean)
-    persist(HISTORY_KEY, history)
+    const only: Child = { id: newChildId(), name: child.name, bucket: child.bucket }
+    state = { ...state, children: [only], activeIds: [only.id], history: withChildIds(history, only.id) }
+    persistChildren()
+    persist(HISTORY_KEY, state.history)
     commit()
     return { ok: true }
   } catch {
