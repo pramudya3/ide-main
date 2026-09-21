@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseRoute } from './router'
+import { parseRoute } from './useHashRoute'
 
 describe('parseRoute', () => {
   it('home', () => expect(parseRoute('#/home')).toEqual({ name: 'home' }))

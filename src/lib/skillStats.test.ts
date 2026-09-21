@@ -9,8 +9,8 @@ describe('countSkillPlays', () => {
 
   it('aktivitas multi-skill dihitung di tiap skill', () => {
     const res = countSkillPlays([{ activityId: 'masuk-keluar' }, { activityId: 'masuk-keluar' }])
-    expect(res.find((s) => s.key === 'motorik-halus').count).toBe(2)
-    expect(res.find((s) => s.key === 'bahasa').count).toBe(2)
+    expect(res.find((s) => s.key === 'motorik-halus')!.count).toBe(2)
+    expect(res.find((s) => s.key === 'bahasa')!.count).toBe(2)
   })
 
   it('diurutkan count menurun', () => {

@@ -1,9 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import { ACTIVITIES, eligibleActivities } from './activities'
+import type { Bucket } from '../lib/types'
 
 describe('ACTIVITIES', () => {
-  it('memiliki minimal 20 aktivitas', () => {
-    expect(ACTIVITIES.length).toBeGreaterThanOrEqual(20)
+  it('memiliki minimal 100 aktivitas', () => {
+    expect(ACTIVITIES.length).toBeGreaterThanOrEqual(100)
   })
   it('id unik', () => {
     const ids = ACTIVITIES.map((a) => a.id)
@@ -20,10 +21,10 @@ describe('ACTIVITIES', () => {
 })
 
 describe('eligibleActivities', () => {
-  it('hanya mengembalikan aktivitas yang mencakup bucket', () => {
-    for (const bucket of ['6-9', '9-12', '12-18', '18-24']) {
+  it('hanya mengembalikan aktivitas yang mencakup bucket dengan minimal 50 per rentang usia', () => {
+    for (const bucket of ['6-9', '9-12', '12-18', '18-24'] as Bucket[]) {
       const pool = eligibleActivities(bucket)
-      expect(pool.length).toBeGreaterThanOrEqual(5)
+      expect(pool.length).toBeGreaterThanOrEqual(50)
       expect(pool.every((a) => a.ageBuckets.includes(bucket))).toBe(true)
     }
   })

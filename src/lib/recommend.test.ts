@@ -1,10 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { dailyRecommendation, hashStr, nextAlternative, filterByPrefs } from './recommend'
+import { dailyRecommendation, hashStr, nextAlternative, filterByPrefs, quickPlayPicker } from './recommend'
 import { ACTIVITIES } from '../data/activities'
+import type { Bucket } from './types'
+
 
 const ALL = ACTIVITIES
 
-const bucket = '9-12'
+const bucket: Bucket = '9-12'
 const pool = ACTIVITIES.filter((a) => a.ageBuckets.includes(bucket))
 
 describe('hashStr', () => {
@@ -16,10 +18,10 @@ describe('hashStr', () => {
 
 describe('dailyRecommendation', () => {
   it('deterministik per (seed, tanggal)', () => {
-    const opts = { pool, playedIds: new Set(), offeredIds: [], isoNow: '2026-01-15' }
+    const opts = { pool, playedIds: new Set<string>(), offeredIds: [], isoNow: '2026-01-15' }
     const a = dailyRecommendation(opts)
     const b = dailyRecommendation(opts)
-    expect(a.id).toBe(b.id)
+    expect(a!.id).toBe(b!.id)
   })
   it('tidak mengembalikan aktivitas yang baru dimainkan 7 hari', () => {
     const played = new Set(pool.map((a) => a.id))
@@ -27,28 +29,28 @@ describe('dailyRecommendation', () => {
     expect(res).toBeNull()
   })
   it('mengembalikan null bila pool kosong', () => {
-    expect(dailyRecommendation({ pool: [], playedIds: new Set(), offeredIds: [], isoNow: '2026-01-15' })).toBeNull()
+    expect(dailyRecommendation({ pool: [], playedIds: new Set<string>(), offeredIds: [], isoNow: '2026-01-15' })).toBeNull()
   })
   it('tidak memilih aktivitas yang sudah ditawarkan hari ini', () => {
-    const selected = dailyRecommendation({ pool, playedIds: new Set(), offeredIds: [], isoNow: '2026-01-15' })
+    const selected = dailyRecommendation({ pool, playedIds: new Set<string>(), offeredIds: [], isoNow: '2026-01-15' })
     const res = dailyRecommendation({
-      pool, playedIds: new Set(), offeredIds: [selected.id], isoNow: '2026-01-15'
+      pool, playedIds: new Set<string>(), offeredIds: [selected!.id], isoNow: '2026-01-15'
     })
-    expect(res.id).not.toBe(selected.id)
+    expect(res!.id).not.toBe(selected!.id)
   })
 })
 
 describe('nextAlternative', () => {
   it('mengembalikan aktivitas lain dari pool (bukan current)', () => {
     const current = pool[0]
-    const res = nextAlternative({ pool, playedIds: new Set(), offeredIds: [current.id], isoNow: '2026-01-15', currentId: current.id })
+    const res = nextAlternative({ pool, playedIds: new Set<string>(), offeredIds: [current.id], isoNow: '2026-01-15', currentId: current.id })
     expect(res).not.toBeNull()
-    expect(res.id).not.toBe(current.id)
+    expect(res!.id).not.toBe(current.id)
   })
   it('null ketika semua alternatif sudah dipakai', () => {
     const current = pool[0]
     const offered = [current.id, ...pool.slice(1).map((a) => a.id)]
-    const res = nextAlternative({ pool, playedIds: new Set(), offeredIds: offered, isoNow: '2026-01-15', currentId: current.id })
+    const res = nextAlternative({ pool, playedIds: new Set<string>(), offeredIds: offered, isoNow: '2026-01-15', currentId: current.id })
     expect(res).toBeNull()
   })
 })
@@ -82,5 +84,29 @@ describe('filterByPrefs', () => {
   })
   it('pool kosong -> kosong', () => {
     expect(filterByPrefs([], {})).toEqual([])
+  })
+})
+
+describe('quickPlayPicker', () => {
+  it('mengembalikan aktivitas yang cocok dengan durasi dan material', () => {
+    const act = quickPlayPicker({ pool, duration: '5', material: 'none', seed: 42 })
+    expect(act).not.toBeNull()
+    expect(act!.durationMin).toBeLessThanOrEqual(5)
+    expect(act!.materials).toHaveLength(0)
+  })
+
+  it('mengembalikan aktivitas dengan kata kunci material tertentu', () => {
+    const act = quickPlayPicker({ pool: ALL, material: 'kardus', seed: 10 })
+    expect(act).not.toBeNull()
+    expect(act!.materials.some((m) => m.toLowerCase().includes('kardus'))).toBe(true)
+  })
+
+  it('mengembalikan null jika pool kosong', () => {
+    expect(quickPlayPicker({ pool: [] })).toBeNull()
+  })
+
+  it('toleran/fallback jika kriteria terlalu ketat', () => {
+    const act = quickPlayPicker({ pool, duration: '5', condition: 'aktif', material: 'kardus', seed: 1 })
+    expect(act).not.toBeNull()
   })
 })

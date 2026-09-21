@@ -1,0 +1,47 @@
+export type Bucket = '6-9' | '9-12' | '12-18' | '18-24'
+
+export interface Child {
+  name: string
+  bucket: Bucket
+}
+
+export type Energy = 'calm' | 'chill' | 'active'
+
+export type Location = 'indoor' | 'outdoor'
+
+export interface Activity {
+  id: string
+  title: string
+  ageBuckets: Bucket[]
+  durationMin: number
+  energy: Energy
+  location: Location
+  materials: string[]
+  prep: string
+  steps: string[]
+  parentScript: string[]
+  skills: string[]
+  ifNotInterested: string[]
+  variation: string
+}
+
+export interface PlayRecord {
+  date: string
+  activityId: string
+  mood?: string
+  behaviors?: string[]
+}
+
+export interface TodayPrefs {
+  mood?: string
+  duration?: string
+  location?: string
+  preference?: string
+}
+
+export type RouteName = 'home' | 'progress' | 'profil' | 'onboarding' | 'library' | 'activity'
+
+export interface Route {
+  name: RouteName
+  id?: string
+}
