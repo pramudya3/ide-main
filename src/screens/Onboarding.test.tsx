@@ -1,0 +1,37 @@
+import { describe, it, expect, beforeEach } from 'vitest'
+import { Onboarding } from './Onboarding'
+import { getChild, resetStore, storeReady } from '../store/store'
+import { clickOn, renderScreen, submitForm, typeInto } from '../test/render'
+
+beforeEach(async () => {
+  document.body.innerHTML = ''
+  await storeReady
+  await resetStore()
+})
+
+describe('Onboarding', () => {
+  it('langkah sambutan menampilkan tombol Mulai', () => {
+    const host = renderScreen(<Onboarding />)
+    expect(host.textContent).toContain('Yuk cari ide bermain yang cocok')
+    clickOn(host.querySelector('button')!)
+    expect(host.textContent).toContain('Nama si kecil')
+  })
+
+  it('profil kosong menampilkan pesan error', () => {
+    const host = renderScreen(<Onboarding />)
+    clickOn(host.querySelector('button')!)
+    submitForm(host.querySelector('form')!)
+    expect(host.textContent).toContain('Lengkap nama dan pilih umur ya, Bunda.')
+    expect(getChild()).toBeNull()
+  })
+
+  it('nama dan umur lengkap menyimpan anak lalu siap bermain', () => {
+    const host = renderScreen(<Onboarding />)
+    clickOn(host.querySelector('button')!)
+    typeInto(host.querySelector('#child-name') as HTMLInputElement, 'Raka')
+    clickOn(host.querySelector('[data-bucket="12-18"]')!)
+    submitForm(host.querySelector('form')!)
+    expect(getChild()).toEqual({ name: 'Raka', bucket: '12-18' })
+    expect(host.textContent).toContain('Siap bermain!')
+  })
+})

@@ -6,18 +6,20 @@ const CHILD_KEY = 'hima:child'
 const HISTORY_KEY = 'hima:history'
 const DAILY_KEY = 'hima:dailyOffers'
 const PREFS_KEY = 'hima:todayPrefs'
+const LAST_PLAYED_KEY = 'hima:lastPlayed'
 const MAX_HISTORY = 400
 
-const isoToday = (): string => new Date().toISOString().slice(0, 10)
+export const isoToday = (): string => new Date().toISOString().slice(0, 10)
 
 interface State {
   child: Child | null
   history: PlayRecord[]
   dailyOffers: Record<string, string[]>
   todayPrefs: Record<string, TodayPrefs>
+  lastPlayedId: string | null
 }
 
-let state: State = { child: null, history: [], dailyOffers: {}, todayPrefs: {} }
+let state: State = { child: null, history: [], dailyOffers: {}, todayPrefs: {}, lastPlayedId: null }
 let version = 0
 const listeners = new Set<() => void>()
 
@@ -59,7 +61,8 @@ export const initStore = async (): Promise<void> => {
     child: (child as Child | null) ?? null,
     history: Array.isArray(history) ? (history as PlayRecord[]) : [],
     dailyOffers: (dailyOffers as Record<string, string[]>) ?? {},
-    todayPrefs: (todayPrefs as Record<string, TodayPrefs>) ?? {}
+    todayPrefs: (todayPrefs as Record<string, TodayPrefs>) ?? {},
+    lastPlayedId: null
   }
   const migrated: Array<[string, unknown]> = []
   if (next.child === null) {
@@ -90,6 +93,20 @@ export const initStore = async (): Promise<void> => {
       migrated.push([PREFS_KEY, next.todayPrefs])
     }
   }
+  if (next.lastPlayedId === null) {
+    try {
+      const raw = localStorage.getItem(LAST_PLAYED_KEY)
+      if (raw) {
+        try {
+          const parsed: unknown = JSON.parse(raw)
+          if (typeof parsed === 'string' && parsed) next.lastPlayedId = parsed
+        } catch {
+          next.lastPlayedId = raw
+        }
+      }
+    } catch {
+    }
+  }
   state = next
   await Promise.all(migrated.map(([k, v]) => idbSet(k, v).catch(() => {})))
   commit()
@@ -100,7 +117,7 @@ export const storeReady: Promise<void> = initStore().catch(() => {})
 export const resetStore = async (): Promise<void> => {
   await idbClear()
   localStorage.clear()
-  state = { child: null, history: [], dailyOffers: {}, todayPrefs: {} }
+  state = { child: null, history: [], dailyOffers: {}, todayPrefs: {}, lastPlayedId: null }
   commit()
 }
 
@@ -165,6 +182,14 @@ export const setTodayPrefs = (isoNow: string, prefs: TodayPrefs | null): void =>
 
 export const exportBackupJSON = (): string =>
   JSON.stringify({ version: 1, child: getChild(), history: getHistory(), exportedAt: isoToday() }, null, 2)
+
+export const getLastPlayedId = (): string | null => state.lastPlayedId
+
+export const setLastPlayedId = (id: string): void => {
+  state = { ...state, lastPlayedId: id }
+  persist(LAST_PLAYED_KEY, id)
+  commit()
+}
 
 export const importBackupJSON = (text: string): { ok: boolean; error?: string } => {
   try {
