@@ -1,22 +1,45 @@
 # AGENTS.md — Hari Ini Main Apa?
 
-PWA vanilla-JS untuk ide bermain harian bayi 6–24 bulan, untuk orang tua Indonesia.
+PWA React + TypeScript untuk ide bermain harian bayi 6–24 bulan, untuk orang tua Indonesia.
 
 ## Perintah
 
 - `npm run dev` — server lokal
 - `npm run build` — build + PWA (wajib hijau sebelum selesai)
+- `npm run typecheck` — cek tipe `tsc --noEmit` (wajib hijau sebelum selesai)
 - `npx vitest run` — seluruh tes (wajib hijau sebelum selesai)
-- Setiap tugas wajib: tes → implementasi → `npx vitest run` + `npm run build` → commit.
+- Setiap tugas wajib: tes → implementasi → `npx vitest run` + `npm run typecheck` + `npm run build` → commit.
 
 ## Aturan Umum Codebase
 
 - **Tanpa komentar kode** kecuali diminta.
 - **UI berbahasa Indonesia** (tidak ada teks Inggris di antarmuka).
-- Vanilla JS, tanpa framework. **Jangan tambah dependency** untuk yang bisa 5 baris stdlib.
-- Nama konstanta/fungsi `camelCase`, file `multi-word.js`. Tes `*.test.js` di samping file.
-- Ikon: lucide. Setiap `data-lucide="Nama"` di view/komponen **wajib didaftarkan** di `src/lib/icons.js` (guard test `src/lib/icons.test.js` akan gagal kalau tidak).
-- State & data hanya via `src/lib/storage.js` (kunci localStorage `hima:*`). Jangan menulis localStorage langsung di view.
+- Vite + React + TypeScript SPA. Tanpa React Router/Redux — router hash sendiri (`useHashRoute`), state via store. **Jangan tambah dependency** untuk yang bisa ±40 baris stdlib.
+- Nama konstanta/fungsi `camelCase`, komponen React `PascalCase`, file `multi-word.ts(x)`. Tes `*.test.ts(x)` di samping file.
+- Ikon: komponen SVG sendiri di `src/components/icons/`. Jangan pakai lucide/emoji untuk ikon UI.
+- State & data hanya via `src/store/` (IndexedDB, kunci `hima:*`, migrasi sekali jalan dari localStorage lama). Jangan menulis storage langsung di screen.
+
+## Standar Konten & Kurikulum (Pediatrik & Tauhid)
+
+Semua materi aktivitas bermain wajib mematuhi standar berikut:
+
+### 1. Integritas Tauhid (Zero Non-Tauhid)
+- **Haram menyandarkan penciptaan kepada alam**: Dilarang menggunakan frasa personifikasi seperti *"ciptaan alam"*, *"ibu pertiwi"*, *"mother nature"*, *"alam mengatur"*, dsb.
+- **Gunakan konsep ketauhidan yang lurus**: Jika merujuk keindahan ciptaan (bunga, langit, manusia), selalu nisbatkan kepada Tuhan (*"Ciptaan Tuhan yang indah"*), rasa syukur (*"Alhamdulillah"* / *"Syukur"*), atau kekaguman netral (*"Wah indahnya"*).
+- **Bebas takhayul & mistis**: Tidak boleh memasukkan ramalan zodiak, nasib, dewa/dewi, keberuntungan mistis, atau konsep animisme/dinamisme.
+
+### 2. Standar Medis & Pediatrik (WHO, CDC Milestones, AAP)
+- Berbasis pedoman **WHO/UNICEF Care for Child Development (CCD)**, **CDC Developmental Milestones**, dan **American Academy of Pediatrics (AAP)** untuk anak usia < 2 tahun (6–24 bulan).
+- **Bebas Screen Time**: Stimulasi 100% interaksi fisik nyata orang tua–anak di dunia nyata. HP hanya sebagai panduan awal orang tua lalu ditaruh.
+- **Keamanan Anak (Safety First)**: Tidak ada benda kecil berbahaya tertelan (*choking hazard*) tanpa pengawasan ketat, tidak ada sudut tajam, tidak ada cairan beracun/kimia.
+- **Kategori Stimulasi & Sensorik yang Diakomodasi**:
+  - **Motorik Kasar**: *Tummy time*, merangkak, mendaki rintangan bantal, berdiri bertopang, melangkah, jinjit, menendang.
+  - **Motorik Halus**: *Raking grasp* ke *pincer grasp* (mencomot dengan telunjuk & jempol), memindahkan benda, menjepit, meronce, merobek.
+  - **Sensorik**: Taktil/rabaan (halus, kasar, basah, kenyal), visual (kontras, bayangan, cermin), auditori (bunyi gemerisik, perkusi ritmis), penciuman alami (aroma buah segar, pandan).
+  - **Kognitif**: *Object permanence* (cilukba, mencari benda sembunyi), sebab-akibat (menjatuhkan balok/gelas, bunyi marakas), pemecahan masalah sederhana (buka toples, memasukkan koin kardus).
+  - **Bahasa & Sosial-Emosional**: Tiruan ekspresi wajah, suara hewan/kendaraan, kontak mata, giliran respon (*serve-and-return*), empati (menyayangi boneka).
+- **Ketersediaan Materi**: Minimal 50 aktivitas per rentang usia (`6-9`, `9-12`, `12-18`, `18-24`).
+- **Pemanfaatan Benda di Rumah**: 100% mengutamakan benda yang sudah ada di rumah (tanpa alat, kardus, kaus kaki, gelas plastik, sendok, bantal, air suam kuku). Tidak membebani orang tua untuk belanja mainan mahal.
 
 ## Design System (Candy Pop)
 
@@ -40,7 +63,7 @@ Warna latar `bg-white` dipakai untuk kartu putih. Teks muted: `text-ink/50`, `te
 
 ### Tipografi
 
-- Font tunggal **Nunito** (variable 400–900), di-import di `index.html` → dipakai via `--font-sans`.
+- Font tunggal **Nunito** (variable 400–900), self-host di `public/fonts/` (`@font-face`, `font-display: swap`) → dipakai via `--font-sans`. Tanpa CDN font agar offline penuh.
 - Skala:
   - Halaman judul: `text-2xl font-extrabold` (24px) atau `text-3xl` untuk hero
   - Judul kartu/seksi: `text-lg font-extrabold`
@@ -86,15 +109,17 @@ Semua animasi **wajib** dihormati oleh `prefers-reduced-motion` (sudah global di
 
 ## Data & Aturan Bisnis
 
-- Child: `{ name: string, bucket: string }`, bucket ∈ `['6-9','9-12','12-18','18-24']` (konstanta `BUCKETS` + `bucketLabel` di `src/views/onboarding.js`).
-- Rekomendasi harian: `dailyRecommendation` di `src/lib/recommend.js` — deterministik (hash tanggal). Jangan ubah logika engine.
+- Child: `{ name: string, bucket: string }`, bucket ∈ `['6-9','9-12','12-18','18-24']` (konstanta `BUCKETS` + `bucketLabel` di `src/lib/child.ts`).
+- Rekomendasi harian: `dailyRecommendation` di `src/lib/recommend.ts` — deterministik (hash tanggal). Jangan ubah logika engine.
 - Preferensi harian: `getTodayPrefs`/`setTodayPrefs` per tanggal (`hima:todayPrefs`); `setTodayPrefs(isoNow, null)` menghapus.
 - Backup: `version: 1`, validasi bucket saat impor.
-- Routing: hash `#/route` / `#/activity/{id}` via `src/lib/router.js`.
+- Routing: hash `#/route` / `#/activity/{id}` via `useHashRoute`.
 
 ## Struktur
 
-- `src/lib/` — logika murni + storage (tanpa DOM, mudah dites)
-- `src/components/layout.js` — shell halaman + navigasi
-- `src/views/` — render → HTML string + `init*()` wiring event
-- `src/data/activities.js` — dataset aktivitas + metadata
+- `src/lib/` — logika murni ter-type (tanpa DOM, mudah dites)
+- `src/store/` — IndexedDB + hook `useStore` (satu-satunya akses data)
+- `src/router/` — hook `useHashRoute`
+- `src/components/` — `AppShell`, primitif UI, `icons/` SVG
+- `src/screens/` — layar per rute (lazy per route)
+- `src/data/activities.ts` — dataset aktivitas + metadata
