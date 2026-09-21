@@ -1,8 +1,10 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
+import { AppShell } from './components/AppShell'
 import { LoadingSpinner } from './components/LoadingSpinner'
 import { navigate, useHashRoute } from './router/useHashRoute'
 import { storeReady } from './store/store'
 import { useChild } from './store/useStore'
+import type { RouteName } from './lib/types'
 
 const Onboarding = lazy(() => import('./screens/Onboarding').then((m) => ({ default: m.Onboarding })))
 const Home = lazy(() => import('./screens/Home').then((m) => ({ default: m.Home })))
@@ -11,6 +13,11 @@ const Done = lazy(() => import('./screens/Done').then((m) => ({ default: m.Done 
 const Library = lazy(() => import('./screens/Library').then((m) => ({ default: m.Library })))
 const Progress = lazy(() => import('./screens/Progress').then((m) => ({ default: m.Progress })))
 const Profile = lazy(() => import('./screens/Profile').then((m) => ({ default: m.Profile })))
+
+const tabFor = (name: RouteName): RouteName => {
+  if (name === 'library' || name === 'progress' || name === 'profil') return name
+  return 'home'
+}
 
 export default function App() {
   const [ready, setReady] = useState(false)
@@ -31,10 +38,22 @@ export default function App() {
     if (ready && !child && route.name !== 'onboarding') navigate('#/onboarding')
   }, [ready, child, route])
 
-  if (!ready) return <LoadingSpinner />
+  if (!ready) {
+    return (
+      <AppShell active={tabFor(route.name)}>
+        <LoadingSpinner />
+      </AppShell>
+    )
+  }
 
   return (
-    <Suspense fallback={<LoadingSpinner />}>
+    <Suspense
+      fallback={
+        <AppShell active={tabFor(route.name)}>
+          <LoadingSpinner />
+        </AppShell>
+      }
+    >
       {route.name === 'onboarding' ? <Onboarding /> : null}
       {route.name === 'home' ? <Home /> : null}
       {route.name === 'activity' && route.id ? <Activity id={route.id} /> : null}
