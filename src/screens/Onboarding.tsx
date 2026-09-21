@@ -58,7 +58,13 @@ export const Onboarding = () => {
               loading="eager"
             />
             <div className="absolute inset-x-0 bottom-0 pt-10 pb-1 text-center bg-gradient-to-t from-paper via-paper/70 to-transparent">
-              <h1 className="text-3xl font-extrabold">Ide Main 🧸</h1>
+              <img
+                src="/icons/icon-192.png"
+                alt="Logo Ide Main"
+                className="w-16 h-16 mx-auto rounded-2xl border-2 border-ink"
+                loading="eager"
+              />
+              <h1 className="mt-2 text-3xl font-extrabold">Ide Main 🧸</h1>
               <p className="mt-1 font-semibold">Yuk cari ide bermain yang cocok untuk si kecil.</p>
             </div>
           </div>

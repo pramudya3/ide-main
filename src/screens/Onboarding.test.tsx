@@ -14,6 +14,7 @@ describe('Onboarding', () => {
     const host = renderScreen(<Onboarding />)
     expect(host.textContent).toContain('Yuk cari ide bermain yang cocok')
     expect(host.querySelector('img[alt="Ibu bermain susun balok bersama si kecil"]')).not.toBeNull()
+    expect(host.querySelector('img[alt="Logo Ide Main"]')).not.toBeNull()
     clickOn(host.querySelector('button')!)
     expect(host.textContent).toContain('Nama si kecil')
   })
