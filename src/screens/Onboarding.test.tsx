@@ -21,6 +21,7 @@ describe('Onboarding', () => {
   it('profil kosong menampilkan pesan error', () => {
     const host = renderScreen(<Onboarding />)
     clickOn(host.querySelector('button')!)
+    expect(host.querySelector('[data-onboarding-bg]')).not.toBeNull()
     submitForm(host.querySelector('form')!)
     expect(host.textContent).toContain('Lengkap nama dan pilih umur ya, Bunda.')
     expect(getChild()).toBeNull()
