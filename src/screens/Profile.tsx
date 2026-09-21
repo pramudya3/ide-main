@@ -22,7 +22,7 @@ export const Profile = () => {
     const url = URL.createObjectURL(blob)
     const a = document.createElement('a')
     a.href = url
-    a.download = `main-apa-backup-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `idemain-backup-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(url)
     showMsg('Cadangan berhasil diunduh.', true)

@@ -1,4 +1,4 @@
-# AGENTS.md — Hari Ini Main Apa?
+# AGENTS.md — Ide Main
 
 PWA React + TypeScript untuk ide bermain harian bayi 6–24 bulan, untuk orang tua Indonesia.
 

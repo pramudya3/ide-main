@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icon.svg', 'favicon.svg'],
       manifest: {
-        name: 'Hari Ini Main Apa?',
-        short_name: 'Main Apa?',
+        name: 'Ide Main',
+        short_name: 'Ide Main',
         description: 'Setiap hari satu ide bermain untuk si kecil.',
         theme_color: '#FACC15',
         background_color: '#FFFDF5',
