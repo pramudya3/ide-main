@@ -1,4 +1,4 @@
-export type Bucket = '6-9' | '9-12' | '12-18' | '18-24'
+export type Bucket = '6-9' | '9-12' | '12-18' | '18-24' | '24-36'
 
 export interface Child {
   id: string

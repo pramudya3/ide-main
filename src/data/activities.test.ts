@@ -22,7 +22,7 @@ describe('ACTIVITIES', () => {
 
 describe('eligibleActivities', () => {
   it('hanya mengembalikan aktivitas yang mencakup bucket dengan minimal 50 per rentang usia', () => {
-    for (const bucket of ['6-9', '9-12', '12-18', '18-24'] as Bucket[]) {
+    for (const bucket of ['6-9', '9-12', '12-18', '18-24', '24-36'] as Bucket[]) {
       const pool = eligibleActivities(bucket)
       expect(pool.length).toBeGreaterThanOrEqual(50)
       expect(pool.every((a) => a.ageBuckets.includes(bucket))).toBe(true)

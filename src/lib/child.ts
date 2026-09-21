@@ -1,8 +1,9 @@
 import type { Bucket, Child } from './types'
 
-export const BUCKETS: Bucket[] = ['6-9', '9-12', '12-18', '18-24']
+export const BUCKETS: Bucket[] = ['6-9', '9-12', '12-18', '18-24', '24-36']
 
-export const bucketLabel = (bucket: Bucket): string => `${bucket.replace('-', '–')} bulan`
+export const bucketLabel = (bucket: Bucket): string =>
+  bucket === '24-36' ? '2–3 tahun' : `${bucket.replace('-', '–')} bulan`
 
 export const monthsBetween = (birthISO: string, nowISO: string): number => {
   const [by, bm, bd] = birthISO.split('-').map(Number)
@@ -13,11 +14,12 @@ export const monthsBetween = (birthISO: string, nowISO: string): number => {
 }
 
 export const bucketForMonths = (months: number): Bucket | null => {
-  if (months >= 6 && months < 9) return '6-9'
-  if (months >= 9 && months < 12) return '9-12'
-  if (months >= 12 && months < 18) return '12-18'
-  if (months >= 18 && months <= 24) return '18-24'
-  return null
+  if (months < 0) return null
+  if (months < 9) return '6-9'
+  if (months < 12) return '9-12'
+  if (months < 18) return '12-18'
+  if (months < 24) return '18-24'
+  return '24-36'
 }
 
 export const childBucket = (child: Child, nowISO: string): Bucket | null => {
@@ -28,7 +30,7 @@ export const childBucket = (child: Child, nowISO: string): Bucket | null => {
 export const birthDateRange = (nowISO: string): { min: string; max: string } => {
   const [y, m, d] = nowISO.split('-').map(Number)
   const pad = (n: number): string => String(n).padStart(2, '0')
-  return { min: `${y - 2}-${pad(m)}-${pad(d)}`, max: nowISO }
+  return { min: `${y - 6}-${pad(m)}-${pad(d)}`, max: nowISO }
 }
 
 export const formatBirthDateID = (birthISO: string): string => {

@@ -29,17 +29,24 @@ Semua materi aktivitas bermain wajib mematuhi standar berikut:
 - **Bebas takhayul & mistis**: Tidak boleh memasukkan ramalan zodiak, nasib, dewa/dewi, keberuntungan mistis, atau konsep animisme/dinamisme.
 
 ### 2. Standar Medis & Pediatrik (WHO, CDC Milestones, AAP)
-- Berbasis pedoman **WHO/UNICEF Care for Child Development (CCD)**, **CDC Developmental Milestones**, dan **American Academy of Pediatrics (AAP)** untuk anak usia < 2 tahun (6–24 bulan).
+- Berbasis pedoman **WHO/UNICEF Care for Child Development (CCD)**, **CDC Developmental Milestones**, dan **American Academy of Pediatrics (AAP)** untuk anak usia 6–36 bulan (bayi & batita).
 - **Bebas Screen Time**: Stimulasi 100% interaksi fisik nyata orang tua–anak di dunia nyata. HP hanya sebagai panduan awal orang tua lalu ditaruh.
 - **Keamanan Anak (Safety First)**: Tidak ada benda kecil berbahaya tertelan (*choking hazard*) tanpa pengawasan ketat, tidak ada sudut tajam, tidak ada cairan beracun/kimia.
 - **Kategori Stimulasi & Sensorik yang Diakomodasi**:
-  - **Motorik Kasar**: *Tummy time*, merangkak, mendaki rintangan bantal, berdiri bertopang, melangkah, jinjit, menendang.
-  - **Motorik Halus**: *Raking grasp* ke *pincer grasp* (mencomot dengan telunjuk & jempol), memindahkan benda, menjepit, meronce, merobek.
+  - **Motorik Kasar**: *Tummy time*, merangkak, mendaki rintangan bantal, berdiri bertopang, melangkah, jinjit, menendang, melompat katak, berjalan mundur.
+  - **Motorik Halus**: *Raking grasp* ke *pincer grasp*, memindahkan benda, menjepit, meronce, merobek, memutar tutup toples, memegang krayon.
   - **Sensorik**: Taktil/rabaan (halus, kasar, basah, kenyal), visual (kontras, bayangan, cermin), auditori (bunyi gemerisik, perkusi ritmis), penciuman alami (aroma buah segar, pandan).
-  - **Kognitif**: *Object permanence* (cilukba, mencari benda sembunyi), sebab-akibat (menjatuhkan balok/gelas, bunyi marakas), pemecahan masalah sederhana (buka toples, memasukkan koin kardus).
-  - **Bahasa & Sosial-Emosional**: Tiruan ekspresi wajah, suara hewan/kendaraan, kontak mata, giliran respon (*serve-and-return*), empati (menyayangi boneka).
-- **Ketersediaan Materi**: Minimal 50 aktivitas per rentang usia (`6-9`, `9-12`, `12-18`, `18-24`).
+  - **Bahasa & Sosial-Emosional**: Tiruan ekspresi wajah, suara hewan/kendaraan, kontak mata, giliran respon (*serve-and-return*), empati (menyayangi boneka), *pretend play* (koki cilik, dokter boneka), kalimat 2–3 kata.
+- **Ketersediaan Materi**: Minimal 50 aktivitas per rentang usia (`6-9`, `9-12`, `12-18`, `18-24`, `24-36`).
 - **Pemanfaatan Benda di Rumah**: 100% mengutamakan benda yang sudah ada di rumah (tanpa alat, kardus, kaus kaki, gelas plastik, sendok, bantal, air suam kuku). Tidak membebani orang tua untuk belanja mainan mahal.
+
+### 3. Standar Bahasa & Diksi Positif (Parenting Ramah Anak & Kesantunan)
+- **Bebas Kata Agresif**: Hindari kata-kata bertendensi kekerasan atau agresi seperti *"pukul"*, gantikan dengan kata yang lebih positif dan lembut seperti *"tepuk"*, *"ketuk"*, atau *"sentuh"*.
+- **Kesantunan & Kehalusan Ungkapan**: Hindari kata yang kurang pantas atau berkonotasi negatif (misal: jangan gunakan kata *"telanjang"*, gunakan *"tanpa alas kaki"* atau *"langsung menyentuh"*).
+- **Kosakata Ramah Batita & Konteks Budaya**: Gunakan kosakata yang mudah dipahami orang tua dan anak, peniruan suara hewan yang akrab dan menyenangkan bagi keluarga Indonesia (seperti kucing *"meong"*, sapi *"moo"*, bebek *"kwek-kwek"*).
+- **Nada Bicara Positif & Menghargai**: Instruksi orang tua (*parentScript*) selalu bernada hangat, riang, tidak menuntut/memaksa, serta menumbuhkan rasa percaya diri anak.
+
+
 
 ## Design System (Candy Pop)
 
@@ -109,7 +116,7 @@ Semua animasi **wajib** dihormati oleh `prefers-reduced-motion` (sudah global di
 
 ## Data & Aturan Bisnis
 
-- Child: `{ id: string, name: string, bucket: string }`, bucket ∈ `['6-9','9-12','12-18','18-24']` (konstanta `BUCKETS` + `bucketLabel` di `src/lib/child.ts`). Anak tersimpan sebagai daftar (`getChildren`); yang ikut main via `activeIds` (1 = solo, >1 = main bersama).
+- Child: `{ id: string, name: string, bucket: string }`, bucket ∈ `['6-9','9-12','12-18','18-24','24-36']` (konstanta `BUCKETS` + `bucketLabel` di `src/lib/child.ts`). Anak tersimpan sebagai daftar (`getChildren`); yang ikut main via `activeIds` (1 = solo, >1 = main bersama).
 - Rekomendasi harian: `dailyRecommendation` di `src/lib/recommend.ts` — deterministik (hash tanggal). Jangan ubah logika engine. Pool bersama = `jointPool` (irisan bucket, fallback gabungan bila kosong).
 - Preferensi harian: `getTodayPrefs`/`setTodayPrefs` per tanggal (`hima:todayPrefs`); `setTodayPrefs(isoNow, null)` menghapus.
 - Backup: `version: 2` (`children` + `activeIds` + `history`); impor `version: 1` lama tetap diterima. Validasi bucket saat impor.

@@ -37,3 +37,25 @@ export const submitForm = (form: HTMLFormElement): void => {
     form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
   })
 }
+
+export const changeSelect = (select: HTMLSelectElement, value: string): void => {
+  const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')?.set
+  act(() => {
+    if (setter) setter.call(select, value)
+    else select.value = value
+    select.dispatchEvent(new Event('change', { bubbles: true }))
+  })
+}
+
+export const changeDatePicker = (host: HTMLElement, baseId: string, isoDate: string): void => {
+  const [y, m, d] = isoDate.split('-').map(Number)
+  const daySel = host.querySelector(`#${baseId}-day`) as HTMLSelectElement | null
+  const monthSel = host.querySelector(`#${baseId}-month`) as HTMLSelectElement | null
+  const yearSel = host.querySelector(`#${baseId}-year`) as HTMLSelectElement | null
+
+  if (yearSel) changeSelect(yearSel, String(y))
+  if (monthSel) changeSelect(monthSel, String(m))
+  if (daySel) changeSelect(daySel, String(d))
+}
+
+

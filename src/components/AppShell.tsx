@@ -24,9 +24,21 @@ export const BottomNav = ({ active }: { active: RouteName }) => (
   </nav>
 )
 
-export const AppShell = ({ active, hideNav = false, children }: { active: RouteName; hideNav?: boolean; children: ReactNode }) => (
-  <div className="min-h-dvh bg-paper text-ink max-w-md mx-auto flex flex-col">
-    <main className={`flex-1 flex flex-col px-4 pt-4 ${hideNav ? 'pb-6' : 'pb-32'}`}>{children}</main>
+export const AppShell = ({
+  active,
+  hideNav = false,
+  fullHeight = false,
+  children
+}: {
+  active: RouteName
+  hideNav?: boolean
+  fullHeight?: boolean
+  children: ReactNode
+}) => (
+  <div className={`${fullHeight ? 'h-dvh max-h-dvh overflow-hidden' : 'min-h-dvh'} bg-paper text-ink max-w-md mx-auto flex flex-col`}>
+    <main className={`flex-1 flex min-h-0 flex-col px-4 pt-4 ${hideNav ? (fullHeight ? 'pb-0' : 'pb-6') : 'pb-32'}`}>
+      {children}
+    </main>
     {hideNav ? null : <BottomNav active={active} />}
   </div>
 )

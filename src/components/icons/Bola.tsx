@@ -1,11 +1,19 @@
-import { INK, Svg } from './base'
+import { Svg } from './base'
 import type { IconProps } from './base'
 
 export const Bola = ({ className }: IconProps) => (
-  <Svg className={className} title="Bola">
-    <circle cx="24" cy="24" r="16" fill="#FFE28A" stroke={INK} strokeWidth="3" />
-    <path d="M24 8c-5 4-7 10-6 16l-8 6c-2-3-2-8 0-12z" fill="#7FB3E8" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-    <path d="M24 8c5 4 7 10 6 16l8 6c2-3 2-8 0-12z" fill="#FFC7D3" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-    <circle cx="24" cy="22" r="4" fill="#FFF6EE" stroke={INK} strokeWidth="2" />
+  <Svg className={className} title="Bola" viewBox="0 0 100 100">
+    <defs>
+      <clipPath id="ball-clip">
+        <circle cx="50" cy="50" r="32" />
+      </clipPath>
+    </defs>
+    <circle cx="50" cy="50" r="32" fill="#F8C654" />
+    <g clipPath="url(#ball-clip)">
+      <path d="M50 18 Q40 50 20 62 L18 30 Z" fill="#689EE8" />
+      <path d="M50 18 Q62 48 52 82 L20 80 Z" fill="#5E97E2" />
+      <path d="M50 18 Q70 46 80 62 L82 30 Z" fill="#F7ACB3" />
+      <ellipse cx="50" cy="20" rx="10" ry="4" fill="#EBF2F7" />
+    </g>
   </Svg>
 )

@@ -26,19 +26,22 @@ describe('bucketForMonths', () => {
     expect(bucketForMonths(12)).toBe('12-18')
     expect(bucketForMonths(17)).toBe('12-18')
     expect(bucketForMonths(18)).toBe('18-24')
-    expect(bucketForMonths(24)).toBe('18-24')
+    expect(bucketForMonths(23)).toBe('18-24')
+    expect(bucketForMonths(24)).toBe('24-36')
+    expect(bucketForMonths(35)).toBe('24-36')
   })
-  it('null di luar 6-24', () => {
-    expect(bucketForMonths(5)).toBeNull()
-    expect(bucketForMonths(25)).toBeNull()
+  it('toleransi di luar rentang standar 6-36', () => {
+    expect(bucketForMonths(3)).toBe('6-9')
+    expect(bucketForMonths(40)).toBe('24-36')
+    expect(bucketForMonths(-1)).toBeNull()
   })
 })
 
 describe('birthDateRange', () => {
-  it('maks hari ini, min 2 tahun lalu', () => {
+  it('maks hari ini, min 6 tahun lalu untuk toleransi batita/balita', () => {
     const { min, max } = birthDateRange('2026-09-21')
     expect(max).toBe('2026-09-21')
-    expect(min).toBe('2024-09-21')
+    expect(min).toBe('2020-09-21')
   })
 })
 

@@ -52,9 +52,9 @@ export const ItemsGrid = ({ values, onToggle }: { values: string[]; onToggle: (v
         type="button"
         data-item={v}
         onClick={() => onToggle(v)}
-        className={`checkin-option flex min-h-[108px] flex-col items-center justify-center gap-1.5 py-3${values.includes(v) ? ' is-selected' : ''}`}
+        className={`checkin-option flex min-h-[114px] flex-col items-center justify-center gap-2 py-3 px-1.5${values.includes(v) ? ' is-selected' : ''}`}
       >
-        <Icon className="w-12 h-12" />
+        <Icon className="w-14 h-14" />
         <span className="text-sm font-bold leading-tight text-center">{label}</span>
       </button>
     ))}
@@ -64,14 +64,14 @@ export const ItemsGrid = ({ values, onToggle }: { values: string[]; onToggle: (v
 export const OnboardingBg = ({ children }: { children: React.ReactNode }) => (
   <div
     data-onboarding-bg
-    className="relative -mx-4 -mt-4 -mb-6 px-4 pt-6 flex-1 flex flex-col overflow-hidden"
+    className="relative -mx-4 -mt-4 px-4 pt-6 flex-1 flex min-h-0 flex-col overflow-hidden"
   >
     <img
       src="/img/onboarding-default.jpg"
       alt=""
       aria-hidden="true"
-      className="absolute inset-0 h-full w-full object-fill"
+      className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none"
     />
-    <div className="relative flex flex-1 flex-col">{children}</div>
+    <div className="relative flex flex-1 min-h-0 flex-col">{children}</div>
   </div>
 )

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { act } from 'react'
 import { Onboarding } from './Onboarding'
 import { getChild, resetStore, storeReady } from '../store/store'
-import { clickOn, renderScreen, submitForm, typeInto } from '../test/render'
+import { clickOn, renderScreen, submitForm, typeInto, changeDatePicker } from '../test/render'
 
 const isoMonthsAgo = (months: number): string => {
   const d = new Date()
@@ -47,14 +47,14 @@ describe('Onboarding', () => {
     expect(getChild()).toBeNull()
   })
 
-  it('tanggal lahir di luar rentang ditolak', () => {
+  it('tanggal lahir di atas 36 bulan diterima dengan pesan edukatif toleransi', () => {
     const host = renderScreen(<Onboarding />)
     clickOn(host.querySelector('button')!)
     typeInto(host.querySelector('#child-name') as HTMLInputElement, 'Raka')
-    typeInto(host.querySelector('#child-birthdate') as HTMLInputElement, isoMonthsAgo(30))
+    changeDatePicker(host, 'child-birthdate', isoMonthsAgo(40))
+    expect(host.textContent).toContain('kami siapkan materi bermain pra-TK eksplorasi ya, Bunda!')
     submitForm(host.querySelector('form')!)
-    expect(host.textContent).toContain('belum masuk rentang 6–24 bulan')
-    expect(getChild()).toBeNull()
+    expect(host.textContent).toContain('berapa lama?')
   })
 
   it('alur lengkap menyimpan anak dengan bawaan lalu siap bermain', () => {
@@ -62,7 +62,7 @@ describe('Onboarding', () => {
     clickOn(host.querySelector('button')!)
     typeInto(host.querySelector('#child-name') as HTMLInputElement, 'Raka')
     const lahir = isoMonthsAgo(14)
-    typeInto(host.querySelector('#child-birthdate') as HTMLInputElement, lahir)
+    changeDatePicker(host, 'child-birthdate', lahir)
     expect(host.textContent).toContain('Raka sekarang umur 14 bulan')
     submitForm(host.querySelector('form')!)
     expect(host.textContent).toContain('berapa lama?')
@@ -77,7 +77,7 @@ describe('Onboarding', () => {
     const selesai = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Selesai')
     clickOn(selesai!)
     expect(getChild()).toMatchObject({ name: 'Raka', bucket: '12-18', birthDate: lahir, defaultDuration: '5', items: ['bola', 'kardus'] })
-    expect(host.textContent).toContain('Siap bermain!')
+    expect(location.hash).toBe('#/home')
   })
 
   it('swipe kanan maju, swipe kiri mundur', () => {
@@ -88,8 +88,8 @@ describe('Onboarding', () => {
     expect(host.textContent).toContain('Yuk cari ide bermain yang cocok')
   })
 
-  it('lima titik penanda dengan yang aktif sesuai langkah', () => {
+  it('empat titik penanda dengan yang aktif sesuai langkah', () => {
     const host = renderScreen(<Onboarding />)
-    expect(host.querySelectorAll('[aria-hidden="true"] span.rounded-full').length).toBe(5)
+    expect(host.querySelectorAll('[aria-hidden="true"] span.rounded-full').length).toBe(4)
   })
 })

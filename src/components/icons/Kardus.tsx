@@ -1,10 +1,11 @@
-import { INK, Svg } from './base'
+import { Svg } from './base'
 import type { IconProps } from './base'
 
 export const Kardus = ({ className }: IconProps) => (
-  <Svg className={className} title="Kardus">
-    <path d="M8 18 24 10l16 8v16l-16 8-16-8z" fill="#D9A066" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-    <path d="M8 18l16 8 16-8M24 26v16" fill="none" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-    <path d="M8 18 4 14l16-8 4 4z" fill="#C68B4E" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+  <Svg className={className} title="Kardus" viewBox="0 0 100 100">
+    <polygon points="50,22 79,35 50,48 21,35" fill="#E89F67" />
+    <polygon points="21,35 50,48 50,80 21,66" fill="#C57A44" />
+    <polygon points="50,48 79,35 79,66 50,80" fill="#E28F54" />
+    <polygon points="46,24 54,28 44,43 36,39" fill="#8C4E23" opacity="0.8" />
   </Svg>
 )

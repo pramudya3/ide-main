@@ -4,6 +4,7 @@ import { AppShell } from '../components/AppShell'
 import { Btn, Card, Field, PageHeader, SectionLabel } from '../components/Ui'
 import { bucketLabel, bucketForMonths, birthDateRange, monthsBetween } from '../lib/child'
 import { DURATIONS, DurationPills, HOME_ITEMS, ItemsGrid } from '../components/ChildDefaults'
+import { DatePicker } from '../components/DatePicker'
 import type { Child } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
 import { addChild, clearAllData, exportBackupJSON, importBackupJSON, isoToday, removeChild, updateChild } from '../store/store'
@@ -185,14 +186,12 @@ export const Profile = () => {
               />
             </Field>
             <Field label="Kapan tanggal lahirnya?">
-              <input
+              <DatePicker
                 id="profile-child-birthdate"
-                type="date"
                 min={birthDateRange(isoToday()).min}
                 max={birthDateRange(isoToday()).max}
-                className="input"
                 value={birthDate}
-                onChange={(e) => setBirthDate(e.target.value)}
+                onChange={setBirthDate}
               />
             </Field>
             <Btn color="pink" full type="submit">

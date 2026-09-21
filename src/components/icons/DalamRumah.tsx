@@ -1,13 +1,17 @@
-import { INK, Svg } from './base'
+import { Svg } from './base'
 import type { IconProps } from './base'
 
 export const DalamRumah = ({ className }: IconProps) => (
-  <Svg className={className} title="Dalam rumah">
-    <path d="M7 21 24 8l17 13" fill="#A8DFF7" stroke={INK} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-    <rect x="13" y="20" width="22" height="17" rx="3" fill="#A8DFF7" stroke={INK} strokeWidth="3" />
-    <rect x="20" y="25" width="8" height="8" fill="#FFF6EE" stroke={INK} strokeWidth="2" />
-    <line x1="24" y1="25" x2="24" y2="33" stroke={INK} strokeWidth="1.5" />
-    <line x1="20" y1="29" x2="28" y2="29" stroke={INK} strokeWidth="1.5" />
-    <ellipse cx="37" cy="36" rx="6" ry="4.5" fill="#A8D5A2" stroke={INK} strokeWidth="2.5" />
+  <Svg className={className} title="Dalam rumah" viewBox="0 0 100 100">
+    <path d="M22 46 L50 24 L78 46 C79 47 78 49 76 49 H24 C22 49 21 47 22 46 Z" fill="#75B6E8" stroke="#75B6E8" strokeWidth="3" strokeLinejoin="round" />
+    <rect x="64" y="24" width="7" height="12" rx="2" fill="#75B6E8" />
+    <rect x="28" y="48" width="44" height="34" rx="6" fill="#75B6E8" />
+    <g fill="#FFFFFF">
+      <rect x="38" y="55" width="9" height="9" rx="2" />
+      <rect x="49" y="55" width="9" height="9" rx="2" />
+      <rect x="38" y="66" width="9" height="9" rx="2" />
+      <rect x="49" y="66" width="9" height="9" rx="2" />
+    </g>
+    <ellipse cx="76" cy="80" rx="9" ry="6" fill="#75B86B" />
   </Svg>
 )

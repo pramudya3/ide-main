@@ -4,8 +4,8 @@ export interface IconProps {
   className?: string
 }
 
-export const Svg = ({ className, title, children }: IconProps & { title: string; children: ReactNode }) => (
-  <svg viewBox="0 0 48 48" className={className} role="img" aria-hidden="false" focusable="false">
+export const Svg = ({ className, title, viewBox = '0 0 48 48', children }: IconProps & { title: string; viewBox?: string; children: ReactNode }) => (
+  <svg viewBox={viewBox} className={className} role="img" aria-hidden="false" focusable="false">
     <title>{title}</title>
     {children}
   </svg>

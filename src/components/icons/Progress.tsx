@@ -1,11 +1,11 @@
-import { INK, Svg } from './base'
+import { Svg } from './base'
 import type { IconProps } from './base'
 
 export const Progress = ({ className }: IconProps) => (
-  <Svg className={className} title="Progress">
-    <ellipse cx="24" cy="38" rx="14" ry="5" fill="#A9805E" stroke={INK} strokeWidth="2.5" />
-    <line x1="24" y1="37" x2="24" y2="20" stroke="#5FA860" strokeWidth="3.5" strokeLinecap="round" />
-    <path d="M24 26C18 26 13 22 11 15c8 0 12 4 13 11z" fill="#8CCB7E" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
-    <path d="M24 22c0-7 4-12 12-13-1 8-5 12-12 13z" fill="#8CCB7E" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+  <Svg viewBox="0 0 100 100" className={className} title="Progress">
+    <path d="M22 75 Q50 62 78 75 Q50 82 22 75 Z" fill="#9C6B53" />
+    <path d="M50 72 V46" stroke="#75B86B" strokeWidth="5" strokeLinecap="round" />
+    <path d="M49 52 C35 52 28 35 48 35 C50 43 50 49 49 52 Z" fill="#88C764" />
+    <path d="M51 46 C65 46 76 25 56 31 C51 35 50 42 51 46 Z" fill="#75B86B" />
   </Svg>
 )
