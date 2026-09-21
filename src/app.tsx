@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
-import { Splash } from './screens/Splash'
+import { LoadingSpinner } from './components/LoadingSpinner'
 import { navigate, useHashRoute } from './router/useHashRoute'
 import { storeReady } from './store/store'
 import { useChild } from './store/useStore'
@@ -31,10 +31,10 @@ export default function App() {
     if (ready && !child && route.name !== 'onboarding') navigate('#/onboarding')
   }, [ready, child, route])
 
-  if (!ready) return <Splash />
+  if (!ready) return <LoadingSpinner />
 
   return (
-    <Suspense fallback={<Splash />}>
+    <Suspense fallback={<LoadingSpinner />}>
       {route.name === 'onboarding' ? <Onboarding /> : null}
       {route.name === 'home' ? <Home /> : null}
       {route.name === 'activity' && route.id ? <Activity id={route.id} /> : null}
