@@ -2,7 +2,7 @@ import { useRegisterSW } from 'virtual:pwa-register/react'
 import { Btn } from './Ui'
 
 export const UpdatePrompt = () => {
-  const { needRefresh, updateServiceWorker } = useRegisterSW()
+  const { needRefresh: [needRefresh], updateServiceWorker } = useRegisterSW()
 
   if (!needRefresh) return null
   return (
