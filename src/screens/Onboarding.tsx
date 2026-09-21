@@ -63,7 +63,7 @@ export const Onboarding = () => {
             </div>
           </div>
           <div className="mt-auto pt-6">
-            <Btn color="pink" full onClick={() => setStep(1)}>
+            <Btn color="pink" full className="min-h-[60px] text-lg" onClick={() => setStep(1)}>
               Mulai
             </Btn>
           </div>
@@ -80,7 +80,7 @@ export const Onboarding = () => {
           <h1 className="mt-3 text-2xl font-extrabold">Siap bermain!</h1>
           <p className="mt-2 font-semibold">Ide pertama untuk {name.trim()} sudah disiapkan.</p>
         </Card>
-        <Btn color="yellow" full className="mt-6" href="#/home">
+        <Btn color="yellow" full className="mt-6 min-h-[60px] text-lg" href="#/home">
           Lihat ide hari ini
         </Btn>
       </AppShell>
@@ -101,7 +101,7 @@ export const Onboarding = () => {
             <DurationPills value={duration} onChange={setDuration} />
           </div>
           <div className="mt-auto pt-6">
-            <Btn color="yellow" full onClick={() => setStep(3)}>
+            <Btn color="yellow" full className="min-h-[60px] text-lg" onClick={() => setStep(3)}>
               Lanjut
             </Btn>
           </div>
@@ -124,7 +124,7 @@ export const Onboarding = () => {
             <ItemsGrid values={items} onToggle={toggleItem} />
           </div>
           <div className="mt-auto pt-6">
-            <Btn color="yellow" full onClick={finish}>
+            <Btn color="yellow" full className="min-h-[60px] text-lg" onClick={finish}>
               Selesai
             </Btn>
           </div>
@@ -147,7 +147,7 @@ export const Onboarding = () => {
               type="text"
               required
               placeholder="mis. Raka"
-              className="input"
+              className="input min-h-[56px] text-lg"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
@@ -162,7 +162,7 @@ export const Onboarding = () => {
                   type="button"
                   data-bucket={b}
                   onClick={() => setBucket(b)}
-                  className={`checkin-option w-full font-bold${bucket === b ? ' is-selected' : ''}`}
+                  className={`checkin-option w-full min-h-[56px] text-base font-bold${bucket === b ? ' is-selected' : ''}`}
                 >
                   {bucketLabel(b)}
                 </button>
@@ -171,7 +171,7 @@ export const Onboarding = () => {
           </fieldset>
           {error ? <p className="text-sm font-bold text-red-600">{error}</p> : null}
           <div className="mt-auto pt-6">
-            <Btn color="pink" full type="submit">
+            <Btn color="pink" full className="min-h-[60px] text-lg" type="submit">
               Lanjut
             </Btn>
           </div>

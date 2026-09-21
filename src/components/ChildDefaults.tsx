@@ -28,14 +28,14 @@ export const HOME_ITEMS: Array<{ v: string; label: string; Icon: ComponentType<I
 ]
 
 export const DurationPills = ({ value, onChange }: { value: string | null; onChange: (v: string) => void }) => (
-  <div className="space-y-2.5">
+  <div className="space-y-3">
     {DURATIONS.map((o) => (
       <button
         key={o.v}
         type="button"
         data-duration={o.v}
         onClick={() => onChange(o.v)}
-        className={`checkin-option w-full font-bold${value === o.v ? ' is-selected' : ''}`}
+        className={`checkin-option w-full min-h-[60px] py-3 text-lg font-bold${value === o.v ? ' is-selected' : ''}`}
       >
         {o.label}
       </button>
@@ -51,10 +51,10 @@ export const ItemsGrid = ({ values, onToggle }: { values: string[]; onToggle: (v
         type="button"
         data-item={v}
         onClick={() => onToggle(v)}
-        className={`checkin-option flex flex-col items-center gap-1 py-3 text-xs${values.includes(v) ? ' is-selected' : ''}`}
+        className={`checkin-option flex min-h-[108px] flex-col items-center justify-center gap-1.5 py-3${values.includes(v) ? ' is-selected' : ''}`}
       >
-        <Icon className="w-9 h-9" />
-        <span className="font-bold leading-tight text-center">{label}</span>
+        <Icon className="w-12 h-12" />
+        <span className="text-sm font-bold leading-tight text-center">{label}</span>
       </button>
     ))}
   </div>
