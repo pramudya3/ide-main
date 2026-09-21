@@ -10,7 +10,7 @@ import type { Bucket } from '../lib/types'
 import { addChild } from '../store/store'
 
 const Back = ({ onClick }: { onClick: () => void }) => (
-  <button type="button" onClick={onClick} className="inline-flex items-center min-h-[44px] text-sm font-bold text-ink/60">
+  <button type="button" onClick={onClick} className="inline-flex items-center min-h-[44px] text-sm font-bold text-ink/60 self-start">
     ‹ Kembali
   </button>
 )
@@ -49,21 +49,25 @@ export const Onboarding = () => {
   if (step === 0) {
     return (
       <AppShell active="home" hideNav>
-        <div className="relative mt-8">
-          <img
-            src="/img/onboarding-pertama.jpg"
-            alt="Ibu bermain susun balok bersama si kecil"
-            className="w-full h-auto max-h-[62dvh] object-contain"
-            loading="eager"
-          />
-          <div className="absolute inset-x-0 bottom-0 pt-10 pb-1 text-center bg-gradient-to-t from-paper via-paper/70 to-transparent">
-            <h1 className="text-3xl font-extrabold">Ide Main 🧸</h1>
-            <p className="mt-1 font-semibold">Yuk cari ide bermain yang cocok untuk si kecil.</p>
+        <div className="flex min-h-[82dvh] flex-col">
+          <div className="relative">
+            <img
+              src="/img/onboarding-pertama.jpg"
+              alt="Ibu bermain susun balok bersama si kecil"
+              className="w-full h-auto object-contain"
+              loading="eager"
+            />
+            <div className="absolute inset-x-0 bottom-0 pt-10 pb-1 text-center bg-gradient-to-t from-paper via-paper/70 to-transparent">
+              <h1 className="text-3xl font-extrabold">Ide Main 🧸</h1>
+              <p className="mt-1 font-semibold">Yuk cari ide bermain yang cocok untuk si kecil.</p>
+            </div>
+          </div>
+          <div className="mt-auto pt-6">
+            <Btn color="pink" full onClick={() => setStep(1)}>
+              Mulai
+            </Btn>
           </div>
         </div>
-        <Btn color="pink" full className="mt-6" onClick={() => setStep(1)}>
-          Mulai
-        </Btn>
       </AppShell>
     )
   }
@@ -86,8 +90,8 @@ export const Onboarding = () => {
   if (step === 2) {
     return (
       <AppShell active="home" hideNav>
-        <Back onClick={() => setStep(1)} />
         <OnboardingBg>
+          <Back onClick={() => setStep(1)} />
           <div className="text-center">
             <Durasi className="w-12 h-12 mx-auto" />
             <h1 className="mt-2 text-2xl font-extrabold leading-tight">Biasanya punya waktu bermain berapa lama?</h1>
@@ -96,9 +100,11 @@ export const Onboarding = () => {
           <div className="mt-4">
             <DurationPills value={duration} onChange={setDuration} />
           </div>
-          <Btn color="yellow" full className="mt-4" onClick={() => setStep(3)}>
-            Lanjut
-          </Btn>
+          <div className="mt-auto pt-6">
+            <Btn color="yellow" full onClick={() => setStep(3)}>
+              Lanjut
+            </Btn>
+          </div>
         </OnboardingBg>
       </AppShell>
     )
@@ -107,8 +113,8 @@ export const Onboarding = () => {
   if (step === 3) {
     return (
       <AppShell active="home" hideNav>
-        <Back onClick={() => setStep(2)} />
         <OnboardingBg>
+          <Back onClick={() => setStep(2)} />
           <div className="text-center">
             <DalamRumah className="w-12 h-12 mx-auto" />
             <h1 className="mt-2 text-2xl font-extrabold leading-tight">Apa yang biasanya ada di rumah?</h1>
@@ -117,9 +123,11 @@ export const Onboarding = () => {
           <div className="mt-4">
             <ItemsGrid values={items} onToggle={toggleItem} />
           </div>
-          <Btn color="yellow" full className="mt-4" onClick={finish}>
-            Selesai
-          </Btn>
+          <div className="mt-auto pt-6">
+            <Btn color="yellow" full onClick={finish}>
+              Selesai
+            </Btn>
+          </div>
         </OnboardingBg>
       </AppShell>
     )
@@ -132,7 +140,7 @@ export const Onboarding = () => {
           <h1 className="text-2xl font-extrabold">Ide Main 🧸</h1>
           <p className="mt-1 font-semibold">Setiap hari, satu ide bermain untuk si kecil.</p>
         </Card>
-        <form onSubmit={submitProfile} className="space-y-4">
+        <form onSubmit={submitProfile} className="flex flex-1 flex-col space-y-4">
           <Field label="Nama si kecil">
             <input
               id="child-name"
@@ -162,9 +170,11 @@ export const Onboarding = () => {
             </div>
           </fieldset>
           {error ? <p className="text-sm font-bold text-red-600">{error}</p> : null}
-          <Btn color="pink" full type="submit">
-            Lanjut
-          </Btn>
+          <div className="mt-auto pt-6">
+            <Btn color="pink" full type="submit">
+              Lanjut
+            </Btn>
+          </div>
         </form>
       </OnboardingBg>
     </AppShell>
