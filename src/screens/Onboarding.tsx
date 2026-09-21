@@ -68,7 +68,7 @@ export const Onboarding = () => {
               <p className="mt-1 font-semibold">Yuk cari ide bermain yang cocok untuk si kecil.</p>
             </div>
           </div>
-          <div className="mt-auto pt-6">
+          <div className="mt-auto pt-6 sticky bottom-4">
             <Btn color="pink" full className="min-h-[60px] text-lg" onClick={() => setStep(1)}>
               Mulai
             </Btn>
@@ -106,7 +106,7 @@ export const Onboarding = () => {
           <div className="mt-4">
             <DurationPills value={duration} onChange={setDuration} />
           </div>
-          <div className="mt-auto pt-6">
+          <div className="mt-auto pt-6 sticky bottom-4">
             <Btn color="yellow" full className="min-h-[60px] text-lg" onClick={() => setStep(3)}>
               Lanjut
             </Btn>
@@ -129,7 +129,7 @@ export const Onboarding = () => {
           <div className="mt-4">
             <ItemsGrid values={items} onToggle={toggleItem} />
           </div>
-          <div className="mt-auto pt-6">
+          <div className="mt-auto pt-6 sticky bottom-4">
             <Btn color="yellow" full className="min-h-[60px] text-lg" onClick={finish}>
               Selesai
             </Btn>
@@ -176,7 +176,7 @@ export const Onboarding = () => {
             </div>
           </fieldset>
           {error ? <p className="text-sm font-bold text-red-600">{error}</p> : null}
-          <div className="mt-auto pt-6">
+          <div className="mt-auto pt-6 sticky bottom-4">
             <Btn color="pink" full className="min-h-[60px] text-lg" type="submit">
               Lanjut
             </Btn>
