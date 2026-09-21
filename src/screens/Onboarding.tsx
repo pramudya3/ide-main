@@ -49,7 +49,7 @@ export const Onboarding = () => {
   if (step === 0) {
     return (
       <AppShell active="home" hideNav>
-        <div className="flex min-h-[82dvh] flex-col">
+        <div className="flex flex-1 flex-col">
           <div className="relative">
             <img
               src="/img/onboarding-pertama.jpg"

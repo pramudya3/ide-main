@@ -63,7 +63,7 @@ export const ItemsGrid = ({ values, onToggle }: { values: string[]; onToggle: (v
 export const OnboardingBg = ({ children }: { children: React.ReactNode }) => (
   <div
     data-onboarding-bg
-    className="relative -mx-4 -mt-4 px-4 pt-6 pb-6 min-h-[82dvh] flex flex-col overflow-hidden"
+    className="relative -mx-4 -mt-4 px-4 pt-6 pb-6 flex-1 flex flex-col overflow-hidden"
   >
     <img
       src="/img/onboarding-default.jpg"

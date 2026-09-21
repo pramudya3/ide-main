@@ -26,7 +26,7 @@ export const BottomNav = ({ active }: { active: RouteName }) => (
 
 export const AppShell = ({ active, hideNav = false, children }: { active: RouteName; hideNav?: boolean; children: ReactNode }) => (
   <div className="min-h-dvh bg-paper text-ink max-w-md mx-auto flex flex-col">
-    <main className="flex-1 px-4 pt-4 pb-32">{children}</main>
+    <main className={`flex-1 flex flex-col px-4 pt-4 ${hideNav ? 'pb-6' : 'pb-32'}`}>{children}</main>
     {hideNav ? null : <BottomNav active={active} />}
   </div>
 )
