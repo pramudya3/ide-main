@@ -1,4 +1,4 @@
-import { Balok, Bola, Buku, Gelas, Kain, Kardus, Boneka, Sendok, TanpaAlat } from './icons'
+import { Balok, Bola, Buku, Gelas, Kain, Kardus, Boneka, Sendok, TanpaAlat, Kertas, Balon, Plastik, Wadah, Bantal, Botol } from './icons'
 import type { IconProps } from './icons'
 import type { ComponentType } from 'react'
 
@@ -18,6 +18,12 @@ export const HOME_ITEMS: Array<{ v: string; label: string; Icon: ComponentType<I
   { v: 'kain', label: 'Kain', Icon: Kain },
   { v: 'boneka', label: 'Boneka', Icon: Boneka },
   { v: 'balok', label: 'Balok', Icon: Balok },
+  { v: 'kertas', label: 'Kertas', Icon: Kertas },
+  { v: 'balon', label: 'Balon', Icon: Balon },
+  { v: 'plastik', label: 'Plastik', Icon: Plastik },
+  { v: 'wadah', label: 'Wadah', Icon: Wadah },
+  { v: 'bantal', label: 'Bantal', Icon: Bantal },
+  { v: 'botol', label: 'Botol', Icon: Botol },
   { v: 'none', label: 'Tidak ada alat khusus', Icon: TanpaAlat }
 ]
 
@@ -57,8 +63,8 @@ export const ItemsGrid = ({ values, onToggle }: { values: string[]; onToggle: (v
 export const OnboardingBg = ({ children }: { children: React.ReactNode }) => (
   <div
     data-onboarding-bg
-    className="rounded-3xl border-2 border-ink p-4"
-    style={{ backgroundImage: 'url(/img/onboarding-default.jpg)', backgroundSize: '100% 100%' }}
+    className="-mx-4 -mt-4 px-4 pt-6 pb-4 min-h-[85dvh]"
+    style={{ backgroundImage: 'url(/img/onboarding-default.jpg)', backgroundSize: 'cover', backgroundPosition: 'center top' }}
   >
     {children}
   </div>
