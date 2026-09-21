@@ -3,9 +3,10 @@ import type { FormEvent } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, Field, PageHeader, SectionLabel } from '../components/Ui'
 import { BUCKETS, bucketLabel } from '../lib/child'
-import type { Bucket } from '../lib/types'
+import { DURATIONS, DurationPills, HOME_ITEMS, ItemsGrid } from '../components/ChildDefaults'
+import type { Bucket, Child } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
-import { addChild, clearAllData, exportBackupJSON, importBackupJSON, removeChild } from '../store/store'
+import { addChild, clearAllData, exportBackupJSON, importBackupJSON, removeChild, updateChild } from '../store/store'
 import { useActiveChildren, useChildren } from '../store/useStore'
 
 export const Profile = () => {
@@ -17,6 +18,9 @@ export const Profile = () => {
   const [showAdd, setShowAdd] = useState(false)
   const [name, setName] = useState('')
   const [bucket, setBucket] = useState<Bucket | null>(null)
+  const [editingId, setEditingId] = useState<string | null>(null)
+  const [editDuration, setEditDuration] = useState('10')
+  const [editItems, setEditItems] = useState<string[]>([])
 
   const showMsg = (text: string, ok: boolean) => {
     setMsg(text)
@@ -75,33 +79,93 @@ export const Profile = () => {
     if (wasLast) navigate('#/onboarding')
   }
 
+  const defaultsLine = (c: Child): string | null => {
+    const parts: string[] = []
+    const d = DURATIONS.find((x) => x.v === c.defaultDuration)
+    if (d) parts.push(`maks. ${d.label}`)
+    if (c.items?.length) parts.push(HOME_ITEMS.filter((i) => c.items!.includes(i.v)).map((i) => i.label).join(', '))
+    return parts.length ? parts.join(' · ') : null
+  }
+
+  const startEdit = (c: Child) => {
+    setEditingId(c.id)
+    setEditDuration(c.defaultDuration ?? '10')
+    setEditItems(c.items ?? [])
+  }
+
+  const saveEdit = (id: string) => {
+    updateChild(id, { defaultDuration: editDuration, items: editItems })
+    setEditingId(null)
+    showMsg('Bawaan berhasil diubah.', true)
+  }
+
   return (
     <AppShell active="profil">
       <PageHeader title="Profil" />
       <Card>
         <SectionLabel>Anak</SectionLabel>
-        <ul className="mt-2 space-y-2">
-          {children.map((c) => (
-            <li key={c.id} className="flex items-center gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-xl font-extrabold">
-                {c.name[0]?.toUpperCase() ?? '?'}
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="font-extrabold leading-tight">{c.name}</p>
-                <p className="text-sm font-semibold text-ink/60">
-                  {bucketLabel(c.bucket)}
-                  {active.some((a) => a.id === c.id) ? ' · Ikut main' : ''}
-                </p>
-              </div>
-              <Btn
-                color="white"
-                className="px-3 min-h-[44px] text-sm text-red-600"
-                onClick={() => onRemove(c.id, c.name)}
-              >
-                Hapus
-              </Btn>
-            </li>
-          ))}
+        <ul className="mt-2 space-y-3">
+          {children.map((c) => {
+            const line = defaultsLine(c)
+            const editing = editingId === c.id
+            return (
+              <li key={c.id} className="rounded-2xl border-2 border-ink/10 p-3">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-xl font-extrabold">
+                    {c.name[0]?.toUpperCase() ?? '?'}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-extrabold leading-tight">{c.name}</p>
+                    <p className="text-sm font-semibold text-ink/60">
+                      {bucketLabel(c.bucket)}
+                      {active.some((a) => a.id === c.id) ? ' · Ikut main' : ''}
+                    </p>
+                    {line ? <p className="text-xs font-semibold text-ink/50">Bawaan: {line}</p> : null}
+                  </div>
+                </div>
+                {editing ? (
+                  <div className="mt-3 space-y-3 border-t-2 border-ink/10 pt-3">
+                    <div>
+                      <SectionLabel>Waktu bermain</SectionLabel>
+                      <div className="mt-1.5">
+                        <DurationPills value={editDuration} onChange={setEditDuration} />
+                      </div>
+                    </div>
+                    <div>
+                      <SectionLabel>Benda di rumah</SectionLabel>
+                      <div className="mt-1.5">
+                        <ItemsGrid
+                          values={editItems}
+                          onToggle={(v) => setEditItems((prev) => (prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v]))}
+                        />
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Btn color="yellow" className="flex-1" onClick={() => saveEdit(c.id)}>
+                        Simpan
+                      </Btn>
+                      <Btn color="white" className="px-3" onClick={() => setEditingId(null)}>
+                        Batal
+                      </Btn>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="mt-2 flex gap-2">
+                    <Btn color="white" className="flex-1 min-h-[44px] text-sm" onClick={() => startEdit(c)}>
+                      Ubah bawaan
+                    </Btn>
+                    <Btn
+                      color="white"
+                      className="px-3 min-h-[44px] text-sm text-red-600"
+                      onClick={() => onRemove(c.id, c.name)}
+                    >
+                      Hapus
+                    </Btn>
+                  </div>
+                )}
+              </li>
+            )
+          })}
         </ul>
         {showAdd ? (
           <form onSubmit={submitAdd} className="mt-4 space-y-3 border-t-2 border-ink/10 pt-4">

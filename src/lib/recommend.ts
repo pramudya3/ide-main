@@ -1,4 +1,5 @@
-import type { Activity, TodayPrefs } from './types'
+import type { Activity, PlayDefaults, TodayPrefs } from './types'
+import { matchMaterial } from './filter'
 
 export const hashStr = (input: string): number => {
   let h = 2166136261
@@ -120,4 +121,24 @@ export const jointPool = (pools: Activity[][]): { pool: Activity[]; relaxed: boo
   const seen = new Set<string>()
   const union = pools.flat().filter((a) => (seen.has(a.id) ? false : (seen.add(a.id), true)))
   return { pool: union, relaxed: union.length > 0 }
+}
+
+export const applyDefaults = (pool: Activity[], defaults: PlayDefaults): { pool: Activity[]; constrained: boolean } => {
+  if (!pool.length) return { pool, constrained: false }
+  let out = pool
+  const max = defaults.duration && defaults.duration !== 'bebas' ? Number(defaults.duration) : null
+  if (max) {
+    const attempt = out.filter((a) => a.durationMin <= max)
+    if (attempt.length) out = attempt
+  }
+  const items = (defaults.items ?? []).filter((i) => i && i !== 'none')
+  const onlyNone = (defaults.items ?? []).length > 0 && items.length === 0
+  if (onlyNone) {
+    const attempt = out.filter((a) => a.materials.length === 0)
+    if (attempt.length) out = attempt
+  } else if (items.length) {
+    const attempt = out.filter((a) => a.materials.length === 0 || a.materials.every((m) => items.some((s) => matchMaterial({ materials: [m] } as Activity, s))))
+    if (attempt.length) out = attempt
+  }
+  return { pool: out, constrained: out.length < pool.length }
 }

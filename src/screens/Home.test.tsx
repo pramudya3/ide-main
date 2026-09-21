@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Home, greetingForHour } from './Home'
-import { addChild, storeReady, resetStore } from '../store/store'
+import { addChild, storeReady, resetStore, updateChild, getChildren } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 beforeEach(async () => {
   document.body.innerHTML = ''
@@ -40,8 +40,7 @@ describe('greetingForHour', () => {
   })
 })
 
-describe('main bersama', () => {
-  it('memilih dua anak menampilkan badge bersama', () => {
+describe('main bersama', () => {  it('memilih dua anak menampilkan badge bersama', () => {
     addChild({ name: 'Dinda', bucket: '6-9' })
     const host = renderScreen(<Home />)
     const dinda = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Dinda')
@@ -60,5 +59,11 @@ describe('main bersama', () => {
     clickOn(byName('Besar'))
     expect(host.textContent).toContain('Kecil & Besar')
     expect(host.textContent).toContain('Usia berjauhan')
+  })
+
+  it('bawaan durasi memfilter rekomendasi dengan catatan', () => {
+    updateChild(getChildren()[0].id, { defaultDuration: '5' })
+    const host = renderScreen(<Home />)
+    expect(host.textContent).toContain('Menyesuaikan bawaan')
   })
 })

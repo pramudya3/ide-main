@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
   getChild, getChildren, getActiveChildren, getActiveIds, setActiveIds, toggleActiveId,
-  addChild, removeChild, addPlayRecord, getHistory,
+  addChild, removeChild, updateChild, addPlayRecord, getHistory,
   getPlayedIdsLast7Days, getMonthlyPlayRecords,
   getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON,
   getTodayPrefs, setTodayPrefs, initStore, resetStore
@@ -52,8 +52,7 @@ describe('children', () => {
     setActiveIds(['ghost'])
     expect(getActiveIds()).toEqual([a.id])
   })
-  it('hapus anak ikut menghapus catatannya', () => {
-    const a = addChild({ name: 'Raka', bucket: '12-18' })
+  it('hapus anak ikut menghapus catatannya', () => {    const a = addChild({ name: 'Raka', bucket: '12-18' })
     const b = addChild({ name: 'Dinda', bucket: '6-9' })
     setActiveIds([a.id, b.id])
     addPlayRecord('masuk-keluar')
@@ -63,6 +62,19 @@ describe('children', () => {
     expect(getHistory()).toHaveLength(1)
     expect(getHistory()[0].childId).toBe(b.id)
     expect(getActiveIds()).toEqual([b.id])
+  })
+  it('updateChild mengubah bawaan anak', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    updateChild(a.id, { defaultDuration: '10', items: ['bola', 'kardus'] })
+    expect(getChildren()[0]).toMatchObject({ defaultDuration: '10', items: ['bola', 'kardus'] })
+    updateChild(a.id, { defaultDuration: undefined })
+    expect(getChildren()[0].defaultDuration).toBeUndefined()
+    updateChild('ghost', { defaultDuration: '5' })
+    expect(getChildren()).toHaveLength(1)
+  })
+  it('addChild menyimpan bawaan awal', () => {
+    const c = addChild({ name: 'Raka', bucket: '12-18', defaultDuration: '15', items: ['none'] })
+    expect(getChildren()[0]).toMatchObject({ id: c.id, defaultDuration: '15', items: ['none'] })
   })
 })
 

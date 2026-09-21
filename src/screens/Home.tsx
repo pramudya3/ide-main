@@ -4,15 +4,20 @@ import { Btn, Card, Chip } from '../components/Ui'
 import { DalamRumah, Durasi, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel } from '../lib/child'
-import { dailyRecommendation, jointPool, nextAlternative, quickPlayPicker } from '../lib/recommend'
+import { dailyRecommendation, applyDefaults, jointPool, nextAlternative, quickPlayPicker } from '../lib/recommend'
 import type { Activity, Child } from '../lib/types'
 import { getActiveChildren, getDailyOffers, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
 import { useActiveChildren, useChildren } from '../store/useStore'
 
-const todayPool = (): { pool: Activity[]; relaxed: boolean } => {
+const todayPool = (): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
   const active = getActiveChildren()
-  if (!active.length) return { pool: [], relaxed: false }
-  return jointPool(active.map((c) => eligibleActivities(c.bucket)))
+  if (!active.length) return { pool: [], relaxed: false, constrained: false }
+  const { pool: joint, relaxed } = jointPool(active.map((c) => eligibleActivities(c.bucket)))
+  let out = joint
+  for (const c of active) {
+    out = applyDefaults(out, { duration: c.defaultDuration, items: c.items }).pool
+  }
+  return { pool: out, relaxed, constrained: out.length < joint.length }
 }
 
 const pickToday = (): Activity | null => {
@@ -108,7 +113,7 @@ export const Home = () => {
   }
 
   const isoNow = isoToday()
-  const { pool, relaxed } = todayPool()
+  const { pool, relaxed, constrained } = todayPool()
   const rec = overrideId ? (ACTIVITIES.find((a) => a.id === overrideId) ?? null) : pickToday()
   const hasAlt = rec
     ? !!nextAlternative({
@@ -189,6 +194,10 @@ export const Home = () => {
         {relaxed ? (
           <p className="mb-2 text-xs font-semibold text-ink/60">
             Usia berjauhan — tidak ada yang pas untuk semuanya, ini gabungan. Dampingi sesuai umur masing-masing ya.
+          </p>
+        ) : constrained ? (
+          <p className="mb-2 text-xs font-semibold text-ink/60">
+            Menyesuaikan bawaan. <a href="#/profil" className="font-bold underline">Ubah di Profil</a>
           </p>
         ) : null}
         <IdeaCard activity={rec} onOther={!changed && hasAlt ? changeIdea : null} />

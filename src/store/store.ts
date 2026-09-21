@@ -155,14 +155,36 @@ export const getActiveChildren = (): Child[] => state.activeIds
 
 export const getChild = (): Child | null => getActiveChildren()[0] ?? null
 
-export const addChild = (input: { name: string; bucket: Bucket }): Child => {
+export const addChild = (input: { name: string; bucket: Bucket; defaultDuration?: string; items?: string[] }): Child => {
   const child: Child = { id: newChildId(), name: input.name, bucket: input.bucket }
+  if (typeof input.defaultDuration === 'string') child.defaultDuration = input.defaultDuration
+  if (Array.isArray(input.items)) child.items = input.items
   const children = [...state.children, child]
   const activeIds = state.children.length === 0 ? [child.id] : state.activeIds
   state = { ...state, children, activeIds }
   persistChildren()
   commit()
   return child
+}
+
+export const updateChild = (id: string, patch: { defaultDuration?: string; items?: string[] }): void => {
+  if (!state.children.some((c) => c.id === id)) return
+  const children = state.children.map((c) => {
+    if (c.id !== id) return c
+    const next: Child = { ...c }
+    if ('defaultDuration' in patch) {
+      if (typeof patch.defaultDuration === 'string') next.defaultDuration = patch.defaultDuration
+      else delete next.defaultDuration
+    }
+    if ('items' in patch) {
+      if (Array.isArray(patch.items)) next.items = patch.items
+      else delete next.items
+    }
+    return next
+  })
+  state = { ...state, children }
+  persistChildren()
+  commit()
 }
 
 export const setActiveIds = (ids: string[]): void => {

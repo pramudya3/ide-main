@@ -2,14 +2,25 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, Field } from '../components/Ui'
+import { DurationPills, ItemsGrid, OnboardingBg } from '../components/ChildDefaults'
+import { Durasi } from '../components/icons/Durasi'
+import { DalamRumah } from '../components/icons/DalamRumah'
 import { BUCKETS, bucketLabel } from '../lib/child'
 import type { Bucket } from '../lib/types'
 import { addChild } from '../store/store'
+
+const Back = ({ onClick }: { onClick: () => void }) => (
+  <button type="button" onClick={onClick} className="inline-flex items-center min-h-[44px] text-sm font-bold text-ink/60">
+    ‹ Kembali
+  </button>
+)
 
 export const Onboarding = () => {
   const [step, setStep] = useState(0)
   const [name, setName] = useState('')
   const [bucket, setBucket] = useState<Bucket | null>(null)
+  const [duration, setDuration] = useState('10')
+  const [items, setItems] = useState<string[]>([])
   const [error, setError] = useState('')
 
   const submitProfile = (e: FormEvent) => {
@@ -18,8 +29,21 @@ export const Onboarding = () => {
       setError('Lengkap nama dan pilih umur ya, Bunda.')
       return
     }
-    addChild({ name: name.trim(), bucket })
     setStep(2)
+  }
+
+  const toggleItem = (v: string) =>
+    setItems((prev) => (prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v]))
+
+  const finish = () => {
+    if (!bucket) return
+    addChild({
+      name: name.trim(),
+      bucket,
+      defaultDuration: duration,
+      items: items.length ? items : undefined
+    })
+    setStep(4)
   }
 
   if (step === 0) {
@@ -44,7 +68,7 @@ export const Onboarding = () => {
     )
   }
 
-  if (step === 2) {
+  if (step === 4) {
     return (
       <AppShell active="home" hideNav>
         <Card solid="mint" className="text-center mt-8">
@@ -59,13 +83,51 @@ export const Onboarding = () => {
     )
   }
 
+  if (step === 2) {
+    return (
+      <AppShell active="home" hideNav>
+        <Back onClick={() => setStep(1)} />
+        <OnboardingBg>
+          <div className="text-center">
+            <Durasi className="w-12 h-12 mx-auto" />
+            <h1 className="mt-2 text-2xl font-extrabold leading-tight">Biasanya punya waktu bermain berapa lama?</h1>
+            <p className="mt-1 text-sm font-semibold text-ink/60">Jadi bawaan rekomendasi — bisa diubah di Profil.</p>
+          </div>
+          <div className="mt-4">
+            <DurationPills value={duration} onChange={setDuration} />
+          </div>
+          <Btn color="yellow" full className="mt-4" onClick={() => setStep(3)}>
+            Lanjut
+          </Btn>
+        </OnboardingBg>
+      </AppShell>
+    )
+  }
+
+  if (step === 3) {
+    return (
+      <AppShell active="home" hideNav>
+        <Back onClick={() => setStep(2)} />
+        <OnboardingBg>
+          <div className="text-center">
+            <DalamRumah className="w-12 h-12 mx-auto" />
+            <h1 className="mt-2 text-2xl font-extrabold leading-tight">Apa yang biasanya ada di rumah?</h1>
+            <p className="mt-1 text-sm font-semibold text-ink/60">Pilih semua yang ada — bisa diubah di Profil.</p>
+          </div>
+          <div className="mt-4">
+            <ItemsGrid values={items} onToggle={toggleItem} />
+          </div>
+          <Btn color="yellow" full className="mt-4" onClick={finish}>
+            Selesai
+          </Btn>
+        </OnboardingBg>
+      </AppShell>
+    )
+  }
+
   return (
     <AppShell active="home" hideNav>
-      <div
-        data-onboarding-bg
-        className="rounded-3xl border-2 border-ink p-4"
-        style={{ backgroundImage: 'url(/img/onboarding-default.jpg)', backgroundSize: '100% 100%' }}
-      >
+      <OnboardingBg>
         <Card solid="yellow" className="mb-6">
           <h1 className="text-2xl font-extrabold">Ide Main 🧸</h1>
           <p className="mt-1 font-semibold">Setiap hari, satu ide bermain untuk si kecil.</p>
@@ -101,10 +163,10 @@ export const Onboarding = () => {
           </fieldset>
           {error ? <p className="text-sm font-bold text-red-600">{error}</p> : null}
           <Btn color="pink" full type="submit">
-            Mulai bermain
+            Lanjut
           </Btn>
         </form>
-      </div>
+      </OnboardingBg>
     </AppShell>
   )
 }

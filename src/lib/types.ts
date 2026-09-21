@@ -4,6 +4,13 @@ export interface Child {
   id: string
   name: string
   bucket: Bucket
+  defaultDuration?: string
+  items?: string[]
+}
+
+export interface PlayDefaults {
+  duration?: string
+  items?: string[]
 }
 
 export type Energy = 'calm' | 'chill' | 'active'

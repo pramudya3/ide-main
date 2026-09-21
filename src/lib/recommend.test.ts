@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { dailyRecommendation, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool } from './recommend'
+import { dailyRecommendation, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool, applyDefaults } from './recommend'
 import { ACTIVITIES } from '../data/activities'
 import type { Bucket } from './types'
 
@@ -130,5 +130,39 @@ describe('jointPool', () => {
   })
   it('pool kosong menghasilkan kosong', () => {
     expect(jointPool([])).toEqual({ pool: [], relaxed: false })
+  })
+})
+
+describe('applyDefaults', () => {
+  it('tanpa bawaan mengembalikan pool utuh', () => {
+    const { pool: p, constrained } = applyDefaults(ALL, {})
+    expect(p.length).toBe(ALL.length)
+    expect(constrained).toBe(false)
+  })
+  it('durasi memangkas durationMin', () => {
+    const { pool: p, constrained } = applyDefaults(ALL, { duration: '5' })
+    expect(constrained).toBe(true)
+    expect(p.length).toBeGreaterThan(0)
+    expect(p.every((a) => a.durationMin <= 5)).toBe(true)
+  })
+  it('durasi 20+ tidak memangkas apa pun', () => {
+    const { pool: p, constrained } = applyDefaults(ALL, { duration: '20' })
+    expect(p.length).toBe(ALL.length)
+    expect(constrained).toBe(false)
+  })
+  it('benda menyisakan yang tanpa alat atau cocok', () => {
+    const { pool: p } = applyDefaults(ALL, { items: ['kardus'] })
+    expect(p.length).toBeGreaterThan(0)
+    expect(p.every((a) => a.materials.length === 0 || a.materials.every((m) => m.toLowerCase().includes('kardus')))).toBe(true)
+  })
+  it('hanya tanpa-alat menyisakan aktivitas tanpa bahan', () => {
+    const { pool: p } = applyDefaults(ALL, { items: ['none'] })
+    expect(p.length).toBeGreaterThan(0)
+    expect(p.every((a) => a.materials.length === 0)).toBe(true)
+  })
+  it('filter yang mengosongkan rileks ke pool awal', () => {
+    const tiny = ALL.filter((a) => a.durationMin > 10)
+    const { pool: p } = applyDefaults(tiny, { duration: '5' })
+    expect(p.length).toBe(tiny.length)
   })
 })

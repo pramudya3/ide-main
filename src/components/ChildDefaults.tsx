@@ -1,0 +1,65 @@
+import { Balok, Bola, Buku, Gelas, Kain, Kardus, Boneka, Sendok, TanpaAlat } from './icons'
+import type { IconProps } from './icons'
+import type { ComponentType } from 'react'
+
+export const DURATIONS = [
+  { v: '5', label: '5 menit' },
+  { v: '10', label: '10 menit' },
+  { v: '15', label: '15 menit' },
+  { v: '20', label: '20+ menit' }
+]
+
+export const HOME_ITEMS: Array<{ v: string; label: string; Icon: ComponentType<IconProps> }> = [
+  { v: 'bola', label: 'Bola', Icon: Bola },
+  { v: 'kardus', label: 'Kardus', Icon: Kardus },
+  { v: 'buku', label: 'Buku', Icon: Buku },
+  { v: 'gelas', label: 'Gelas plastik', Icon: Gelas },
+  { v: 'sendok', label: 'Sendok', Icon: Sendok },
+  { v: 'kain', label: 'Kain', Icon: Kain },
+  { v: 'boneka', label: 'Boneka', Icon: Boneka },
+  { v: 'balok', label: 'Balok', Icon: Balok },
+  { v: 'none', label: 'Tidak ada alat khusus', Icon: TanpaAlat }
+]
+
+export const DurationPills = ({ value, onChange }: { value: string | null; onChange: (v: string) => void }) => (
+  <div className="space-y-2.5">
+    {DURATIONS.map((o) => (
+      <button
+        key={o.v}
+        type="button"
+        data-duration={o.v}
+        onClick={() => onChange(o.v)}
+        className={`checkin-option w-full font-bold${value === o.v ? ' is-selected' : ''}`}
+      >
+        {o.label}
+      </button>
+    ))}
+  </div>
+)
+
+export const ItemsGrid = ({ values, onToggle }: { values: string[]; onToggle: (v: string) => void }) => (
+  <div className="grid grid-cols-3 gap-2.5">
+    {HOME_ITEMS.map(({ v, label, Icon }) => (
+      <button
+        key={v}
+        type="button"
+        data-item={v}
+        onClick={() => onToggle(v)}
+        className={`checkin-option flex flex-col items-center gap-1 py-3 text-xs${values.includes(v) ? ' is-selected' : ''}`}
+      >
+        <Icon className="w-9 h-9" />
+        <span className="font-bold leading-tight text-center">{label}</span>
+      </button>
+    ))}
+  </div>
+)
+
+export const OnboardingBg = ({ children }: { children: React.ReactNode }) => (
+  <div
+    data-onboarding-bg
+    className="rounded-3xl border-2 border-ink p-4"
+    style={{ backgroundImage: 'url(/img/onboarding-default.jpg)', backgroundSize: '100% 100%' }}
+  >
+    {children}
+  </div>
+)
