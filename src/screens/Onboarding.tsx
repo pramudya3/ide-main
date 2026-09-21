@@ -23,7 +23,7 @@ const StepDots = ({ step }: { step: number }) => (
   </div>
 )
 
-const Swipeable = ({ forward, back, children }: { forward: () => void; back: () => void; children: ReactNode }) => {
+const Swipeable = ({ forward, back, children, className = '' }: { forward: () => void; back: () => void; children: ReactNode; className?: string }) => {
   const startX = useRef<number | null>(null)
   const onTouchStart = (e: TouchEvt) => {
     startX.current = e.touches[0]?.clientX ?? null
@@ -37,7 +37,7 @@ const Swipeable = ({ forward, back, children }: { forward: () => void; back: () 
     else back()
   }
   return (
-    <div data-swipe className="flex flex-1 flex-col" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+    <div data-swipe className={`flex flex-1 flex-col${className ? ` ${className}` : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       {children}
     </div>
   )
@@ -93,7 +93,7 @@ export const Onboarding = () => {
   if (step === 0) {
     return (
       <AppShell active="home" hideNav>
-        <Swipeable forward={goForward} back={goBack}>
+        <Swipeable forward={goForward} back={goBack} className="-mt-4 -mb-6">
           <div className="relative">
             <img
               src="/img/onboarding-pertama.jpg"
@@ -172,7 +172,7 @@ export const Onboarding = () => {
               <h1 className="mt-2 text-2xl font-extrabold leading-tight">Apa yang biasanya ada di rumah?</h1>
               <p className="mt-1 text-sm font-semibold text-ink/60">Pilih semua yang ada — bisa diubah di Profil.</p>
             </div>
-            <div data-items-scroll className="mt-4 flex-1 min-h-0 overflow-y-auto max-h-[38dvh]">
+            <div data-items-scroll className="mt-4 -mx-2 flex-1 min-h-0 overflow-y-auto max-h-[38dvh] px-2">
               <ItemsGrid values={items} onToggle={toggleItem} />
             </div>
             <div className="mt-auto pt-6 sticky bottom-4">
