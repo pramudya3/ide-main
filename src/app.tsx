@@ -1,9 +1,45 @@
+import { Suspense, lazy, useEffect, useState } from 'react'
+import { Splash } from './screens/Splash'
+import { navigate, useHashRoute } from './router/useHashRoute'
+import { storeReady } from './store/store'
+import { useChild } from './store/useStore'
+
+const Onboarding = lazy(() => import('./screens/Onboarding').then((m) => ({ default: m.Onboarding })))
+const Home = lazy(() => import('./screens/Home').then((m) => ({ default: m.Home })))
+const Activity = lazy(() => import('./screens/Activity').then((m) => ({ default: m.Activity })))
+const Library = lazy(() => import('./screens/Library').then((m) => ({ default: m.Library })))
+const Progress = lazy(() => import('./screens/Progress').then((m) => ({ default: m.Progress })))
+const Profile = lazy(() => import('./screens/Profile').then((m) => ({ default: m.Profile })))
+
 export default function App() {
+  const [ready, setReady] = useState(false)
+  const route = useHashRoute()
+  const child = useChild()
+
+  useEffect(() => {
+    let alive = true
+    void storeReady.then(() => {
+      if (alive) setReady(true)
+    })
+    return () => {
+      alive = false
+    }
+  }, [])
+
+  useEffect(() => {
+    if (ready && !child && route.name !== 'onboarding') navigate('#/onboarding')
+  }, [ready, child, route])
+
+  if (!ready) return <Splash />
+
   return (
-    <div className="min-h-dvh bg-paper text-ink max-w-md mx-auto flex flex-col">
-      <main className="flex-1 px-4 pt-4 pb-24">
-        <p className="text-center mt-8 font-extrabold">MainApa React</p>
-      </main>
-    </div>
+    <Suspense fallback={<Splash />}>
+      {route.name === 'onboarding' ? <Onboarding /> : null}
+      {route.name === 'home' ? <Home /> : null}
+      {route.name === 'activity' && route.id ? <Activity id={route.id} /> : null}
+      {route.name === 'library' ? <Library /> : null}
+      {route.name === 'progress' ? <Progress /> : null}
+      {route.name === 'profil' ? <Profile /> : null}
+    </Suspense>
   )
 }

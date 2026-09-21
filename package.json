@@ -23,7 +23,6 @@
     "vitest": "^3.0.0"
   },
   "dependencies": {
-    "lucide": "^0.475.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   }

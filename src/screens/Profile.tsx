@@ -25,7 +25,7 @@ export const Profile = () => {
     a.download = `main-apa-backup-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(url)
-    showMsg('Backup berhasil diunduh.', true)
+    showMsg('Cadangan berhasil diunduh.', true)
   }
 
   const onImportFile = (file: File | undefined) => {
@@ -65,10 +65,10 @@ export const Profile = () => {
       </Card>
       <div className="mt-4 space-y-3">
         <Btn color="yellow" full className="justify-start text-left" onClick={onExport}>
-          Export backup
+          Unduh cadangan
         </Btn>
         <Btn color="yellow" full className="justify-start text-left" onClick={() => fileRef.current?.click()}>
-          Import backup
+          Impor cadangan
         </Btn>
         <input
           ref={fileRef}
@@ -85,7 +85,7 @@ export const Profile = () => {
         </Btn>
       </div>
       {msg ? <p className={`mt-3 text-sm font-semibold ${msgOk ? 'text-green-600' : 'text-red-600'}`}>{msg}</p> : null}
-      <p className="mt-6 text-xs font-semibold text-ink/40">Data tersimpan hanya di perangkat ini. Ekspor berkala untuk berjaga-jaga.</p>
+      <p className="mt-6 text-xs font-semibold text-ink/40">Data tersimpan hanya di perangkat ini. Unduh cadangan berkala untuk berjaga-jaga.</p>
     </AppShell>
   )
 }

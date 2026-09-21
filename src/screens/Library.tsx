@@ -91,7 +91,7 @@ export const Library = () => {
             <p className="font-bold">Tidak ada aktivitas yang cocok</p>
             <p className="mt-1 text-sm text-ink/60">Coba ubah atau reset filter.</p>
             <Btn color="yellow" full className="mt-4" onClick={reset}>
-              Reset filter
+              Atur ulang filter
             </Btn>
           </Card>
         )}
