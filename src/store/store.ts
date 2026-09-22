@@ -9,6 +9,7 @@ const HISTORY_KEY = 'hima:history'
 const DAILY_KEY = 'hima:dailyOffers'
 const PREFS_KEY = 'hima:todayPrefs'
 const LAST_PLAYED_KEY = 'hima:lastPlayed'
+const PRO_KEY = 'hima:proStatus'
 const MAX_HISTORY = 400
 
 export const isoToday = (): string => new Date().toISOString().slice(0, 10)
@@ -20,9 +21,20 @@ interface State {
   dailyOffers: Record<string, string[]>
   todayPrefs: Record<string, TodayPrefs>
   lastPlayedId: string | null
+  isPro: boolean
+  proLicense: string | null
 }
 
-let state: State = { children: [], activeIds: [], history: [], dailyOffers: {}, todayPrefs: {}, lastPlayedId: null }
+let state: State = {
+  children: [],
+  activeIds: [],
+  history: [],
+  dailyOffers: {},
+  todayPrefs: {},
+  lastPlayedId: null,
+  isPro: false,
+  proLicense: null
+}
 let version = 0
 const listeners = new Set<() => void>()
 
@@ -68,21 +80,25 @@ const withChildIds = (history: PlayRecord[], fallbackId: string | null): PlayRec
   fallbackId ? history.map((r) => (r.childId ? r : { ...r, childId: fallbackId })) : history
 
 export const initStore = async (): Promise<void> => {
-  const [children, activeIds, legacyChild, history, dailyOffers, todayPrefs] = await Promise.all([
+  const [children, activeIds, legacyChild, history, dailyOffers, todayPrefs, proStatus] = await Promise.all([
     idbGet(CHILDREN_KEY),
     idbGet(ACTIVE_KEY),
     idbGet(CHILD_KEY),
     idbGet(HISTORY_KEY),
     idbGet(DAILY_KEY),
-    idbGet(PREFS_KEY)
+    idbGet(PREFS_KEY),
+    idbGet(PRO_KEY)
   ])
+  const proObj = (proStatus as { isPro?: boolean; license?: string } | null) ?? null
   const next: State = {
     children: Array.isArray(children) ? (children as Child[]).filter(isChild) : [],
     activeIds: Array.isArray(activeIds) ? (activeIds as string[]).filter((id) => typeof id === 'string') : [],
     history: Array.isArray(history) ? (history as PlayRecord[]) : [],
     dailyOffers: (dailyOffers as Record<string, string[]>) ?? {},
     todayPrefs: (todayPrefs as Record<string, TodayPrefs>) ?? {},
-    lastPlayedId: null
+    lastPlayedId: null,
+    isPro: !!proObj?.isPro,
+    proLicense: typeof proObj?.license === 'string' ? proObj.license : null
   }
   next.activeIds = next.activeIds.filter((id) => next.children.some((c) => c.id === id))
   const migrated: Array<[string, unknown]> = []
@@ -141,7 +157,16 @@ export const storeReady: Promise<void> = initStore().catch(() => {})
 export const resetStore = async (): Promise<void> => {
   await idbClear()
   localStorage.clear()
-  state = { children: [], activeIds: [], history: [], dailyOffers: {}, todayPrefs: {}, lastPlayedId: null }
+  state = {
+    children: [],
+    activeIds: [],
+    history: [],
+    dailyOffers: {},
+    todayPrefs: {},
+    lastPlayedId: null,
+    isPro: false,
+    proLicense: null
+  }
   commit()
 }
 
@@ -289,7 +314,15 @@ export const setTodayPrefs = (isoNow: string, prefs: TodayPrefs | null): void =>
 
 export const exportBackupJSON = (): string =>
   JSON.stringify(
-    { version: 2, children: getChildren(), activeIds: getActiveIds(), history: getHistory(), exportedAt: isoToday() },
+    {
+      version: 2,
+      children: getChildren(),
+      activeIds: getActiveIds(),
+      history: getHistory(),
+      isPro: getIsPro(),
+      proLicense: getProLicense(),
+      exportedAt: isoToday()
+    },
     null,
     2
   )
@@ -302,22 +335,50 @@ export const setLastPlayedId = (id: string): void => {
   commit()
 }
 
+export const getIsPro = (): boolean => state.isPro
+
+export const getProLicense = (): string | null => state.proLicense
+
+export const setProStatus = (isPro: boolean, license: string | null = null): void => {
+  state = { ...state, isPro, proLicense: license }
+  persist(PRO_KEY, { isPro, license })
+  commit()
+}
+
 export const importBackupJSON = (text: string): { ok: boolean; error?: string } => {
   try {
-    const data = JSON.parse(text) as { version?: unknown; child?: unknown; children?: unknown; activeIds?: unknown; history?: unknown }
+    const data = JSON.parse(text) as {
+      version?: unknown
+      child?: unknown
+      children?: unknown
+      activeIds?: unknown
+      history?: unknown
+      isPro?: unknown
+      proLicense?: unknown
+    }
     if (!data || !Array.isArray(data.history)) {
       return { ok: false, error: 'Format backup tidak dikenali.' }
     }
     const history = (data.history as PlayRecord[]).slice(0, MAX_HISTORY)
+    const backupIsPro = typeof data.isPro === 'boolean' ? data.isPro : state.isPro
+    const backupLicense = typeof data.proLicense === 'string' ? data.proLicense : state.proLicense
     if (data.version === 2 && Array.isArray(data.children)) {
       const children = (data.children as unknown[]).filter(isChild)
       if (!children.length) return { ok: false, error: 'Data profil tidak valid.' }
       const known = new Set(children.map((c) => c.id))
       const wanted = Array.isArray(data.activeIds) ? (data.activeIds as unknown[]).filter((id): id is string => typeof id === 'string' && known.has(id)) : []
       const activeIds = wanted.length ? wanted : [children[0].id]
-      state = { ...state, children, activeIds, history: withChildIds(history, children[0].id) }
+      state = {
+        ...state,
+        children,
+        activeIds,
+        history: withChildIds(history, children[0].id),
+        isPro: backupIsPro,
+        proLicense: backupLicense
+      }
       persistChildren()
       persist(HISTORY_KEY, state.history)
+      persist(PRO_KEY, { isPro: backupIsPro, license: backupLicense })
       commit()
       return { ok: true }
     }
@@ -329,9 +390,17 @@ export const importBackupJSON = (text: string): { ok: boolean; error?: string } 
       return { ok: false, error: 'Data profil tidak valid.' }
     }
     const only: Child = { id: newChildId(), name: child.name, bucket: child.bucket }
-    state = { ...state, children: [only], activeIds: [only.id], history: withChildIds(history, only.id) }
+    state = {
+      ...state,
+      children: [only],
+      activeIds: [only.id],
+      history: withChildIds(history, only.id),
+      isPro: backupIsPro,
+      proLicense: backupLicense
+    }
     persistChildren()
     persist(HISTORY_KEY, state.history)
+    persist(PRO_KEY, { isPro: backupIsPro, license: backupLicense })
     commit()
     return { ok: true }
   } catch {

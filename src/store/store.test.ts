@@ -4,7 +4,8 @@ import {
   addChild, removeChild, updateChild, addPlayRecord, getHistory,
   getPlayedIdsLast7Days, getMonthlyPlayRecords,
   getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON,
-  getTodayPrefs, setTodayPrefs, initStore, resetStore
+  getTodayPrefs, setTodayPrefs, initStore, resetStore,
+  getIsPro, getProLicense, setProStatus
 } from './store'
 
 const ISO = (d: Date): string => d.toISOString().slice(0, 10)
@@ -220,5 +221,33 @@ describe('migrasi localStorage', () => {
     localStorage.setItem('hima:child', JSON.stringify({ name: 'Lama', bucket: '6-9' }))
     await initStore()
     expect(getChildren()).toEqual([a])
+  })
+})
+
+describe('pro status', () => {
+  it('bawaan isPro false dan proLicense null', () => {
+    expect(getIsPro()).toBe(false)
+    expect(getProLicense()).toBeNull()
+  })
+
+  it('setProStatus memperbarui status dan lisensi', () => {
+    setProStatus(true, 'MAIN-TEST-1234')
+    expect(getIsPro()).toBe(true)
+    expect(getProLicense()).toBe('MAIN-TEST-1234')
+  })
+
+  it('exportBackupJSON dan importBackupJSON mempertahankan status pro', () => {
+    setProStatus(true, 'MAIN-ABCD-9999')
+    addChild({ name: 'Raka', bucket: '12-18' })
+    const backup = exportBackupJSON()
+    expect(backup).toContain('MAIN-ABCD-9999')
+
+    setProStatus(false, null)
+    expect(getIsPro()).toBe(false)
+
+    const res = importBackupJSON(backup)
+    expect(res.ok).toBe(true)
+    expect(getIsPro()).toBe(true)
+    expect(getProLicense()).toBe('MAIN-ABCD-9999')
   })
 })

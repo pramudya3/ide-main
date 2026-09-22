@@ -18,6 +18,7 @@ PWA React + TypeScript untuk ide bermain harian bayi 6–24 bulan, untuk orang t
 - Nama konstanta/fungsi `camelCase`, komponen React `PascalCase`, file `multi-word.ts(x)`. Tes `*.test.ts(x)` di samping file.
 - Ikon: komponen SVG sendiri di `src/components/icons/`. Jangan pakai lucide/emoji untuk ikon UI.
 - State & data hanya via `src/store/` (IndexedDB, kunci `hima:*`, migrasi sekali jalan dari localStorage lama). Jangan menulis storage langsung di screen.
+- **Keamanan Kredensial (.env)**: Dilarang keras mengekspos, mencetak isi nilai, meng-commit, atau membocorkan file `.env`, secret API keys, server keys, token, atau kredensial rahasia apa pun ke output publik, pesan git, file kode publik, log, atau ke luar sistem pengguna. Pastikan file `.env` selalu berada di `.gitignore`.
 
 ## Standar Konten & Kurikulum (Pediatrik & Tauhid)
 

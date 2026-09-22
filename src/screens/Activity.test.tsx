@@ -36,4 +36,10 @@ describe('Activity', () => {
     clickOn(doneBtn!)
     expect(location.hash).toBe('#/selesai/masuk-keluar')
   })
+
+  it('aktivitas non-free menampilkan status khusus pro', () => {
+    const host = renderScreen(<Activity id="lihat-mainan-warna" />)
+    expect(host.textContent).toContain('Aktivitas Khusus Versi Pro')
+    expect(host.textContent).toContain('Buka Akses Pro Sekarang')
+  })
 })

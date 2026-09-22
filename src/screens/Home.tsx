@@ -7,7 +7,8 @@ import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyRecommendation, applyDefaults, jointPool, nextAlternative, quickPlayPicker } from '../lib/recommend'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { getActiveChildren, getDailyOffers, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
-import { useActiveChildren, useChildren } from '../store/useStore'
+import { useActiveChildren, useChildren, useIsPro } from '../store/useStore'
+import { PaywallModal } from '../components/PaywallModal'
 
 const todayPool = (): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
   const active = getActiveChildren()
@@ -123,6 +124,8 @@ const namesLine = (active: Child[]): string => {
 }
 
 export const Home = () => {
+  const isPro = useIsPro()
+  const [paywallOpen, setPaywallOpen] = useState(false)
   const children = useChildren()
   const active = useActiveChildren()
   const [overrideId, setOverrideId] = useState<string | null>(null)
@@ -255,6 +258,25 @@ export const Home = () => {
         </a>
       </div>
 
+      {!isPro ? (
+        <div className="card mt-4 p-4 bg-gradient-to-r from-amber-50 to-amber-100/60 border-2 border-amber-200 rounded-3xl flex items-center justify-between gap-3 shadow-xs">
+          <div className="flex-1 min-w-0">
+            <span className="text-[10px] font-black uppercase tracking-wider text-amber-900 bg-candy-yellow/60 px-2 py-0.5 rounded-full">
+              PRO Rp 25.000
+            </span>
+            <p className="font-black text-sm text-ink mt-1">Buka Seluruh 250+ Ide Bermain</p>
+            <p className="text-xs font-bold text-ink/65 mt-0.5">Sekali beli aktif selamanya tanpa langganan.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setPaywallOpen(true)}
+            className="btn btn-yellow text-xs font-black px-3.5 py-2 rounded-xl shrink-0 shadow-xs"
+          >
+            Upgrade
+          </button>
+        </div>
+      ) : null}
+
       {modalOpen ? (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50">
           <div className="card max-w-sm w-full card-enter">
@@ -297,6 +319,11 @@ export const Home = () => {
           </div>
         </div>
       ) : null}
+
+      <PaywallModal
+        open={paywallOpen}
+        onClose={() => setPaywallOpen(false)}
+      />
     </AppShell>
   )
 }

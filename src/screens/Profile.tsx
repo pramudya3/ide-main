@@ -7,10 +7,18 @@ import { DURATIONS, DurationPills, HOME_ITEMS, ItemsGrid } from '../components/C
 import { DatePicker } from '../components/DatePicker'
 import type { Child } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
-import { addChild, clearAllData, exportBackupJSON, importBackupJSON, isoToday, removeChild, updateChild } from '../store/store'
-import { useActiveChildren, useChildren } from '../store/useStore'
+import { addChild, clearAllData, exportBackupJSON, importBackupJSON, isoToday, removeChild, updateChild, setProStatus } from '../store/store'
+import { useActiveChildren, useChildren, useIsPro, useProLicense } from '../store/useStore'
+import { isLicenseValid } from '../lib/pro'
+import { PaywallModal } from '../components/PaywallModal'
 
 export const Profile = () => {
+  const isPro = useIsPro()
+  const proLicense = useProLicense()
+  const [paywallOpen, setPaywallOpen] = useState(false)
+  const [inputLicense, setInputLicense] = useState('')
+  const [showLicenseInput, setShowLicenseInput] = useState(false)
+
   const children = useChildren()
   const active = useActiveChildren()
   const fileRef = useRef<HTMLInputElement>(null)
@@ -139,9 +147,103 @@ export const Profile = () => {
     showMsg('Bawaan berhasil diubah.', true)
   }
 
+  const handleRedeem = (e: FormEvent) => {
+    e.preventDefault()
+    if (!inputLicense.trim()) return
+    if (isLicenseValid(inputLicense)) {
+      setProStatus(true, inputLicense.trim().toUpperCase())
+      showMsg('Alhamdulillah! Akses Pro berhasil diaktifkan.', true)
+      setShowLicenseInput(false)
+      setInputLicense('')
+    } else {
+      showMsg('Format kode akses tidak valid. Contoh: MAIN-ABCD-1234', false)
+    }
+  }
+
   return (
     <AppShell active="profil">
       <PageHeader title="Profil" />
+
+      {/* Pro Membership Card */}
+      <div className="card mb-4 p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-xl bg-candy-yellow/40 border border-amber-200">
+              {isPro ? '✨' : '🧸'}
+            </div>
+            <div>
+              <p className="font-black text-base text-ink">
+                {isPro ? 'Versi Pro Aktif' : 'Versi Uji Coba (Gratis)'}
+              </p>
+              <p className="text-xs font-bold text-ink/60 mt-0.5">
+                {isPro ? 'Semua 250+ ide bermain terbuka' : 'Terbuka 2 ide bermain tiap umur'}
+              </p>
+            </div>
+          </div>
+          {isPro ? (
+            <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">
+              AKTIF
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setPaywallOpen(true)}
+              className="btn btn-yellow text-xs font-black px-3.5 py-1.5 rounded-xl shadow-xs"
+            >
+              Beli Pro
+            </button>
+          )}
+        </div>
+
+        {isPro && proLicense ? (
+          <div className="mt-3 pt-3 border-t border-border-subtle flex items-center justify-between text-xs">
+            <span className="font-bold text-ink/50">Kode Lisensi:</span>
+            <span className="font-mono font-black text-ink bg-paper px-2.5 py-1 rounded-lg border border-border-subtle">
+              {proLicense}
+            </span>
+          </div>
+        ) : null}
+
+        {!isPro ? (
+          <div className="mt-3 pt-3 border-t border-border-subtle">
+            {!showLicenseInput ? (
+              <button
+                type="button"
+                onClick={() => setShowLicenseInput(true)}
+                className="text-xs font-black text-ink/60 hover:text-ink underline"
+              >
+                Sudah pernah beli? Masukkan kode akses
+              </button>
+            ) : (
+              <form onSubmit={handleRedeem} className="space-y-2 mt-2">
+                <input
+                  type="text"
+                  placeholder="MAIN-XXXX-YYYY"
+                  value={inputLicense}
+                  onChange={(e) => setInputLicense(e.target.value)}
+                  className="w-full rounded-xl border border-border-subtle px-3 py-2 text-xs font-bold uppercase placeholder:normal-case placeholder:text-ink/30 focus:outline-none focus:border-candy-yellow"
+                />
+                <div className="flex gap-2">
+                  <button
+                    type="submit"
+                    className="btn btn-yellow flex-1 py-1.5 min-h-[36px] text-xs font-black rounded-xl"
+                  >
+                    Aktifkan
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowLicenseInput(false)}
+                    className="checkin-option px-3 py-1.5 min-h-[36px] text-xs font-bold rounded-xl"
+                  >
+                    Batal
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        ) : null}
+      </div>
+
       <Card>
         <SectionLabel>Anak</SectionLabel>
         <ul className="mt-2 space-y-3">
@@ -267,6 +369,11 @@ export const Profile = () => {
         isDestructive={confirmConfig.isDestructive}
         onConfirm={confirmConfig.onConfirm}
         onCancel={() => setConfirmConfig((prev) => ({ ...prev, open: false }))}
+      />
+
+      <PaywallModal
+        open={paywallOpen}
+        onClose={() => setPaywallOpen(false)}
       />
     </AppShell>
   )

@@ -6,6 +6,11 @@ import { filterActivities } from '../lib/filter'
 import { bucketLabel, BUCKETS } from '../lib/child'
 import type { Activity, Bucket } from '../lib/types'
 
+import { Gembok } from '../components/icons'
+import { isActivityFree } from '../lib/pro'
+import { useIsPro } from '../store/useStore'
+import { PaywallModal } from '../components/PaywallModal'
+
 const Pill = ({ selected, onClick, label }: { selected: boolean; onClick: () => void; label: string }) => (
   <button
     type="button"
@@ -18,32 +23,68 @@ const Pill = ({ selected, onClick, label }: { selected: boolean; onClick: () => 
   </button>
 )
 
-const ResultCard = ({ a }: { a: Activity }) => (
-  <a
-    href={`#/activity/${a.id}`}
-    className="card p-3.5 bg-white border border-border-subtle rounded-2xl flex items-center gap-3.5 card-enter hover:shadow-md transition-shadow"
-  >
-    <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50/80 border border-amber-100/60 shrink-0">
-      <span className="emoji-kid text-3xl drop-shadow-sm">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
-    </div>
-    <div className="flex-1 min-w-0">
-      <p className="font-black text-base leading-snug text-ink">{a.title}</p>
-      <p className="text-xs font-extrabold text-ink/65 mt-1">
-        {a.durationMin} mnt · {ENERGY_META[a.energy]?.label ?? a.energy}
-      </p>
-      <div className="mt-1.5 flex flex-wrap gap-1">
-        {a.skills.slice(0, 2).map((s) => (
-          <span key={s} className="chip bg-paper/60 border-border-subtle text-[11px] font-bold py-0.5 px-2">
-            {SKILL_META[s]?.label ?? s}
-          </span>
-        ))}
+const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; onLockedClick: () => void }) => {
+  const free = isActivityFree(a.id, isPro)
+
+  if (!free) {
+    return (
+      <div
+        onClick={onLockedClick}
+        className="card p-3.5 bg-white/85 border border-border-subtle rounded-2xl flex items-center gap-3.5 card-enter cursor-pointer hover:bg-amber-50/40 transition-colors"
+      >
+        <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50/50 border border-amber-100/60 shrink-0 relative">
+          <span className="emoji-kid text-3xl opacity-40 blur-[0.5px]">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
+          <div className="absolute inset-0 flex items-center justify-center">
+            <Gembok className="w-5 h-5 text-amber-900 drop-shadow-sm" />
+          </div>
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <p className="font-black text-base leading-snug text-ink/80">{a.title}</p>
+            <span className="px-2 py-0.5 rounded-full bg-candy-yellow/50 text-[10px] font-black uppercase text-amber-950">
+              PRO
+            </span>
+          </div>
+          <p className="text-xs font-bold text-ink/50 mt-1">
+            {a.durationMin} mnt · {ENERGY_META[a.energy]?.label ?? a.energy}
+          </p>
+        </div>
+        <span className="text-xs font-black text-amber-900 bg-candy-yellow px-2.5 py-1 rounded-xl shadow-xs shrink-0">
+          Buka
+        </span>
       </div>
-    </div>
-    <span className="text-ink/40 shrink-0 font-black text-xl">›</span>
-  </a>
-)
+    )
+  }
+
+  return (
+    <a
+      href={`#/activity/${a.id}`}
+      className="card p-3.5 bg-white border border-border-subtle rounded-2xl flex items-center gap-3.5 card-enter hover:shadow-md transition-shadow"
+    >
+      <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50/80 border border-amber-100/60 shrink-0">
+        <span className="emoji-kid text-3xl drop-shadow-sm">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
+      </div>
+      <div className="flex-1 min-w-0">
+        <p className="font-black text-base leading-snug text-ink">{a.title}</p>
+        <p className="text-xs font-extrabold text-ink/65 mt-1">
+          {a.durationMin} mnt · {ENERGY_META[a.energy]?.label ?? a.energy}
+        </p>
+        <div className="mt-1.5 flex flex-wrap gap-1">
+          {a.skills.slice(0, 2).map((s) => (
+            <span key={s} className="chip bg-paper/60 border-border-subtle text-[11px] font-bold py-0.5 px-2">
+              {SKILL_META[s]?.label ?? s}
+            </span>
+          ))}
+        </div>
+      </div>
+      <span className="text-ink/40 shrink-0 font-black text-xl">›</span>
+    </a>
+  )
+}
 
 export const Library = () => {
+  const isPro = useIsPro()
+  const [paywallOpen, setPaywallOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [showFilters, setShowFilters] = useState(false)
   const [bucket, setBucket] = useState<Bucket | ''>('')
@@ -204,7 +245,14 @@ export const Library = () => {
 
       <div className="space-y-3">
         {list.length ? (
-          list.map((a) => <ResultCard key={a.id} a={a} />)
+          list.map((a) => (
+            <ResultCard
+              key={a.id}
+              a={a}
+              isPro={isPro}
+              onLockedClick={() => setPaywallOpen(true)}
+            />
+          ))
         ) : (
           <div className="card text-center p-8 bg-white border border-border-subtle rounded-3xl">
             <p className="text-4xl mb-2">🔍</p>
@@ -220,6 +268,11 @@ export const Library = () => {
           </div>
         )}
       </div>
+
+      <PaywallModal
+        open={paywallOpen}
+        onClose={() => setPaywallOpen(false)}
+      />
     </AppShell>
   )
 }

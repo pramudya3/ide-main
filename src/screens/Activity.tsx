@@ -6,7 +6,10 @@ import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META } from '../data/act
 import { bucketLabel, childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
 import { isoToday } from '../store/store'
-import { useActiveChildren } from '../store/useStore'
+import { useActiveChildren, useIsPro } from '../store/useStore'
+import { isActivityFree } from '../lib/pro'
+import { PaywallModal } from '../components/PaywallModal'
+import { Gembok } from '../components/icons'
 import { shareActivity } from './share'
 
 const fmt = (total: number): string => {
@@ -16,12 +19,15 @@ const fmt = (total: number): string => {
 }
 
 export const Activity = ({ id }: { id: string }) => {
+  const isPro = useIsPro()
+  const [paywallOpen, setPaywallOpen] = useState(false)
   const activeChildren = useActiveChildren()
   const [mode, setMode] = useState<'detail' | 'play'>('detail')
   const [remaining, setRemaining] = useState(0)
   const [running, setRunning] = useState(false)
 
   const activity = ACTIVITIES.find((a) => a.id === id) ?? null
+  const isFree = activity ? isActivityFree(activity.id, isPro) : true
   const now = isoToday()
   const activeBuckets = activeChildren
     .map((c) => childBucket(c, now))
@@ -146,30 +152,51 @@ export const Activity = ({ id }: { id: string }) => {
         </div>
       </div>
 
-      <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-        <h2 className="text-lg font-black text-ink">Cara bermain</h2>
-        <ol className="mt-3.5 space-y-3.5">
-          {activity.steps.map((s, i) => (
-            <li key={i} className="flex items-start gap-3">
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-candy-yellow text-sm font-black text-ink shadow-[0_1px_2px_rgba(0,0,0,0.12)]">
-                {i + 1}
-              </span>
-              <span className="text-base font-bold text-ink leading-relaxed pt-0.5">{s}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
+      {!isFree ? (
+        <div className="card mt-4 p-5 bg-amber-50/80 border-2 border-amber-200 rounded-3xl text-center shadow-md">
+          <div className="mx-auto w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-2 bg-candy-yellow/60 border border-amber-300">
+            <Gembok className="w-6 h-6 text-amber-950" />
+          </div>
+          <h2 className="text-lg font-black text-ink">Aktivitas Khusus Versi Pro</h2>
+          <p className="mt-1 text-sm font-bold text-ink/75 leading-relaxed">
+            Buka cara bermain lengkap, panduan bicara orang tua, dan 250+ ide bermain lainnya cuma Rp 25.000 sekali bayar.
+          </p>
+          <button
+            type="button"
+            onClick={() => setPaywallOpen(true)}
+            className="btn btn-yellow w-full min-h-[48px] rounded-xl text-sm font-black mt-4 shadow-sm"
+          >
+            Buka Akses Pro Sekarang
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+            <h2 className="text-lg font-black text-ink">Cara bermain</h2>
+            <ol className="mt-3.5 space-y-3.5">
+              {activity.steps.map((s, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-candy-yellow text-sm font-black text-ink shadow-[0_1px_2px_rgba(0,0,0,0.12)]">
+                    {i + 1}
+                  </span>
+                  <span className="text-base font-bold text-ink leading-relaxed pt-0.5">{s}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
 
-      <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-        <h2 className="text-lg font-black text-ink">Yang bisa dikatakan</h2>
-        <ul className="mt-3 space-y-2.5">
-          {activity.parentScript.map((p, i) => (
-            <li key={i} className="rounded-2xl bg-amber-50/70 border border-amber-200/60 px-4 py-2.5 text-base font-bold text-amber-950 leading-relaxed">
-              {p}
-            </li>
-          ))}
-        </ul>
-      </div>
+          <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+            <h2 className="text-lg font-black text-ink">Yang bisa dikatakan</h2>
+            <ul className="mt-3 space-y-2.5">
+              {activity.parentScript.map((p, i) => (
+                <li key={i} className="rounded-2xl bg-amber-50/70 border border-amber-200/60 px-4 py-2.5 text-base font-bold text-amber-950 leading-relaxed">
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
+      )}
 
       {activity.ifNotInterested.length ? (
         <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
@@ -193,20 +220,33 @@ export const Activity = ({ id }: { id: string }) => {
       {mode === 'detail' ? (
         <div className="fixed bottom-0 inset-x-0 z-30 bg-gradient-to-t from-paper via-paper/95 to-transparent pb-6 pt-5 px-4 backdrop-blur-sm">
           <div className="max-w-md mx-auto flex flex-col gap-2.5">
-            <button
-              type="button"
-              onClick={() => setMode('play')}
-              className="btn btn-yellow w-full min-h-[56px] rounded-2xl text-lg font-black shadow-[0_4px_16px_rgba(0,0,0,0.1)]"
-            >
-              Mulai Bermain (Fokus)
-            </button>
-            <button
-              type="button"
-              onClick={goDone}
-              className="checkin-option w-full min-h-[48px] rounded-2xl text-base font-extrabold text-ink/70 bg-white/90 border border-border-subtle"
-            >
-              Selesai bermain
-            </button>
+            {isFree ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setMode('play')}
+                  className="btn btn-yellow w-full min-h-[56px] rounded-2xl text-lg font-black shadow-[0_4px_16px_rgba(0,0,0,0.1)]"
+                >
+                  Mulai Bermain (Fokus)
+                </button>
+                <button
+                  type="button"
+                  onClick={goDone}
+                  className="checkin-option w-full min-h-[48px] rounded-2xl text-base font-extrabold text-ink/70 bg-white/90 border border-border-subtle"
+                >
+                  Selesai bermain
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setPaywallOpen(true)}
+                className="btn btn-yellow w-full min-h-[56px] rounded-2xl text-lg font-black shadow-[0_4px_16px_rgba(0,0,0,0.1)] flex items-center justify-center gap-2"
+              >
+                <Gembok className="w-5 h-5 text-amber-950" />
+                <span>Buka Aktivitas Ini (Versi Pro)</span>
+              </button>
+            )}
           </div>
         </div>
       ) : null}
@@ -278,6 +318,11 @@ export const Activity = ({ id }: { id: string }) => {
           </div>
         </div>
       ) : null}
+
+      <PaywallModal
+        open={paywallOpen}
+        onClose={() => setPaywallOpen(false)}
+      />
     </AppShell>
   )
 }
