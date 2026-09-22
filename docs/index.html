@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ide Main — Ide Bermain Harian untuk Si Kecil 6–36 Bulan</title>
+<meta name="description" content="Setiap hari satu ide bermain yang pas dengan usia si kecil. Pakai benda di rumah, tanpa screen time, bisa offline.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Nunito', system-ui, sans-serif; background: #FFF6EE; color: #2D2A26; }
+  .card-pop { background: #fff; border: 2px solid #2D2A26; border-radius: 1.5rem; box-shadow: 4px 4px 0 #2D2A26; }
+  .btn-pop { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border: 2px solid #2D2A26; border-radius: 1rem; box-shadow: 3px 3px 0 #2D2A26; font-weight: 900; min-height: 52px; padding: .8rem 1.6rem; transition: transform .12s ease, box-shadow .12s ease; }
+  .btn-pop:active { transform: translate(3px, 3px); box-shadow: 0 0 0 #2D2A26; }
+  .chip { display: inline-flex; align-items: center; gap: .35rem; border: 2px solid #2D2A26; background: #fff; border-radius: 999px; padding: .25rem .8rem; font-size: .75rem; font-weight: 800; }
+  .float-slow { animation: floaty 4s ease-in-out infinite; }
+  .float-slower { animation: floaty 5.5s ease-in-out infinite reverse; }
+  @keyframes floaty { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+  @media (prefers-reduced-motion: reduce) { .float-slow, .float-slower { animation: none; } }
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+</style>
+</head>
+<body class="antialiased">
+
+<header class="max-w-5xl mx-auto px-4 pt-4">
+  <nav class="card-pop px-4 py-3 flex items-center justify-between gap-3">
+    <a href="#atas" class="flex items-center gap-2 font-black text-xl">
+      <span class="w-10 h-10 rounded-2xl bg-[#FFE28A] border-2 border-[#2D2A26] flex items-center justify-center">
+        <i data-lucide="blocks" class="w-6 h-6"></i>
+      </span>
+      Ide Main
+    </a>
+    <div class="hidden md:flex items-center gap-6 text-sm font-extrabold">
+      <a href="#fitur" class="hover:underline">Fitur</a>
+      <a href="#paket" class="hover:underline">Paket</a>
+      <a href="#privasi" class="hover:underline">Privasi</a>
+      <a href="#faq" class="hover:underline">Tanya Jawab</a>
+    </div>
+    <a href="/" class="btn-pop bg-[#FFE28A] text-sm !min-h-[44px] !py-2 !px-4">
+      <i data-lucide="play" class="w-4 h-4"></i>Buka Aplikasi
+    </a>
+  </nav>
+</header>
+
+<main id="atas" class="max-w-5xl mx-auto px-4">
+
+  <section class="mt-6 grid md:grid-cols-2 gap-5 items-stretch">
+    <div class="card-pop bg-[#D7F5A8] p-7 md:p-9 flex flex-col justify-center">
+      <span class="chip w-fit"><i data-lucide="baby" class="w-4 h-4"></i>Usia 6–36 bulan</span>
+      <h1 class="mt-4 text-3xl md:text-[2.75rem] leading-[1.1] font-black">Setiap hari, satu ide bermain yang pas untuk si kecil.</h1>
+      <p class="mt-3 text-base font-bold text-[#2D2A26]/70">Tanpa bingung, tanpa belanja mainan mahal. Cukup pakai kardus, sendok, dan kain di rumah — 5 sampai 15 menit sehari.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/" class="btn-pop bg-[#FFE28A]"><i data-lucide="sparkles" class="w-5 h-5"></i>Mulai Gratis</a>
+        <a href="#paket" class="btn-pop bg-white text-sm">Lihat Paket Pro</a>
+      </div>
+      <p class="mt-4 text-xs font-bold text-[#2D2A26]/50 flex items-center gap-1.5">
+        <i data-lucide="shield-check" class="w-4 h-4"></i>Tanpa iklan · Tanpa langganan · Data milik Bunda
+      </p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="card-pop bg-white p-5 float-slow">
+        <span class="w-11 h-11 rounded-2xl bg-[#FFC7A6] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="calendar-heart" class="w-6 h-6"></i></span>
+        <p class="mt-3 text-4xl font-black">250+</p>
+        <p class="text-sm font-bold text-[#2D2A26]/60">ide bermain bertahap</p>
+      </div>
+      <div class="card-pop bg-white p-5 float-slower mt-4">
+        <span class="w-11 h-11 rounded-2xl bg-[#A8DFF7] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="wifi-off" class="w-6 h-6"></i></span>
+        <p class="mt-3 text-4xl font-black">100%</p>
+        <p class="text-sm font-bold text-[#2D2A26]/60">bisa dipakai offline</p>
+      </div>
+      <div class="card-pop bg-white p-5 float-slower">
+        <span class="w-11 h-11 rounded-2xl bg-[#E2CCFF] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="timer" class="w-6 h-6"></i></span>
+        <p class="mt-3 text-4xl font-black">5–15</p>
+        <p class="text-sm font-bold text-[#2D2A26]/60">menit per sesi main</p>
+      </div>
+      <div class="card-pop bg-white p-5 float-slow mt-4">
+        <span class="w-11 h-11 rounded-2xl bg-[#FFC7D3] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="tv-off" class="w-6 h-6"></i></span>
+        <p class="mt-3 text-4xl font-black">0</p>
+        <p class="text-sm font-bold text-[#2D2A26]/60">screen time untuk anak</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-8 flex flex-wrap gap-2 justify-center">
+    <span class="chip"><i data-lucide="check" class="w-4 h-4"></i>Motorik kasar &amp; halus</span>
+    <span class="chip"><i data-lucide="check" class="w-4 h-4"></i>Bahasa &amp; sosial-emosional</span>
+    <span class="chip"><i data-lucide="check" class="w-4 h-4"></i>Sensorik aman</span>
+    <span class="chip"><i data-lucide="check" class="w-4 h-4"></i>Berdasarkan CDC &amp; WHO</span>
+  </section>
+
+  <section id="fitur" class="mt-12">
+    <p class="text-xs font-black uppercase tracking-widest text-[#2D2A26]/50 text-center">Fitur</p>
+    <h2 class="text-2xl md:text-3xl font-black text-center mt-1">Semua yang Bunda butuhkan, tanpa ribet</h2>
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#FFE28A] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="sun" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Ide harian otomatis</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Buka aplikasi, langsung dapat satu rekomendasi yang cocok hari ini. Tidak diulang dalam 7 hari.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#D7F5A8] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="baby" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Pas dengan usia</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Lima rentang usia 6–9, 9–12, 12–18, 18–24, dan 24–36 bulan. Cukup isi tanggal lahir sekali.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#A8DFF7] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="package-open" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Bahan dari rumah</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Kardus, sendok, bantal, kain. Saring ide berdasar benda yang memang ada di rumah Bunda.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#FFC7D3] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="messages-square" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Panduan langkah + skrip bicara</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Setiap ide ada persiapan, langkah main, dan contoh kalimat hangat untuk merespons si kecil.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#E2CCFF] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="chart-line" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Pantau progres main</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Catat yang sudah dimainkan, lihat kalender bulanan dan sebaran stimulasi yang terlatih.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#BAF0DD] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="users" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Untuk kakak-adik</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Punya dua anak beda usia? Nyalakan mode main bersama, dapat ide yang cocok untuk keduanya.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#FFC7A6] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="wifi-off" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Offline &amp; bisa dipasang</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">HP hanya untuk intip panduan, lalu ditaruh. Aplikasi terpasang di HP dan jalan tanpa internet.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#FFE28A] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="cloud-upload" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Cadangan akun Google</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Masuk dengan Google untuk mencadangkan data. Ganti HP, progres ikut pindah.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#A8DFF7] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="lock" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Data milik Bunda</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Tersimpan di perangkat, bisa diunduh dan dihapus kapan saja. Tanpa iklan, tanpa pelacak.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-12">
+    <p class="text-xs font-black uppercase tracking-widest text-[#2D2A26]/50 text-center">Cara pakai</p>
+    <h2 class="text-2xl md:text-3xl font-black text-center mt-1">Tiga langkah, langsung main</h2>
+    <div class="mt-6 grid md:grid-cols-3 gap-4">
+      <div class="card-pop bg-[#FFE28A] p-5 text-center">
+        <p class="text-sm font-black">1</p>
+        <i data-lucide="clipboard-list" class="w-8 h-8 mx-auto mt-1"></i>
+        <h3 class="mt-2 font-black">Kenalan &amp; check-in</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Isi nama dan tanggal lahir, pilih suasana hati dan waktu yang Bunda punya.</p>
+      </div>
+      <div class="card-pop bg-[#FFC7D3] p-5 text-center">
+        <p class="text-sm font-black">2</p>
+        <i data-lucide="play" class="w-8 h-8 mx-auto mt-1"></i>
+        <h3 class="mt-2 font-black">Main 5–15 menit</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Ikuti langkahnya, taruh HP, fokus main bareng si kecil.</p>
+      </div>
+      <div class="card-pop bg-[#BAF0DD] p-5 text-center">
+        <p class="text-sm font-black">3</p>
+        <i data-lucide="badge-check" class="w-8 h-8 mx-auto mt-1"></i>
+        <h3 class="mt-2 font-black">Tandai selesai</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Catat respons si kecil. Besok dapat ide baru yang beda.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="paket" class="mt-12">
+    <p class="text-xs font-black uppercase tracking-widest text-[#2D2A26]/50 text-center">Paket</p>
+    <h2 class="text-2xl md:text-3xl font-black text-center mt-1">Gratis dulu, Pro sekali bayar</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-4 items-stretch">
+      <div class="card-pop p-6">
+        <span class="chip"><i data-lucide="gift" class="w-4 h-4"></i>Gratis</span>
+        <p class="mt-3 text-3xl font-black">Rp 0</p>
+        <p class="text-sm font-bold text-[#2D2A26]/55">Selamanya, tanpa kartu.</p>
+        <ul class="mt-4 space-y-2.5 text-sm font-bold">
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 shrink-0"></i>2 ide bermain tiap rentang usia</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 shrink-0"></i>Rekomendasi harian &amp; check-in</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 shrink-0"></i>Catatan progres &amp; riwayat</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 shrink-0"></i>Offline &amp; tanpa iklan</li>
+        </ul>
+        <a href="/" class="btn-pop bg-white w-full mt-6 text-sm">Coba Gratis</a>
+      </div>
+      <div class="card-pop bg-[#FFE28A] p-6 relative">
+        <span class="chip bg-[#2D2A26] text-white !border-[#2D2A26]"><i data-lucide="crown" class="w-4 h-4"></i>Pro · Sekali bayar</span>
+        <p class="mt-3 flex items-baseline gap-2">
+          <span class="text-lg font-bold text-[#2D2A26]/40 line-through">Rp 100.000</span>
+          <span class="text-3xl font-black">Rp 25.000</span>
+        </p>
+        <p class="text-sm font-bold text-[#2D2A26]/55">Bayar sekali via QRIS, aktif selamanya.</p>
+        <ul class="mt-4 space-y-2.5 text-sm font-bold">
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 shrink-0"></i>Semua 250+ ide bermain</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 shrink-0"></i>Pencarian &amp; filter lengkap (bahan, durasi, energi)</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 shrink-0"></i>Mode main bersama kakak-adik</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 shrink-0"></i>Cadangan cloud akun Google</li>
+          <li class="flex gap-2"><i data-lucide="check" class="w-5 h-5 shrink-0"></i>Tanpa langganan, tanpa iklan</li>
+        </ul>
+        <a href="/" class="btn-pop bg-[#2D2A26] text-white w-full mt-6 text-sm"><i data-lucide="qr-code" class="w-5 h-5"></i>Ambil Pro via QRIS</a>
+      </div>
+    </div>
+    <p class="mt-4 text-center text-xs font-bold text-[#2D2A26]/50 flex items-center justify-center gap-1.5">
+      <i data-lucide="shield-check" class="w-4 h-4"></i>Pembayaran aman via Midtrans. Status Pro terikat akun Google Bunda.
+    </p>
+  </section>
+
+  <section id="privasi" class="mt-12">
+    <p class="text-xs font-black uppercase tracking-widest text-[#2D2A26]/50 text-center">Privasi &amp; Kebijakan</p>
+    <h2 class="text-2xl md:text-3xl font-black text-center mt-1">Data si kecil aman, Bunda yang pegang kendali</h2>
+    <div class="mt-6 grid md:grid-cols-2 gap-4">
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#D7F5A8] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="database" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Data apa yang disimpan?</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Nama panggilan dan tanggal lahir si kecil, pilihan waktu dan benda di rumah, serta riwayat bermain. Bila masuk Google: nama, surel, dan foto profil. Bila beli Pro: nomor pesanan, nominal, dan status bayar — tanpa nomor kartu.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#A8DFF7] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="hard-drive" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Di mana disimpannya?</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Utama di perangkat Bunda (bisa offline). Cadangan cloud hanya bila masuk dengan Google. Tidak ada analitik, iklan, atau pelacak pihak ketiga.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#FFE28A] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="share-2" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Dibagikan ke siapa?</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Hanya tiga pihak: Google (masuk akun), Supabase (cadangan data), Midtrans (pembayaran QRIS). Data tidak dijual dan tidak untuk pemasaran.</p>
+      </div>
+      <div class="card-pop p-5">
+        <span class="w-11 h-11 rounded-2xl bg-[#FFC7D3] border-2 border-[#2D2A26] flex items-center justify-center"><i data-lucide="key-round" class="w-6 h-6"></i></span>
+        <h3 class="mt-3 font-black text-lg">Hak Bunda</h3>
+        <p class="mt-1 text-sm font-semibold text-[#2D2A26]/65">Lihat, unduh (JSON), perbaiki, dan hapus data kapan saja dari layar Profil — termasuk hapus permanen data cloud. Dasar hukum: persetujuan sesuai UU PDP No. 27 Tahun 2022.</p>
+      </div>
+    </div>
+    <div class="card-pop mt-4 p-5 bg-[#BAF0DD] flex flex-col sm:flex-row sm:items-center gap-3 justify-between">
+      <p class="text-sm font-bold flex items-center gap-2"><i data-lucide="mail" class="w-5 h-5 shrink-0"></i>Ada pertanyaan soal data? Tulis ke support@idemain.my.id</p>
+      <a href="mailto:support@idemain.my.id" class="btn-pop bg-white text-sm !min-h-[44px] shrink-0">Hubungi Kami</a>
+    </div>
+    <p class="mt-3 text-center text-xs font-bold text-[#2D2A26]/45">Kebijakan Privasi v1 · Syarat &amp; Ketentuan v1 · Berlaku sejak 22 September 2026 · Versi lengkap tersedia di aplikasi (menu Profil).</p>
+  </section>
+
+  <section id="faq" class="mt-12">
+    <p class="text-xs font-black uppercase tracking-widest text-[#2D2A26]/50 text-center">Tanya jawab</p>
+    <h2 class="text-2xl md:text-3xl font-black text-center mt-1">Yang sering ditanyakan</h2>
+    <div class="mt-6 space-y-3 max-w-2xl mx-auto">
+      <details class="card-pop p-4">
+        <summary class="font-black flex items-center justify-between gap-3">Apakah harus selalu online?<i data-lucide="chevron-down" class="w-5 h-5 shrink-0"></i></summary>
+        <p class="mt-2 text-sm font-semibold text-[#2D2A26]/65">Tidak. Setelah dibuka sekali, aplikasi jalan offline. Internet hanya perlu untuk masuk Google dan sinkronisasi.</p>
+      </details>
+      <details class="card-pop p-4">
+        <summary class="font-black flex items-center justify-between gap-3">Apakah anak menatap layar?<i data-lucide="chevron-down" class="w-5 h-5 shrink-0"></i></summary>
+        <p class="mt-2 text-sm font-semibold text-[#2D2A26]/65">Tidak. HP hanya untuk Bunda mengintip panduan, lalu ditaruh. Semua stimulasi berupa interaksi fisik nyata.</p>
+      </details>
+      <details class="card-pop p-4">
+        <summary class="font-black flex items-center justify-between gap-3">Bagaimana cara bayar Pro?<i data-lucide="chevron-down" class="w-5 h-5 shrink-0"></i></summary>
+        <p class="mt-2 text-sm font-semibold text-[#2D2A26]/65">Masuk dengan Google, tekan Beli Pro, pindai QRIS Rp 25.000 dari m-banking atau e-wallet apa pun. Status aktif otomatis dan selamanya.</p>
+      </details>
+      <details class="card-pop p-4">
+        <summary class="font-black flex items-center justify-between gap-3">Ganti HP, data hilang?<i data-lucide="chevron-down" class="w-5 h-5 shrink-0"></i></summary>
+        <p class="mt-2 text-sm font-semibold text-[#2D2A26]/65">Tidak, selama Bunda masuk dengan akun Google yang sama — data dan status Pro ikut pindah. Bisa juga unduh cadangan JSON manual.</p>
+      </details>
+      <details class="card-pop p-4">
+        <summary class="font-black flex items-center justify-between gap-3">Apakah ini pengganti dokter anak?<i data-lucide="chevron-down" class="w-5 h-5 shrink-0"></i></summary>
+        <p class="mt-2 text-sm font-semibold text-[#2D2A26]/65">Bukan. Ini panduan stimulasi harian umum. Bila ragu soal tumbuh kembang, konsultasikan ke dokter anak atau puskesmas.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="mt-12 mb-10">
+    <div class="card-pop bg-[#2D2A26] !border-[#2D2A26] p-8 text-center text-white" style="box-shadow: 4px 4px 0 #FFC7A6;">
+      <i data-lucide="heart-handshake" class="w-10 h-10 mx-auto"></i>
+      <h2 class="mt-3 text-2xl md:text-3xl font-black">15 menit hari ini, bekal besar untuk nanti.</h2>
+      <p class="mt-2 text-sm font-bold text-white/70">Gratis selamanya untuk memulai. Tanpa iklan, tanpa langganan.</p>
+      <a href="/" class="btn-pop bg-[#FFE28A] !border-[#FFE28A] mt-6 text-[#2D2A26]" style="box-shadow: 3px 3px 0 #FFC7A6;"><i data-lucide="play" class="w-5 h-5"></i>Mulai Main Sekarang</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t-2 border-[#2D2A26]/10">
+  <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-bold text-[#2D2A26]/55">
+    <p class="flex items-center gap-1.5"><i data-lucide="blocks" class="w-4 h-4"></i>Ide Main · Setiap hari satu ide bermain</p>
+    <div class="flex items-center gap-4">
+      <a href="#privasi" class="hover:underline">Privasi</a>
+      <a href="mailto:support@idemain.my.id" class="hover:underline">support@idemain.my.id</a>
+    </div>
+  </div>
+</footer>
+
+<script>lucide.createIcons();</script>
+</body>
+</html>
