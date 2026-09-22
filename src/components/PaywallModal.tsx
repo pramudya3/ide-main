@@ -24,6 +24,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
   const { user, loginWithGoogle, isConfigured: hasSupabase } = useAuth()
   const [step, setStep] = useState<'offer' | 'qris' | 'success'>('offer')
   const [loading, setLoading] = useState(false)
+  const [loginLoading, setLoginLoading] = useState(false)
   const [simulating, setSimulating] = useState(false)
   const [error, setError] = useState('')
   const [qrisData, setQrisData] = useState<QrisData | null>(null)
@@ -37,6 +38,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
       setStep('offer')
       setError('')
       setLoading(false)
+      setLoginLoading(false)
       setSimulating(false)
       setQrisData(null)
       setSuccessCode(null)
@@ -47,6 +49,19 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
   }, [open])
 
   // Countdown timer saat di step QRIS
+  useEffect(() => {
+    if (!open) return
+    const reset = () => setLoginLoading(false)
+    const onVis = () => {
+      if (document.visibilityState === 'visible') setLoginLoading(false)
+    }
+    window.addEventListener('focus', reset)
+    document.addEventListener('visibilitychange', onVis)
+    return () => {
+      window.removeEventListener('focus', reset)
+      document.removeEventListener('visibilitychange', onVis)
+    }
+  }, [open])
   useEffect(() => {
     if (step !== 'qris') return
     const timer = setInterval(() => {
@@ -112,9 +127,12 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
   const handleGenerateQris = async () => {
     // Jika Supabase aktif dan user belum login, minta login Google dulu
     if (hasSupabase && !user) {
+      if (loginLoading) return
+      setLoginLoading(true)
       try {
         await loginWithGoogle()
       } catch (err: unknown) {
+        setLoginLoading(false)
         setError(err instanceof Error ? err.message : 'Gagal masuk dengan Google')
       }
       return
@@ -235,16 +253,23 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
                   <button
                     type="button"
                     onClick={async () => {
+                      if (loginLoading) return
+                      setLoginLoading(true)
                       try {
                         await loginWithGoogle()
                       } catch (err: unknown) {
+                        setLoginLoading(false)
                         setError(err instanceof Error ? err.message : 'Gagal masuk dengan Google')
                       }
                     }}
-                    className="btn btn-white w-full min-h-[52px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)]"
+                    disabled={loginLoading}
+                    className="btn btn-white w-full min-h-[52px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] disabled:opacity-75"
                   >
                     <Google className="w-5 h-5" />
                     <span>Masuk dengan Google untuk Membeli</span>
+                    {loginLoading ? (
+                      <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
+                    ) : null}
                   </button>
                   <p className="text-[11px] font-bold text-ink/55">
                     Akses Pro & riwayat pembayaran otomatis tersimpan aman di akun Google Anda.
@@ -260,10 +285,13 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
                   <button
                     type="button"
                     onClick={handleGenerateQris}
-                    disabled={loading}
+                    disabled={loading || loginLoading}
                     className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-base font-black shadow-[0_4px_16px_rgba(0,0,0,0.08)] flex items-center justify-center gap-2 disabled:opacity-50"
                   >
-                    {loading ? 'Menyiapkan QRIS...' : 'Bayar Cepat via QRIS (Rp 25.000)'}
+                    <span>{loading ? 'Menyiapkan QRIS...' : 'Bayar Cepat via QRIS (Rp 25.000)'}</span>
+                    {loginLoading ? (
+                      <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
+                    ) : null}
                   </button>
                 </div>
               )}

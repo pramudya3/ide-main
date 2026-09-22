@@ -23,7 +23,6 @@ export const Profile = () => {
   const [installOpen, setInstallOpen] = useState(false)
   const [inputLicense, setInputLicense] = useState('')
   const [showLicenseInput, setShowLicenseInput] = useState(false)
-  const [showDangerZone, setShowDangerZone] = useState(false)
 
   const children = useChildren()
   const active = useActiveChildren()
@@ -72,20 +71,6 @@ export const Profile = () => {
         }
         await clearAllData()
         navigate('#/onboarding')
-      }
-    })
-  }
-
-  const onReset = () => {
-    setConfirmConfig({
-      open: true,
-      title: 'Hapus Semua Data?',
-      message: 'Seluruh profil anak, preferensi, dan riwayat bermain akan dihapus permanen dari perangkat ini.',
-      confirmText: 'Ya, Hapus Semua',
-      isDestructive: true,
-      onConfirm: () => {
-        setConfirmConfig((prev) => ({ ...prev, open: false }))
-        void clearAllData().then(() => navigate('#/onboarding'))
       }
     })
   }
@@ -279,10 +264,10 @@ export const Profile = () => {
               disabled={loginLoading}
               className="btn btn-yellow text-xs font-black px-3.5 py-1.5 rounded-xl shadow-xs shrink-0 flex items-center gap-1.5 disabled:opacity-75"
             >
+              <span>{hasSupabase && !user ? 'Masuk & Beli Pro' : 'Beli Pro'}</span>
               {loginLoading ? (
                 <span className="w-3.5 h-3.5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
               ) : null}
-              <span>{loginLoading ? 'Menghubungkan...' : hasSupabase && !user ? 'Masuk & Beli Pro' : 'Beli Pro'}</span>
             </button>
           )}
         </div>
@@ -452,32 +437,6 @@ export const Profile = () => {
           </span>
           <span className="text-ink/40">›</span>
         </button>
-
-        <div className="card p-3 bg-white/60 border border-border-subtle rounded-2xl">
-          <button
-            type="button"
-            onClick={() => setShowDangerZone((prev) => !prev)}
-            className="w-full flex items-center justify-between text-xs font-bold text-ink/60 hover:text-ink"
-          >
-            <span>⚙️ Pengaturan Lanjutan</span>
-            <span>{showDangerZone ? '▲' : '▼'}</span>
-          </button>
-
-          {showDangerZone ? (
-            <div className="mt-3 pt-3 border-t border-border-subtle space-y-2 card-enter">
-              <p className="text-[11px] font-medium text-ink/60 leading-relaxed">
-                Hapus seluruh data anak dan riwayat main yang tersimpan di memori perangkat ini.
-              </p>
-              <button
-                type="button"
-                className="btn btn-white w-full min-h-[44px] rounded-xl text-xs font-black text-red-600 border-red-200 hover:bg-red-50"
-                onClick={onReset}
-              >
-                Hapus Semua Data di Perangkat
-              </button>
-            </div>
-          ) : null}
-        </div>
       </div>
       {msg ? <p className={`mt-3 text-sm font-semibold ${msgOk ? 'text-green-600' : 'text-red-600'}`}>{msg}</p> : null}
       <p className="mt-6 text-xs font-semibold text-ink/40">
