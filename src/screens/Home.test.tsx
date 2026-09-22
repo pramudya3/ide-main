@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Home, greetingForHour } from './Home'
-import { addChild, storeReady, resetStore, updateChild, getChildren } from '../store/store'
-import { clickOn, renderScreen } from '../test/render'
+import { addChild, storeReady, resetStore, updateChild, getChildren, isoToday } from '../store/store'
+import { cleanupScreens, clickOn, renderScreen } from '../test/render'
 beforeEach(async () => {
+  cleanupScreens()
   document.body.innerHTML = ''
+  sessionStorage.clear()
   await storeReady
   await resetStore()
   addChild({ name: 'Raka', bucket: '9-12' })
@@ -65,5 +67,17 @@ describe('main bersama', () => {  it('memilih dua anak menampilkan badge bersama
     updateChild(getChildren()[0].id, { defaultDuration: '5' })
     const host = renderScreen(<Home />)
     expect(host.textContent).toContain('Menyesuaikan bawaan')
+  })
+
+  it('ganti anak tidak memakai override basi milik komposisi lain', () => {
+    addChild({ name: 'Dinda', bucket: '6-9' })
+    const rakaId = getChildren()[0].id
+    sessionStorage.setItem(`home_override_idea_${isoToday()}_${rakaId}`, 'masuk-keluar')
+    const host = renderScreen(<Home />)
+    const shown = () => host.querySelector('#idea-slot a[href^="#/activity/"]')?.getAttribute('href')
+    expect(shown()).toBe('#/activity/masuk-keluar')
+    const dinda = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Dinda')!
+    clickOn(dinda)
+    expect(shown()).not.toBe('#/activity/masuk-keluar')
   })
 })

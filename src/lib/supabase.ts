@@ -53,6 +53,7 @@ export const getCurrentUserId = async (): Promise<string | null> => {
 }
 
 export const fetchProfileProStatus = async (userId: string): Promise<boolean> => {
+
   if (!isSupabaseConfigured || !supabase || !userId) return false
   try {
     const { data, error } = await supabase
@@ -99,6 +100,19 @@ export const recordPaymentSuccess = async (paymentData: {
 }
 
 // 3. Sinkronisasi Data Anak ke Cloud
+export const ensureProProfile = async (userId: string): Promise<void> => {
+  if (!isSupabaseConfigured || !supabase || !userId) return
+  try {
+    await supabase.from('profiles').upsert({
+      id: userId,
+      is_pro: true,
+      updated_at: new Date().toISOString()
+    })
+  } catch (err) {
+    console.error('Gagal menyinkronkan status Pro ke Supabase:', err)
+  }
+}
+
 export const pushChildrenToCloud = async (userId: string, children: any[]) => {
   if (!isSupabaseConfigured || !supabase || !userId) return
   try {

@@ -6,7 +6,7 @@ import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META, eligibleActivities
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyRecommendation, applyDefaults, jointPool, nextAlternative, quickPlayPicker } from '../lib/recommend'
 import type { Activity, Bucket, Child } from '../lib/types'
-import { getActiveChildren, getDailyOffers, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
+import { getActiveChildren, getDailyOffers, getLastPlayedId, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
 import { isActivityFree } from '../lib/pro'
 import { useActiveChildren, useChildren, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
@@ -33,7 +33,22 @@ const todayPool = (isPro: boolean): { pool: Activity[]; relaxed: boolean; constr
 const pickToday = (isPro: boolean): Activity | null => {
   const isoNow = isoToday()
   const { pool } = todayPool(isPro)
-  return dailyRecommendation({ pool, playedIds: getPlayedIdsLast7Days(isoNow), offeredIds: getDailyOffers(isoNow), isoNow })
+  const lastPlayed = getLastPlayedId()
+  const played = getPlayedIdsLast7Days(isoNow)
+  let rec = dailyRecommendation({ pool, playedIds: played, offeredIds: getDailyOffers(isoNow), isoNow })
+  if (rec && lastPlayed && rec.id === lastPlayed && pool.length > 1) {
+    rec =
+      nextAlternative({
+        pool,
+        playedIds: played,
+        offeredIds: getDailyOffers(isoNow),
+        isoNow,
+        currentId: lastPlayed
+      }) ||
+      pool.find((a) => a.id !== lastPlayed) ||
+      rec
+  }
+  return rec
 }
 
 export const greetingForHour = (h: number): string => {
@@ -135,10 +150,27 @@ export const Home = () => {
   const [installOpen, setInstallOpen] = useState(false)
   const children = useChildren()
   const active = useActiveChildren()
-  const [overrideId, setOverrideId] = useState<string | null>(null)
+  const [overrideId, setOverrideId] = useState<string | null>(() => {
+    try {
+      const key = active.map((c) => c.id).sort().join(',')
+      return sessionStorage.getItem('home_override_idea_' + isoToday() + '_' + key)
+    } catch {
+      return null
+    }
+  })
   const [changed, setChanged] = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
   const [qpResult, setQpResult] = useState<Activity | null>(null)
+
+  const activeKey = active.map((c) => c.id).sort().join(',')
+  const overrideKey = 'home_override_idea_' + isoToday() + '_' + activeKey
+
+  useEffect(() => {
+    try {
+      setOverrideId(sessionStorage.getItem(overrideKey))
+    } catch {}
+    setChanged(false)
+  }, [overrideKey])
 
   useEffect(() => {
     try {
@@ -156,16 +188,23 @@ export const Home = () => {
         const iso = isoToday()
         const { pool: p } = todayPool(isPro)
         if (p.length) {
-          const next = nextAlternative({
-            pool: p,
-            playedIds: getPlayedIdsLast7Days(iso),
-            offeredIds: getDailyOffers(iso),
-            isoNow: iso,
-            currentId: undefined
-          }) || p[Math.floor(Math.random() * p.length)]
+          const lastPlayed = getLastPlayedId()
+          const next =
+            nextAlternative({
+              pool: p,
+              playedIds: getPlayedIdsLast7Days(iso),
+              offeredIds: getDailyOffers(iso),
+              isoNow: iso,
+              currentId: lastPlayed ?? undefined
+            }) ||
+            p.find((a) => a.id !== lastPlayed) ||
+            p[0]
           if (next) {
             pushDailyOffer(iso, next.id)
             setOverrideId(next.id)
+            try {
+              sessionStorage.setItem(overrideKey, next.id)
+            } catch {}
           }
         }
       }
@@ -187,7 +226,9 @@ export const Home = () => {
 
   const isoNow = isoToday()
   const { pool, relaxed, constrained } = todayPool(isPro)
-  const rec = overrideId ? (ACTIVITIES.find((a) => a.id === overrideId) ?? null) : pickToday(isPro)
+  const lastPlayedId = getLastPlayedId()
+  const activeOverride = overrideId && overrideId !== lastPlayedId ? overrideId : null
+  const rec = activeOverride ? (ACTIVITIES.find((a) => a.id === activeOverride) ?? null) : pickToday(isPro)
   const hasAlt = rec
     ? !!nextAlternative({
         pool,
@@ -201,16 +242,21 @@ export const Home = () => {
 
   const changeIdea = () => {
     if (!rec) return
-    const next = nextAlternative({
-      pool,
-      playedIds: getPlayedIdsLast7Days(isoNow),
-      offeredIds: getDailyOffers(isoNow),
-      isoNow,
-      currentId: rec.id
-    })
+    const next =
+      nextAlternative({
+        pool,
+        playedIds: getPlayedIdsLast7Days(isoNow),
+        offeredIds: getDailyOffers(isoNow),
+        isoNow,
+        currentId: rec.id
+      }) ||
+      pool.find((a) => a.id !== rec.id)
     if (next) {
       pushDailyOffer(isoNow, next.id)
       setOverrideId(next.id)
+      try {
+        sessionStorage.setItem(overrideKey, next.id)
+      } catch {}
       setChanged(true)
     }
   }

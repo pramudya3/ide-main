@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { User } from '@supabase/supabase-js'
 import {
+  ensureProProfile,
   isSupabaseConfigured,
   pullCloudData,
   pushChildrenToCloud,
@@ -9,18 +10,26 @@ import {
   signOut,
   supabase
 } from '../lib/supabase'
-import { getChildren, getHistory, hydrateFromCloud } from './store'
+import { getChildren, getHistory, getIsPro, replaceLocalFromCloud } from './store'
 import { withTimeout } from '../lib/supabase'
 
-const syncAuthData = async (userId: string): Promise<void> => {
-  try {
-    const cloudData = await withTimeout(pullCloudData(userId))
-    if (cloudData) {
-      hydrateFromCloud(cloudData)
+let lastSyncedUserId: string | null = null
+
+const syncAuthData = async (userId: string, isFirstSync: boolean): Promise<void> => {
+  if (isFirstSync) {
+    try {
+      const cloudData = await withTimeout(pullCloudData(userId))
+      const hasCloudData = !!cloudData && ((cloudData.children?.length ?? 0) > 0 || (cloudData.history?.length ?? 0) > 0)
+      if (hasCloudData) {
+        replaceLocalFromCloud(cloudData)
+      }
+    } catch {
     }
-  } catch {
   }
   try {
+    if (getIsPro()) {
+      await ensureProProfile(userId)
+    }
     const localChildren = getChildren()
     if (localChildren.length) {
       await withTimeout(pushChildrenToCloud(userId, localChildren))
@@ -31,6 +40,12 @@ const syncAuthData = async (userId: string): Promise<void> => {
     }
   } catch {
   }
+}
+
+const markSynced = (userId: string): boolean => {
+  const isFirst = lastSyncedUserId !== userId
+  lastSyncedUserId = userId
+  return isFirst
 }
 
 export const useAuth = () => {
@@ -49,7 +64,9 @@ export const useAuth = () => {
       setUser(currentUser)
       setLoading(false)
       if (currentUser) {
-        void syncAuthData(currentUser.id)
+        void syncAuthData(currentUser.id, markSynced(currentUser.id))
+      } else {
+        lastSyncedUserId = null
       }
     })
 
@@ -61,7 +78,9 @@ export const useAuth = () => {
       setUser(currentUser)
       setLoading(false)
       if (currentUser) {
-        void syncAuthData(currentUser.id)
+        void syncAuthData(currentUser.id, markSynced(currentUser.id))
+      } else {
+        lastSyncedUserId = null
       }
     })
 

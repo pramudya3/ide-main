@@ -6,7 +6,6 @@ import {
   getHistory,
   getIsPro,
   getLastPlayedId,
-  getProLicense,
   getTodayPrefs,
   getVersion,
   storeReady,
@@ -49,9 +48,4 @@ export const useLastPlayedId = (): string | null => {
 export const useIsPro = (): boolean => {
   useSyncExternalStore(subscribe, getVersion)
   return getIsPro()
-}
-
-export const useProLicense = (): string | null => {
-  useSyncExternalStore(subscribe, getVersion)
-  return getProLicense()
 }

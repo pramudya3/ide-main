@@ -23,7 +23,6 @@ interface State {
   todayPrefs: Record<string, TodayPrefs>
   lastPlayedId: string | null
   isPro: boolean
-  proLicense: string | null
 }
 
 let state: State = {
@@ -33,9 +32,9 @@ let state: State = {
   dailyOffers: {},
   todayPrefs: {},
   lastPlayedId: null,
-  isPro: false,
-  proLicense: null
+  isPro: false
 }
+
 let version = 0
 const listeners = new Set<() => void>()
 
@@ -95,7 +94,7 @@ export const initStore = async (): Promise<void> => {
     idbGet(PREFS_KEY),
     idbGet(PRO_KEY)
   ])
-  const proObj = (proStatus as { isPro?: boolean; license?: string } | null) ?? null
+  const proObj = (proStatus as { isPro?: boolean } | null) ?? null
   const next: State = {
     children: Array.isArray(children) ? (children as Child[]).filter(isChild) : [],
     activeIds: Array.isArray(activeIds) ? (activeIds as string[]).filter((id) => typeof id === 'string') : [],
@@ -103,8 +102,7 @@ export const initStore = async (): Promise<void> => {
     dailyOffers: (dailyOffers as Record<string, string[]>) ?? {},
     todayPrefs: (todayPrefs as Record<string, TodayPrefs>) ?? {},
     lastPlayedId: null,
-    isPro: !!proObj?.isPro,
-    proLicense: typeof proObj?.license === 'string' ? proObj.license : null
+    isPro: !!proObj?.isPro
   }
   next.activeIds = next.activeIds.filter((id) => next.children.some((c) => c.id === id))
   const migrated: Array<[string, unknown]> = []
@@ -168,6 +166,9 @@ export const resetStore = async (): Promise<void> => {
     if (k && k.startsWith('hima:')) doomed.push(k)
   }
   doomed.forEach((k) => localStorage.removeItem(k))
+  try {
+    sessionStorage.clear()
+  } catch {}
   state = {
     children: [],
     activeIds: [],
@@ -175,8 +176,7 @@ export const resetStore = async (): Promise<void> => {
     dailyOffers: {},
     todayPrefs: {},
     lastPlayedId: null,
-    isPro: false,
-    proLicense: null
+    isPro: false
   }
   commit()
 }
@@ -341,7 +341,6 @@ export const exportBackupJSON = (): string =>
       activeIds: getActiveIds(),
       history: getHistory(),
       isPro: getIsPro(),
-      proLicense: getProLicense(),
       exportedAt: isoToday()
     },
     null,
@@ -358,11 +357,9 @@ export const setLastPlayedId = (id: string): void => {
 
 export const getIsPro = (): boolean => state.isPro
 
-export const getProLicense = (): string | null => state.proLicense
-
-export const setProStatus = (isPro: boolean, license: string | null = null): void => {
-  state = { ...state, isPro, proLicense: license }
-  persist(PRO_KEY, { isPro, license })
+export const setProStatus = (isPro: boolean): void => {
+  state = { ...state, isPro }
+  persist(PRO_KEY, { isPro })
   commit()
 }
 
@@ -375,14 +372,12 @@ export const importBackupJSON = (text: string): { ok: boolean; error?: string } 
       activeIds?: unknown
       history?: unknown
       isPro?: unknown
-      proLicense?: unknown
     }
     if (!data || !Array.isArray(data.history)) {
       return { ok: false, error: 'Format backup tidak dikenali.' }
     }
     const history = (data.history as PlayRecord[]).slice(0, MAX_HISTORY)
     const backupIsPro = typeof data.isPro === 'boolean' ? data.isPro : state.isPro
-    const backupLicense = typeof data.proLicense === 'string' ? data.proLicense : state.proLicense
     if (data.version === 2 && Array.isArray(data.children)) {
       const children = (data.children as unknown[]).filter(isChild)
       if (!children.length) return { ok: false, error: 'Data profil tidak valid.' }
@@ -394,12 +389,11 @@ export const importBackupJSON = (text: string): { ok: boolean; error?: string } 
         children,
         activeIds,
         history: withChildIds(history, children[0].id),
-        isPro: backupIsPro,
-        proLicense: backupLicense
+        isPro: backupIsPro
       }
       persistChildren()
       persist(HISTORY_KEY, state.history)
-      persist(PRO_KEY, { isPro: backupIsPro, license: backupLicense })
+      persist(PRO_KEY, { isPro: backupIsPro })
       commit()
       return { ok: true }
     }
@@ -416,12 +410,11 @@ export const importBackupJSON = (text: string): { ok: boolean; error?: string } 
       children: [only],
       activeIds: [only.id],
       history: withChildIds(history, only.id),
-      isPro: backupIsPro,
-      proLicense: backupLicense
+      isPro: backupIsPro
     }
     persistChildren()
     persist(HISTORY_KEY, state.history)
-    persist(PRO_KEY, { isPro: backupIsPro, license: backupLicense })
+    persist(PRO_KEY, { isPro: backupIsPro })
     commit()
     return { ok: true }
   } catch {
@@ -429,65 +422,39 @@ export const importBackupJSON = (text: string): { ok: boolean; error?: string } 
   }
 }
 
-export const hydrateFromCloud = (cloudData: {
+export const replaceLocalFromCloud = (cloudData: {
   children?: Child[]
   history?: PlayRecord[]
   isPro?: boolean
 }): void => {
-  let changed = false
-  let nextChildren = state.children
-  let nextActiveIds = state.activeIds
-  let nextHistory = state.history
-  let nextIsPro = state.isPro
-
-  if (cloudData.isPro && !state.isPro) {
-    nextIsPro = true
-    changed = true
-  }
-
-  if (Array.isArray(cloudData.children) && cloudData.children.length > 0) {
-    // Gabungkan data anak berdasarkan ID
-    const existingIds = new Set(state.children.map((c) => c.id))
-    const merged = [...state.children]
-    for (const c of cloudData.children) {
-      if (!existingIds.has(c.id)) {
-        merged.push(c)
-        changed = true
-      }
-    }
-    nextChildren = merged
-    if (!nextActiveIds.length && nextChildren.length) {
-      nextActiveIds = [nextChildren[0].id]
-      changed = true
-    }
-  }
-
-  if (Array.isArray(cloudData.history) && cloudData.history.length > 0) {
-    const existingSignatures = new Set(state.history.map((h) => `${h.date}-${h.activityId}-${h.childId || ''}`))
-    const mergedHistory = [...state.history]
-    for (const r of cloudData.history) {
+  const cloudChildren = Array.isArray(cloudData.children) ? cloudData.children.filter(isChild) : []
+  const seen = new Set<string>()
+  const history = (Array.isArray(cloudData.history) ? cloudData.history : [])
+    .filter((r) => {
       const sig = `${r.date}-${r.activityId}-${r.childId || ''}`
-      if (!existingSignatures.has(sig)) {
-        mergedHistory.push(r)
-        changed = true
-      }
-    }
-    nextHistory = mergedHistory.slice(0, MAX_HISTORY)
+      if (seen.has(sig)) return false
+      seen.add(sig)
+      return true
+    })
+    .slice(0, MAX_HISTORY)
+  state = {
+    ...state,
+    children: cloudChildren,
+    activeIds: cloudChildren.map((c) => c.id),
+    history,
+    dailyOffers: {},
+    lastPlayedId: null,
+    isPro: state.isPro || cloudData.isPro === true
   }
-
-  if (changed) {
-    state = {
-      ...state,
-      children: nextChildren,
-      activeIds: nextActiveIds,
-      history: nextHistory,
-      isPro: nextIsPro
-    }
-    persistChildren()
-    persist(HISTORY_KEY, state.history)
-    persist(PRO_KEY, { isPro: nextIsPro, license: state.proLicense })
-    commit()
-  }
+  try {
+    sessionStorage.clear()
+  } catch {}
+  persistChildren()
+  persist(HISTORY_KEY, history)
+  persist(DAILY_KEY, {})
+  persist(LAST_PLAYED_KEY, null)
+  persist(PRO_KEY, { isPro: state.isPro })
+  commit()
 }
 
 export const clearAllData = async (): Promise<void> => {

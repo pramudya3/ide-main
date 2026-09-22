@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Profile } from './Profile'
-import { addChild, storeReady, resetStore, getIsPro } from '../store/store'
-import { clickOn, renderScreen, typeInto, submitForm } from '../test/render'
+import { addChild, storeReady, resetStore } from '../store/store'
+import { renderScreen } from '../test/render'
 
 beforeEach(async () => {
   document.body.innerHTML = ''
@@ -17,18 +17,9 @@ describe('Profile', () => {
     expect(host.textContent).toContain('Beli Pro')
   })
 
-  it('memungkinkan aktivasi kode lisensi pro', () => {
+  it('tidak menyediakan penukaran kode voucher', () => {
     const host = renderScreen(<Profile />)
-    const redeemBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('kode voucher'))
-    expect(redeemBtn).not.toBeUndefined()
-    clickOn(redeemBtn!)
-
-    const input = host.querySelector('input[placeholder="MAIN-XXXX-YYYY"]') as HTMLInputElement
-    expect(input).not.toBeNull()
-    typeInto(input, 'MAIN-PRO1-TEST')
-    submitForm(host.querySelector('form')!)
-
-    expect(getIsPro()).toBe(true)
-    expect(host.textContent).toContain('Versi Pro Aktif')
+    expect(host.textContent).not.toContain('kode voucher')
+    expect(host.querySelector('input[placeholder="MAIN-XXXX-YYYY"]')).toBeNull()
   })
 })

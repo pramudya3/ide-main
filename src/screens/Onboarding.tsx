@@ -118,19 +118,6 @@ export const Onboarding = () => {
     if (user && step === 0) setStep(1)
   }, [user, step])
 
-  useEffect(() => {
-    const reset = () => setGoogleLoading(false)
-    const onVis = () => {
-      if (document.visibilityState === 'visible') setGoogleLoading(false)
-    }
-    window.addEventListener('focus', reset)
-    document.addEventListener('visibilitychange', onVis)
-    return () => {
-      window.removeEventListener('focus', reset)
-      document.removeEventListener('visibilitychange', onVis)
-    }
-  }, [])
-
   const loginFromWelcome = async () => {
     if (googleLoading) return
     setGoogleLoading(true)
@@ -138,9 +125,8 @@ export const Onboarding = () => {
     try {
       await loginWithGoogle()
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Gagal menghubungkan ke Google')
-    } finally {
       setGoogleLoading(false)
+      setError(err instanceof Error ? err.message : 'Gagal menghubungkan ke Google')
     }
   }
 
@@ -196,11 +182,12 @@ export const Onboarding = () => {
                 disabled={googleLoading}
                 className="btn btn-white w-full min-h-[54px] rounded-2xl text-base font-black flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] tracking-tight disabled:opacity-75"
               >
-                <Google className="w-5 h-5 shrink-0" />
-                <span>Masuk dengan Google</span>
                 {googleLoading ? (
                   <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
-                ) : null}
+                ) : (
+                  <Google className="w-5 h-5 shrink-0" />
+                )}
+                <span>{googleLoading ? 'Menghubungkan ke Google...' : 'Masuk dengan Google'}</span>
               </button>
               {error ? <p className="text-xs font-bold text-red-600 text-center">{error}</p> : null}
               <StepDots step={0} />

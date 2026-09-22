@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
   getChild, getChildren, getActiveChildren, getActiveIds, setActiveIds, toggleActiveId,
-  addChild, removeChild, updateChild, addPlayRecord, getHistory,
+  addChild, removeChild, updateChild, addPlayRecord, getHistory, getLastPlayedId, setLastPlayedId,
   getPlayedIdsLast7Days, getMonthlyPlayRecords,
   getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON,
   getTodayPrefs, setTodayPrefs, initStore, resetStore,
-  getIsPro, getProLicense, setProStatus
+  getIsPro, setProStatus, replaceLocalFromCloud, isoToday
 } from './store'
 
 const ISO = (d: Date): string => d.toISOString().slice(0, 10)
@@ -225,29 +225,68 @@ describe('migrasi localStorage', () => {
 })
 
 describe('pro status', () => {
-  it('bawaan isPro false dan proLicense null', () => {
+  it('bawaan isPro false', () => {
     expect(getIsPro()).toBe(false)
-    expect(getProLicense()).toBeNull()
   })
 
-  it('setProStatus memperbarui status dan lisensi', () => {
-    setProStatus(true, 'MAIN-TEST-1234')
+  it('setProStatus memperbarui status', () => {
+    setProStatus(true)
     expect(getIsPro()).toBe(true)
-    expect(getProLicense()).toBe('MAIN-TEST-1234')
   })
 
   it('exportBackupJSON dan importBackupJSON mempertahankan status pro', () => {
-    setProStatus(true, 'MAIN-ABCD-9999')
+    setProStatus(true)
     addChild({ name: 'Raka', bucket: '12-18' })
     const backup = exportBackupJSON()
-    expect(backup).toContain('MAIN-ABCD-9999')
+    expect(backup).not.toContain('MAIN-')
 
-    setProStatus(false, null)
+    setProStatus(false)
     expect(getIsPro()).toBe(false)
 
     const res = importBackupJSON(backup)
     expect(res.ok).toBe(true)
     expect(getIsPro()).toBe(true)
-    expect(getProLicense()).toBe('MAIN-ABCD-9999')
+  })
+})
+
+describe('resetStore', () => {
+  it('ikut membersihkan sessionStorage', async () => {
+    sessionStorage.setItem('pick_next_play_idea', 'true')
+    await resetStore()
+    expect(sessionStorage.getItem('pick_next_play_idea')).toBeNull()
+  })
+})
+
+describe('replaceLocalFromCloud', () => {
+  it('mengganti total data lokal dengan data cloud', () => {
+    addChild({ name: 'Lokal', bucket: '6-9' })
+    addPlayRecord('main-tepuk')
+    setLastPlayedId('main-tepuk')
+    pushDailyOffer(isoToday(), 'main-tepuk')
+    setProStatus(false)
+    replaceLocalFromCloud({
+      children: [{ id: 'c1', name: 'Awan', bucket: '18-24' }],
+      history: [{ date: isoToday(), activityId: 'bola-masuk-keranjang', childId: 'c1' }],
+      isPro: true
+    })
+    expect(getChildren()).toEqual([{ id: 'c1', name: 'Awan', bucket: '18-24' }])
+    expect(getActiveIds()).toEqual(['c1'])
+    expect(getHistory()).toHaveLength(1)
+    expect(getHistory()[0].activityId).toBe('bola-masuk-keranjang')
+    expect(getIsPro()).toBe(true)
+    expect(getLastPlayedId()).toBeNull()
+    expect(getDailyOffers(isoToday())).toEqual([])
+  })
+
+  it('tidak downgrade Pro lokal saat cloud tidak Pro', () => {
+    setProStatus(true)
+    replaceLocalFromCloud({ children: [], history: [], isPro: false })
+    expect(getIsPro()).toBe(true)
+  })
+
+  it('membersihkan sessionStorage pra-login', () => {
+    sessionStorage.setItem('pick_next_play_idea', 'true')
+    replaceLocalFromCloud({ children: [], history: [] })
+    expect(sessionStorage.getItem('pick_next_play_idea')).toBeNull()
   })
 })

@@ -7,9 +7,8 @@ import { DURATIONS, DurationPills, HOME_ITEMS, ItemsGrid } from '../components/C
 import { DatePicker } from '../components/DatePicker'
 import type { Child } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
-import { addChild, clearAllData, isoToday, removeChild, updateChild, setProStatus } from '../store/store'
-import { useActiveChildren, useChildren, useIsPro, useProLicense } from '../store/useStore'
-import { isLicenseValid } from '../lib/pro'
+import { addChild, clearAllData, isoToday, removeChild, updateChild } from '../store/store'
+import { useActiveChildren, useChildren, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal } from '../components/InstallModal'
 import { useAuth } from '../store/useAuth'
@@ -18,11 +17,8 @@ import { withTimeout } from '../lib/supabase'
 export const Profile = () => {
   const { user, loginWithGoogle, logout, isConfigured: hasSupabase } = useAuth()
   const isPro = useIsPro()
-  const proLicense = useProLicense()
   const [paywallOpen, setPaywallOpen] = useState(false)
   const [installOpen, setInstallOpen] = useState(false)
-  const [inputLicense, setInputLicense] = useState('')
-  const [showLicenseInput, setShowLicenseInput] = useState(false)
 
   const children = useChildren()
   const active = useActiveChildren()
@@ -138,19 +134,6 @@ export const Profile = () => {
 
   const [loginLoading, setLoginLoading] = useState(false)
 
-  useEffect(() => {
-    const reset = () => setLoginLoading(false)
-    const onVis = () => {
-      if (document.visibilityState === 'visible') setLoginLoading(false)
-    }
-    window.addEventListener('focus', reset)
-    document.addEventListener('visibilitychange', onVis)
-    return () => {
-      window.removeEventListener('focus', reset)
-      document.removeEventListener('visibilitychange', onVis)
-    }
-  }, [])
-
   const handleBuyPro = async () => {
     if (loginLoading) return
     if (hasSupabase && !user) {
@@ -159,25 +142,15 @@ export const Profile = () => {
         sessionStorage.setItem('open_paywall_after_login', 'true')
         await loginWithGoogle()
       } catch (err: unknown) {
+        try {
+          sessionStorage.removeItem('open_paywall_after_login')
+        } catch {}
         setLoginLoading(false)
         showMsg(err instanceof Error ? err.message : 'Gagal masuk dengan Google', false)
       }
       return
     }
     setPaywallOpen(true)
-  }
-
-  const handleRedeem = (e: FormEvent) => {
-    e.preventDefault()
-    if (!inputLicense.trim()) return
-    if (isLicenseValid(inputLicense)) {
-      setProStatus(true, inputLicense.trim().toUpperCase())
-      showMsg('Alhamdulillah! Akses Pro berhasil diaktifkan.', true)
-      setShowLicenseInput(false)
-      setInputLicense('')
-    } else {
-      showMsg('Format kode akses tidak valid. Contoh: MAIN-ABCD-1234', false)
-    }
   }
 
   return (
@@ -264,10 +237,10 @@ export const Profile = () => {
               disabled={loginLoading}
               className="btn btn-yellow text-xs font-black px-3.5 py-1.5 rounded-xl shadow-xs shrink-0 flex items-center gap-1.5 disabled:opacity-75"
             >
-              <span>{hasSupabase && !user ? 'Masuk & Beli Pro' : 'Beli Pro'}</span>
               {loginLoading ? (
                 <span className="w-3.5 h-3.5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
               ) : null}
+              <span>{loginLoading ? 'Menghubungkan...' : hasSupabase && !user ? 'Masuk & Beli Pro' : 'Beli Pro'}</span>
             </button>
           )}
         </div>
@@ -277,54 +250,6 @@ export const Profile = () => {
             <p className="text-[11px] font-bold text-ink/65 leading-relaxed">
               💡 Untuk mengaktifkan fitur Pro dan menyimpan riwayat bermain selamanya, silakan masuk terlebih dahulu dengan akun Google Anda.
             </p>
-          </div>
-        ) : null}
-
-        {isPro && proLicense ? (
-          <div className="mt-3 pt-3 border-t border-border-subtle flex items-center justify-between text-xs">
-            <span className="font-bold text-ink/50">Kode Lisensi:</span>
-            <span className="font-mono font-black text-ink bg-paper px-2.5 py-1 rounded-lg border border-border-subtle">
-              {proLicense}
-            </span>
-          </div>
-        ) : null}
-
-        {!isPro ? (
-          <div className="mt-3 pt-3 border-t border-border-subtle">
-            {!showLicenseInput ? (
-              <button
-                type="button"
-                onClick={() => setShowLicenseInput(true)}
-                className="text-xs font-black text-ink/60 hover:text-ink underline"
-              >
-                Punya kode voucher atau kartu akses?
-              </button>
-            ) : (
-              <form onSubmit={handleRedeem} className="space-y-2 mt-2">
-                <input
-                  type="text"
-                  placeholder="MAIN-XXXX-YYYY"
-                  value={inputLicense}
-                  onChange={(e) => setInputLicense(e.target.value)}
-                  className="w-full rounded-xl border border-border-subtle px-3 py-2 text-xs font-bold uppercase placeholder:normal-case placeholder:text-ink/30 focus:outline-none focus:border-candy-yellow"
-                />
-                <div className="flex gap-2">
-                  <button
-                    type="submit"
-                    className="btn btn-yellow flex-1 py-1.5 min-h-[36px] text-xs font-black rounded-xl"
-                  >
-                    Aktifkan
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowLicenseInput(false)}
-                    className="checkin-option px-3 py-1.5 min-h-[36px] text-xs font-bold rounded-xl"
-                  >
-                    Batal
-                  </button>
-                </div>
-              </form>
-            )}
           </div>
         ) : null}
       </div>

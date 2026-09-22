@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { generateLicenseCode } from '../lib/pro'
 import { recordPaymentSuccess } from '../lib/supabase'
 import { setProStatus } from '../store/store'
 import { useAuth } from '../store/useAuth'
@@ -28,7 +27,6 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
   const [simulating, setSimulating] = useState(false)
   const [error, setError] = useState('')
   const [qrisData, setQrisData] = useState<QrisData | null>(null)
-  const [successCode, setSuccessCode] = useState<string | null>(null)
   const [secondsLeft, setSecondsLeft] = useState(900) // 15 menit
   const pollIntervalRef = useRef<any>(null)
 
@@ -41,7 +39,6 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
       setLoginLoading(false)
       setSimulating(false)
       setQrisData(null)
-      setSuccessCode(null)
       setSecondsLeft(900)
     } else {
       if (pollIntervalRef.current) clearInterval(pollIntervalRef.current)
@@ -49,19 +46,6 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
   }, [open])
 
   // Countdown timer saat di step QRIS
-  useEffect(() => {
-    if (!open) return
-    const reset = () => setLoginLoading(false)
-    const onVis = () => {
-      if (document.visibilityState === 'visible') setLoginLoading(false)
-    }
-    window.addEventListener('focus', reset)
-    document.addEventListener('visibilitychange', onVis)
-    return () => {
-      window.removeEventListener('focus', reset)
-      document.removeEventListener('visibilitychange', onVis)
-    }
-  }, [open])
   useEffect(() => {
     if (step !== 'qris') return
     const timer = setInterval(() => {
@@ -90,9 +74,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
         // Status sukses di Midtrans untuk QRIS: 'settlement' atau 'capture'
         if (status === 'settlement' || status === 'capture') {
           if (pollIntervalRef.current) clearInterval(pollIntervalRef.current)
-          const license = generateLicenseCode()
-          setProStatus(true, license)
-          setSuccessCode(license)
+          setProStatus(true)
           setStep('success')
 
           // Catat ke Supabase jika user sudah login
@@ -265,11 +247,12 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
                     disabled={loginLoading}
                     className="btn btn-white w-full min-h-[52px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] disabled:opacity-75"
                   >
-                    <Google className="w-5 h-5" />
-                    <span>Masuk dengan Google untuk Membeli</span>
                     {loginLoading ? (
                       <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
-                    ) : null}
+                    ) : (
+                      <Google className="w-5 h-5 shrink-0" />
+                    )}
+                    <span>{loginLoading ? 'Menghubungkan ke Google...' : 'Masuk dengan Google untuk Membeli'}</span>
                   </button>
                   <p className="text-[11px] font-bold text-ink/55">
                     Akses Pro & riwayat pembayaran otomatis tersimpan aman di akun Google Anda.
@@ -288,10 +271,16 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
                     disabled={loading || loginLoading}
                     className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-base font-black shadow-[0_4px_16px_rgba(0,0,0,0.08)] flex items-center justify-center gap-2 disabled:opacity-50"
                   >
-                    <span>{loading ? 'Menyiapkan QRIS...' : 'Bayar Cepat via QRIS (Rp 25.000)'}</span>
-                    {loginLoading ? (
+                    {loading || loginLoading ? (
                       <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
                     ) : null}
+                    <span>
+                      {loading
+                        ? 'Menyiapkan QRIS...'
+                        : loginLoading
+                          ? 'Menghubungkan ke Google...'
+                          : 'Bayar Cepat via QRIS (Rp 25.000)'}
+                    </span>
                   </button>
                 </div>
               )}
@@ -406,7 +395,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
         )}
 
         {/* STEP 3: SUKSES & AKTIVASI INSTAN */}
-        {step === 'success' && successCode && (
+        {step === 'success' && (
           <div className="py-2">
             <div className="mx-auto w-14 h-14 rounded-2xl flex items-center justify-center text-3xl mb-3 bg-candy-mint/40 border border-emerald-300">
               🎉
@@ -415,13 +404,6 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
             <p className="mt-2 text-sm font-bold text-ink/75 leading-relaxed">
               Pembayaran terverifikasi otomatis. Seluruh 250+ ide bermain dan fitur pencarian lengkap sudah terbuka selamanya.
             </p>
-            <div className="mt-4 p-3.5 bg-paper rounded-2xl border border-border-subtle text-center">
-              <p className="text-xs font-bold text-ink/50 uppercase tracking-wider">Kode Lisensi Cadangan:</p>
-              <p className="font-mono font-black text-lg text-ink tracking-widest mt-1">{successCode}</p>
-              <p className="text-[11px] font-semibold text-ink/50 mt-1.5 leading-snug">
-                Tersimpan otomatis di Profil. Simpan kode ini jika Anda ingin mengaktifkannya di perangkat lain.
-              </p>
-            </div>
             <button
               type="button"
               onClick={onClose}
