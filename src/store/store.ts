@@ -220,11 +220,20 @@ export const addChild = (input: { name: string; bucket: Bucket; birthDate?: stri
   return child
 }
 
-export const updateChild = (id: string, patch: { defaultDuration?: string; items?: string[] }): void => {
+export const updateChild = (
+  id: string,
+  patch: { name?: string; bucket?: Bucket; birthDate?: string; defaultDuration?: string; items?: string[] }
+): void => {
   if (!state.children.some((c) => c.id === id)) return
   const children = state.children.map((c) => {
     if (c.id !== id) return c
     const next: Child = { ...c }
+    if (typeof patch.name === 'string' && patch.name.trim()) next.name = patch.name.trim()
+    if (patch.bucket) next.bucket = patch.bucket
+    if ('birthDate' in patch) {
+      if (typeof patch.birthDate === 'string') next.birthDate = patch.birthDate
+      else delete next.birthDate
+    }
     if ('defaultDuration' in patch) {
       if (typeof patch.defaultDuration === 'string') next.defaultDuration = patch.defaultDuration
       else delete next.defaultDuration

@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react'
-import type { FormEvent } from 'react'
 import { AppShell } from '../components/AppShell'
-import { Btn, Card, ConfirmModal, Field, PageHeader, SectionLabel } from '../components/Ui'
-import { bucketLabel, bucketForMonths, birthDateRange, monthsBetween } from '../lib/child'
-import { DURATIONS, DurationPills, HOME_ITEMS, ItemsGrid } from '../components/ChildDefaults'
-import { DatePicker } from '../components/DatePicker'
+import { Btn, Card, ConfirmModal, PageHeader, SectionLabel } from '../components/Ui'
+import { bucketLabel, bucketForMonths, monthsBetween } from '../lib/child'
+import { DURATIONS, HOME_ITEMS } from '../components/ChildDefaults'
+import { ChildModal } from '../components/ChildModal'
 import type { Child } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
 import { addChild, clearAllData, isoToday, removeChild, updateChild } from '../store/store'
@@ -26,12 +25,8 @@ export const Profile = () => {
   const active = useActiveChildren()
   const [msg, setMsg] = useState('')
   const [msgOk, setMsgOk] = useState(true)
-  const [showAdd, setShowAdd] = useState(false)
-  const [name, setName] = useState('')
-  const [birthDate, setBirthDate] = useState('')
-  const [editingId, setEditingId] = useState<string | null>(null)
-  const [editDuration, setEditDuration] = useState('10')
-  const [editItems, setEditItems] = useState<string[]>([])
+  const [childModalOpen, setChildModalOpen] = useState(false)
+  const [editingChild, setEditingChild] = useState<Child | null>(null)
 
   const [confirmConfig, setConfirmConfig] = useState<{
     open: boolean
@@ -52,6 +47,52 @@ export const Profile = () => {
   const showMsg = (text: string, ok: boolean) => {
     setMsg(text)
     setMsgOk(ok)
+  }
+
+  const openCreateModal = () => {
+    setEditingChild(null)
+    setChildModalOpen(true)
+  }
+
+  const openEditModal = (c: Child) => {
+    setEditingChild(c)
+    setChildModalOpen(true)
+  }
+
+  const handleSaveChild = (data: {
+    name: string
+    birthDate: string
+    defaultDuration?: string
+    items?: string[]
+  }) => {
+    const bucket = bucketForMonths(monthsBetween(data.birthDate, isoToday()))
+    if (!bucket) {
+      showMsg('Umur si kecil belum masuk rentang 6–24 bulan.', false)
+      return
+    }
+
+    if (editingChild) {
+      updateChild(editingChild.id, {
+        name: data.name,
+        birthDate: data.birthDate,
+        bucket,
+        defaultDuration: data.defaultDuration,
+        items: data.items
+      })
+      showMsg('Profil si kecil berhasil diperbarui.', true)
+    } else {
+      addChild({
+        name: data.name,
+        birthDate: data.birthDate,
+        bucket,
+        defaultDuration: data.defaultDuration,
+        items: data.items
+      })
+      showMsg('Profil si kecil berhasil ditambahkan.', true)
+    }
+
+    setChildModalOpen(false)
+    setEditingChild(null)
   }
 
   const onDeleteLocal = () => {
@@ -126,24 +167,6 @@ export const Profile = () => {
     })
   }
 
-  const submitAdd = (e: FormEvent) => {
-    e.preventDefault()
-    if (!name.trim() || !birthDate) {
-      showMsg('Lengkapi nama dan tanggal lahir ya, Bunda.', false)
-      return
-    }
-    const bucket = bucketForMonths(monthsBetween(birthDate, isoToday()))
-    if (!bucket) {
-      showMsg('Umur si kecil belum masuk rentang 6–24 bulan.', false)
-      return
-    }
-    addChild({ name: name.trim(), bucket, birthDate })
-    setName('')
-    setBirthDate('')
-    setShowAdd(false)
-    showMsg('Anak berhasil ditambahkan.', true)
-  }
-
   const onRemove = (id: string, childName: string) => {
     setConfirmConfig({
       open: true,
@@ -153,9 +176,8 @@ export const Profile = () => {
       isDestructive: true,
       onConfirm: () => {
         setConfirmConfig((prev) => ({ ...prev, open: false }))
-        const wasLast = children.length <= 1
         removeChild(id)
-        if (wasLast) navigate('#/onboarding')
+        showMsg(`Profil ${childName} berhasil dihapus.`, true)
       }
     })
   }
@@ -166,18 +188,6 @@ export const Profile = () => {
     if (d) parts.push(`maks. ${d.label}`)
     if (c.items?.length) parts.push(HOME_ITEMS.filter((i) => c.items!.includes(i.v)).map((i) => i.label).join(', '))
     return parts.length ? parts.join(' · ') : null
-  }
-
-  const startEdit = (c: Child) => {
-    setEditingId(c.id)
-    setEditDuration(c.defaultDuration ?? '10')
-    setEditItems(c.items ?? [])
-  }
-
-  const saveEdit = (id: string) => {
-    updateChild(id, { defaultDuration: editDuration, items: editItems })
-    setEditingId(null)
-    showMsg('Bawaan berhasil diubah.', true)
   }
 
   useEffect(() => {
@@ -228,6 +238,19 @@ export const Profile = () => {
           ) : null
         }
       />
+
+      {msg ? (
+        <div
+          className={`card mb-4 p-3.5 rounded-2xl text-xs font-black flex items-center justify-between shadow-xs card-enter ${
+            msgOk ? 'bg-emerald-50 text-emerald-900 border-emerald-200' : 'bg-red-50 text-red-900 border-red-200'
+          }`}
+        >
+          <span>{msg}</span>
+          <button type="button" onClick={() => setMsg('')} className="text-sm font-black px-1">
+            ✕
+          </button>
+        </div>
+      ) : null}
 
       {/* Google Account Card - Hanya tampil jika user sudah masuk */}
       {hasSupabase && user ? (
@@ -310,99 +333,70 @@ export const Profile = () => {
       </div>
 
       <Card>
-        <SectionLabel>Anak</SectionLabel>
-        <ul className="mt-2 space-y-3">
-          {children.map((c) => {
-            const line = defaultsLine(c)
-            const editing = editingId === c.id
-            return (
-              <li key={c.id} className="rounded-2xl border-2 border-ink/10 p-3">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-xl font-extrabold">
-                    {c.name[0]?.toUpperCase() ?? '?'}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-lg font-black leading-tight text-ink">{c.name}</p>
-                    <p className="text-sm font-bold text-ink/70 mt-0.5">
-                      {c.birthDate ? `Umur ${monthsBetween(c.birthDate, isoToday())} bulan` : bucketLabel(c.bucket)}
-                      {active.some((a) => a.id === c.id) ? ' · Ikut main' : ''}
-                    </p>
-                    {line ? <p className="text-xs font-semibold text-ink/50">Bawaan: {line}</p> : null}
-                  </div>
-                </div>
-                {editing ? (
-                  <div className="mt-3 space-y-3 border-t-2 border-ink/10 pt-3">
-                    <div>
-                      <SectionLabel>Waktu bermain</SectionLabel>
-                      <div className="mt-1.5">
-                        <DurationPills value={editDuration} onChange={setEditDuration} />
-                      </div>
-                    </div>
-                    <div>
-                      <SectionLabel>Benda di rumah</SectionLabel>
-                      <div className="mt-1.5">
-                        <ItemsGrid
-                          values={editItems}
-                          onToggle={(v) => setEditItems((prev) => (prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v]))}
-                        />
-                      </div>
-                    </div>
-                    <div className="flex gap-2">
-                      <Btn color="yellow" className="flex-1" onClick={() => saveEdit(c.id)}>
-                        Simpan
-                      </Btn>
-                      <Btn color="white" className="px-3" onClick={() => setEditingId(null)}>
-                        Batal
-                      </Btn>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="mt-2 flex gap-2">
-                    <Btn color="white" className="flex-1 min-h-[44px] text-sm" onClick={() => startEdit(c)}>
-                      Ubah bawaan
-                    </Btn>
-                    <Btn
-                      color="white"
-                      className="px-3 min-h-[44px] text-sm text-red-600"
-                      onClick={() => onRemove(c.id, c.name)}
-                    >
-                      Hapus
-                    </Btn>
-                  </div>
-                )}
-              </li>
-            )
-          })}
-        </ul>
-        {showAdd ? (
-          <form onSubmit={submitAdd} className="mt-4 space-y-3 border-t-2 border-ink/10 pt-4">
-            <Field label="Siapa nama si kecil?">
-              <input
-                id="profile-child-name"
-                type="text"
-                placeholder="mis. Dinda"
-                className="input"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-              />
-            </Field>
-            <Field label="Kapan tanggal lahirnya?">
-              <DatePicker
-                id="profile-child-birthdate"
-                min={birthDateRange(isoToday()).min}
-                max={birthDateRange(isoToday()).max}
-                value={birthDate}
-                onChange={setBirthDate}
-              />
-            </Field>
-            <Btn color="pink" full type="submit">
-              Simpan anak
+        <div className="flex items-center justify-between mb-2">
+          <SectionLabel>Anak</SectionLabel>
+          {children.length > 0 ? (
+            <button
+              type="button"
+              onClick={openCreateModal}
+              className="text-xs font-black text-amber-900 bg-candy-yellow/40 hover:bg-candy-yellow/60 px-3 py-1 rounded-xl transition-colors"
+            >
+              + Tambah
+            </button>
+          ) : null}
+        </div>
+
+        {children.length === 0 ? (
+          <div className="text-center py-6">
+            <span className="text-4xl mb-2 inline-block">👶</span>
+            <p className="text-base font-black text-ink">Belum ada profil si kecil</p>
+            <p className="text-xs font-bold text-ink/60 mt-1 mb-4">
+              Tambahkan data anak agar ide bermain bisa disesuaikan dengan usianya.
+            </p>
+            <Btn color="yellow" full onClick={openCreateModal}>
+              Tambah Anak
             </Btn>
-          </form>
+          </div>
         ) : (
-          <Btn color="white" full className="mt-4" onClick={() => setShowAdd(true)}>
-            Tambah anak
-          </Btn>
+          <>
+            <ul className="mt-2 space-y-3">
+              {children.map((c) => {
+                const line = defaultsLine(c)
+                return (
+                  <li key={c.id} className="rounded-2xl border-2 border-ink/10 p-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-xl font-extrabold">
+                        {c.name[0]?.toUpperCase() ?? '?'}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-lg font-black leading-tight text-ink">{c.name}</p>
+                        <p className="text-sm font-bold text-ink/70 mt-0.5">
+                          {c.birthDate ? `Umur ${monthsBetween(c.birthDate, isoToday())} bulan` : bucketLabel(c.bucket)}
+                          {active.some((a) => a.id === c.id) ? ' · Ikut main' : ''}
+                        </p>
+                        {line ? <p className="text-xs font-semibold text-ink/50">Bawaan: {line}</p> : null}
+                      </div>
+                    </div>
+                    <div className="mt-2 flex gap-2">
+                      <Btn color="white" className="flex-1 min-h-[44px] text-sm" onClick={() => openEditModal(c)}>
+                        Ubah
+                      </Btn>
+                      <Btn
+                        color="white"
+                        className="px-3 min-h-[44px] text-sm text-red-600"
+                        onClick={() => onRemove(c.id, c.name)}
+                      >
+                        Hapus
+                      </Btn>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+            <Btn color="white" full className="mt-4" onClick={openCreateModal}>
+              Tambah anak
+            </Btn>
+          </>
         )}
       </Card>
 
@@ -464,6 +458,17 @@ export const Profile = () => {
         isDestructive={confirmConfig.isDestructive}
         onConfirm={confirmConfig.onConfirm}
         onCancel={() => setConfirmConfig((prev) => ({ ...prev, open: false }))}
+      />
+
+      <ChildModal
+        key={editingChild ? `edit-${editingChild.id}` : 'create-new'}
+        open={childModalOpen}
+        child={editingChild}
+        onClose={() => {
+          setChildModalOpen(false)
+          setEditingChild(null)
+        }}
+        onSave={handleSaveChild}
       />
 
       <PaywallModal

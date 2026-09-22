@@ -1,13 +1,14 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Profile } from './Profile'
-import { addChild, storeReady, resetStore } from '../store/store'
-import { renderScreen } from '../test/render'
+import { addChild, storeReady, resetStore, getChildren } from '../store/store'
+import { clickOn, renderScreen, submitForm, typeInto, changeDatePicker } from '../test/render'
 
 beforeEach(async () => {
   document.body.innerHTML = ''
+  location.hash = '#/profil'
   await storeReady
   await resetStore()
-  addChild({ name: 'Raka', bucket: '12-18' })
+  addChild({ name: 'Raka', bucket: '12-18', birthDate: '2025-06-01' })
 })
 
 describe('Profile', () => {
@@ -28,8 +29,65 @@ describe('Profile', () => {
     expect(host.querySelector('a[href="#/privasi"]')).not.toBeNull()
     expect(host.querySelector('a[href="#/syarat"]')).not.toBeNull()
   })
+
   it('tidak menyediakan penukaran kode voucher', () => {
     const host = renderScreen(<Profile />)
     expect(host.querySelector('input[placeholder="MAIN-XXXX-YYYY"]')).toBeNull()
+  })
+
+  it('ketika anak dihapus semua tidak kembali ke onboarding dan menampilkan empty state tambah anak', () => {
+    const host = renderScreen(<Profile />)
+    const hapusBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Hapus')
+    expect(hapusBtn).not.toBeUndefined()
+    clickOn(hapusBtn!)
+
+    const confirmBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Ya, Hapus Anak'))
+    expect(confirmBtn).not.toBeUndefined()
+    clickOn(confirmBtn!)
+
+    expect(getChildren()).toHaveLength(0)
+    expect(location.hash).toBe('#/profil')
+    expect(host.textContent).toContain('Belum ada profil si kecil')
+    expect(host.textContent).toContain('Tambah Anak')
+  })
+
+  it('bisa membuka modal tambah anak dan menambahkan anak baru', () => {
+    const host = renderScreen(<Profile />)
+    const tambahBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('+ Tambah'))
+    expect(tambahBtn).not.toBeUndefined()
+    clickOn(tambahBtn!)
+
+    expect(host.textContent).toContain('Tambah Profil Anak')
+    const nameInput = host.querySelector('#child-modal-name') as HTMLInputElement
+    expect(nameInput).not.toBeNull()
+    typeInto(nameInput, 'Dinda')
+    changeDatePicker(host, 'child-modal-birthdate', '2025-08-01')
+
+    const form = host.querySelector('form')!
+    submitForm(form)
+
+    expect(getChildren()).toHaveLength(2)
+    expect(getChildren().some((c) => c.name === 'Dinda')).toBe(true)
+    expect(host.textContent).toContain('Dinda')
+    expect(host.textContent).toContain('Profil si kecil berhasil ditambahkan.')
+  })
+
+  it('bisa membuka modal edit anak dan mengubah nama', () => {
+    const host = renderScreen(<Profile />)
+    const ubahBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.trim() === 'Ubah')
+    expect(ubahBtn).not.toBeUndefined()
+    clickOn(ubahBtn!)
+
+    expect(host.textContent).toContain('Ubah Profil Anak')
+    const nameInput = host.querySelector('#child-modal-name') as HTMLInputElement
+    expect(nameInput.value).toBe('Raka')
+    typeInto(nameInput, 'Raka Pratama')
+
+    const form = host.querySelector('form')!
+    submitForm(form)
+
+    expect(getChildren()[0].name).toBe('Raka Pratama')
+    expect(host.textContent).toContain('Raka Pratama')
+    expect(host.textContent).toContain('Profil si kecil berhasil diperbarui.')
   })
 })
