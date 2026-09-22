@@ -61,11 +61,20 @@
         align-items: center;
         gap: 0.35rem;
         border: 2px solid #2d2a26;
-        background: #fff;
         border-radius: 999px;
         padding: 0.25rem 0.75rem;
         font-size: 0.75rem;
-        font-weight: 600;
+        font-weight: 700;
+        background: #fff;
+        color: #2d2a26;
+      }
+      .chip-dark {
+        background: #2d2a26 !important;
+        color: #fff !important;
+      }
+      .chip-pink {
+        background: #ffc7d3 !important;
+        color: #2d2a26 !important;
       }
       .float-slow {
         animation: floaty 4s ease-in-out infinite;
@@ -387,10 +396,10 @@
           </div>
           <div class="card-pop bg-[#FFE28A] p-6 relative">
             <div class="flex items-center justify-between gap-2 flex-wrap">
-              <span class="chip bg-[#2D2A26] text-white !border-[#2D2A26]"
+              <span class="chip chip-dark"
                 ><i data-lucide="crown" class="w-4 h-4"></i>Pro · Sekali bayar</span
               >
-              <span class="chip bg-[#FFC7D3] text-[#2D2A26] !border-[#2D2A26] font-black text-xs"
+              <span class="chip chip-pink font-black text-xs"
                 ><i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Hemat 75%</span
               >
             </div>
