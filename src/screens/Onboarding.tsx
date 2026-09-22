@@ -147,14 +147,6 @@ export const Onboarding = () => {
             <div className="mt-auto flex-shrink-0 pt-4 pb-6 space-y-2.5">
               <button
                 type="button"
-                onClick={() => setStep(1)}
-                className="btn btn-yellow w-full min-h-[54px] rounded-2xl text-base font-extrabold flex items-center justify-center gap-2 shadow-[0_3px_0px_rgba(45,42,38,1)]"
-              >
-                <span>Mulai sebagai Tamu (Coba Gratis)</span>
-              </button>
-
-              <button
-                type="button"
                 onClick={async () => {
                   try {
                     await loginWithGoogle()
@@ -162,10 +154,18 @@ export const Onboarding = () => {
                     setError(err instanceof Error ? err.message : 'Gagal menghubungkan ke Google')
                   }
                 }}
-                className="btn btn-white w-full min-h-[50px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)]"
+                className="btn btn-yellow w-full min-h-[54px] rounded-2xl text-base font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)]"
               >
                 <Google className="w-5 h-5" />
                 <span>Masuk dengan Google</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setStep(1)}
+                className="btn btn-white w-full min-h-[50px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 shadow-[0_3px_0px_rgba(45,42,38,1)] text-ink/80"
+              >
+                <span>Mulai sebagai Tamu (Coba Gratis)</span>
               </button>
 
               {error ? <p className="text-xs font-bold text-red-600 text-center">{error}</p> : null}
