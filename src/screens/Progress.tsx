@@ -1,7 +1,7 @@
 import { AppShell } from '../components/AppShell'
 import { ACTIVITIES } from '../data/activities'
 import { countSkillPlays } from '../lib/skillStats'
-import { getMonthlyPlayDates, getMonthlyPlayRecords, isoToday } from '../store/store'
+import { getMonthlyPlayRecords, getWeekDays, getWeeklyPlayRecords, isoToday } from '../store/store'
 import { useChild, useLastPlayedId } from '../store/useStore'
 import { shareActivity } from './share'
 
@@ -16,14 +16,20 @@ export const Progress = () => {
   const child = useChild()
   const lastPlayedId = useLastPlayedId()
   const isoNow = isoToday()
-  const count = getMonthlyPlayDates(isoNow).size
+  const monthlyRecords = getMonthlyPlayRecords(isoNow)
+  const count = monthlyRecords.length
   const stage = stageFor(count)
   const pct = Math.min(100, Math.round((count / 30) * 100))
   const lastPlayed = ACTIVITIES.find((a) => a.id === lastPlayedId) ?? null
-  const focus = countSkillPlays(getMonthlyPlayRecords(isoNow))
+  const focus = countSkillPlays(monthlyRecords)
 
-  const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
-  const currentDayIndex = (new Date().getDay() + 6) % 7
+  const weekDays = getWeekDays(isoNow)
+  const weeklyRecords = getWeeklyPlayRecords(isoNow)
+  const playedDatesThisWeek = new Set(weeklyRecords.map((r) => r.date))
+  const weeklyMinutes = weeklyRecords.reduce((total, r) => {
+    const act = ACTIVITIES.find((a) => a.id === r.activityId)
+    return total + (act?.durationMin ?? 5)
+  }, 0)
 
   return (
     <AppShell active="progress">
@@ -54,22 +60,22 @@ export const Progress = () => {
         <div className="flex items-center justify-between text-xs font-bold text-ink/60 mb-3">
           <span className="font-extrabold text-ink">Minggu ini</span>
           <span className="flex items-center gap-2">
-            <span>🌱 {count}x bermain</span>
+            <span>🌱 {weeklyRecords.length}x bermain</span>
             <span>•</span>
-            <span>⏱️ {count * 5} menit</span>
+            <span>⏱️ {weeklyMinutes} menit</span>
           </span>
         </div>
         <div className="flex justify-between items-center pt-1">
-          {days.map((d, i) => {
-            const isDone = i <= currentDayIndex && count > 0 && (i % 2 === 0 || i === currentDayIndex)
+          {weekDays.map((d) => {
+            const isDone = playedDatesThisWeek.has(d.iso)
             return (
-              <div key={d} className="flex flex-col items-center gap-1.5">
+              <div key={d.dayName} className="flex flex-col items-center gap-1.5">
                 <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
                   isDone ? 'bg-emerald-600 text-white font-extrabold' : 'bg-paper text-ink/40'
                 }`}>
                   {isDone ? '✓' : '•'}
                 </span>
-                <span className="text-[10px] font-bold text-ink/50">{d}</span>
+                <span className="text-[10px] font-bold text-ink/50">{d.dayName}</span>
               </div>
             )
           })}

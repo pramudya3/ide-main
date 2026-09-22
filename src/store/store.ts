@@ -318,6 +318,27 @@ export const getPlayedIdsLast7Days = (isoNow: string = isoToday(), ids: string[]
   )
 }
 
+export const getWeekDays = (isoNow: string = isoToday()): { dayName: string; iso: string }[] => {
+  const [y, m, d] = isoNow.split('-').map(Number)
+  const ref = new Date(y, m - 1, d)
+  const dayOfWeek = (ref.getDay() + 6) % 7
+  const monday = new Date(y, m - 1, d - dayOfWeek)
+  const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
+  return days.map((dayName, i) => {
+    const cur = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i)
+    const cy = cur.getFullYear()
+    const cm = String(cur.getMonth() + 1).padStart(2, '0')
+    const cd = String(cur.getDate()).padStart(2, '0')
+    return { dayName, iso: `${cy}-${cm}-${cd}` }
+  })
+}
+
+export const getWeeklyPlayRecords = (isoNow: string = isoToday(), ids: string[] = getActiveIds()): PlayRecord[] => {
+  const weekSet = new Set(getWeekDays(isoNow).map((w) => w.iso))
+  const set = new Set(ids)
+  return state.history.filter((r) => weekSet.has(r.date) && (!r.childId || set.has(r.childId)))
+}
+
 export const getMonthlyPlayRecords = (isoNow: string = isoToday(), ids: string[] = getActiveIds()): PlayRecord[] => {
   const set = new Set(ids)
   return state.history.filter((r) => r.date.startsWith(isoNow.slice(0, 7)) && (!r.childId || set.has(r.childId)))

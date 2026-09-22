@@ -310,37 +310,6 @@ export const Profile = () => {
       </div>
 
       <Card>
-        <SectionLabel>Data dan Privasi</SectionLabel>
-        <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/70">
-          Data tersimpan di perangkat ini{hasSupabase && user ? ' dan otomatis dicadangkan ke akun Google Bunda saat online' : ''}.
-        </p>
-        {consent ? (
-          <p className="mt-1 text-xs font-bold text-ink/50">
-            Persetujuan privasi v{consent.v} · {consent.at.slice(0, 10)}
-          </p>
-        ) : null}
-        <div className="mt-3 flex gap-2">
-          <Btn color="white" className="flex-1 min-h-[44px] text-sm text-red-600" onClick={onDeleteLocal}>
-            Hapus data perangkat
-          </Btn>
-        </div>
-        {hasSupabase && user ? (
-          <button
-            type="button"
-            onClick={onDeleteCloud}
-            className="mt-2 w-full min-h-[44px] rounded-xl text-sm font-bold text-red-600 underline"
-          >
-            Hapus akun dan data cloud permanen
-          </button>
-        ) : null}
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold">
-          <a href="#/privasi" className="underline text-ink/70">Kebijakan Privasi</a>
-          <a href="#/syarat" className="underline text-ink/70">Syarat dan Ketentuan</a>
-          <a href={`mailto:${DATA_CONTACT_EMAIL}`} className="underline text-ink/70">Hubungi {DATA_CONTACT_EMAIL}</a>
-        </div>
-      </Card>
-
-      <Card>
         <SectionLabel>Anak</SectionLabel>
         <ul className="mt-2 space-y-3">
           {children.map((c) => {
@@ -436,11 +405,12 @@ export const Profile = () => {
           </Btn>
         )}
       </Card>
+
       <div className="mt-4 space-y-2.5">
         <button
           type="button"
           onClick={() => setInstallOpen(true)}
-          className="btn btn-white w-full min-h-[48px] rounded-2xl text-xs font-black flex items-center justify-between px-4 shadow-[0_2px_0px_rgba(45,42,38,1)] text-ink"
+          className="btn btn-white w-full min-h-[48px] rounded-2xl text-xs font-black flex items-center justify-between px-4 shadow-[0_2px_0px_rgba(45,42,38,1)] text-ink border-0"
         >
           <span className="flex items-center gap-2">
             <span>📱</span>
@@ -449,6 +419,38 @@ export const Profile = () => {
           <span className="text-ink/40">›</span>
         </button>
       </div>
+
+      <Card className="mt-4">
+        <SectionLabel>Data dan Privasi</SectionLabel>
+        <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/70">
+          Data tersimpan di perangkat ini{hasSupabase && user ? ' dan otomatis dicadangkan ke akun Google Bunda saat online' : ''}.
+        </p>
+        {consent ? (
+          <p className="mt-1 text-xs font-bold text-ink/50">
+            Persetujuan privasi v{consent.v} · {consent.at.slice(0, 10)}
+          </p>
+        ) : null}
+        <div className="mt-3 flex gap-2">
+          <Btn color="white" className="flex-1 min-h-[44px] text-sm text-red-600" onClick={onDeleteLocal}>
+            Hapus data perangkat
+          </Btn>
+        </div>
+        {hasSupabase && user ? (
+          <button
+            type="button"
+            onClick={onDeleteCloud}
+            className="mt-2 w-full min-h-[44px] rounded-xl text-sm font-bold text-red-600 underline"
+          >
+            Hapus akun dan data cloud permanen
+          </button>
+        ) : null}
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold">
+          <a href="#/privasi" className="underline text-ink/70">Kebijakan Privasi</a>
+          <a href="#/syarat" className="underline text-ink/70">Syarat dan Ketentuan</a>
+          <a href={`mailto:${DATA_CONTACT_EMAIL}`} className="underline text-ink/70">Hubungi {DATA_CONTACT_EMAIL}</a>
+        </div>
+      </Card>
+
       {msg ? <p className={`mt-3 text-sm font-semibold ${msgOk ? 'text-green-600' : 'text-red-600'}`}>{msg}</p> : null}
       <p className="mt-6 text-xs font-semibold text-ink/40">
         Data tersimpan di perangkat (bisa offline) dan otomatis tersinkronisasi ke akun Google Anda saat terhubung internet.

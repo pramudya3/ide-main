@@ -4,9 +4,9 @@ import { Btn, Card } from '../components/Ui'
 import { DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
-import { dailyRecommendation, applyDefaults, jointPool, nextAlternative, quickPlayPicker } from '../lib/recommend'
+import { dailyRecommendation, applyDefaults, jointPool, nextAlternative } from '../lib/recommend'
 import type { Activity, Bucket, Child } from '../lib/types'
-import { getActiveChildren, getDailyOffers, getLastPlayedId, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
+import { getActiveChildren, getDailyOffers, getLastPlayedId, getPlayedIdsLast7Days, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
 import { isActivityFree } from '../lib/pro'
 import { useActiveChildren, useChildren, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
@@ -127,17 +127,6 @@ const IdeaCard = ({ activity, onOther }: { activity: Activity | null; onOther: (
   )
 }
 
-type QpMode = 'none' | 'household'
-
-const pickQuickPlay = (mode: QpMode, isPro: boolean): Activity | null => {
-  const { pool } = todayPool(isPro)
-  const base = pool.length ? pool : (isPro ? ACTIVITIES : ACTIVITIES.filter((a) => isActivityFree(a.id, false)))
-  if (mode === 'none') return quickPlayPicker({ pool: base, material: 'none', seed: Date.now() })
-  const withMaterials = base.filter((a) => a.materials.length > 0)
-  const target = withMaterials.length ? withMaterials : base
-  return target[Math.floor(Math.random() * target.length)] ?? null
-}
-
 const namesLine = (active: Child[]): string => {
   const names = active.map((c) => c.name).join(' & ')
   const ages = active.map((c) => (c.birthDate ? `${monthsBetween(c.birthDate, isoToday())} bulan` : bucketLabel(c.bucket)))
@@ -159,8 +148,6 @@ export const Home = () => {
     }
   })
   const [changed, setChanged] = useState(false)
-  const [modalOpen, setModalOpen] = useState(false)
-  const [qpResult, setQpResult] = useState<Activity | null>(null)
 
   const activeKey = active.map((c) => c.id).sort().join(',')
   const overrideKey = 'home_override_idea_' + isoToday() + '_' + activeKey
@@ -225,7 +212,7 @@ export const Home = () => {
   }
 
   const isoNow = isoToday()
-  const { pool, relaxed, constrained } = todayPool(isPro)
+  const { pool, relaxed } = todayPool(isPro)
   const lastPlayedId = getLastPlayedId()
   const activeOverride = overrideId && overrideId !== lastPlayedId ? overrideId : null
   const rec = activeOverride ? (ACTIVITIES.find((a) => a.id === activeOverride) ?? null) : pickToday(isPro)
@@ -238,7 +225,11 @@ export const Home = () => {
         currentId: rec.id
       })
     : false
-  const played7 = getPlayedIdsLast7Days(isoNow).size
+  const weeklyRecords = getWeeklyPlayRecords(isoNow)
+  const weeklyMinutes = weeklyRecords.reduce((total, r) => {
+    const act = ACTIVITIES.find((a) => a.id === r.activityId)
+    return total + (act?.durationMin ?? 5)
+  }, 0)
 
   const changeIdea = () => {
     if (!rec) return
@@ -298,19 +289,6 @@ export const Home = () => {
         </div>
       ) : null}
 
-      <div className="flex items-center justify-between mb-2">
-        <p className="text-sm font-black uppercase tracking-wide text-ink/60">Ide untuk hari ini</p>
-        <button
-          type="button"
-          onClick={() => {
-            setQpResult(null)
-            setModalOpen(true)
-          }}
-          className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-candy-peach px-2.5 py-1 text-xs font-black shadow-[2px_2px_0_var(--color-ink)]"
-        >
-          <MainSekarang className="w-3.5 h-3.5" /> Main Sekarang
-        </button>
-      </div>
       <div id="idea-slot">
         {active.length > 1 ? (
           <p className="mb-2.5 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black">
@@ -321,10 +299,6 @@ export const Home = () => {
           <p className="mb-2.5 text-xs font-bold text-ink/70">
             Usia berjauhan — tidak ada yang pas untuk semuanya, ini gabungan. Dampingi sesuai umur masing-masing ya.
           </p>
-        ) : constrained ? (
-          <p className="mb-2.5 text-xs font-bold text-ink/70">
-            Menyesuaikan bawaan. <a href="#/profil" className="font-black underline">Ubah di Profil</a>
-          </p>
         ) : null}
         <IdeaCard activity={rec} onOther={!changed && hasAlt ? changeIdea : null} />
       </div>
@@ -333,9 +307,9 @@ export const Home = () => {
           <p className="text-[11px] font-black uppercase tracking-wider text-ink/45">Minggu ini</p>
           <p className="text-sm font-black text-ink mt-0.5 flex items-center gap-1.5">
             <span>🌱</span>
-            <span>{played7}× bermain</span>
+            <span>{weeklyRecords.length}× bermain</span>
             <span className="text-ink/30">•</span>
-            <span className="text-ink/70 font-extrabold">{played7 * 5} menit</span>
+            <span className="text-ink/70 font-extrabold">{weeklyMinutes} menit</span>
           </p>
         </div>
         <a href="#/progress" className="text-xs font-black text-amber-900 bg-candy-yellow/40 hover:bg-candy-yellow/60 px-3 py-1.5 rounded-xl transition-colors">
@@ -359,49 +333,6 @@ export const Home = () => {
           >
             Upgrade
           </button>
-        </div>
-      ) : null}
-
-      {modalOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50">
-          <div className="card max-w-sm w-full card-enter">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-1.5">
-                <MainSekarang className="w-5 h-5" />
-                <h2 className="text-lg font-extrabold">Main Sekarang</h2>
-              </div>
-              <Btn color="white" className="p-1.5 min-h-[36px] text-ink/60" onClick={() => setModalOpen(false)}>
-                Tutup
-              </Btn>
-            </div>
-            <p className="mt-1 text-xs font-semibold text-ink/60">Si kecil rewel atau butuh ide cepat? Pilih ketersediaan alat di sekitarmu:</p>
-            <div className="mt-4 space-y-2.5">
-              <Btn color="yellow" full className="py-3 text-sm" data-qp-mode="none" onClick={() => setQpResult(pickQuickPlay('none', isPro))}>
-                Tanpa Alat — langsung main pakai tubuh & suara
-              </Btn>
-              <Btn color="pink" full className="py-3 text-sm" data-qp-mode="household" onClick={() => setQpResult(pickQuickPlay('household', isPro))}>
-                Pakai Benda di Rumah — kardus, bantal, botol, sendok
-              </Btn>
-            </div>
-            {qpResult ? (
-              <div className="mt-4 border-t-2 border-ink/10 pt-3">
-                <Card solid="yellow" className="p-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="emoji-kid text-3xl shrink-0">{ACTIVITY_EMOJI[qpResult.id] ?? '🧸'}</span>
-                    <div className="min-w-0 flex-1">
-                      <h3 className="font-extrabold text-sm leading-snug">{qpResult.title}</h3>
-                      <p className="text-xs font-semibold text-ink/60 mt-0.5">
-                        {qpResult.materials.length ? `Alat: ${qpResult.materials.slice(0, 2).join(', ')}` : 'Tanpa alat sama sekali'}
-                      </p>
-                    </div>
-                  </div>
-                  <Btn color="yellow" full className="mt-3 py-2 min-h-[44px] text-xs" href={`#/activity/${qpResult.id}`}>
-                    Main Ini Sekarang ({qpResult.durationMin} mnt)
-                  </Btn>
-                </Card>
-              </div>
-            ) : null}
-          </div>
         </div>
       ) : null}
 

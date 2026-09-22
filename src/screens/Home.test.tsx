@@ -1,9 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Home, greetingForHour } from './Home'
 import { addChild, storeReady, resetStore, updateChild, getChildren, isoToday } from '../store/store'
-import { cleanupScreens, clickOn, renderScreen } from '../test/render'
+import { clickOn, renderScreen } from '../test/render'
 beforeEach(async () => {
-  cleanupScreens()
   document.body.innerHTML = ''
   sessionStorage.clear()
   await storeReady
@@ -17,19 +16,7 @@ describe('Home', () => {
     expect(host.textContent).toContain(', Bunda!')
     expect(host.textContent).not.toContain('Hai, Raka!')
     expect(host.textContent).toContain('Raka')
-    expect(host.textContent).toContain('Ide untuk hari ini')
     expect(host.textContent).toContain('Mulai bermain')
-    expect(host.textContent).toContain('Main Sekarang')
-  })
-
-  it('modal Main Sekarang memberi hasil 1-klik Tanpa Alat', () => {
-    const host = renderScreen(<Home />)
-    const openBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Main Sekarang'))
-    clickOn(openBtn!)
-    const btnNone = host.querySelector('[data-qp-mode="none"]')
-    expect(btnNone).not.toBeNull()
-    clickOn(btnNone!)
-    expect(host.textContent).toContain('Main Ini Sekarang')
   })
 })
 
@@ -63,10 +50,10 @@ describe('main bersama', () => {  it('memilih dua anak menampilkan badge bersama
     expect(host.textContent).toContain('Usia berjauhan')
   })
 
-  it('bawaan durasi memfilter rekomendasi dengan catatan', () => {
+  it('bawaan durasi memfilter rekomendasi', () => {
     updateChild(getChildren()[0].id, { defaultDuration: '5' })
     const host = renderScreen(<Home />)
-    expect(host.textContent).toContain('Menyesuaikan bawaan')
+    expect(host.textContent).toContain('5 menit')
   })
 
   it('ganti anak tidak memakai override basi milik komposisi lain', () => {

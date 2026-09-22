@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import {
   getChild, getChildren, getActiveChildren, getActiveIds, setActiveIds, toggleActiveId,
   addChild, removeChild, updateChild, addPlayRecord, getHistory, getLastPlayedId, setLastPlayedId,
-  getPlayedIdsLast7Days, getMonthlyPlayRecords,
+  getPlayedIdsLast7Days, getMonthlyPlayRecords, getWeekDays, getWeeklyPlayRecords,
   getDailyOffers, pushDailyOffer,
   getTodayPrefs, setTodayPrefs, initStore, resetStore,
   getIsPro, setProStatus, replaceLocalFromCloud, isoToday,
@@ -134,6 +134,22 @@ describe('play history', () => {
     const iso = ISO(new Date())
     expect(getPlayedIdsLast7Days(iso, [a.id]).has('masuk-keluar')).toBe(true)
     expect(getPlayedIdsLast7Days(iso, [b.id]).has('masuk-keluar')).toBe(false)
+  })
+
+  it('getWeekDays mengembalikan 7 hari dari Senin sampai Minggu', () => {
+    const week = getWeekDays('2026-09-22')
+    expect(week).toHaveLength(7)
+    expect(week[0]).toEqual({ dayName: 'Sen', iso: '2026-09-21' })
+    expect(week[1]).toEqual({ dayName: 'Sel', iso: '2026-09-22' })
+    expect(week[6]).toEqual({ dayName: 'Min', iso: '2026-09-27' })
+  })
+
+  it('getWeeklyPlayRecords memfilter riwayat dalam minggu berjalan', () => {
+    const a = addChild({ name: 'Raka', bucket: '12-18' })
+    addPlayRecord('masuk-keluar')
+    const iso = ISO(new Date())
+    expect(getWeeklyPlayRecords(iso, [a.id])).toHaveLength(1)
+    expect(getWeeklyPlayRecords('2025-01-01', [a.id])).toHaveLength(0)
   })
 })
 
