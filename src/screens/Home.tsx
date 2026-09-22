@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card } from '../components/Ui'
 import { DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
@@ -9,6 +9,7 @@ import type { Activity, Bucket, Child } from '../lib/types'
 import { getActiveChildren, getDailyOffers, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
 import { useActiveChildren, useChildren, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
+import { InstallModal, isStandalone } from '../components/InstallModal'
 
 const todayPool = (): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
   const active = getActiveChildren()
@@ -126,12 +127,25 @@ const namesLine = (active: Child[]): string => {
 export const Home = () => {
   const isPro = useIsPro()
   const [paywallOpen, setPaywallOpen] = useState(false)
+  const [installOpen, setInstallOpen] = useState(false)
   const children = useChildren()
   const active = useActiveChildren()
   const [overrideId, setOverrideId] = useState<string | null>(null)
   const [changed, setChanged] = useState(false)
   const [modalOpen, setModalOpen] = useState(false)
   const [qpResult, setQpResult] = useState<Activity | null>(null)
+
+  useEffect(() => {
+    try {
+      const showGuide = sessionStorage.getItem('show_install_guide_after_onboarding')
+      if (showGuide === 'true') {
+        sessionStorage.removeItem('show_install_guide_after_onboarding')
+        if (!isStandalone()) {
+          setInstallOpen(true)
+        }
+      }
+    } catch {}
+  }, [])
 
   if (!active.length) {
     return (
@@ -323,6 +337,11 @@ export const Home = () => {
       <PaywallModal
         open={paywallOpen}
         onClose={() => setPaywallOpen(false)}
+      />
+
+      <InstallModal
+        open={installOpen}
+        onClose={() => setInstallOpen(false)}
       />
     </AppShell>
   )

@@ -114,11 +114,19 @@ export const Onboarding = () => {
 
   const finishAsGuest = () => {
     const saved = saveChildLocal()
-    if (saved) navigate('#/home')
+    if (saved) {
+      try {
+        sessionStorage.setItem('show_install_guide_after_onboarding', 'true')
+      } catch {}
+      navigate('#/home')
+    }
   }
 
   const finishWithGoogle = async () => {
     saveChildLocal()
+    try {
+      sessionStorage.setItem('show_install_guide_after_onboarding', 'true')
+    } catch {}
     try {
       await loginWithGoogle()
     } catch (err: unknown) {

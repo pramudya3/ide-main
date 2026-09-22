@@ -11,6 +11,7 @@ import { addChild, clearAllData, isoToday, removeChild, updateChild, setProStatu
 import { useActiveChildren, useChildren, useIsPro, useProLicense } from '../store/useStore'
 import { isLicenseValid } from '../lib/pro'
 import { PaywallModal } from '../components/PaywallModal'
+import { InstallModal } from '../components/InstallModal'
 import { useAuth } from '../store/useAuth'
 
 export const Profile = () => {
@@ -18,6 +19,7 @@ export const Profile = () => {
   const isPro = useIsPro()
   const proLicense = useProLicense()
   const [paywallOpen, setPaywallOpen] = useState(false)
+  const [installOpen, setInstallOpen] = useState(false)
   const [inputLicense, setInputLicense] = useState('')
   const [showLicenseInput, setShowLicenseInput] = useState(false)
 
@@ -407,7 +409,19 @@ export const Profile = () => {
           </Btn>
         )}
       </Card>
-      <div className="mt-4 space-y-3">
+      <div className="mt-4 space-y-2.5">
+        <button
+          type="button"
+          onClick={() => setInstallOpen(true)}
+          className="btn btn-white w-full min-h-[48px] rounded-2xl text-xs font-black flex items-center justify-between px-4 shadow-[0_2px_0px_rgba(45,42,38,1)] text-ink"
+        >
+          <span className="flex items-center gap-2">
+            <span>📱</span>
+            <span>Cara Pasang Aplikasi di HP</span>
+          </span>
+          <span className="text-ink/40">›</span>
+        </button>
+
         <Btn color="white" full className="justify-start text-left text-red-600" onClick={onReset}>
           Hapus semua data di perangkat
         </Btn>
@@ -430,6 +444,11 @@ export const Profile = () => {
       <PaywallModal
         open={paywallOpen}
         onClose={() => setPaywallOpen(false)}
+      />
+
+      <InstallModal
+        open={installOpen}
+        onClose={() => setInstallOpen(false)}
       />
     </AppShell>
   )

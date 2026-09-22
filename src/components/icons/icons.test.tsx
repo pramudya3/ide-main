@@ -33,7 +33,8 @@ import {
   Capek,
   Aktif,
   Santai,
-  Gembok
+  Gembok,
+  ShareIos
 } from './index'
 
 const icons = {
@@ -69,7 +70,8 @@ const icons = {
   Capek,
   Aktif,
   Santai,
-  Gembok
+  Gembok,
+  ShareIos
 }
 
 describe('icons', () => {
