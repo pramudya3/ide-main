@@ -9,29 +9,26 @@ import { loadEnv } from 'vite'
 const midtransApiPlugin = (): Plugin => ({
   name: 'midtrans-api',
   configureServer(server) {
-    server.middlewares.use((req: any, res: any, next: any) => {
-      if (req.url === '/api/charge' && req.method === 'POST') {
-        const env = loadEnv(server.config.mode, '.', '')
-        const serverKey = env.MIDTRANS_SERVER_KEY || ''
-        const isProd = env.MIDTRANS_IS_PRODUCTION === 'true'
+    server.middlewares.use(async (req: any, res: any, next: any) => {
+      const env = loadEnv(server.config.mode, '.', '')
+      const serverKey = env.MIDTRANS_SERVER_KEY || ''
+      const isProd = env.MIDTRANS_IS_PRODUCTION === 'true'
+      const baseApiUrl = isProd ? 'https://api.midtrans.com' : 'https://api.sandbox.midtrans.com'
+      const authHeader = `Basic ${btoa(`${serverKey}:`)}`
 
+      // 1. Charge QRIS Endpoint
+      if (req.url === '/api/charge-qris' && req.method === 'POST') {
         let body = ''
         req.on('data', (chunk: any) => {
           body += chunk
         })
         req.on('end', async () => {
           try {
-            const data = JSON.parse(body || '{}')
             const orderId = `IDEMAIN-${Date.now()}-${Math.floor(Math.random() * 1000)}`
             const grossAmount = Number(env.VITE_PRO_PRICE) || 25000
 
-            const midtransEndpoint = isProd
-              ? 'https://app.midtrans.com/snap/v1/transactions'
-              : 'https://app.sandbox.midtrans.com/snap/v1/transactions'
-
-            const authHeader = `Basic ${btoa(`${serverKey}:`)}`
-
             const midtransPayload = {
+              payment_type: 'qris',
               transaction_details: {
                 order_id: orderId,
                 gross_amount: grossAmount
@@ -44,14 +41,12 @@ const midtransApiPlugin = (): Plugin => ({
                   name: 'Ide Main Pro (250+ Ide Bermain)'
                 }
               ],
-              customer_details: {
-                first_name: data.name || 'Bunda',
-                email: data.email || 'bunda@idemain.com',
-                phone: data.phone || '08123456789'
+              qris: {
+                acquirer: 'gopay'
               }
             }
 
-            const response = await fetch(midtransEndpoint, {
+            const response = await fetch(`${baseApiUrl}/v2/charge`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -64,15 +59,67 @@ const midtransApiPlugin = (): Plugin => ({
             const result = await response.json()
             res.statusCode = response.status
             res.setHeader('Content-Type', 'application/json')
-            res.end(JSON.stringify({ ...result, order_id: orderId }))
+
+            // Extract QR image url and raw string
+            const qrAction = Array.isArray(result.actions) ? result.actions.find((a: any) => a.name === 'generate-qr-code') : null
+            res.end(
+              JSON.stringify({
+                order_id: orderId,
+                gross_amount: grossAmount,
+                qr_url: qrAction?.url || null,
+                qr_string: result.qr_string || null,
+                transaction_id: result.transaction_id || null,
+                transaction_status: result.transaction_status || null,
+                raw: result
+              })
+            )
           } catch (err: unknown) {
             res.statusCode = 500
             res.setHeader('Content-Type', 'application/json')
-            res.end(JSON.stringify({ error: err instanceof Error ? err.message : 'Gagal memproses transaksi' }))
+            res.end(JSON.stringify({ error: err instanceof Error ? err.message : 'Gagal membuat QRIS' }))
           }
         })
         return
       }
+
+      // 2. Check QRIS Status Endpoint
+      if (req.url?.startsWith('/api/check-status') && req.method === 'GET') {
+        const urlObj = new URL(req.url, 'http://localhost')
+        const orderId = urlObj.searchParams.get('order_id')
+        if (!orderId) {
+          res.statusCode = 400
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ error: 'order_id wajib disertakan' }))
+          return
+        }
+
+        try {
+          const response = await fetch(`${baseApiUrl}/v2/${encodeURIComponent(orderId)}/status`, {
+            method: 'GET',
+            headers: {
+              Accept: 'application/json',
+              Authorization: authHeader
+            }
+          })
+          const result = await response.json()
+          res.statusCode = response.status
+          res.setHeader('Content-Type', 'application/json')
+          res.end(
+            JSON.stringify({
+              order_id: orderId,
+              transaction_status: result.transaction_status || 'unknown',
+              settlement_time: result.settlement_time || null,
+              raw: result
+            })
+          )
+        } catch (err: unknown) {
+          res.statusCode = 500
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ error: err instanceof Error ? err.message : 'Gagal memeriksa status' }))
+        }
+        return
+      }
+
       next()
     })
   }
