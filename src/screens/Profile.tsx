@@ -82,6 +82,22 @@ export const Profile = () => {
     reader.readAsText(file)
   }
 
+  const onLogout = () => {
+    setConfirmConfig({
+      open: true,
+      title: 'Keluar dari Akun?',
+      message: 'Data anak dan riwayat main Anda sudah tersimpan aman di akun Google ini. Perangkat ini akan dibersihkan dan kembali ke halaman awal.',
+      confirmText: 'Ya, Keluar',
+      isDestructive: false,
+      onConfirm: async () => {
+        setConfirmConfig((prev) => ({ ...prev, open: false }))
+        await logout()
+        await clearAllData()
+        navigate('#/onboarding')
+      }
+    })
+  }
+
   const onReset = () => {
     setConfirmConfig({
       open: true,
@@ -195,7 +211,7 @@ export const Profile = () => {
             {user ? (
               <button
                 type="button"
-                onClick={logout}
+                onClick={onLogout}
                 className="checkin-option px-3 py-1.5 text-xs font-bold rounded-xl"
               >
                 Keluar
