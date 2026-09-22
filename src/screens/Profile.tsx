@@ -146,10 +146,19 @@ export const Profile = () => {
     }
   }, [user])
 
+  const [loginLoading, setLoginLoading] = useState(false)
+
   const handleBuyPro = async () => {
+    if (loginLoading) return
     if (hasSupabase && !user) {
-      sessionStorage.setItem('open_paywall_after_login', 'true')
-      await loginWithGoogle()
+      setLoginLoading(true)
+      try {
+        sessionStorage.setItem('open_paywall_after_login', 'true')
+        await loginWithGoogle()
+      } catch (err: unknown) {
+        setLoginLoading(false)
+        showMsg(err instanceof Error ? err.message : 'Gagal masuk dengan Google', false)
+      }
       return
     }
     setPaywallOpen(true)
@@ -249,9 +258,13 @@ export const Profile = () => {
             <button
               type="button"
               onClick={handleBuyPro}
-              className="btn btn-yellow text-xs font-black px-3.5 py-1.5 rounded-xl shadow-xs shrink-0"
+              disabled={loginLoading}
+              className="btn btn-yellow text-xs font-black px-3.5 py-1.5 rounded-xl shadow-xs shrink-0 flex items-center gap-1.5 disabled:opacity-75"
             >
-              {hasSupabase && !user ? 'Masuk & Beli Pro' : 'Beli Pro'}
+              {loginLoading ? (
+                <span className="w-3.5 h-3.5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
+              ) : null}
+              <span>{loginLoading ? 'Menghubungkan...' : hasSupabase && !user ? 'Masuk & Beli Pro' : 'Beli Pro'}</span>
             </button>
           )}
         </div>

@@ -112,7 +112,10 @@ export const Onboarding = () => {
     })
   }
 
+  const [googleLoading, setGoogleLoading] = useState(false)
+
   const finishAsGuest = () => {
+    if (googleLoading) return
     const saved = saveChildLocal()
     if (saved) {
       try {
@@ -123,6 +126,9 @@ export const Onboarding = () => {
   }
 
   const finishWithGoogle = async () => {
+    if (googleLoading) return
+    setGoogleLoading(true)
+    setError('')
     saveChildLocal()
     try {
       sessionStorage.setItem('show_install_guide_after_onboarding', 'true')
@@ -130,6 +136,7 @@ export const Onboarding = () => {
     try {
       await loginWithGoogle()
     } catch (err: unknown) {
+      setGoogleLoading(false)
       setError(err instanceof Error ? err.message : 'Gagal menghubungkan ke Google')
       navigate('#/home')
     }
@@ -216,16 +223,22 @@ export const Onboarding = () => {
               <button
                 type="button"
                 onClick={finishWithGoogle}
-                className="btn btn-yellow w-full min-h-[54px] rounded-2xl text-base font-black flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] tracking-tight"
+                disabled={googleLoading}
+                className="btn btn-yellow w-full min-h-[54px] rounded-2xl text-base font-black flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] tracking-tight disabled:opacity-75"
               >
-                <Google className="w-5 h-5 shrink-0" />
-                <span>Simpan Akun dengan Google</span>
+                {googleLoading ? (
+                  <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
+                ) : (
+                  <Google className="w-5 h-5 shrink-0" />
+                )}
+                <span>{googleLoading ? 'Menghubungkan ke Google...' : 'Simpan Akun dengan Google'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={finishAsGuest}
-                className="btn btn-white w-full min-h-[50px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 shadow-[0_3px_0px_rgba(45,42,38,1)] text-ink"
+                disabled={googleLoading}
+                className="btn btn-white w-full min-h-[50px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 shadow-[0_3px_0px_rgba(45,42,38,1)] text-ink disabled:opacity-50"
               >
                 <span>Mulai sebagai Tamu (Coba Gratis)</span>
               </button>
