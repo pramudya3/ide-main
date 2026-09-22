@@ -3,6 +3,7 @@ import { recordPaymentSuccess } from '../lib/supabase'
 import { setProStatus } from '../store/store'
 import { useAuth } from '../store/useAuth'
 import { Google } from './icons/Google'
+import { PRO_PRICE, PRO_PRICE_LABEL, formatRupiah } from '../lib/pro'
 
 interface PaywallModalProps {
   open: boolean
@@ -134,7 +135,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
 
       setQrisData({
         order_id: data.order_id,
-        gross_amount: data.gross_amount || 25000,
+        gross_amount: data.gross_amount || PRO_PRICE,
         qr_url: data.qr_url,
         qr_string: data.qr_string,
         deeplink_url: data.deeplink_url,
@@ -222,7 +223,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
 
             <div className="mt-4 flex items-center justify-center gap-2.5">
               <span className="text-base font-bold text-ink/40 line-through">Rp 100.000</span>
-              <span className="text-2xl font-black text-ink">Rp 25.000</span>
+              <span className="text-2xl font-black text-ink">{PRO_PRICE_LABEL}</span>
             </div>
 
             {error ? (
@@ -279,7 +280,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
                         ? 'Menyiapkan QRIS...'
                         : loginLoading
                           ? 'Menghubungkan ke Google...'
-                          : 'Bayar Cepat via QRIS (Rp 25.000)'}
+                          : `Bayar Cepat via QRIS (${PRO_PRICE_LABEL})`}
                     </span>
                   </button>
                 </div>
@@ -309,7 +310,9 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
                   <p className="text-[11px] font-bold text-ink/50">Ide Main Pro Lifetime</p>
                 </div>
               </div>
-              <span className="text-sm sm:text-base font-black text-ink whitespace-nowrap">Rp 25.000</span>
+              <span className="text-sm sm:text-base font-black text-ink whitespace-nowrap">
+                {formatRupiah(qrisData.gross_amount || PRO_PRICE)}
+              </span>
             </div>
 
             {/* Kotak Gambar QRIS */}
@@ -342,7 +345,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
               </p>
               <p>1. Buka aplikasi m-Banking (BCA, Mandiri, BRI, BNI) atau e-Wallet (GoPay, OVO, ShopeePay, DANA).</p>
               <p>2. Pilih menu <strong>Scan / Bayar QRIS</strong> lalu arahkan ke kode di atas.</p>
-              <p>3. Konfirmasi pembayaran Rp 25.000.</p>
+              <p>3. Konfirmasi pembayaran {formatRupiah(qrisData.gross_amount || PRO_PRICE)}.</p>
             </div>
 
             {/* Indikator Menunggu Otomatis */}

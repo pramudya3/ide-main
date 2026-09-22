@@ -7,7 +7,7 @@ import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyRecommendation, applyDefaults, jointPool, nextAlternative } from '../lib/recommend'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { getActiveChildren, getDailyOffers, getLastPlayedId, getPlayedIdsLast7Days, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild } from '../store/store'
-import { isActivityFree } from '../lib/pro'
+import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
 import { useActiveChildren, useChildren, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
@@ -353,7 +353,7 @@ export const Home = () => {
         <div className="card mt-4 p-4 bg-gradient-to-r from-amber-50 to-amber-100/60 border-2 border-amber-200 rounded-3xl flex items-center justify-between gap-3 shadow-xs">
           <div className="flex-1 min-w-0">
             <span className="text-[10px] font-black uppercase tracking-wider text-amber-900 bg-candy-yellow/60 px-2 py-0.5 rounded-full">
-              PRO Rp 25.000
+              PRO {PRO_PRICE_LABEL}
             </span>
             <p className="font-black text-sm text-ink mt-1">Buka Seluruh 250+ Ide Bermain</p>
             <p className="text-xs font-bold text-ink/65 mt-0.5">Sekali beli aktif selamanya tanpa langganan.</p>

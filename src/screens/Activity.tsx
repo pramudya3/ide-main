@@ -7,7 +7,7 @@ import { bucketLabel, childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
 import { addPlayRecord, isoToday, setLastPlayedId } from '../store/store'
 import { useActiveChildren, useIsPro } from '../store/useStore'
-import { isActivityFree } from '../lib/pro'
+import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
 import { PaywallModal } from '../components/PaywallModal'
 import { Gembok } from '../components/icons'
 import { shareActivity } from './share'
@@ -169,7 +169,7 @@ export const Activity = ({ id }: { id: string }) => {
           </div>
           <h2 className="text-lg font-black text-ink">Aktivitas Khusus Versi Pro</h2>
           <p className="mt-1 text-sm font-bold text-ink/75 leading-relaxed">
-            Buka cara bermain lengkap, panduan bicara orang tua, dan 250+ ide bermain lainnya cuma Rp 25.000 sekali bayar.
+            Buka cara bermain lengkap, panduan bicara orang tua, dan 250+ ide bermain lainnya cuma {PRO_PRICE_LABEL} sekali bayar.
           </p>
           <button
             type="button"

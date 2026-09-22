@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { FREE_ACTIVITY_IDS, isActivityFree } from './pro'
+import { FREE_ACTIVITY_IDS, isActivityFree, formatRupiah } from './pro'
 
 describe('pro logic', () => {
   it('FREE_ACTIVITY_IDS berisi tepat 8 aktivitas uji coba unik', () => {
@@ -13,4 +13,10 @@ describe('pro logic', () => {
     expect(isActivityFree('aktivitas-berbayar-lain', false)).toBe(false)
     expect(isActivityFree('aktivitas-berbayar-lain', true)).toBe(true)
   })
+
+  it('formatRupiah memformat nominal angka menjadi format mata uang IDR', () => {
+    expect(formatRupiah(25000)).toMatch(/Rp\s?25\.000/)
+    expect(formatRupiah(50000)).toMatch(/Rp\s?50\.000/)
+  })
 })
+
