@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import type { User } from '@supabase/supabase-js'
 import {
-  fetchProfileProStatus,
   isSupabaseConfigured,
+  pullCloudData,
+  pushChildrenToCloud,
+  pushPlayHistoryToCloud,
   signInWithGoogle,
   signOut,
   supabase
 } from '../lib/supabase'
-import { setProStatus } from './store'
+import { getChildren, getHistory, hydrateFromCloud } from './store'
 
 export const useAuth = () => {
   const [user, setUser] = useState<User | null>(null)
@@ -24,9 +26,18 @@ export const useAuth = () => {
       const currentUser: User | null = data.session?.user ?? null
       setUser(currentUser)
       if (currentUser) {
-        const isPro = await fetchProfileProStatus(currentUser.id)
-        if (isPro) {
-          setProStatus(true)
+        const cloudData = await pullCloudData(currentUser.id)
+        if (cloudData) {
+          hydrateFromCloud(cloudData)
+        }
+        // Upload data lokal yang mungkin sudah dibuat sebelum login
+        const localChildren = getChildren()
+        if (localChildren.length) {
+          pushChildrenToCloud(currentUser.id, localChildren)
+        }
+        const localHistory = getHistory()
+        if (localHistory.length) {
+          pushPlayHistoryToCloud(currentUser.id, localHistory)
         }
       }
       setLoading(false)
@@ -39,9 +50,17 @@ export const useAuth = () => {
       const currentUser: User | null = session?.user ?? null
       setUser(currentUser)
       if (currentUser) {
-        const isPro = await fetchProfileProStatus(currentUser.id)
-        if (isPro) {
-          setProStatus(true)
+        const cloudData = await pullCloudData(currentUser.id)
+        if (cloudData) {
+          hydrateFromCloud(cloudData)
+        }
+        const localChildren = getChildren()
+        if (localChildren.length) {
+          pushChildrenToCloud(currentUser.id, localChildren)
+        }
+        const localHistory = getHistory()
+        if (localHistory.length) {
+          pushPlayHistoryToCloud(currentUser.id, localHistory)
         }
       }
       setLoading(false)

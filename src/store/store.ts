@@ -408,6 +408,67 @@ export const importBackupJSON = (text: string): { ok: boolean; error?: string } 
   }
 }
 
+export const hydrateFromCloud = (cloudData: {
+  children?: Child[]
+  history?: PlayRecord[]
+  isPro?: boolean
+}): void => {
+  let changed = false
+  let nextChildren = state.children
+  let nextActiveIds = state.activeIds
+  let nextHistory = state.history
+  let nextIsPro = state.isPro
+
+  if (cloudData.isPro && !state.isPro) {
+    nextIsPro = true
+    changed = true
+  }
+
+  if (Array.isArray(cloudData.children) && cloudData.children.length > 0) {
+    // Gabungkan data anak berdasarkan ID
+    const existingIds = new Set(state.children.map((c) => c.id))
+    const merged = [...state.children]
+    for (const c of cloudData.children) {
+      if (!existingIds.has(c.id)) {
+        merged.push(c)
+        changed = true
+      }
+    }
+    nextChildren = merged
+    if (!nextActiveIds.length && nextChildren.length) {
+      nextActiveIds = [nextChildren[0].id]
+      changed = true
+    }
+  }
+
+  if (Array.isArray(cloudData.history) && cloudData.history.length > 0) {
+    const existingSignatures = new Set(state.history.map((h) => `${h.date}-${h.activityId}-${h.childId || ''}`))
+    const mergedHistory = [...state.history]
+    for (const r of cloudData.history) {
+      const sig = `${r.date}-${r.activityId}-${r.childId || ''}`
+      if (!existingSignatures.has(sig)) {
+        mergedHistory.push(r)
+        changed = true
+      }
+    }
+    nextHistory = mergedHistory.slice(0, MAX_HISTORY)
+  }
+
+  if (changed) {
+    state = {
+      ...state,
+      children: nextChildren,
+      activeIds: nextActiveIds,
+      history: nextHistory,
+      isPro: nextIsPro
+    }
+    persistChildren()
+    persist(HISTORY_KEY, state.history)
+    persist(PRO_KEY, { isPro: nextIsPro, license: state.proLicense })
+    commit()
+  }
+}
+
 export const clearAllData = async (): Promise<void> => {
   await resetStore()
 }

@@ -81,3 +81,85 @@ export const recordPaymentSuccess = async (paymentData: {
     console.error('Gagal mencatat pembayaran ke Supabase:', err)
   }
 }
+
+// 3. Sinkronisasi Data Anak ke Cloud
+export const pushChildrenToCloud = async (userId: string, children: any[]) => {
+  if (!isSupabaseConfigured || !supabase || !userId || !children.length) return
+  try {
+    const payload = children.map((c) => ({
+      id: c.id,
+      user_id: userId,
+      name: c.name,
+      bucket: c.bucket,
+      birth_date: c.birthDate || null,
+      default_duration: c.defaultDuration || null,
+      items: Array.isArray(c.items) ? c.items : [],
+      updated_at: new Date().toISOString()
+    }))
+    await supabase.from('children').upsert(payload)
+  } catch (err) {
+    console.error('Gagal menyinkronkan data anak ke Supabase:', err)
+  }
+}
+
+// 4. Sinkronisasi Riwayat Bermain ke Cloud
+export const pushPlayHistoryToCloud = async (userId: string, history: any[]) => {
+  if (!isSupabaseConfigured || !supabase || !userId || !history.length) return
+  try {
+    const payload = history.map((r, i) => ({
+      id: `${r.date}-${r.activityId}-${r.childId || 'default'}-${i}`,
+      user_id: userId,
+      child_id: r.childId || 'default',
+      activity_id: r.activityId,
+      played_at: `${r.date}T12:00:00Z`,
+      stars: r.stars || null,
+      notes: r.mood || null
+    }))
+    await supabase.from('play_history').upsert(payload)
+  } catch (err) {
+    console.error('Gagal menyinkronkan riwayat bermain ke Supabase:', err)
+  }
+}
+
+// 5. Tarik Data Cloud saat Login di Perangkat Baru
+export const pullCloudData = async (userId: string) => {
+  if (!isSupabaseConfigured || !supabase || !userId) return null
+  try {
+    const [childrenRes, historyRes, profileRes] = await Promise.all([
+      supabase.from('children').select('*').eq('user_id', userId),
+      supabase.from('play_history').select('*').eq('user_id', userId),
+      supabase.from('profiles').select('is_pro').eq('id', userId).maybeSingle()
+    ])
+
+    const cloudChildren = Array.isArray(childrenRes.data)
+      ? childrenRes.data.map((row) => ({
+          id: row.id,
+          name: row.name,
+          bucket: row.bucket,
+          birthDate: row.birth_date || undefined,
+          defaultDuration: row.default_duration || undefined,
+          items: Array.isArray(row.items) ? row.items : undefined
+        }))
+      : []
+
+    const cloudHistory = Array.isArray(historyRes.data)
+      ? historyRes.data.map((row) => ({
+          date: row.played_at ? row.played_at.slice(0, 10) : new Date().toISOString().slice(0, 10),
+          activityId: row.activity_id,
+          childId: row.child_id === 'default' ? undefined : row.child_id,
+          mood: row.notes || undefined
+        }))
+      : []
+
+    const isPro = Boolean(profileRes.data?.is_pro)
+
+    return {
+      children: cloudChildren,
+      history: cloudHistory,
+      isPro
+    }
+  } catch (err) {
+    console.error('Gagal mengambil data dari Supabase:', err)
+    return null
+  }
+}
