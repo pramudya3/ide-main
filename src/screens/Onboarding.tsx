@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent, ReactNode, TouchEvent as TouchEvt } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Field } from '../components/Ui'
@@ -69,7 +69,7 @@ const OnboardingFooter = ({
 )
 
 export const Onboarding = () => {
-  const { loginWithGoogle } = useAuth()
+  const { loginWithGoogle, user } = useAuth()
   const [step, setStep] = useState(0)
   const [name, setName] = useState('')
   const [birthDate, setBirthDate] = useState('')
@@ -113,6 +113,23 @@ export const Onboarding = () => {
   }
 
   const [googleLoading, setGoogleLoading] = useState(false)
+
+  useEffect(() => {
+    if (user && step === 0) setStep(1)
+  }, [user, step])
+
+  useEffect(() => {
+    const reset = () => setGoogleLoading(false)
+    const onVis = () => {
+      if (document.visibilityState === 'visible') setGoogleLoading(false)
+    }
+    window.addEventListener('focus', reset)
+    document.addEventListener('visibilitychange', onVis)
+    return () => {
+      window.removeEventListener('focus', reset)
+      document.removeEventListener('visibilitychange', onVis)
+    }
+  }, [])
 
   const loginFromWelcome = async () => {
     if (googleLoading) return

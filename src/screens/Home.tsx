@@ -7,11 +7,12 @@ import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyRecommendation, applyDefaults, jointPool, nextAlternative, quickPlayPicker } from '../lib/recommend'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { getActiveChildren, getDailyOffers, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
+import { isActivityFree } from '../lib/pro'
 import { useActiveChildren, useChildren, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 
-const todayPool = (): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
+const todayPool = (isPro: boolean): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
   const active = getActiveChildren()
   if (!active.length) return { pool: [], relaxed: false, constrained: false }
   const iso = isoToday()
@@ -19,15 +20,19 @@ const todayPool = (): { pool: Activity[]; relaxed: boolean; constrained: boolean
   if (!buckets.length) return { pool: [], relaxed: false, constrained: false }
   const { pool: joint, relaxed } = jointPool(buckets.map((b) => eligibleActivities(b)))
   let out = joint
+  if (!isPro) {
+    const freePool = out.filter((a) => isActivityFree(a.id, false))
+    if (freePool.length) out = freePool
+  }
   for (const c of active) {
     out = applyDefaults(out, { duration: c.defaultDuration, items: c.items }).pool
   }
   return { pool: out, relaxed, constrained: out.length < joint.length }
 }
 
-const pickToday = (): Activity | null => {
+const pickToday = (isPro: boolean): Activity | null => {
   const isoNow = isoToday()
-  const { pool } = todayPool()
+  const { pool } = todayPool(isPro)
   return dailyRecommendation({ pool, playedIds: getPlayedIdsLast7Days(isoNow), offeredIds: getDailyOffers(isoNow), isoNow })
 }
 
@@ -109,9 +114,9 @@ const IdeaCard = ({ activity, onOther }: { activity: Activity | null; onOther: (
 
 type QpMode = 'none' | 'household'
 
-const pickQuickPlay = (mode: QpMode): Activity | null => {
-  const { pool } = todayPool()
-  const base = pool.length ? pool : ACTIVITIES
+const pickQuickPlay = (mode: QpMode, isPro: boolean): Activity | null => {
+  const { pool } = todayPool(isPro)
+  const base = pool.length ? pool : (isPro ? ACTIVITIES : ACTIVITIES.filter((a) => isActivityFree(a.id, false)))
   if (mode === 'none') return quickPlayPicker({ pool: base, material: 'none', seed: Date.now() })
   const withMaterials = base.filter((a) => a.materials.length > 0)
   const target = withMaterials.length ? withMaterials : base
@@ -144,8 +149,28 @@ export const Home = () => {
           setInstallOpen(true)
         }
       }
+
+      const pickNext = sessionStorage.getItem('pick_next_play_idea')
+      if (pickNext === 'true') {
+        sessionStorage.removeItem('pick_next_play_idea')
+        const iso = isoToday()
+        const { pool: p } = todayPool(isPro)
+        if (p.length) {
+          const next = nextAlternative({
+            pool: p,
+            playedIds: getPlayedIdsLast7Days(iso),
+            offeredIds: getDailyOffers(iso),
+            isoNow: iso,
+            currentId: undefined
+          }) || p[Math.floor(Math.random() * p.length)]
+          if (next) {
+            pushDailyOffer(iso, next.id)
+            setOverrideId(next.id)
+          }
+        }
+      }
     } catch {}
-  }, [])
+  }, [isPro])
 
   if (!active.length) {
     return (
@@ -161,8 +186,8 @@ export const Home = () => {
   }
 
   const isoNow = isoToday()
-  const { pool, relaxed, constrained } = todayPool()
-  const rec = overrideId ? (ACTIVITIES.find((a) => a.id === overrideId) ?? null) : pickToday()
+  const { pool, relaxed, constrained } = todayPool(isPro)
+  const rec = overrideId ? (ACTIVITIES.find((a) => a.id === overrideId) ?? null) : pickToday(isPro)
   const hasAlt = rec
     ? !!nextAlternative({
         pool,
@@ -305,10 +330,10 @@ export const Home = () => {
             </div>
             <p className="mt-1 text-xs font-semibold text-ink/60">Si kecil rewel atau butuh ide cepat? Pilih ketersediaan alat di sekitarmu:</p>
             <div className="mt-4 space-y-2.5">
-              <Btn color="yellow" full className="py-3 text-sm" data-qp-mode="none" onClick={() => setQpResult(pickQuickPlay('none'))}>
+              <Btn color="yellow" full className="py-3 text-sm" data-qp-mode="none" onClick={() => setQpResult(pickQuickPlay('none', isPro))}>
                 Tanpa Alat — langsung main pakai tubuh & suara
               </Btn>
-              <Btn color="pink" full className="py-3 text-sm" data-qp-mode="household" onClick={() => setQpResult(pickQuickPlay('household'))}>
+              <Btn color="pink" full className="py-3 text-sm" data-qp-mode="household" onClick={() => setQpResult(pickQuickPlay('household', isPro))}>
                 Pakai Benda di Rumah — kardus, bantal, botol, sendok
               </Btn>
             </div>

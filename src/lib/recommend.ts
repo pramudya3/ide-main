@@ -23,8 +23,13 @@ interface RecommendOpts {
 
 export const dailyRecommendation = ({ pool, playedIds = new Set(), offeredIds = [], isoNow, preferEasy = true }: RecommendOpts): Activity | null => {
   if (!pool.length) return null
-  const candidates = pool.filter((a) => !playedIds.has(a.id) && !offeredIds.includes(a.id))
-  if (!candidates.length) return null
+  let candidates = pool.filter((a) => !playedIds.has(a.id) && !offeredIds.includes(a.id))
+  if (!candidates.length) {
+    candidates = pool.filter((a) => !offeredIds.includes(a.id))
+  }
+  if (!candidates.length) {
+    candidates = pool
+  }
   const sorted = preferEasy ? preferEasySort(candidates) : candidates
   const idx = hashStr(`${isoNow}|${sorted.length}`) % sorted.length
   return sorted[idx]
@@ -35,11 +40,11 @@ interface NextAlternativeOpts extends RecommendOpts {
 }
 
 export const nextAlternative = ({ pool, playedIds = new Set(), offeredIds = [], isoNow, currentId }: NextAlternativeOpts): Activity | null => {
-  const options = pool
-    .filter((a) => a.id !== currentId)
-    .filter((a) => !playedIds.has(a.id))
-    .filter((a) => !offeredIds.includes(a.id))
-  if (!options.length) return null
+  const notCurrent = pool.filter((a) => a.id !== currentId)
+  if (!notCurrent.length) return null
+  let options = notCurrent.filter((a) => !playedIds.has(a.id) && !offeredIds.includes(a.id))
+  if (!options.length) options = notCurrent.filter((a) => !offeredIds.includes(a.id))
+  if (!options.length) options = notCurrent
   const idx = hashStr(`${isoNow}|${currentId}|${options.length}`) % options.length
   return options[idx]
 }

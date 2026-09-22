@@ -29,15 +29,27 @@ export const isIosDevice = (): boolean => {
 }
 
 export const InstallModal = ({ open, onClose }: InstallModalProps) => {
-  const [prompt, setPrompt] = useState<PromptEvent | null>(null)
+  const [prompt, setPrompt] = useState<PromptEvent | null>(() => {
+    if (typeof window !== 'undefined' && (window as unknown as { deferredPrompt?: PromptEvent }).deferredPrompt) {
+      return (window as unknown as { deferredPrompt?: PromptEvent }).deferredPrompt!
+    }
+    return null
+  })
   const isIos = isIosDevice()
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && (window as unknown as { deferredPrompt?: PromptEvent }).deferredPrompt) {
+      setPrompt((window as unknown as { deferredPrompt?: PromptEvent }).deferredPrompt!)
+    }
+
     const onPrompt = (e: Event) => {
       e.preventDefault()
-      setPrompt(e as PromptEvent)
+      const promptEvt = e as PromptEvent
+      ;(window as unknown as { deferredPrompt?: PromptEvent }).deferredPrompt = promptEvt
+      setPrompt(promptEvt)
     }
     const onInstalled = () => {
+      ;(window as unknown as { deferredPrompt?: PromptEvent }).deferredPrompt = undefined
       setPrompt(null)
       onClose()
     }

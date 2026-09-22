@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { AppShell } from './components/AppShell'
 import { LoadingSpinner } from './components/LoadingSpinner'
-import { navigate, useHashRoute } from './router/useHashRoute'
+import { replace, useHashRoute } from './router/useHashRoute'
 import { storeReady } from './store/store'
 import { useChild } from './store/useStore'
 import { useAuth } from './store/useAuth'
@@ -38,8 +38,8 @@ export default function App() {
 
   useEffect(() => {
     if (!ready || authLoading) return
-    if (!child && route.name !== 'onboarding') navigate('#/onboarding')
-    else if (child && route.name === 'onboarding') navigate('#/home')
+    if (!child && route.name !== 'onboarding') replace('#/onboarding')
+    else if (child && route.name === 'onboarding') replace('#/home')
   }, [ready, authLoading, child, route])
 
   if (!ready || authLoading) {

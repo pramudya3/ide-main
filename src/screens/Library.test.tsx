@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { Library } from './Library'
+import { Library, resetLibraryFilters } from './Library'
 import { addChild, storeReady, resetStore } from '../store/store'
 import { clickOn, renderScreen, typeInto } from '../test/render'
 
@@ -7,6 +7,7 @@ beforeEach(async () => {
   document.body.innerHTML = ''
   await storeReady
   await resetStore()
+  resetLibraryFilters()
   addChild({ name: 'Raka', bucket: '9-12' })
 })
 
@@ -47,5 +48,13 @@ describe('Library', () => {
     expect(input).not.toBeNull()
     typeInto(input, 'bola')
     expect(host.textContent).toContain('bola')
+  })
+
+  it('filter bertahan saat layar dibuka ulang sampai direset', () => {
+    const first = renderScreen(<Library />)
+    clickOn([...first.querySelectorAll('button')].find((b) => b.textContent === 'Kardus')!)
+    const second = renderScreen(<Library />)
+    const badge = second.querySelector('.bg-amber-500')
+    expect(badge?.textContent).toBe('1')
   })
 })

@@ -1,6 +1,6 @@
 import { BUCKETS, newChildId } from '../lib/child'
 import type { Bucket, Child, PlayRecord, TodayPrefs } from '../lib/types'
-import { getCurrentUserId, pushChildrenToCloud, pushPlayHistoryToCloud } from '../lib/supabase'
+import { getCurrentUserId, pushChildrenToCloud, pushPlayHistoryToCloud, deleteChildHistoryFromCloud } from '../lib/supabase'
 import { idbClear, idbGet, idbSet } from './idb'
 
 const CHILD_KEY = 'hima:child'
@@ -59,7 +59,7 @@ const persistChildren = (): void => {
   persist(CHILDREN_KEY, state.children)
   persist(ACTIVE_KEY, state.activeIds)
   getCurrentUserId().then((uid) => {
-    if (uid && state.children.length) {
+    if (uid) {
       pushChildrenToCloud(uid, state.children)
     }
   }).catch(() => {})
@@ -162,7 +162,12 @@ export const storeReady: Promise<void> = initStore().catch(() => {})
 
 export const resetStore = async (): Promise<void> => {
   await idbClear()
-  localStorage.clear()
+  const doomed: string[] = []
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i)
+    if (k && k.startsWith('hima:')) doomed.push(k)
+  }
+  doomed.forEach((k) => localStorage.removeItem(k))
   state = {
     children: [],
     activeIds: [],
@@ -246,6 +251,11 @@ export const removeChild = (id: string): void => {
   state = { ...state, children, activeIds, history }
   persistChildren()
   persist(HISTORY_KEY, history)
+  getCurrentUserId().then((uid) => {
+    if (uid) {
+      deleteChildHistoryFromCloud(uid, id)
+    }
+  }).catch(() => {})
   commit()
 }
 

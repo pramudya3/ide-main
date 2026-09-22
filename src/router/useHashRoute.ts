@@ -13,6 +13,10 @@ export const navigate = (path: string): void => {
   location.hash = path
 }
 
+export const replace = (path: string): void => {
+  location.replace(path)
+}
+
 export const useHashRoute = (): Route => {
   const [route, setRoute] = useState<Route>(() => parseRoute())
   useEffect(() => {

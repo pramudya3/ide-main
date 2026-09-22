@@ -41,6 +41,9 @@ export const Done = ({ id }: { id: string }) => {
     if (extras) addPlayRecord(activity.id, extras)
     else addPlayRecord(activity.id)
     setLastPlayedId(activity.id)
+    try {
+      sessionStorage.setItem('pick_next_play_idea', 'true')
+    } catch {}
     navigate('#/progress')
   }
 

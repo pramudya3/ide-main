@@ -70,7 +70,7 @@ export const Activity = ({ id }: { id: string }) => {
     if (window.history.length > 1) {
       window.history.back()
     } else {
-      navigate('#/library')
+      navigate('#/home')
     }
   }
 

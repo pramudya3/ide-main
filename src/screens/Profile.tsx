@@ -13,6 +13,7 @@ import { isLicenseValid } from '../lib/pro'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal } from '../components/InstallModal'
 import { useAuth } from '../store/useAuth'
+import { withTimeout } from '../lib/supabase'
 
 export const Profile = () => {
   const { user, loginWithGoogle, logout, isConfigured: hasSupabase } = useAuth()
@@ -22,6 +23,7 @@ export const Profile = () => {
   const [installOpen, setInstallOpen] = useState(false)
   const [inputLicense, setInputLicense] = useState('')
   const [showLicenseInput, setShowLicenseInput] = useState(false)
+  const [showDangerZone, setShowDangerZone] = useState(false)
 
   const children = useChildren()
   const active = useActiveChildren()
@@ -64,7 +66,10 @@ export const Profile = () => {
       isDestructive: false,
       onConfirm: async () => {
         setConfirmConfig((prev) => ({ ...prev, open: false }))
-        await logout()
+        try {
+          await withTimeout(logout(), 10000)
+        } catch {
+        }
         await clearAllData()
         navigate('#/onboarding')
       }
@@ -147,6 +152,19 @@ export const Profile = () => {
   }, [user])
 
   const [loginLoading, setLoginLoading] = useState(false)
+
+  useEffect(() => {
+    const reset = () => setLoginLoading(false)
+    const onVis = () => {
+      if (document.visibilityState === 'visible') setLoginLoading(false)
+    }
+    window.addEventListener('focus', reset)
+    document.addEventListener('visibilitychange', onVis)
+    return () => {
+      window.removeEventListener('focus', reset)
+      document.removeEventListener('visibilitychange', onVis)
+    }
+  }, [])
 
   const handleBuyPro = async () => {
     if (loginLoading) return
@@ -435,9 +453,31 @@ export const Profile = () => {
           <span className="text-ink/40">›</span>
         </button>
 
-        <Btn color="white" full className="justify-start text-left text-red-600" onClick={onReset}>
-          Hapus semua data di perangkat
-        </Btn>
+        <div className="card p-3 bg-white/60 border border-border-subtle rounded-2xl">
+          <button
+            type="button"
+            onClick={() => setShowDangerZone((prev) => !prev)}
+            className="w-full flex items-center justify-between text-xs font-bold text-ink/60 hover:text-ink"
+          >
+            <span>⚙️ Pengaturan Lanjutan</span>
+            <span>{showDangerZone ? '▲' : '▼'}</span>
+          </button>
+
+          {showDangerZone ? (
+            <div className="mt-3 pt-3 border-t border-border-subtle space-y-2 card-enter">
+              <p className="text-[11px] font-medium text-ink/60 leading-relaxed">
+                Hapus seluruh data anak dan riwayat main yang tersimpan di memori perangkat ini.
+              </p>
+              <button
+                type="button"
+                className="btn btn-white w-full min-h-[44px] rounded-xl text-xs font-black text-red-600 border-red-200 hover:bg-red-50"
+                onClick={onReset}
+              >
+                Hapus Semua Data di Perangkat
+              </button>
+            </div>
+          ) : null}
+        </div>
       </div>
       {msg ? <p className={`mt-3 text-sm font-semibold ${msgOk ? 'text-green-600' : 'text-red-600'}`}>{msg}</p> : null}
       <p className="mt-6 text-xs font-semibold text-ink/40">

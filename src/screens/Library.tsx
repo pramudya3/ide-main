@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { SectionLabel } from '../components/Ui'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META } from '../data/activities'
@@ -82,16 +82,46 @@ const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; 
   )
 }
 
+const cachedFilters: {
+  searchQuery: string
+  showFilters: boolean
+  bucket: Bucket | ''
+  material: string
+  duration: string
+  energy: string
+  focus: string
+} = { searchQuery: '', showFilters: false, bucket: '', material: '', duration: '', energy: '', focus: '' }
+
+export const resetLibraryFilters = (): void => {
+  cachedFilters.searchQuery = ''
+  cachedFilters.showFilters = false
+  cachedFilters.bucket = ''
+  cachedFilters.material = ''
+  cachedFilters.duration = ''
+  cachedFilters.energy = ''
+  cachedFilters.focus = ''
+}
+
 export const Library = () => {
   const isPro = useIsPro()
   const [paywallOpen, setPaywallOpen] = useState(false)
-  const [searchQuery, setSearchQuery] = useState('')
-  const [showFilters, setShowFilters] = useState(false)
-  const [bucket, setBucket] = useState<Bucket | ''>('')
-  const [material, setMaterial] = useState('')
-  const [duration, setDuration] = useState('')
-  const [energy, setEnergy] = useState('')
-  const [focus, setFocus] = useState('')
+  const [searchQuery, setSearchQuery] = useState(cachedFilters.searchQuery)
+  const [showFilters, setShowFilters] = useState(cachedFilters.showFilters)
+  const [bucket, setBucket] = useState<Bucket | ''>(cachedFilters.bucket)
+  const [material, setMaterial] = useState(cachedFilters.material)
+  const [duration, setDuration] = useState(cachedFilters.duration)
+  const [energy, setEnergy] = useState(cachedFilters.energy)
+  const [focus, setFocus] = useState(cachedFilters.focus)
+
+  useEffect(() => {
+    cachedFilters.searchQuery = searchQuery
+    cachedFilters.showFilters = showFilters
+    cachedFilters.bucket = bucket
+    cachedFilters.material = material
+    cachedFilters.duration = duration
+    cachedFilters.energy = energy
+    cachedFilters.focus = focus
+  }, [searchQuery, showFilters, bucket, material, duration, energy, focus])
 
   const rawList = filterActivities(ACTIVITIES, {
     searchQuery: searchQuery || undefined,

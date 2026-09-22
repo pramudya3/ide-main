@@ -18,6 +18,12 @@ export interface UserProfile {
   is_pro?: boolean
 }
 
+export const withTimeout = <T>(task: Promise<T>, ms = 15000): Promise<T> =>
+  Promise.race([
+    task,
+    new Promise<T>((_, reject) => setTimeout(() => reject(new Error('Jaringan lambat, coba lagi.')), ms))
+  ])
+
 export const signInWithGoogle = async () => {
   if (!isSupabaseConfigured || !supabase) {
     throw new Error('Supabase belum dikonfigurasi. Periksa file .env Anda.')
@@ -94,7 +100,7 @@ export const recordPaymentSuccess = async (paymentData: {
 
 // 3. Sinkronisasi Data Anak ke Cloud
 export const pushChildrenToCloud = async (userId: string, children: any[]) => {
-  if (!isSupabaseConfigured || !supabase || !userId || !children.length) return
+  if (!isSupabaseConfigured || !supabase || !userId) return
   try {
     const payload = children.map((c) => ({
       id: c.id,
@@ -106,9 +112,27 @@ export const pushChildrenToCloud = async (userId: string, children: any[]) => {
       items: Array.isArray(c.items) ? c.items : [],
       updated_at: new Date().toISOString()
     }))
-    await supabase.from('children').upsert(payload)
+    if (payload.length) {
+      await supabase.from('children').upsert(payload)
+    }
+    const { data: existing } = await supabase.from('children').select('id').eq('user_id', userId)
+    const stale = (Array.isArray(existing) ? existing : [])
+      .map((r) => r.id)
+      .filter((id) => !children.some((c) => c.id === id))
+    if (stale.length) {
+      await supabase.from('children').delete().eq('user_id', userId).in('id', stale)
+    }
   } catch (err) {
     console.error('Gagal menyinkronkan data anak ke Supabase:', err)
+  }
+}
+
+export const deleteChildHistoryFromCloud = async (userId: string, childId: string) => {
+  if (!isSupabaseConfigured || !supabase || !userId || !childId) return
+  try {
+    await supabase.from('play_history').delete().eq('user_id', userId).eq('child_id', childId)
+  } catch (err) {
+    console.error('Gagal menghapus riwayat anak di Supabase:', err)
   }
 }
 

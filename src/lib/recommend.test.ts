@@ -23,10 +23,10 @@ describe('dailyRecommendation', () => {
     const b = dailyRecommendation(opts)
     expect(a!.id).toBe(b!.id)
   })
-  it('tidak mengembalikan aktivitas yang baru dimainkan 7 hari', () => {
+  it('tetap mengembalikan aktivitas saat semua sudah pernah dimainkan agar dashboard tidak kosong', () => {
     const played = new Set(pool.map((a) => a.id))
     const res = dailyRecommendation({ pool, playedIds: played, offeredIds: [], isoNow: '2026-01-15' })
-    expect(res).toBeNull()
+    expect(res).not.toBeNull()
   })
   it('mengembalikan null bila pool kosong', () => {
     expect(dailyRecommendation({ pool: [], playedIds: new Set<string>(), offeredIds: [], isoNow: '2026-01-15' })).toBeNull()
@@ -47,11 +47,12 @@ describe('nextAlternative', () => {
     expect(res).not.toBeNull()
     expect(res!.id).not.toBe(current.id)
   })
-  it('null ketika semua alternatif sudah dipakai', () => {
+  it('mendaur ulang saat semua alternatif sudah dipakai agar tidak kosong', () => {
     const current = pool[0]
     const offered = [current.id, ...pool.slice(1).map((a) => a.id)]
     const res = nextAlternative({ pool, playedIds: new Set<string>(), offeredIds: offered, isoNow: '2026-01-15', currentId: current.id })
-    expect(res).toBeNull()
+    expect(res).not.toBeNull()
+    expect(res!.id).not.toBe(current.id)
   })
 })
 
