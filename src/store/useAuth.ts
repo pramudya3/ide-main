@@ -19,8 +19,7 @@ const syncAuthData = async (userId: string, isFirstSync: boolean): Promise<void>
   if (isFirstSync) {
     try {
       const cloudData = await withTimeout(pullCloudData(userId))
-      const hasCloudData = !!cloudData && ((cloudData.children?.length ?? 0) > 0 || (cloudData.history?.length ?? 0) > 0)
-      if (hasCloudData) {
+      if (cloudData) {
         replaceLocalFromCloud(cloudData)
       }
     } catch {

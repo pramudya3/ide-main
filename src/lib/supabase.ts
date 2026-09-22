@@ -218,11 +218,16 @@ export const deleteCloudDataForUser = async (userId: string): Promise<void> => {
   const tables: Array<{ table: string; column: string }> = [
     { table: 'play_history', column: 'user_id' },
     { table: 'children', column: 'user_id' },
-    { table: 'payments', column: 'user_id' },
-    { table: 'profiles', column: 'id' }
+    { table: 'payments', column: 'user_id' }
   ]
   for (const { table, column } of tables) {
     const { error } = await supabase.from(table).delete().eq(column, userId)
     if (error) throw error
   }
+  const { error } = await supabase.from('profiles').upsert({
+    id: userId,
+    is_pro: false,
+    updated_at: new Date().toISOString()
+  })
+  if (error) throw error
 }
