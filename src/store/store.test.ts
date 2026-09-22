@@ -5,7 +5,8 @@ import {
   getPlayedIdsLast7Days, getMonthlyPlayRecords,
   getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON,
   getTodayPrefs, setTodayPrefs, initStore, resetStore,
-  getIsPro, setProStatus, replaceLocalFromCloud, isoToday
+  getIsPro, setProStatus, replaceLocalFromCloud, isoToday,
+  getConsent, setConsent
 } from './store'
 
 const ISO = (d: Date): string => d.toISOString().slice(0, 10)
@@ -288,5 +289,20 @@ describe('replaceLocalFromCloud', () => {
     sessionStorage.setItem('pick_next_play_idea', 'true')
     replaceLocalFromCloud({ children: [], history: [] })
     expect(sessionStorage.getItem('pick_next_play_idea')).toBeNull()
+  })
+})
+
+describe('consent', () => {
+  it('null sebelum setuju, terisi setelah setConsent', () => {
+    expect(getConsent()).toBeNull()
+    setConsent()
+    expect(getConsent()).toMatchObject({ v: 1 })
+    expect(typeof getConsent()?.at).toBe('string')
+  })
+
+  it('resetStore menghapus persetujuan', async () => {
+    setConsent()
+    await resetStore()
+    expect(getConsent()).toBeNull()
   })
 })

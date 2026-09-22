@@ -10,7 +10,7 @@ import { Profil } from '../components/icons/Profil'
 import { birthDateRange, bucketForMonths, formatBirthDateID, monthsBetween } from '../lib/child'
 import { Google } from '../components/icons/Google'
 import { navigate } from '../router/useHashRoute'
-import { addChild, isoToday } from '../store/store'
+import { addChild, isoToday, setConsent } from '../store/store'
 import { useAuth } from '../store/useAuth'
 
 const TOTAL_STEPS = 4
@@ -75,6 +75,7 @@ export const Onboarding = () => {
   const [birthDate, setBirthDate] = useState('')
   const [duration, setDuration] = useState('5')
   const [items, setItems] = useState<string[]>([])
+  const [agreed, setAgreed] = useState(false)
   const [error, setError] = useState('')
 
   const profileMonths = birthDate ? monthsBetween(birthDate, isoToday()) : null
@@ -132,8 +133,13 @@ export const Onboarding = () => {
 
   const finishOnboarding = () => {
     if (googleLoading) return
+    if (!agreed) {
+      setError('Centang persetujuan Kebijakan Privasi dan Syarat dulu ya, Bunda.')
+      return
+    }
     const saved = saveChildLocal()
     if (saved) {
+      setConsent()
       try {
         sessionStorage.setItem('show_install_guide_after_onboarding', 'true')
       } catch {}
@@ -191,6 +197,11 @@ export const Onboarding = () => {
               </button>
               {error ? <p className="text-xs font-bold text-red-600 text-center">{error}</p> : null}
               <StepDots step={0} />
+              <p className="text-center text-[11px] font-bold text-ink/50">
+                Dengan lanjut, Bunda akan diminta menyetujui{' '}
+                <a href="#/privasi" className="underline">Kebijakan Privasi</a>
+                {' '}dan <a href="#/syarat" className="underline">Syarat</a>.
+              </p>
             </div>
           </OnboardingBg>
         </Swipeable>
@@ -233,6 +244,22 @@ export const Onboarding = () => {
             </div>
 
             <div className="mt-auto flex-shrink-0 pt-3 pb-6 space-y-2.5">
+              <label className="flex items-start gap-2.5 rounded-2xl border-2 border-ink/10 bg-white p-3 text-left cursor-pointer">
+                <input
+                  id="onboarding-consent"
+                  type="checkbox"
+                  checked={agreed}
+                  onChange={(e) => setAgreed(e.target.checked)}
+                  className="mt-0.5 h-5 w-5 shrink-0 accent-[#2D2A26]"
+                />
+                <span className="text-xs font-bold leading-relaxed text-ink/75">
+                  Saya membaca dan menyetujui{' '}
+                  <a href="#/privasi" className="underline font-black text-ink">Kebijakan Privasi</a>
+                  {' '}dan{' '}
+                  <a href="#/syarat" className="underline font-black text-ink">Syarat dan Ketentuan</a>
+                  {' '}untuk data si kecil.
+                </span>
+              </label>
               <Btn color="yellow" full className="min-h-[56px] text-lg font-black" onClick={finishOnboarding}>
                 Selesai
               </Btn>

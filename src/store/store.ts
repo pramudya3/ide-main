@@ -1,4 +1,5 @@
 import { BUCKETS, newChildId } from '../lib/child'
+import { PRIVACY_VERSION } from '../data/legal'
 import type { Bucket, Child, PlayRecord, TodayPrefs } from '../lib/types'
 import { getCurrentUserId, pushChildrenToCloud, pushPlayHistoryToCloud, deleteChildHistoryFromCloud } from '../lib/supabase'
 import { idbClear, idbGet, idbSet } from './idb'
@@ -11,6 +12,7 @@ const DAILY_KEY = 'hima:dailyOffers'
 const PREFS_KEY = 'hima:todayPrefs'
 const LAST_PLAYED_KEY = 'hima:lastPlayed'
 const PRO_KEY = 'hima:proStatus'
+const CONSENT_KEY = 'hima:consent'
 const MAX_HISTORY = 400
 
 export const isoToday = (): string => new Date().toISOString().slice(0, 10)
@@ -23,6 +25,7 @@ interface State {
   todayPrefs: Record<string, TodayPrefs>
   lastPlayedId: string | null
   isPro: boolean
+  consent: { v: number; at: string } | null
 }
 
 let state: State = {
@@ -32,7 +35,8 @@ let state: State = {
   dailyOffers: {},
   todayPrefs: {},
   lastPlayedId: null,
-  isPro: false
+  isPro: false,
+  consent: null
 }
 
 let version = 0
@@ -85,14 +89,15 @@ const withChildIds = (history: PlayRecord[], fallbackId: string | null): PlayRec
   fallbackId ? history.map((r) => (r.childId ? r : { ...r, childId: fallbackId })) : history
 
 export const initStore = async (): Promise<void> => {
-  const [children, activeIds, legacyChild, history, dailyOffers, todayPrefs, proStatus] = await Promise.all([
+  const [children, activeIds, legacyChild, history, dailyOffers, todayPrefs, proStatus, consent] = await Promise.all([
     idbGet(CHILDREN_KEY),
     idbGet(ACTIVE_KEY),
     idbGet(CHILD_KEY),
     idbGet(HISTORY_KEY),
     idbGet(DAILY_KEY),
     idbGet(PREFS_KEY),
-    idbGet(PRO_KEY)
+    idbGet(PRO_KEY),
+    idbGet(CONSENT_KEY)
   ])
   const proObj = (proStatus as { isPro?: boolean } | null) ?? null
   const next: State = {
@@ -102,7 +107,8 @@ export const initStore = async (): Promise<void> => {
     dailyOffers: (dailyOffers as Record<string, string[]>) ?? {},
     todayPrefs: (todayPrefs as Record<string, TodayPrefs>) ?? {},
     lastPlayedId: null,
-    isPro: !!proObj?.isPro
+    isPro: !!proObj?.isPro,
+    consent: (consent as { v?: unknown; at?: unknown } | null)?.v === PRIVACY_VERSION ? (consent as { v: number; at: string }) : null
   }
   next.activeIds = next.activeIds.filter((id) => next.children.some((c) => c.id === id))
   const migrated: Array<[string, unknown]> = []
@@ -176,8 +182,18 @@ export const resetStore = async (): Promise<void> => {
     dailyOffers: {},
     todayPrefs: {},
     lastPlayedId: null,
-    isPro: false
+    isPro: false,
+    consent: null
   }
+  commit()
+}
+
+export const getConsent = (): { v: number; at: string } | null => state.consent
+
+export const setConsent = (v: number = PRIVACY_VERSION): void => {
+  const consent = { v, at: new Date().toISOString() }
+  state = { ...state, consent }
+  persist(CONSENT_KEY, consent)
   commit()
 }
 

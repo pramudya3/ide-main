@@ -3,6 +3,7 @@ import {
   getActiveChildren,
   getChild,
   getChildren,
+  getConsent,
   getHistory,
   getIsPro,
   getLastPlayedId,
@@ -48,4 +49,9 @@ export const useLastPlayedId = (): string | null => {
 export const useIsPro = (): boolean => {
   useSyncExternalStore(subscribe, getVersion)
   return getIsPro()
+}
+
+export const useConsent = (): { v: number; at: string } | null => {
+  useSyncExternalStore(subscribe, getVersion)
+  return getConsent()
 }

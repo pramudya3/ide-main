@@ -141,8 +141,7 @@ export const pushChildrenToCloud = async (userId: string, children: any[]) => {
   }
 }
 
-export const deleteChildHistoryFromCloud = async (userId: string, childId: string) => {
-  if (!isSupabaseConfigured || !supabase || !userId || !childId) return
+export const deleteChildHistoryFromCloud = async (userId: string, childId: string) => {  if (!isSupabaseConfigured || !supabase || !userId || !childId) return
   try {
     await supabase.from('play_history').delete().eq('user_id', userId).eq('child_id', childId)
   } catch (err) {
@@ -209,5 +208,21 @@ export const pullCloudData = async (userId: string) => {
   } catch (err) {
     console.error('Gagal mengambil data dari Supabase:', err)
     return null
+  }
+}
+
+export const deleteCloudDataForUser = async (userId: string): Promise<void> => {
+  if (!isSupabaseConfigured || !supabase || !userId) {
+    throw new Error('Sinkronisasi cloud belum dikonfigurasi.')
+  }
+  const tables: Array<{ table: string; column: string }> = [
+    { table: 'play_history', column: 'user_id' },
+    { table: 'children', column: 'user_id' },
+    { table: 'payments', column: 'user_id' },
+    { table: 'profiles', column: 'id' }
+  ]
+  for (const { table, column } of tables) {
+    const { error } = await supabase.from(table).delete().eq(column, userId)
+    if (error) throw error
   }
 }

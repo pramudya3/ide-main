@@ -14,9 +14,11 @@ const Done = lazy(() => import('./screens/Done').then((m) => ({ default: m.Done 
 const Library = lazy(() => import('./screens/Library').then((m) => ({ default: m.Library })))
 const Progress = lazy(() => import('./screens/Progress').then((m) => ({ default: m.Progress })))
 const Profile = lazy(() => import('./screens/Profile').then((m) => ({ default: m.Profile })))
+const Legal = lazy(() => import('./screens/Legal').then((m) => ({ default: m.Legal })))
 
 const tabFor = (name: RouteName): RouteName => {
   if (name === 'library' || name === 'progress' || name === 'profil') return name
+  if (name === 'privasi' || name === 'syarat') return 'profil'
   return 'home'
 }
 
@@ -38,7 +40,7 @@ export default function App() {
 
   useEffect(() => {
     if (!ready || authLoading) return
-    if (!child && route.name !== 'onboarding') replace('#/onboarding')
+    if (!child && route.name !== 'onboarding' && route.name !== 'privasi' && route.name !== 'syarat') replace('#/onboarding')
     else if (child && route.name === 'onboarding') replace('#/home')
   }, [ready, authLoading, child, route])
 
@@ -65,6 +67,8 @@ export default function App() {
       {route.name === 'library' ? <Library /> : null}
       {route.name === 'progress' ? <Progress /> : null}
       {route.name === 'profil' ? <Profile /> : null}
+      {route.name === 'privasi' ? <Legal kind="privasi" /> : null}
+      {route.name === 'syarat' ? <Legal kind="syarat" /> : null}
     </Suspense>
   )
 }

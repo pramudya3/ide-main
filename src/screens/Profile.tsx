@@ -7,16 +7,18 @@ import { DURATIONS, DurationPills, HOME_ITEMS, ItemsGrid } from '../components/C
 import { DatePicker } from '../components/DatePicker'
 import type { Child } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
-import { addChild, clearAllData, isoToday, removeChild, updateChild } from '../store/store'
-import { useActiveChildren, useChildren, useIsPro } from '../store/useStore'
+import { addChild, clearAllData, exportBackupJSON, isoToday, removeChild, updateChild } from '../store/store'
+import { useActiveChildren, useChildren, useConsent, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal } from '../components/InstallModal'
 import { useAuth } from '../store/useAuth'
-import { withTimeout } from '../lib/supabase'
+import { deleteCloudDataForUser, withTimeout } from '../lib/supabase'
+import { DATA_CONTACT_EMAIL } from '../data/legal'
 
 export const Profile = () => {
   const { user, loginWithGoogle, logout, isConfigured: hasSupabase } = useAuth()
   const isPro = useIsPro()
+  const consent = useConsent()
   const [paywallOpen, setPaywallOpen] = useState(false)
   const [installOpen, setInstallOpen] = useState(false)
 
@@ -52,6 +54,76 @@ export const Profile = () => {
     setMsgOk(ok)
   }
 
+  const onDownload = () => {
+    try {
+      const blob = new Blob([exportBackupJSON()], { type: 'application/json' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = 'idemain-backup.json'
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(url)
+      showMsg('Data berhasil diunduh.', true)
+    } catch {
+      showMsg('Gagal mengunduh data.', false)
+    }
+  }
+
+  const onDeleteLocal = () => {
+    setConfirmConfig({
+      open: true,
+      title: 'Hapus Data di Perangkat Ini?',
+      message: 'Seluruh profil anak dan riwayat bermain di perangkat ini akan dihapus permanen. Cadangan cloud (bila pernah masuk Google) tidak ikut terhapus.',
+      confirmText: 'Ya, Hapus',
+      isDestructive: true,
+      onConfirm: async () => {
+        setConfirmConfig((prev) => ({ ...prev, open: false }))
+        await clearAllData()
+        navigate('#/onboarding')
+      }
+    })
+  }
+
+  const onDeleteCloud = () => {
+    if (!hasSupabase || !user) {
+      showMsg('Masuk dengan Google dulu untuk menghapus data cloud.', false)
+      return
+    }
+    const uid = user.id
+    setConfirmConfig({
+      open: true,
+      title: 'Hapus Akun dan Data Cloud?',
+      message: 'Data anak, riwayat bermain, dan status Pro di cloud akan dihapus permanen dan tidak bisa dikembalikan. Lanjut?',
+      confirmText: 'Ya, Lanjut',
+      isDestructive: true,
+      onConfirm: () => {
+        setConfirmConfig({
+          open: true,
+          title: 'Terakhir: yakin dihapus semua?',
+          message: 'Tekan Hapus Permanen untuk menghapus seluruh data cloud dan keluar dari akun.',
+          confirmText: 'Hapus Permanen',
+          isDestructive: true,
+          onConfirm: async () => {
+            setConfirmConfig((prev) => ({ ...prev, open: false }))
+            try {
+              await withTimeout(deleteCloudDataForUser(uid), 15000)
+            } catch {
+              showMsg('Gagal menghapus data cloud. Coba lagi saat online.', false)
+              return
+            }
+            try {
+              await withTimeout(logout(), 10000)
+            } catch {
+            }
+            await clearAllData()
+            navigate('#/onboarding')
+          }
+        })
+      }
+    })
+  }
   const onLogout = () => {
     setConfirmConfig({
       open: true,
@@ -253,6 +325,40 @@ export const Profile = () => {
           </div>
         ) : null}
       </div>
+
+      <Card>
+        <SectionLabel>Data dan Privasi</SectionLabel>
+        <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/70">
+          Data tersimpan di perangkat ini{hasSupabase && user ? ' dan dicadangkan ke akun Google Bunda' : ''}. Bunda bisa mengunduh atau menghapusnya kapan saja.
+        </p>
+        {consent ? (
+          <p className="mt-1 text-xs font-bold text-ink/50">
+            Persetujuan privasi v{consent.v} · {consent.at.slice(0, 10)}
+          </p>
+        ) : null}
+        <div className="mt-3 flex gap-2">
+          <Btn color="white" className="flex-1 min-h-[44px] text-sm" onClick={onDownload}>
+            Unduh data saya
+          </Btn>
+          <Btn color="white" className="flex-1 min-h-[44px] text-sm text-red-600" onClick={onDeleteLocal}>
+            Hapus data perangkat
+          </Btn>
+        </div>
+        {hasSupabase && user ? (
+          <button
+            type="button"
+            onClick={onDeleteCloud}
+            className="mt-2 w-full min-h-[44px] rounded-xl text-sm font-bold text-red-600 underline"
+          >
+            Hapus akun dan data cloud permanen
+          </button>
+        ) : null}
+        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold">
+          <a href="#/privasi" className="underline text-ink/70">Kebijakan Privasi</a>
+          <a href="#/syarat" className="underline text-ink/70">Syarat dan Ketentuan</a>
+          <a href={`mailto:${DATA_CONTACT_EMAIL}`} className="underline text-ink/70">Hubungi {DATA_CONTACT_EMAIL}</a>
+        </div>
+      </Card>
 
       <Card>
         <SectionLabel>Anak</SectionLabel>

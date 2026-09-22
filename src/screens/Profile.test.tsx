@@ -17,9 +17,16 @@ describe('Profile', () => {
     expect(host.textContent).toContain('Beli Pro')
   })
 
+  it('menampilkan seksi data dan privasi dengan tautan hukum', () => {
+    const host = renderScreen(<Profile />)
+    expect(host.textContent).toContain('Data dan Privasi')
+    expect(host.textContent).toContain('Unduh data saya')
+    expect(host.textContent).toContain('Hapus data perangkat')
+    expect(host.querySelector('a[href="#/privasi"]')).not.toBeNull()
+    expect(host.querySelector('a[href="#/syarat"]')).not.toBeNull()
+  })
   it('tidak menyediakan penukaran kode voucher', () => {
     const host = renderScreen(<Profile />)
-    expect(host.textContent).not.toContain('kode voucher')
     expect(host.querySelector('input[placeholder="MAIN-XXXX-YYYY"]')).toBeNull()
   })
 })

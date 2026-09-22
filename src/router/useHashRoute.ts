@@ -5,7 +5,7 @@ export const parseRoute = (hash: string = location.hash): Route => {
   const [name, id] = hash.replace(/^#\//, '').split('/')
   if (name === 'activity') return { name: 'activity', id }
   if (name === 'selesai') return { name: 'selesai', id }
-  if (name === 'home' || name === 'progress' || name === 'profil' || name === 'onboarding' || name === 'library') return { name }
+  if (name === 'home' || name === 'progress' || name === 'profil' || name === 'onboarding' || name === 'library' || name === 'privasi' || name === 'syarat') return { name }
   return { name: 'home' }
 }
 
