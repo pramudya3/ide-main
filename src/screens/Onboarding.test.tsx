@@ -34,11 +34,12 @@ describe('Onboarding', () => {
     clickOn(startBtn!)
   }
 
-  it('langkah sambutan menampilkan tombol Mulai', () => {
+  it('langkah sambutan menampilkan tombol Mulai dan Masuk Google', () => {
     const host = renderScreen(<Onboarding />)
     expect(host.textContent).toContain('Yuk cari ide bermain yang cocok')
     expect(host.querySelector('img[alt="Ibu bermain susun balok bersama si kecil"]')).not.toBeNull()
     expect(host.querySelector('img[alt="Logo Ide Main"]')).toBeNull()
+    expect(host.textContent).toContain('Masuk dengan Google')
     clickStart(host)
     expect(host.textContent).toContain('Kapan tanggal lahirnya?')
   })
@@ -79,7 +80,10 @@ describe('Onboarding', () => {
     expect(host.querySelector('[data-items-scroll]')).not.toBeNull()
     clickOn(host.querySelector('[data-item="bola"]')!)
     clickOn(host.querySelector('[data-item="kardus"]')!)
-    const finishBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Tamu'))
+    const finishBtn = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Selesai')
+    expect(finishBtn).not.toBeUndefined()
+    expect(host.textContent).not.toContain('Masuk dengan Google')
+    expect(host.textContent).not.toContain('Tamu')
     clickOn(finishBtn!)
     expect(getChild()).toMatchObject({ name: 'Raka', bucket: '12-18', birthDate: lahir, defaultDuration: '5', items: ['bola', 'kardus'] })
     expect(location.hash).toBe('#/home')

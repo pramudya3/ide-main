@@ -4,6 +4,7 @@ import { LoadingSpinner } from './components/LoadingSpinner'
 import { navigate, useHashRoute } from './router/useHashRoute'
 import { storeReady } from './store/store'
 import { useChild } from './store/useStore'
+import { useAuth } from './store/useAuth'
 import type { RouteName } from './lib/types'
 
 const Onboarding = lazy(() => import('./screens/Onboarding').then((m) => ({ default: m.Onboarding })))
@@ -23,6 +24,7 @@ export default function App() {
   const [ready, setReady] = useState(false)
   const route = useHashRoute()
   const child = useChild()
+  const { loading: authLoading } = useAuth()
 
   useEffect(() => {
     let alive = true
@@ -35,10 +37,12 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (ready && !child && route.name !== 'onboarding') navigate('#/onboarding')
-  }, [ready, child, route])
+    if (!ready || authLoading) return
+    if (!child && route.name !== 'onboarding') navigate('#/onboarding')
+    else if (child && route.name === 'onboarding') navigate('#/home')
+  }, [ready, authLoading, child, route])
 
-  if (!ready) {
+  if (!ready || authLoading) {
     return (
       <AppShell active={tabFor(route.name)} hideNav={route.name === 'onboarding'}>
         <LoadingSpinner />

@@ -114,7 +114,20 @@ export const Onboarding = () => {
 
   const [googleLoading, setGoogleLoading] = useState(false)
 
-  const finishAsGuest = () => {
+  const loginFromWelcome = async () => {
+    if (googleLoading) return
+    setGoogleLoading(true)
+    setError('')
+    try {
+      await loginWithGoogle()
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Gagal menghubungkan ke Google')
+    } finally {
+      setGoogleLoading(false)
+    }
+  }
+
+  const finishOnboarding = () => {
     if (googleLoading) return
     const saved = saveChildLocal()
     if (saved) {
@@ -125,28 +138,11 @@ export const Onboarding = () => {
     }
   }
 
-  const finishWithGoogle = async () => {
-    if (googleLoading) return
-    setGoogleLoading(true)
-    setError('')
-    saveChildLocal()
-    try {
-      sessionStorage.setItem('show_install_guide_after_onboarding', 'true')
-    } catch {}
-    try {
-      await loginWithGoogle()
-    } catch (err: unknown) {
-      setGoogleLoading(false)
-      setError(err instanceof Error ? err.message : 'Gagal menghubungkan ke Google')
-      navigate('#/home')
-    }
-  }
-
   const goForward = () => {
     if (step === 0) setStep(1)
     else if (step === 1) nextFromProfile()
     else if (step === 2) setStep(3)
-    else if (step === 3) finishAsGuest()
+    else if (step === 3) finishOnboarding()
   }
 
   const goBack = () => {
@@ -173,10 +169,24 @@ export const Onboarding = () => {
               </div>
             </div>
 
-            <div className="mt-auto flex-shrink-0 pt-4 pb-6">
+            <div className="mt-auto flex-shrink-0 pt-4 pb-6 space-y-2.5">
               <Btn color="yellow" full className="min-h-[56px] text-lg font-black" onClick={() => setStep(1)}>
                 Mulai Sekarang →
               </Btn>
+              <button
+                type="button"
+                onClick={loginFromWelcome}
+                disabled={googleLoading}
+                className="btn btn-white w-full min-h-[54px] rounded-2xl text-base font-black flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] tracking-tight disabled:opacity-75"
+              >
+                {googleLoading ? (
+                  <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
+                ) : (
+                  <Google className="w-5 h-5 shrink-0" />
+                )}
+                <span>{googleLoading ? 'Menghubungkan ke Google...' : 'Masuk dengan Google'}</span>
+              </button>
+              {error ? <p className="text-xs font-bold text-red-600 text-center">{error}</p> : null}
               <StepDots step={0} />
             </div>
           </OnboardingBg>
@@ -220,28 +230,9 @@ export const Onboarding = () => {
             </div>
 
             <div className="mt-auto flex-shrink-0 pt-3 pb-6 space-y-2.5">
-              <button
-                type="button"
-                onClick={finishWithGoogle}
-                disabled={googleLoading}
-                className="btn btn-yellow w-full min-h-[54px] rounded-2xl text-base font-black flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] tracking-tight disabled:opacity-75"
-              >
-                {googleLoading ? (
-                  <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
-                ) : (
-                  <Google className="w-5 h-5 shrink-0" />
-                )}
-                <span>{googleLoading ? 'Menghubungkan ke Google...' : 'Simpan Akun dengan Google'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={finishAsGuest}
-                disabled={googleLoading}
-                className="btn btn-white w-full min-h-[50px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 shadow-[0_3px_0px_rgba(45,42,38,1)] text-ink disabled:opacity-50"
-              >
-                <span>Mulai sebagai Tamu (Coba Gratis)</span>
-              </button>
+              <Btn color="yellow" full className="min-h-[56px] text-lg font-black" onClick={finishOnboarding}>
+                Selesai
+              </Btn>
 
               {error ? <p className="text-xs font-bold text-red-600 text-center">{error}</p> : null}
 
