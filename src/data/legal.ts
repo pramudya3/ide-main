@@ -63,14 +63,13 @@ export const PRIVACY_SECTIONS: LegalSection[] = [
     body: [
       'Data tersimpan sampai pengguna menghapusnya. Menghapus profil anak ikut menghapus riwayatnya.',
       'Keluar akun membersihkan data di perangkat ini; cadangan cloud tetap ada sampai pengguna memakai Hapus akun dan data cloud.',
-      'Cadangan berkas (unduhan JSON) menjadi tanggung jawab pengguna setelah diunduh.'
+      'Pencadangan cloud berjalan otomatis saat online untuk pengguna yang masuk dengan Google — tanpa perlu berkas manual.'
     ]
   },
   {
     heading: 'Hak Bunda dan Ayah',
     body: [
       'Melihat data: seluruh profil dan riwayat tampil di layar Profil dan Progress.',
-      'Mengunduh: tombol Unduh data saya di Profil menyimpan seluruh data sebagai berkas JSON.',
       'Memperbaiki: ubah bawaan anak langsung di Profil.',
       `Menghapus dan mencabut persetujuan: tombol hapus di Profil, atau surel ke ${DATA_CONTACT_EMAIL}.`
     ]

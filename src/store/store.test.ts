@@ -3,7 +3,7 @@ import {
   getChild, getChildren, getActiveChildren, getActiveIds, setActiveIds, toggleActiveId,
   addChild, removeChild, updateChild, addPlayRecord, getHistory, getLastPlayedId, setLastPlayedId,
   getPlayedIdsLast7Days, getMonthlyPlayRecords,
-  getDailyOffers, pushDailyOffer, exportBackupJSON, importBackupJSON,
+  getDailyOffers, pushDailyOffer,
   getTodayPrefs, setTodayPrefs, initStore, resetStore,
   getIsPro, setProStatus, replaceLocalFromCloud, isoToday,
   getConsent, setConsent
@@ -167,41 +167,6 @@ describe('today prefs', () => {
   })
 })
 
-describe('export/import', () => {
-  it('backup v2 bisa diimport kembali', async () => {
-    const a = addChild({ name: 'Raka', bucket: '12-18' })
-    addChild({ name: 'Dinda', bucket: '6-9' })
-    setActiveIds(getChildren().map((c) => c.id))
-    addPlayRecord('masuk-keluar')
-    const json = exportBackupJSON()
-    expect(JSON.parse(json).version).toBe(2)
-    await resetStore()
-    const res = importBackupJSON(json)
-    expect(res.ok).toBe(true)
-    expect(getChildren()).toHaveLength(2)
-    expect(getActiveIds()).toEqual([a.id, getChildren()[1].id])
-    expect(getHistory().length).toBe(2)
-  })
-  it('backup v1 lama tetap bisa diimport', () => {
-    const v1 = JSON.stringify({ version: 1, child: { name: 'Raka', bucket: '12-18' }, history: [{ date: '2026-01-10', activityId: 'x' }] })
-    const res = importBackupJSON(v1)
-    expect(res.ok).toBe(true)
-    expect(getChildren()).toHaveLength(1)
-    expect(getChild()!.name).toBe('Raka')
-    expect(getHistory()[0].childId).toBe(getChildren()[0].id)
-  })
-  it('menolak JSON rusak tanpa menimpa data', () => {
-    addChild({ name: 'Lama', bucket: '12-18' })
-    const res = importBackupJSON('{rusak')
-    expect(res.ok).toBe(false)
-    expect(getChild()!.name).toBe('Lama')
-  })
-  it('menolak backup dengan bucket tidak valid', () => {
-    const res = importBackupJSON(JSON.stringify({ version: 1, child: { name: 'X', birthDate: '2025-01-15' }, history: [] }))
-    expect(res.ok).toBe(false)
-  })
-})
-
 describe('migrasi localStorage', () => {
   it('profil tunggal lama menjadi satu anak', async () => {
     localStorage.setItem('hima:child', JSON.stringify({ name: 'Lama', bucket: '6-9' }))
@@ -232,20 +197,6 @@ describe('pro status', () => {
 
   it('setProStatus memperbarui status', () => {
     setProStatus(true)
-    expect(getIsPro()).toBe(true)
-  })
-
-  it('exportBackupJSON dan importBackupJSON mempertahankan status pro', () => {
-    setProStatus(true)
-    addChild({ name: 'Raka', bucket: '12-18' })
-    const backup = exportBackupJSON()
-    expect(backup).not.toContain('MAIN-')
-
-    setProStatus(false)
-    expect(getIsPro()).toBe(false)
-
-    const res = importBackupJSON(backup)
-    expect(res.ok).toBe(true)
     expect(getIsPro()).toBe(true)
   })
 })

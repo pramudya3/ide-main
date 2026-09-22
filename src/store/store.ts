@@ -349,20 +349,6 @@ export const setTodayPrefs = (isoNow: string, prefs: TodayPrefs | null): void =>
   commit()
 }
 
-export const exportBackupJSON = (): string =>
-  JSON.stringify(
-    {
-      version: 2,
-      children: getChildren(),
-      activeIds: getActiveIds(),
-      history: getHistory(),
-      isPro: getIsPro(),
-      exportedAt: isoToday()
-    },
-    null,
-    2
-  )
-
 export const getLastPlayedId = (): string | null => state.lastPlayedId
 
 export const setLastPlayedId = (id: string): void => {
@@ -377,65 +363,6 @@ export const setProStatus = (isPro: boolean): void => {
   state = { ...state, isPro }
   persist(PRO_KEY, { isPro })
   commit()
-}
-
-export const importBackupJSON = (text: string): { ok: boolean; error?: string } => {
-  try {
-    const data = JSON.parse(text) as {
-      version?: unknown
-      child?: unknown
-      children?: unknown
-      activeIds?: unknown
-      history?: unknown
-      isPro?: unknown
-    }
-    if (!data || !Array.isArray(data.history)) {
-      return { ok: false, error: 'Format backup tidak dikenali.' }
-    }
-    const history = (data.history as PlayRecord[]).slice(0, MAX_HISTORY)
-    const backupIsPro = typeof data.isPro === 'boolean' ? data.isPro : state.isPro
-    if (data.version === 2 && Array.isArray(data.children)) {
-      const children = (data.children as unknown[]).filter(isChild)
-      if (!children.length) return { ok: false, error: 'Data profil tidak valid.' }
-      const known = new Set(children.map((c) => c.id))
-      const wanted = Array.isArray(data.activeIds) ? (data.activeIds as unknown[]).filter((id): id is string => typeof id === 'string' && known.has(id)) : []
-      const activeIds = wanted.length ? wanted : [children[0].id]
-      state = {
-        ...state,
-        children,
-        activeIds,
-        history: withChildIds(history, children[0].id),
-        isPro: backupIsPro
-      }
-      persistChildren()
-      persist(HISTORY_KEY, state.history)
-      persist(PRO_KEY, { isPro: backupIsPro })
-      commit()
-      return { ok: true }
-    }
-    if (data.version !== 1 || !data.child) {
-      return { ok: false, error: 'Format backup tidak dikenali.' }
-    }
-    const child = data.child as { name?: unknown; bucket?: unknown }
-    if (typeof child.name !== 'string' || !isBucket(child.bucket)) {
-      return { ok: false, error: 'Data profil tidak valid.' }
-    }
-    const only: Child = { id: newChildId(), name: child.name, bucket: child.bucket }
-    state = {
-      ...state,
-      children: [only],
-      activeIds: [only.id],
-      history: withChildIds(history, only.id),
-      isPro: backupIsPro
-    }
-    persistChildren()
-    persist(HISTORY_KEY, state.history)
-    persist(PRO_KEY, { isPro: backupIsPro })
-    commit()
-    return { ok: true }
-  } catch {
-    return { ok: false, error: 'File backup rusak atau bukan JSON.' }
-  }
 }
 
 export const replaceLocalFromCloud = (cloudData: {

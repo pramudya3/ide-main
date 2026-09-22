@@ -38,7 +38,7 @@ export const Legal = ({ kind }: { kind: LegalKind }) => {
       <Card className="mb-3 p-4" band="mint">
         <SectionLabel>Butuh bantuan data?</SectionLabel>
         <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/80">
-          Tulis ke {DATA_CONTACT_EMAIL} untuk melihat, mengunduh, atau menghapus data Bunda.
+          Tulis ke {DATA_CONTACT_EMAIL} untuk melihat atau menghapus data Bunda.
         </p>
       </Card>
       <Btn color="yellow" full href="#/profil">
