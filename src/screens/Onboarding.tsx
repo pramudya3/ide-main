@@ -8,8 +8,10 @@ import { Durasi } from '../components/icons/Durasi'
 import { DalamRumah } from '../components/icons/DalamRumah'
 import { Profil } from '../components/icons/Profil'
 import { birthDateRange, bucketForMonths, formatBirthDateID, monthsBetween } from '../lib/child'
+import { Google } from '../components/icons/Google'
 import { navigate } from '../router/useHashRoute'
 import { addChild, isoToday } from '../store/store'
+import { useAuth } from '../store/useAuth'
 
 const TOTAL_STEPS = 4
 const SWIPE_MIN = 50
@@ -67,6 +69,7 @@ const OnboardingFooter = ({
 )
 
 export const Onboarding = () => {
+  const { loginWithGoogle } = useAuth()
   const [step, setStep] = useState(0)
   const [name, setName] = useState('')
   const [birthDate, setBirthDate] = useState('')
@@ -140,7 +143,35 @@ export const Onboarding = () => {
                 <p className="mt-1 text-base font-semibold text-ink/75">Yuk cari ide bermain yang cocok untuk si kecil.</p>
               </div>
             </div>
-            <OnboardingFooter label="Mulai" step={0} onClick={() => setStep(1)} />
+
+            <div className="mt-auto flex-shrink-0 pt-4 pb-6 space-y-2.5">
+              <button
+                type="button"
+                onClick={() => setStep(1)}
+                className="btn btn-yellow w-full min-h-[54px] rounded-2xl text-base font-extrabold flex items-center justify-center gap-2 shadow-[0_3px_0px_rgba(45,42,38,1)]"
+              >
+                <span>Mulai sebagai Tamu (Coba Gratis)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await loginWithGoogle()
+                  } catch (err: unknown) {
+                    setError(err instanceof Error ? err.message : 'Gagal menghubungkan ke Google')
+                  }
+                }}
+                className="btn btn-white w-full min-h-[50px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)]"
+              >
+                <Google className="w-5 h-5" />
+                <span>Masuk dengan Google</span>
+              </button>
+
+              {error ? <p className="text-xs font-bold text-red-600 text-center">{error}</p> : null}
+
+              <StepDots step={0} />
+            </div>
           </OnboardingBg>
         </Swipeable>
       </AppShell>

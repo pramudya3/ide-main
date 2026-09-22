@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { generateLicenseCode } from '../lib/pro'
+import { recordPaymentSuccess } from '../lib/supabase'
 import { setProStatus } from '../store/store'
+import { useAuth } from '../store/useAuth'
+import { Google } from './icons/Google'
 
 interface PaywallModalProps {
   open: boolean
@@ -18,6 +21,7 @@ interface QrisData {
 }
 
 export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) => {
+  const { user, loginWithGoogle, isConfigured: hasSupabase } = useAuth()
   const [step, setStep] = useState<'offer' | 'qris' | 'success'>('offer')
   const [loading, setLoading] = useState(false)
   const [simulating, setSimulating] = useState(false)
@@ -75,6 +79,19 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
           setProStatus(true, license)
           setSuccessCode(license)
           setStep('success')
+
+          // Catat ke Supabase jika user sudah login
+          if (user?.id) {
+            recordPaymentSuccess({
+              userId: user.id,
+              orderId: qrisData.order_id,
+              grossAmount: qrisData.gross_amount,
+              paymentType: 'qris',
+              transactionStatus: status,
+              settlementTime: data.settlement_time || undefined
+            })
+          }
+
           if (onSuccess) onSuccess()
         } else if (status === 'expire' || status === 'cancel') {
           if (pollIntervalRef.current) clearInterval(pollIntervalRef.current)
@@ -90,9 +107,19 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
     return () => {
       if (pollIntervalRef.current) clearInterval(pollIntervalRef.current)
     }
-  }, [step, qrisData, onSuccess])
+  }, [step, qrisData, user, onSuccess])
 
   const handleGenerateQris = async () => {
+    // Jika Supabase aktif dan user belum login, minta login Google dulu
+    if (hasSupabase && !user) {
+      try {
+        await loginWithGoogle()
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : 'Gagal masuk dengan Google')
+      }
+      return
+    }
+
     setLoading(true)
     setError('')
     try {
@@ -203,14 +230,44 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
             ) : null}
 
             <div className="mt-4 space-y-2">
-              <button
-                type="button"
-                onClick={handleGenerateQris}
-                disabled={loading}
-                className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-base font-black shadow-[0_4px_16px_rgba(0,0,0,0.08)] flex items-center justify-center gap-2 disabled:opacity-50"
-              >
-                {loading ? 'Menyiapkan QRIS...' : 'Bayar Cepat via QRIS (Rp 25.000)'}
-              </button>
+              {hasSupabase && !user ? (
+                <div className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await loginWithGoogle()
+                      } catch (err: unknown) {
+                        setError(err instanceof Error ? err.message : 'Gagal masuk dengan Google')
+                      }
+                    }}
+                    className="btn btn-white w-full min-h-[52px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)]"
+                  >
+                    <Google className="w-5 h-5" />
+                    <span>Masuk dengan Google untuk Membeli</span>
+                  </button>
+                  <p className="text-[11px] font-bold text-ink/55">
+                    Akses Pro & riwayat pembayaran otomatis tersimpan aman di akun Google Anda.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-1">
+                  {user ? (
+                    <p className="text-[11px] font-bold text-ink/60 mb-1">
+                      Membeli sebagai: <span className="font-extrabold text-ink">{user.email}</span>
+                    </p>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={handleGenerateQris}
+                    disabled={loading}
+                    className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-base font-black shadow-[0_4px_16px_rgba(0,0,0,0.08)] flex items-center justify-center gap-2 disabled:opacity-50"
+                  >
+                    {loading ? 'Menyiapkan QRIS...' : 'Bayar Cepat via QRIS (Rp 25.000)'}
+                  </button>
+                </div>
+              )}
+
               <button
                 type="button"
                 onClick={onClose}
