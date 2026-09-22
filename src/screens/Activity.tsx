@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn } from '../components/Ui'
 import { DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META } from '../data/activities'
 import { bucketLabel, childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
-import { isoToday } from '../store/store'
+import { addPlayRecord, isoToday, setLastPlayedId } from '../store/store'
 import { useActiveChildren, useIsPro } from '../store/useStore'
 import { isActivityFree } from '../lib/pro'
 import { PaywallModal } from '../components/PaywallModal'
@@ -25,6 +25,7 @@ export const Activity = ({ id }: { id: string }) => {
   const [mode, setMode] = useState<'detail' | 'play'>('detail')
   const [remaining, setRemaining] = useState(0)
   const [running, setRunning] = useState(false)
+  const recordedRef = useRef<string | null>(null)
 
   const activity = ACTIVITIES.find((a) => a.id === id) ?? null
   const isFree = activity ? isActivityFree(activity.id, isPro) : true
@@ -53,11 +54,20 @@ export const Activity = ({ id }: { id: string }) => {
     if (!running) return
     if (remaining <= 0) {
       setRunning(false)
+      if (activity && recordedRef.current !== activity.id) {
+        recordedRef.current = activity.id
+        addPlayRecord(activity.id)
+        setLastPlayedId(activity.id)
+        try {
+          sessionStorage.setItem('pick_next_play_idea', 'true')
+          sessionStorage.setItem('auto_recorded_play', `${activity.id}|${isoToday()}`)
+        } catch {}
+      }
       return
     }
     const t = setInterval(() => setRemaining((r) => Math.max(0, r - 1)), 1000)
     return () => clearInterval(t)
-  }, [running, remaining])
+  }, [activity, running, remaining])
 
   if (!activity) return null
 
@@ -282,7 +292,7 @@ export const Activity = ({ id }: { id: string }) => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => { setRunning(false); setRemaining(activity.durationMin * 60) }}
+                  onClick={() => { setRunning(false); setRemaining(activity.durationMin * 60); recordedRef.current = null }}
                   className="text-xs font-black text-ink/60 bg-paper px-3 py-1.5 rounded-xl"
                 >
                   Reset

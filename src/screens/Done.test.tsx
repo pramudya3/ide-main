@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Done } from './Done'
-import { getHistory, addChild, storeReady, resetStore } from '../store/store'
+import { getHistory, addChild, storeReady, resetStore, isoToday } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 
 beforeEach(async () => {
@@ -40,6 +40,16 @@ describe('Done', () => {
     clickOn(skipBtn!)
     expect(getHistory()).toHaveLength(1)
     expect(getHistory()[0].mood).toBeUndefined()
+    expect(location.hash).toBe('#/progress')
+  })
+
+  it('tidak mencatat ganda bila timer sudah mencatat otomatis', () => {
+    sessionStorage.setItem('auto_recorded_play', `masuk-keluar|${isoToday()}`)
+    const host = renderScreen(<Done id="masuk-keluar" />)
+    const saveBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Simpan catatan'))
+    clickOn(saveBtn!)
+    expect(getHistory()).toHaveLength(0)
+    expect(sessionStorage.getItem('auto_recorded_play')).toBeNull()
     expect(location.hash).toBe('#/progress')
   })
 })

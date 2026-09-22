@@ -38,7 +38,15 @@ export const Done = ({ id }: { id: string }) => {
   if (!allowed || !activity) return null
 
   const finish = (extras?: { mood?: string; behaviors?: string[] }) => {
-    if (extras) addPlayRecord(activity.id, extras)
+    let autoRecorded = false
+    try {
+      autoRecorded = sessionStorage.getItem('auto_recorded_play') === `${activity.id}|${isoToday()}`
+    } catch {}
+    if (autoRecorded) {
+      try {
+        sessionStorage.removeItem('auto_recorded_play')
+      } catch {}
+    } else if (extras) addPlayRecord(activity.id, extras)
     else addPlayRecord(activity.id)
     setLastPlayedId(activity.id)
     try {
