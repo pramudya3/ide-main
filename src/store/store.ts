@@ -1,5 +1,6 @@
 import { BUCKETS, newChildId } from '../lib/child'
 import type { Bucket, Child, PlayRecord, TodayPrefs } from '../lib/types'
+import { getCurrentUserId, pushChildrenToCloud, pushPlayHistoryToCloud } from '../lib/supabase'
 import { idbClear, idbGet, idbSet } from './idb'
 
 const CHILD_KEY = 'hima:child'
@@ -57,6 +58,11 @@ const persist = (key: string, value: unknown): void => {
 const persistChildren = (): void => {
   persist(CHILDREN_KEY, state.children)
   persist(ACTIVE_KEY, state.activeIds)
+  getCurrentUserId().then((uid) => {
+    if (uid && state.children.length) {
+      pushChildrenToCloud(uid, state.children)
+    }
+  }).catch(() => {})
 }
 
 const readLocal = (key: string): unknown => {
@@ -266,6 +272,11 @@ export const addPlayRecord = (
   while (history.length > MAX_HISTORY) history.shift()
   state = { ...state, history }
   persist(HISTORY_KEY, history)
+  getCurrentUserId().then((uid) => {
+    if (uid && history.length) {
+      pushPlayHistoryToCloud(uid, history)
+    }
+  }).catch(() => {})
   commit()
 }
 

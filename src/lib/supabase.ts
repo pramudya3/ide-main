@@ -36,6 +36,16 @@ export const signOut = async () => {
   await supabase.auth.signOut()
 }
 
+export const getCurrentUserId = async (): Promise<string | null> => {
+  if (!isSupabaseConfigured || !supabase) return null
+  try {
+    const { data } = await supabase.auth.getSession()
+    return data.session?.user?.id ?? null
+  } catch {
+    return null
+  }
+}
+
 export const fetchProfileProStatus = async (userId: string): Promise<boolean> => {
   if (!isSupabaseConfigured || !supabase || !userId) return false
   try {

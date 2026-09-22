@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, ConfirmModal, Field, PageHeader, SectionLabel } from '../components/Ui'
@@ -7,7 +7,7 @@ import { DURATIONS, DurationPills, HOME_ITEMS, ItemsGrid } from '../components/C
 import { DatePicker } from '../components/DatePicker'
 import type { Child } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
-import { addChild, clearAllData, exportBackupJSON, importBackupJSON, isoToday, removeChild, updateChild, setProStatus } from '../store/store'
+import { addChild, clearAllData, isoToday, removeChild, updateChild, setProStatus } from '../store/store'
 import { useActiveChildren, useChildren, useIsPro, useProLicense } from '../store/useStore'
 import { isLicenseValid } from '../lib/pro'
 import { PaywallModal } from '../components/PaywallModal'
@@ -24,7 +24,6 @@ export const Profile = () => {
 
   const children = useChildren()
   const active = useActiveChildren()
-  const fileRef = useRef<HTMLInputElement>(null)
   const [msg, setMsg] = useState('')
   const [msgOk, setMsgOk] = useState(true)
   const [showAdd, setShowAdd] = useState(false)
@@ -53,33 +52,6 @@ export const Profile = () => {
   const showMsg = (text: string, ok: boolean) => {
     setMsg(text)
     setMsgOk(ok)
-  }
-
-  const onExport = () => {
-    const blob = new Blob([exportBackupJSON()], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `idemain-backup-${new Date().toISOString().slice(0, 10)}.json`
-    a.click()
-    URL.revokeObjectURL(url)
-    showMsg('Cadangan berhasil diunduh.', true)
-  }
-
-  const onImportFile = (file: File | undefined) => {
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      const res = importBackupJSON(String(reader.result))
-      if (res.ok) {
-        showMsg('Data berhasil diimpor.', true)
-        navigate('#/home')
-      } else {
-        showMsg(res.error ?? 'Import gagal.', false)
-        if (fileRef.current) fileRef.current.value = ''
-      }
-    }
-    reader.readAsText(file)
   }
 
   const onLogout = () => {
@@ -407,25 +379,14 @@ export const Profile = () => {
         )}
       </Card>
       <div className="mt-4 space-y-3">
-        <Btn color="yellow" full className="justify-start text-left" onClick={onExport}>
-          Unduh cadangan
-        </Btn>
-        <Btn color="yellow" full className="justify-start text-left" onClick={() => fileRef.current?.click()}>
-          Impor cadangan
-        </Btn>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="application/json,.json"
-          className="hidden"
-          onChange={(e) => onImportFile(e.target.files?.[0])}
-        />
         <Btn color="white" full className="justify-start text-left text-red-600" onClick={onReset}>
-          Hapus semua data
+          Hapus semua data di perangkat
         </Btn>
       </div>
       {msg ? <p className={`mt-3 text-sm font-semibold ${msgOk ? 'text-green-600' : 'text-red-600'}`}>{msg}</p> : null}
-      <p className="mt-6 text-xs font-semibold text-ink/40">Data tersimpan hanya di perangkat ini. Unduh cadangan berkala untuk berjaga-jaga.</p>
+      <p className="mt-6 text-xs font-semibold text-ink/40">
+        Data tersimpan di perangkat (bisa offline) dan otomatis tersinkronisasi ke akun Google Anda saat terhubung internet.
+      </p>
 
       <ConfirmModal
         open={confirmConfig.open}
