@@ -60,7 +60,7 @@ export const ChildModal = ({ open, child, onClose, onSave }: ChildModalProps) =>
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs overflow-y-auto">
-      <div className="card p-5 bg-white border border-border-subtle rounded-3xl max-w-sm w-full my-auto shadow-2xl card-enter max-h-[90vh] flex flex-col">
+      <div className="card p-5 bg-white border border-border-subtle rounded-3xl max-w-md w-full my-auto shadow-2xl card-enter max-h-[90vh] flex flex-col">
         <div className="flex items-center justify-between pb-3 border-b border-border-subtle shrink-0">
           <div className="flex items-center gap-2">
             <span className="text-2xl">{child ? '✏️' : '👶'}</span>

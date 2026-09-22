@@ -40,8 +40,7 @@ export default function App() {
 
   useEffect(() => {
     if (!ready || authLoading) return
-    if (!child && route.name !== 'onboarding' && route.name !== 'profil' && route.name !== 'privasi' && route.name !== 'syarat') replace('#/onboarding')
-    else if (child && route.name === 'onboarding') replace('#/home')
+    if (child && route.name === 'onboarding') replace('#/home')
   }, [ready, authLoading, child, route])
 
   if (!ready || authLoading) {

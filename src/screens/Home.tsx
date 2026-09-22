@@ -6,11 +6,13 @@ import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META, eligibleActivities
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyRecommendation, applyDefaults, jointPool, nextAlternative } from '../lib/recommend'
 import type { Activity, Bucket, Child } from '../lib/types'
-import { getActiveChildren, getDailyOffers, getLastPlayedId, getPlayedIdsLast7Days, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId } from '../store/store'
+import { getActiveChildren, getDailyOffers, getLastPlayedId, getPlayedIdsLast7Days, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild } from '../store/store'
 import { isActivityFree } from '../lib/pro'
 import { useActiveChildren, useChildren, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
+import { ChildModal } from '../components/ChildModal'
+import { bucketForMonths } from '../lib/child'
 
 const todayPool = (isPro: boolean): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
   const active = getActiveChildren()
@@ -198,15 +200,45 @@ export const Home = () => {
     } catch {}
   }, [isPro])
 
+  const [childModalOpen, setChildModalOpen] = useState(false)
+
+  const handleSaveChild = (data: {
+    name: string
+    birthDate: string
+    defaultDuration?: string
+    items?: string[]
+  }) => {
+    const bucket = bucketForMonths(monthsBetween(data.birthDate, isoToday()))
+    if (!bucket) return
+    addChild({
+      name: data.name,
+      birthDate: data.birthDate,
+      bucket,
+      defaultDuration: data.defaultDuration,
+      items: data.items
+    })
+    setChildModalOpen(false)
+  }
+
   if (!active.length) {
     return (
       <AppShell active="home">
-        <Card className="text-center">
-          <p className="font-bold">Belum ada data si kecil.</p>
-          <Btn color="yellow" full className="mt-4" href="#/onboarding">
-            Isi dulu yuk
+        <Card className="text-center py-8">
+          <span className="text-4xl mb-2 inline-block">👶</span>
+          <p className="text-lg font-black text-ink">Belum ada data si kecil.</p>
+          <p className="text-xs font-bold text-ink/60 mt-1 mb-4">
+            Tambahkan profil anak untuk mendapatkan rekomendasi bermain harian.
+          </p>
+          <Btn color="yellow" full onClick={() => setChildModalOpen(true)}>
+            Tambah Anak
           </Btn>
         </Card>
+        <ChildModal
+          open={childModalOpen}
+          child={null}
+          onClose={() => setChildModalOpen(false)}
+          onSave={handleSaveChild}
+        />
       </AppShell>
     )
   }

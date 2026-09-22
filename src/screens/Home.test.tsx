@@ -18,6 +18,17 @@ describe('Home', () => {
     expect(host.textContent).toContain('Raka')
     expect(host.textContent).toContain('Mulai bermain')
   })
+
+  it('menampilkan tombol Tambah Anak saat data anak kosong dan membuka modal create saat ditekan', async () => {
+    await resetStore()
+    const host = renderScreen(<Home />)
+    expect(host.textContent).toContain('Belum ada data si kecil.')
+    const tambahBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Tambah Anak'))
+    expect(tambahBtn).not.toBeUndefined()
+    clickOn(tambahBtn!)
+    expect(host.textContent).toContain('Tambah Profil Anak')
+    expect(host.querySelector('#child-modal-name')).not.toBeNull()
+  })
 })
 
 describe('greetingForHour', () => {

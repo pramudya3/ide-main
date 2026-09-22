@@ -85,12 +85,12 @@ export const DatePicker = ({ id, value, onChange, min, max, className = '' }: Da
   }
 
   const selectCls =
-    'input min-h-[56px] text-base font-bold bg-white text-ink appearance-none cursor-pointer pr-7 pl-3'
+    'input min-h-[52px] text-sm sm:text-base font-bold bg-white text-ink appearance-none cursor-pointer pr-6 pl-2.5 tracking-tight'
 
   return (
     <div className={`space-y-1.5 ${className}`}>
-      <div className="grid grid-cols-12 gap-2">
-        <div className="relative col-span-4">
+      <div className="grid grid-cols-12 gap-1.5 sm:gap-2">
+        <div className="relative col-span-3">
           <label htmlFor={`${baseId}-day`} className="sr-only">Hari</label>
           <select
             id={`${baseId}-day`}
@@ -105,7 +105,7 @@ export const DatePicker = ({ id, value, onChange, min, max, className = '' }: Da
               </option>
             ))}
           </select>
-          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-ink/40 font-extrabold">▼</span>
+          <span className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-ink/40 font-black">▼</span>
         </div>
 
         <div className="relative col-span-5">
@@ -123,10 +123,10 @@ export const DatePicker = ({ id, value, onChange, min, max, className = '' }: Da
               </option>
             ))}
           </select>
-          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-ink/40 font-extrabold">▼</span>
+          <span className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-ink/40 font-black">▼</span>
         </div>
 
-        <div className="relative col-span-3">
+        <div className="relative col-span-4">
           <label htmlFor={`${baseId}-year`} className="sr-only">Tahun</label>
           <select
             id={`${baseId}-year`}
@@ -141,7 +141,7 @@ export const DatePicker = ({ id, value, onChange, min, max, className = '' }: Da
               </option>
             ))}
           </select>
-          <span className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-ink/40 font-extrabold">▼</span>
+          <span className="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-ink/40 font-black">▼</span>
         </div>
       </div>
       <input
