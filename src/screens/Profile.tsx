@@ -445,7 +445,6 @@ export const Profile = () => {
         </div>
       </Card>
 
-      {msg ? <p className={`mt-3 text-sm font-semibold ${msgOk ? 'text-green-600' : 'text-red-600'}`}>{msg}</p> : null}
       <p className="mt-6 text-xs font-semibold text-ink/40">
         Data tersimpan di perangkat (bisa offline) dan otomatis tersinkronisasi ke akun Google Anda saat terhubung internet.
       </p>
