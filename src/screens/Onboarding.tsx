@@ -73,7 +73,7 @@ export const Onboarding = () => {
   const [step, setStep] = useState(0)
   const [name, setName] = useState('')
   const [birthDate, setBirthDate] = useState('')
-  const [duration, setDuration] = useState('10')
+  const [duration, setDuration] = useState('5')
   const [items, setItems] = useState<string[]>([])
   const [error, setError] = useState('')
 
@@ -101,23 +101,37 @@ export const Onboarding = () => {
   const toggleItem = (v: string) =>
     setItems((prev) => (prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v]))
 
-  const finish = () => {
-    if (!profileBucket) return
-    addChild({
+  const saveChildLocal = () => {
+    if (!profileBucket) return null
+    return addChild({
       name: name.trim(),
       bucket: profileBucket,
       birthDate,
       defaultDuration: duration,
       items: items.length ? items : undefined
     })
-    navigate('#/home')
+  }
+
+  const finishAsGuest = () => {
+    const saved = saveChildLocal()
+    if (saved) navigate('#/home')
+  }
+
+  const finishWithGoogle = async () => {
+    saveChildLocal()
+    try {
+      await loginWithGoogle()
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Gagal menghubungkan ke Google')
+      navigate('#/home')
+    }
   }
 
   const goForward = () => {
     if (step === 0) setStep(1)
     else if (step === 1) nextFromProfile()
     else if (step === 2) setStep(3)
-    else if (step === 3) finish()
+    else if (step === 3) finishAsGuest()
   }
 
   const goBack = () => {
@@ -144,32 +158,10 @@ export const Onboarding = () => {
               </div>
             </div>
 
-            <div className="mt-auto flex-shrink-0 pt-4 pb-6 space-y-2.5">
-              <button
-                type="button"
-                onClick={async () => {
-                  try {
-                    await loginWithGoogle()
-                  } catch (err: unknown) {
-                    setError(err instanceof Error ? err.message : 'Gagal menghubungkan ke Google')
-                  }
-                }}
-                className="btn btn-yellow w-full min-h-[54px] rounded-2xl text-base font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)]"
-              >
-                <Google className="w-5 h-5" />
-                <span>Masuk dengan Google</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setStep(1)}
-                className="btn btn-white w-full min-h-[50px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 shadow-[0_3px_0px_rgba(45,42,38,1)] text-ink/80"
-              >
-                <span>Mulai sebagai Tamu (Coba Gratis)</span>
-              </button>
-
-              {error ? <p className="text-xs font-bold text-red-600 text-center">{error}</p> : null}
-
+            <div className="mt-auto flex-shrink-0 pt-4 pb-6">
+              <Btn color="yellow" full className="min-h-[56px] text-lg font-black" onClick={() => setStep(1)}>
+                Mulai Sekarang →
+              </Btn>
               <StepDots step={0} />
             </div>
           </OnboardingBg>
@@ -211,7 +203,29 @@ export const Onboarding = () => {
             <div data-items-scroll className="mt-3 -mx-2 flex-1 min-h-0 overflow-y-auto px-2">
               <ItemsGrid values={items} onToggle={toggleItem} />
             </div>
-            <OnboardingFooter label="Selesai" step={3} onClick={finish} />
+
+            <div className="mt-auto flex-shrink-0 pt-3 pb-6 space-y-2">
+              <button
+                type="button"
+                onClick={finishWithGoogle}
+                className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)]"
+              >
+                <Google className="w-5 h-5" />
+                <span>Simpan Akun dengan Google</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={finishAsGuest}
+                className="btn btn-white w-full min-h-[48px] rounded-2xl text-xs font-bold flex items-center justify-center gap-2 shadow-[0_3px_0px_rgba(45,42,38,1)] text-ink/80"
+              >
+                <span>Mulai sebagai Tamu (Coba Gratis)</span>
+              </button>
+
+              {error ? <p className="text-xs font-bold text-red-600 text-center">{error}</p> : null}
+
+              <StepDots step={3} />
+            </div>
           </OnboardingBg>
         </Swipeable>
       </AppShell>

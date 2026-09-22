@@ -29,9 +29,9 @@ beforeEach(async () => {
 })
 
 describe('Onboarding', () => {
-  const clickGuestStart = (host: HTMLElement) => {
-    const guestBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Tamu'))
-    clickOn(guestBtn!)
+  const clickStart = (host: HTMLElement) => {
+    const startBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Mulai Sekarang'))
+    clickOn(startBtn!)
   }
 
   it('langkah sambutan menampilkan tombol Mulai', () => {
@@ -39,13 +39,13 @@ describe('Onboarding', () => {
     expect(host.textContent).toContain('Yuk cari ide bermain yang cocok')
     expect(host.querySelector('img[alt="Ibu bermain susun balok bersama si kecil"]')).not.toBeNull()
     expect(host.querySelector('img[alt="Logo Ide Main"]')).toBeNull()
-    clickGuestStart(host)
+    clickStart(host)
     expect(host.textContent).toContain('Kapan tanggal lahirnya?')
   })
 
   it('profil kosong menampilkan pesan error', () => {
     const host = renderScreen(<Onboarding />)
-    clickGuestStart(host)
+    clickStart(host)
     expect(host.querySelector('[data-onboarding-bg]')).not.toBeNull()
     submitForm(host.querySelector('form')!)
     expect(host.textContent).toContain('Lengkapi nama dan tanggal lahir ya, Bunda.')
@@ -54,7 +54,7 @@ describe('Onboarding', () => {
 
   it('tanggal lahir di atas 36 bulan diterima dengan pesan edukatif toleransi', () => {
     const host = renderScreen(<Onboarding />)
-    clickGuestStart(host)
+    clickStart(host)
     typeInto(host.querySelector('#child-name') as HTMLInputElement, 'Raka')
     changeDatePicker(host, 'child-birthdate', isoMonthsAgo(40))
     expect(host.textContent).toContain('kami siapkan materi bermain pra-TK eksplorasi ya, Bunda!')
@@ -64,7 +64,7 @@ describe('Onboarding', () => {
 
   it('alur lengkap menyimpan anak dengan bawaan lalu siap bermain', () => {
     const host = renderScreen(<Onboarding />)
-    clickGuestStart(host)
+    clickStart(host)
     typeInto(host.querySelector('#child-name') as HTMLInputElement, 'Raka')
     const lahir = isoMonthsAgo(14)
     changeDatePicker(host, 'child-birthdate', lahir)
@@ -79,8 +79,8 @@ describe('Onboarding', () => {
     expect(host.querySelector('[data-items-scroll]')).not.toBeNull()
     clickOn(host.querySelector('[data-item="bola"]')!)
     clickOn(host.querySelector('[data-item="kardus"]')!)
-    const selesai = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Selesai')
-    clickOn(selesai!)
+    const finishBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Tamu'))
+    clickOn(finishBtn!)
     expect(getChild()).toMatchObject({ name: 'Raka', bucket: '12-18', birthDate: lahir, defaultDuration: '5', items: ['bola', 'kardus'] })
     expect(location.hash).toBe('#/home')
   })
