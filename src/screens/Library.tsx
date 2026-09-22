@@ -93,7 +93,7 @@ export const Library = () => {
   const [energy, setEnergy] = useState('')
   const [focus, setFocus] = useState('')
 
-  const list = filterActivities(ACTIVITIES, {
+  const rawList = filterActivities(ACTIVITIES, {
     searchQuery: searchQuery || undefined,
     bucket: bucket || undefined,
     skill: focus || undefined,
@@ -101,6 +101,15 @@ export const Library = () => {
     duration: duration ? Number(duration) : undefined,
     energy: energy || undefined
   })
+
+  // Urutkan aktivitas: yang gratis (tersedia) di awal, disusul yang terkunci (PRO)
+  const list = isPro
+    ? rawList
+    : [...rawList].sort((a, b) => {
+        const freeA = isActivityFree(a.id, false) ? 0 : 1
+        const freeB = isActivityFree(b.id, false) ? 0 : 1
+        return freeA - freeB
+      })
 
   const activeFilterCount = [
     bucket !== '',

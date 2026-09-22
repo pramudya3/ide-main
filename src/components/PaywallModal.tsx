@@ -220,8 +220,8 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
               </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-center gap-2">
-              <span className="text-sm font-bold text-ink/40 line-through">Rp 79.000</span>
+            <div className="mt-4 flex items-center justify-center gap-2.5">
+              <span className="text-base font-bold text-ink/40 line-through">Rp 100.000</span>
               <span className="text-2xl font-black text-ink">Rp 25.000</span>
             </div>
 
