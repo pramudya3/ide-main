@@ -32,10 +32,15 @@
         color: #2d2a26;
       }
       .card-pop {
-        background: #fff;
         border: 2px solid #2d2a26;
         border-radius: 1.5rem;
         box-shadow: 4px 4px 0 #2d2a26;
+        background-color: #fff;
+      }
+      .card-pop-dark {
+        background-color: #2d2a26 !important;
+        color: #fff !important;
+        border-color: #2d2a26 !important;
       }
       .btn-pop {
         display: inline-flex;
@@ -564,12 +569,12 @@
 
       <section class="mt-12 mb-10">
         <div
-          class="card-pop bg-[#2D2A26] !border-[#2D2A26] p-8 text-center text-white"
+          class="card-pop card-pop-dark p-8 text-center text-white"
           style="box-shadow: 4px 4px 0 #ffc7a6"
         >
           <i data-lucide="heart-handshake" class="w-10 h-10 mx-auto"></i>
-          <h2 class="mt-3 text-2xl font-extrabold">15 menit hari ini, bekal besar untuk nanti.</h2>
-          <p class="mt-2 text-sm font-semibold text-white/80">
+          <h2 class="mt-3 text-2xl font-extrabold text-white">15 menit hari ini, bekal besar untuk nanti.</h2>
+          <p class="mt-2 text-sm font-semibold text-white/90">
             Gratis selamanya untuk memulai. Tanpa iklan, tanpa langganan.
           </p>
           <a
