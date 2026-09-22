@@ -116,6 +116,30 @@ Dokumen ini merinci rencana implementasi langkah demi langkah untuk menyelaraska
    - Tanpa komentar kode tambahan di codebase.
    - Integritas Tauhid & keselamatan anak (0% screen time untuk batita).
 2. **Kriteria Hijau (Wajib Lulus di Setiap Commit)**:
-   - `npx vitest run` (151+ tes lulus)
+   - `npx vitest run` (168+ tes lulus)
    - `npm run typecheck` (`tsc --noEmit` lulus)
    - `npm run build` (Vite build & PWA manifest sukses)
+
+---
+
+## 4. FASE 7: Production Readiness & Cloudflare Deployment
+
+### 4.1 Serverless Payment Endpoint (`functions/api/` atau `api/`)
+- [ ] Pindahkan endpoint Midtrans (`/api/charge-qris` & `/api/check-status`) dari plugin Vite ke Serverless Function (Cloudflare Pages Functions di folder `functions/api/` atau Vercel `api/`).
+- [ ] Pastikan environment variable server-side aman (`MIDTRANS_SERVER_KEY`, `MIDTRANS_IS_PRODUCTION`).
+
+### 4.2 Penguncian Keamanan Database & RLS
+- [ ] Kunci update kolom `profiles.is_pro` agar tidak bisa diubah langsung dari client browser.
+- [ ] Update status Pro hanya melalui verifikasi webhook / server-side function yang memvalidasi `settlement` dari Midtrans.
+
+### 4.3 Setup Cloudflare Pages
+- [ ] Connect repo GitHub `ide-main` branch `main` ke Cloudflare Pages.
+- [ ] Konfigurasi Build Command: `npm run build`, Output Directory: `dist`.
+- [ ] Masukkan Environment Variables di dashboard Cloudflare Pages:
+  - `VITE_SUPABASE_URL`
+  - `VITE_SUPABASE_ANON_KEY`
+  - `VITE_PRO_PRICE`
+  - `MIDTRANS_SERVER_KEY`
+  - `MIDTRANS_IS_PRODUCTION`
+- [ ] Hubungkan custom domain + pastikan HTTPS aktif untuk Service Worker PWA.
+- [ ] Daftarkan custom domain ke Google Cloud Console (OAuth Authorized redirect URIs) dan Supabase Auth Settings.
