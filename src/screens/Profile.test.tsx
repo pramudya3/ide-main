@@ -19,7 +19,7 @@ describe('Profile', () => {
 
   it('memungkinkan aktivasi kode lisensi pro', () => {
     const host = renderScreen(<Profile />)
-    const redeemBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Masukkan kode akses'))
+    const redeemBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('kode voucher'))
     expect(redeemBtn).not.toBeUndefined()
     clickOn(redeemBtn!)
 

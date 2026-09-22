@@ -168,16 +168,33 @@ export const Profile = () => {
 
   return (
     <AppShell active="profil">
-      <PageHeader title="Profil" />
+      <PageHeader
+        title="Profil"
+        rightElement={
+          hasSupabase && user ? (
+            (user.user_metadata?.avatar_url || user.user_metadata?.picture) ? (
+              <img
+                src={user.user_metadata.avatar_url || user.user_metadata.picture}
+                alt={user.email || 'Avatar'}
+                className="w-10 h-10 rounded-full border-2 border-ink object-cover shadow-[2px_2px_0px_rgba(45,42,38,1)]"
+              />
+            ) : (
+              <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-black bg-candy-peach border-2 border-ink shadow-[2px_2px_0px_rgba(45,42,38,1)]">
+                {user.email?.slice(0, 1).toUpperCase() || '👤'}
+              </div>
+            )
+          ) : null
+        }
+      />
 
       {/* Google Account Card - Hanya tampil jika user sudah masuk */}
       {hasSupabase && user ? (
         <div className="card mb-4 p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              {user.user_metadata?.avatar_url ? (
+              {(user.user_metadata?.avatar_url || user.user_metadata?.picture) ? (
                 <img
-                  src={user.user_metadata.avatar_url}
+                  src={user.user_metadata.avatar_url || user.user_metadata.picture}
                   alt={user.email || 'Avatar'}
                   className="w-10 h-10 rounded-full border-2 border-ink object-cover"
                 />
@@ -230,12 +247,20 @@ export const Profile = () => {
             <button
               type="button"
               onClick={handleBuyPro}
-              className="btn btn-yellow text-xs font-black px-3.5 py-1.5 rounded-xl shadow-xs"
+              className="btn btn-yellow text-xs font-black px-3.5 py-1.5 rounded-xl shadow-xs shrink-0"
             >
-              Beli Pro
+              {hasSupabase && !user ? 'Masuk & Beli Pro' : 'Beli Pro'}
             </button>
           )}
         </div>
+
+        {!isPro && hasSupabase && !user ? (
+          <div className="mt-2.5 pt-2.5 border-t border-border-subtle">
+            <p className="text-[11px] font-bold text-ink/65 leading-relaxed">
+              💡 Untuk mengaktifkan fitur Pro dan menyimpan riwayat bermain selamanya, silakan masuk terlebih dahulu dengan akun Google Anda.
+            </p>
+          </div>
+        ) : null}
 
         {isPro && proLicense ? (
           <div className="mt-3 pt-3 border-t border-border-subtle flex items-center justify-between text-xs">
@@ -254,7 +279,7 @@ export const Profile = () => {
                 onClick={() => setShowLicenseInput(true)}
                 className="text-xs font-black text-ink/60 hover:text-ink underline"
               >
-                Sudah pernah beli? Masukkan kode akses
+                Punya kode voucher atau kartu akses?
               </button>
             ) : (
               <form onSubmit={handleRedeem} className="space-y-2 mt-2">

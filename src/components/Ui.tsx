@@ -49,10 +49,13 @@ export const Field = ({ label, children }: FieldProps) => (
   </label>
 )
 
-export const PageHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => (
-  <header className="mb-4">
-    <h1 className="text-2xl font-black text-ink tracking-tight">{title}</h1>
-    {subtitle ? <p className="text-sm font-bold text-ink/65 mt-0.5">{subtitle}</p> : null}
+export const PageHeader = ({ title, subtitle, rightElement }: { title: string; subtitle?: string; rightElement?: ReactNode }) => (
+  <header className="mb-4 flex items-center justify-between gap-3">
+    <div>
+      <h1 className="text-2xl font-black text-ink tracking-tight">{title}</h1>
+      {subtitle ? <p className="text-sm font-bold text-ink/65 mt-0.5">{subtitle}</p> : null}
+    </div>
+    {rightElement ? <div className="shrink-0">{rightElement}</div> : null}
   </header>
 )
 
