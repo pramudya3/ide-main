@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, ConfirmModal, Field, PageHeader, SectionLabel } from '../components/Ui'
@@ -7,7 +7,7 @@ import { DURATIONS, DurationPills, HOME_ITEMS, ItemsGrid } from '../components/C
 import { DatePicker } from '../components/DatePicker'
 import type { Child } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
-import { addChild, clearAllData, exportBackupJSON, isoToday, removeChild, updateChild } from '../store/store'
+import { addChild, clearAllData, exportBackupJSON, importBackupJSON, isoToday, removeChild, updateChild } from '../store/store'
 import { useActiveChildren, useChildren, useConsent, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal } from '../components/InstallModal'
@@ -21,6 +21,7 @@ export const Profile = () => {
   const consent = useConsent()
   const [paywallOpen, setPaywallOpen] = useState(false)
   const [installOpen, setInstallOpen] = useState(false)
+  const fileRef = useRef<HTMLInputElement | null>(null)
 
   const children = useChildren()
   const active = useActiveChildren()
@@ -68,6 +69,31 @@ export const Profile = () => {
       showMsg('Data berhasil diunduh.', true)
     } catch {
       showMsg('Gagal mengunduh data.', false)
+    }
+  }
+
+  const onRestore = () => {
+    setConfirmConfig({
+      open: true,
+      title: 'Pulihkan dari Cadangan?',
+      message: 'Data di perangkat ini akan diganti dengan isi berkas cadangan. Lanjut pilih berkas?',
+      confirmText: 'Ya, Pilih Berkas',
+      isDestructive: false,
+      onConfirm: () => {
+        setConfirmConfig((prev) => ({ ...prev, open: false }))
+        fileRef.current?.click()
+      }
+    })
+  }
+
+  const onRestoreFile = async (file: File | undefined) => {
+    if (!file) return
+    try {
+      const text = await file.text()
+      const res = importBackupJSON(text)
+      showMsg(res.ok ? 'Cadangan berhasil dipulihkan.' : (res.error ?? 'Gagal memulihkan cadangan.'), res.ok)
+    } catch {
+      showMsg('Gagal membaca berkas cadangan.', false)
     }
   }
 
@@ -340,6 +366,22 @@ export const Profile = () => {
           <Btn color="white" className="flex-1 min-h-[44px] text-sm" onClick={onDownload}>
             Unduh data saya
           </Btn>
+          <Btn color="white" className="flex-1 min-h-[44px] text-sm" onClick={onRestore}>
+            Pulihkan cadangan
+          </Btn>
+        </div>
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".json,application/json"
+          className="hidden"
+          aria-label="Pilih berkas cadangan"
+          onChange={(e) => {
+            void onRestoreFile(e.target.files?.[0])
+            e.target.value = ''
+          }}
+        />
+        <div className="mt-2 flex gap-2">
           <Btn color="white" className="flex-1 min-h-[44px] text-sm text-red-600" onClick={onDeleteLocal}>
             Hapus data perangkat
           </Btn>

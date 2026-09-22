@@ -21,6 +21,8 @@ describe('Profile', () => {
     const host = renderScreen(<Profile />)
     expect(host.textContent).toContain('Data dan Privasi')
     expect(host.textContent).toContain('Unduh data saya')
+    expect(host.textContent).toContain('Pulihkan cadangan')
+    expect(host.querySelector('input[type="file"]')).not.toBeNull()
     expect(host.textContent).toContain('Hapus data perangkat')
     expect(host.querySelector('a[href="#/privasi"]')).not.toBeNull()
     expect(host.querySelector('a[href="#/syarat"]')).not.toBeNull()
