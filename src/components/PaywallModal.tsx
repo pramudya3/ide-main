@@ -299,9 +299,9 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
         {/* STEP 2: HALAMAN QRIS DINAMIS */}
         {step === 'qris' && qrisData && (
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-border-subtle mb-3">
+            <div className="flex items-center justify-between pb-3 border-b border-border-subtle mb-3 pr-10">
               <div className="flex items-center gap-2 text-left">
-                <div className="w-8 h-8 rounded-xl bg-candy-yellow/40 flex items-center justify-center text-sm font-black">
+                <div className="w-8 h-8 rounded-xl bg-candy-yellow/40 flex items-center justify-center text-sm font-black shrink-0">
                   💳
                 </div>
                 <div>
@@ -309,7 +309,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
                   <p className="text-[11px] font-bold text-ink/50">Ide Main Pro Lifetime</p>
                 </div>
               </div>
-              <span className="text-base font-black text-ink">Rp 25.000</span>
+              <span className="text-sm sm:text-base font-black text-ink whitespace-nowrap">Rp 25.000</span>
             </div>
 
             {/* Kotak Gambar QRIS */}
