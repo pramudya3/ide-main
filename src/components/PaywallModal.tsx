@@ -13,11 +13,14 @@ interface QrisData {
   gross_amount: number
   qr_url: string | null
   qr_string: string | null
+  deeplink_url?: string | null
+  is_sandbox?: boolean
 }
 
 export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) => {
   const [step, setStep] = useState<'offer' | 'qris' | 'success'>('offer')
   const [loading, setLoading] = useState(false)
+  const [simulating, setSimulating] = useState(false)
   const [error, setError] = useState('')
   const [qrisData, setQrisData] = useState<QrisData | null>(null)
   const [successCode, setSuccessCode] = useState<string | null>(null)
@@ -30,6 +33,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
       setStep('offer')
       setError('')
       setLoading(false)
+      setSimulating(false)
       setQrisData(null)
       setSuccessCode(null)
       setSecondsLeft(900)
@@ -64,7 +68,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
         const data = await res.json()
         const status = data.transaction_status
 
-        // Status sukses di Midtrans untuk QRIS: 'settlement'
+        // Status sukses di Midtrans untuk QRIS: 'settlement' atau 'capture'
         if (status === 'settlement' || status === 'capture') {
           if (pollIntervalRef.current) clearInterval(pollIntervalRef.current)
           const license = generateLicenseCode()
@@ -105,7 +109,9 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
         order_id: data.order_id,
         gross_amount: data.gross_amount || 25000,
         qr_url: data.qr_url,
-        qr_string: data.qr_string
+        qr_string: data.qr_string,
+        deeplink_url: data.deeplink_url,
+        is_sandbox: data.is_sandbox
       })
       setSecondsLeft(900)
       setStep('qris')
@@ -113,6 +119,25 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
       setError(err instanceof Error ? err.message : 'Terjadi kendala saat membuat QRIS')
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleSimulatePayment = async () => {
+    if (!qrisData?.deeplink_url) return
+    setSimulating(true)
+    try {
+      const res = await fetch('/api/simulate-sandbox-payment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ deeplink_url: qrisData.deeplink_url })
+      })
+      if (!res.ok) {
+        throw new Error('Gagal melakukan simulasi pembayaran')
+      }
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Gagal simulasi pembayaran')
+    } finally {
+      setSimulating(false)
     }
   }
 
@@ -262,6 +287,21 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
               >
                 <span>📥</span> Simpan / Buka Gambar QR
               </a>
+            ) : null}
+
+            {/* Tombol Simulasi Pembayaran (Hanya Muncul di Mode Sandbox) */}
+            {qrisData.is_sandbox && qrisData.deeplink_url ? (
+              <div className="mt-2 pt-2 border-t border-dashed border-border-subtle">
+                <button
+                  type="button"
+                  onClick={handleSimulatePayment}
+                  disabled={simulating}
+                  className="btn btn-mint w-full min-h-[42px] rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 disabled:opacity-50"
+                >
+                  <span>🧪</span> {simulating ? 'Memproses Simulasi...' : 'Simulasi Bayar Sandbox (Tes Otomatis)'}
+                </button>
+                <p className="text-[10px] font-bold text-ink/40 mt-1">Khusus uji coba: klik untuk menyimulasikan pembayaran berhasil</p>
+              </div>
             ) : null}
 
             {error ? (

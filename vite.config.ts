@@ -27,56 +27,173 @@ const midtransApiPlugin = (): Plugin => ({
             const orderId = `IDEMAIN-${Date.now()}-${Math.floor(Math.random() * 1000)}`
             const grossAmount = Number(env.VITE_PRO_PRICE) || 25000
 
-            const midtransPayload = {
-              payment_type: 'qris',
-              transaction_details: {
-                order_id: orderId,
-                gross_amount: grossAmount
-              },
-              item_details: [
-                {
-                  id: 'pro-access',
-                  price: grossAmount,
-                  quantity: 1,
-                  name: 'Ide Main Pro (250+ Ide Bermain)'
-                }
-              ],
-              qris: {
-                acquirer: 'gopay'
-              }
-            }
+            // Coba panggil Core API v2/charge terlebih dahulu
+            let qrUrl: string | null = null
+            let qrString: string | null = null
+            let transactionId: string | null = null
+            let transactionStatus: string | null = null
+            let deeplinkUrl: string | null = null
 
-            const response = await fetch(`${baseApiUrl}/v2/charge`, {
+            const coreResponse = await fetch(`${baseApiUrl}/v2/charge`, {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
                 Accept: 'application/json',
                 Authorization: authHeader
               },
-              body: JSON.stringify(midtransPayload)
+              body: JSON.stringify({
+                payment_type: 'qris',
+                transaction_details: {
+                  order_id: orderId,
+                  gross_amount: grossAmount
+                },
+                item_details: [
+                  {
+                    id: 'pro-access',
+                    price: grossAmount,
+                    quantity: 1,
+                    name: 'Ide Main Pro'
+                  }
+                ],
+                qris: {
+                  acquirer: 'gopay'
+                }
+              })
             })
 
-            const result = await response.json()
-            res.statusCode = response.status
-            res.setHeader('Content-Type', 'application/json')
+            const coreResult = await coreResponse.json()
 
-            // Extract QR image url and raw string
-            const qrAction = Array.isArray(result.actions) ? result.actions.find((a: any) => a.name === 'generate-qr-code') : null
+            if (coreResponse.ok && (coreResult.status_code === '201' || coreResult.status_code === '200')) {
+              const qrAction = Array.isArray(coreResult.actions) ? coreResult.actions.find((a: any) => a.name === 'generate-qr-code') : null
+              qrUrl = qrAction?.url || null
+              qrString = coreResult.qr_string || null
+              transactionId = coreResult.transaction_id || null
+              transactionStatus = coreResult.transaction_status || null
+            } else {
+              // Jika Core API QRIS belum aktif (misal error 402 di akun baru Midtrans), fallback via Snap transaksi
+              const snapBaseUrl = isProd ? 'https://app.midtrans.com' : 'https://app.sandbox.midtrans.com'
+              const snapCreateRes = await fetch(`${snapBaseUrl}/snap/v1/transactions`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json',
+                  Authorization: authHeader
+                },
+                body: JSON.stringify({
+                  transaction_details: {
+                    order_id: orderId,
+                    gross_amount: grossAmount
+                  },
+                  item_details: [
+                    {
+                      id: 'pro-access',
+                      price: grossAmount,
+                      quantity: 1,
+                      name: 'Ide Main Pro'
+                    }
+                  ],
+                  enabled_payments: ['gopay', 'qris']
+                })
+              })
+
+              const snapCreateData = await snapCreateRes.json()
+
+              if (!snapCreateRes.ok || !snapCreateData.token) {
+                throw new Error(snapCreateData.error_messages ? snapCreateData.error_messages.join(', ') : 'Gagal membuat sesi pembayaran.')
+              }
+
+              // Minta QR code dari transaksi Snap
+              const snapChargeRes = await fetch(`${snapBaseUrl}/snap/v2/transactions/${snapCreateData.token}/charge`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  Accept: 'application/json'
+                },
+                body: JSON.stringify({
+                  payment_type: 'gopay'
+                })
+              })
+
+              const snapChargeData = await snapChargeRes.json()
+
+              if (snapChargeData.status_code === '201' || snapChargeData.status_code === '200') {
+                qrUrl = snapChargeData.qr_code_url || null
+                qrString = snapChargeData.qr_string || null
+                transactionId = snapChargeData.transaction_id || null
+                transactionStatus = snapChargeData.transaction_status || null
+                deeplinkUrl = snapChargeData.deeplink_url || null
+              } else {
+                throw new Error(snapChargeData.status_message || 'Gagal menyiapkan QRIS.')
+              }
+            }
+
+            res.statusCode = 200
+            res.setHeader('Content-Type', 'application/json')
             res.end(
               JSON.stringify({
                 order_id: orderId,
                 gross_amount: grossAmount,
-                qr_url: qrAction?.url || null,
-                qr_string: result.qr_string || null,
-                transaction_id: result.transaction_id || null,
-                transaction_status: result.transaction_status || null,
-                raw: result
+                qr_url: qrUrl,
+                qr_string: qrString,
+                transaction_id: transactionId,
+                transaction_status: transactionStatus,
+                deeplink_url: deeplinkUrl,
+                is_sandbox: !isProd
               })
             )
           } catch (err: unknown) {
             res.statusCode = 500
             res.setHeader('Content-Type', 'application/json')
             res.end(JSON.stringify({ error: err instanceof Error ? err.message : 'Gagal membuat QRIS' }))
+          }
+        })
+        return
+      }
+
+      // 1.5. Simulator Endpoint (Khusus Sandbox untuk pengujian instan)
+      if (req.url === '/api/simulate-sandbox-payment' && req.method === 'POST') {
+        let body = ''
+        req.on('data', (chunk: any) => {
+          body += chunk
+        })
+        req.on('end', async () => {
+          try {
+            const parsed = JSON.parse(body || '{}')
+            const deeplink = parsed.deeplink_url
+            if (!deeplink || isProd) {
+              res.statusCode = 400
+              res.setHeader('Content-Type', 'application/json')
+              res.end(JSON.stringify({ error: 'deeplink_url diperlukan' }))
+              return
+            }
+
+            const getRes = await fetch(deeplink)
+            const text = await getRes.text()
+            const orderDetailMatch = text.match(/name="orderDetail" type="hidden" value="([\s\S]*?)">/)
+            if (!orderDetailMatch) {
+              throw new Error('Gagal mengambil formulir simulasi.')
+            }
+
+            const orderDetail = orderDetailMatch[1].replace(/&quot;/g, '"')
+            const params = new URLSearchParams()
+            params.append('orderDetail', orderDetail)
+            params.append('callbackUrl', '')
+
+            const payRes = await fetch('https://simulator.sandbox.midtrans.com/v2/deeplink/payment', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/x-www-form-urlencoded'
+              },
+              body: params.toString()
+            })
+
+            res.statusCode = 200
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ success: payRes.ok }))
+          } catch (err: unknown) {
+            res.statusCode = 500
+            res.setHeader('Content-Type', 'application/json')
+            res.end(JSON.stringify({ error: err instanceof Error ? err.message : 'Gagal simulasi' }))
           }
         })
         return
