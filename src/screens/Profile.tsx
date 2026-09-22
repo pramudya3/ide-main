@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, ConfirmModal, Field, PageHeader, SectionLabel } from '../components/Ui'
@@ -11,7 +11,6 @@ import { addChild, clearAllData, isoToday, removeChild, updateChild, setProStatu
 import { useActiveChildren, useChildren, useIsPro, useProLicense } from '../store/useStore'
 import { isLicenseValid } from '../lib/pro'
 import { PaywallModal } from '../components/PaywallModal'
-import { Google } from '../components/icons/Google'
 import { useAuth } from '../store/useAuth'
 
 export const Profile = () => {
@@ -138,6 +137,22 @@ export const Profile = () => {
     showMsg('Bawaan berhasil diubah.', true)
   }
 
+  useEffect(() => {
+    if (user && sessionStorage.getItem('open_paywall_after_login') === 'true') {
+      sessionStorage.removeItem('open_paywall_after_login')
+      setPaywallOpen(true)
+    }
+  }, [user])
+
+  const handleBuyPro = async () => {
+    if (hasSupabase && !user) {
+      sessionStorage.setItem('open_paywall_after_login', 'true')
+      await loginWithGoogle()
+      return
+    }
+    setPaywallOpen(true)
+  }
+
   const handleRedeem = (e: FormEvent) => {
     e.preventDefault()
     if (!inputLicense.trim()) return
@@ -155,12 +170,12 @@ export const Profile = () => {
     <AppShell active="profil">
       <PageHeader title="Profil" />
 
-      {/* Google Account Card */}
-      {hasSupabase ? (
+      {/* Google Account Card - Hanya tampil jika user sudah masuk */}
+      {hasSupabase && user ? (
         <div className="card mb-4 p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              {user?.user_metadata?.avatar_url ? (
+              {user.user_metadata?.avatar_url ? (
                 <img
                   src={user.user_metadata.avatar_url}
                   alt={user.email || 'Avatar'}
@@ -173,31 +188,20 @@ export const Profile = () => {
               )}
               <div>
                 <p className="font-black text-sm text-ink">
-                  {user ? (user.user_metadata?.full_name || 'Akun Google') : 'Belum Terhubung'}
+                  {user.user_metadata?.full_name || 'Akun Google'}
                 </p>
                 <p className="text-xs font-bold text-ink/60">
-                  {user ? user.email : 'Masuk untuk sinkronisasi Pro'}
+                  {user.email}
                 </p>
               </div>
             </div>
-            {user ? (
-              <button
-                type="button"
-                onClick={onLogout}
-                className="checkin-option px-3 py-1.5 text-xs font-bold rounded-xl"
-              >
-                Keluar
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={loginWithGoogle}
-                className="btn btn-white text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs"
-              >
-                <Google className="w-4 h-4" />
-                <span>Masuk</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={onLogout}
+              className="checkin-option px-3 py-1.5 text-xs font-bold rounded-xl"
+            >
+              Keluar
+            </button>
           </div>
         </div>
       ) : null}
@@ -225,7 +229,7 @@ export const Profile = () => {
           ) : (
             <button
               type="button"
-              onClick={() => setPaywallOpen(true)}
+              onClick={handleBuyPro}
               className="btn btn-yellow text-xs font-black px-3.5 py-1.5 rounded-xl shadow-xs"
             >
               Beli Pro
