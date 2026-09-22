@@ -204,20 +204,20 @@ export const Onboarding = () => {
               <ItemsGrid values={items} onToggle={toggleItem} />
             </div>
 
-            <div className="mt-auto flex-shrink-0 pt-3 pb-6 space-y-2">
+            <div className="mt-auto flex-shrink-0 pt-3 pb-6 space-y-2.5">
               <button
                 type="button"
                 onClick={finishWithGoogle}
-                className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)]"
+                className="btn btn-yellow w-full min-h-[54px] rounded-2xl text-base font-black flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] tracking-tight"
               >
-                <Google className="w-5 h-5" />
+                <Google className="w-5 h-5 shrink-0" />
                 <span>Simpan Akun dengan Google</span>
               </button>
 
               <button
                 type="button"
                 onClick={finishAsGuest}
-                className="btn btn-white w-full min-h-[48px] rounded-2xl text-xs font-bold flex items-center justify-center gap-2 shadow-[0_3px_0px_rgba(45,42,38,1)] text-ink/80"
+                className="btn btn-white w-full min-h-[50px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2 shadow-[0_3px_0px_rgba(45,42,38,1)] text-ink"
               >
                 <span>Mulai sebagai Tamu (Coba Gratis)</span>
               </button>
