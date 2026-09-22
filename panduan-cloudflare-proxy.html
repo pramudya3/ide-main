@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Reverse Proxy Supabase Auth via Cloudflare Workers</title>
+  <style>
+    :root {
+      --bg: #FFF6EE;
+      --card-bg: #FFFFFF;
+      --ink: #2D2A26;
+      --primary: #FFE28A;
+      --accent-blue: #A8DFF7;
+      --accent-green: #D7F5A8;
+      --border: #2D2A26;
+    }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    p.subtitle {
+      font-size: 16px;
+      color: rgba(45, 42, 38, 0.7);
+      margin: 0;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 0px var(--border);
+    }
+    .step-number {
+      display: inline-block;
+      background: var(--primary);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 4px 12px;
+      font-weight: 900;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    ol, ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    pre {
+      background: #2d2a26;
+      color: #f8f8f2;
+      padding: 16px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      border: 2px solid var(--border);
+    }
+    code {
+      font-family: monospace;
+      background: rgba(45, 42, 38, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+    .tip-box {
+      background: var(--accent-green);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 16px;
+    }
+    .info-box {
+      background: var(--accent-blue);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-weight: 600;
+      font-size: 14px;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>⚡ Panduan Reverse Proxy Cloudflare Workers</h1>
+      <p class="subtitle">Mengubah domain Google Login <code>xxx.supabase.co</code> menjadi domain kustom Anda sendiri (Gratis)</p>
+    </header>
+
+    <div class="card">
+      <span class="step-number">LANGKAH 1</span>
+      <h2>Buat Cloudflare Worker</h2>
+      <ol>
+        <li>Buka <a href="https://dash.cloudflare.com/" target="_blank">Dashboard Cloudflare</a> dan pastikan domain Anda sudah terdaftar di sana.</li>
+        <li>Di bilah menu kiri, pilih <strong>Workers & Pages</strong> &gt; <strong>Create application</strong> &gt; <strong>Create Worker</strong>.</li>
+        <li>Beri nama Worker (contoh: <code>supabase-proxy</code>), lalu klik <strong>Deploy</strong>.</li>
+        <li>Setelah berhasil di-deploy, klik tombol <strong>Edit code</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <span class="step-number">LANGKAH 2</span>
+      <h2>Pasang Kode Proxy JavaScript</h2>
+      <p>Hapus seluruh kode bawaan di editor Worker, lalu tempelkan kode berikut (sesuaikan URL Supabase Anda pada baris <code>SUPABASE_URL</code>):</p>
+      
+      <pre><code>export default {
+  async fetch(request, env, ctx) {
+    // 1. Ganti dengan URL Supabase asli Anda
+    const SUPABASE_URL = "https://djrfvuiojhzerdngqsrd.supabase.co"; 
+    
+    const url = new URL(request.url);
+    const originHost = url.host;
+    
+    // Ubah target host ke Supabase
+    url.host = new URL(SUPABASE_URL).host;
+    url.protocol = "https:";
+
+    // Salin header & perbarui Host header
+    const headers = new Headers(request.headers);
+    headers.set("Host", url.host);
+    headers.set("X-Forwarded-Host", originHost);
+
+    const modifiedRequest = new Request(url.toString(), {
+      method: request.method,
+      headers: headers,
+      body: request.body,
+      redirect: "manual"
+    });
+
+    const response = await fetch(modifiedRequest);
+
+    // Tangani URL Redirect agar tetap menggunakan domain kustom
+    const responseHeaders = new Headers(response.headers);
+    const location = responseHeaders.get("Location");
+    if (location && location.includes(url.host)) {
+      responseHeaders.set("Location", location.replace(url.host, originHost));
+    }
+
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers: responseHeaders
+    });
+  }
+};</code></pre>
+      <p>Setelah menempelkan kode, klik tombol <strong>Save and Deploy</strong> di kanan atas.</p>
+    </div>
+
+    <div class="card">
+      <span class="step-number">LANGKAH 3</span>
+      <h2>Hubungkan Subdomain Kustom</h2>
+      <ol>
+        <li>Di halaman Worker <code>supabase-proxy</code>, buka tab <strong>Settings</strong> &gt; <strong>Triggers</strong> &gt; <strong>Custom Domains</strong>.</li>
+        <li>Klik <strong>Add Custom Domain</strong>.</li>
+        <li>Masukkan Subdomain pilihan Anda, contoh: <code>auth.domainanda.com</code> (ganti <code>domainanda.com</code> dengan nama domain asli Anda).</li>
+        <li>Klik <strong>Add Custom Domain</strong>. Cloudflare akan otomatis mengonfigurasi DNS CNAME record untuk Anda.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <span class="step-number">LANGKAH 4</span>
+      <h2>Perbarui Google Cloud Console & Supabase</h2>
+      <ol>
+        <li>
+          <strong>Google Cloud Console</strong> (<em>APIs & Services &gt; Credentials &gt; OAuth 2.0 Client ID</em>):
+          <ul>
+            <li>Tambahkan <strong>Authorized redirect URIs</strong> baru: <code>https://auth.domainanda.com/auth/v1/callback</code></li>
+            <li>Tambahkan <strong>Authorized JavaScript origins</strong> baru: <code>https://auth.domainanda.com</code></li>
+          </ul>
+        </li>
+        <li>
+          <strong>Dashboard Supabase</strong> (<em>Authentication &gt; URL Configuration</em>):
+          <ul>
+            <li>Tambahkan URL domain frontend Anda ke <strong>Redirect URLs</strong>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Project lokal / Vercel (.env)</strong>:
+          <ul>
+            <li>Ganti nilai <code>VITE_SUPABASE_URL</code> dari URL Supabase lama ke subdomain kustom Anda:
+              <pre><code>VITE_SUPABASE_URL=https://auth.domainanda.com</code></pre>
+            </li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="tip-box">
+        🎉 Selesai! Saat pengguna menekan "Masuk dengan Google", teks di layar login akan otomatis menampilkan: <strong>to continue to auth.domainanda.com</strong>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

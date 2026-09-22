@@ -24,10 +24,111 @@ export const withTimeout = <T>(task: Promise<T>, ms = 15000): Promise<T> =>
     new Promise<T>((_, reject) => setTimeout(() => reject(new Error('Jaringan lambat, coba lagi.')), ms))
   ])
 
+const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || ''
+
+declare global {
+  interface Window {
+    google?: {
+      accounts: {
+        id: {
+          initialize: (config: {
+            client_id: string
+            callback: (response: { credential?: string }) => void
+            auto_select?: boolean
+            cancel_on_tap_outside?: boolean
+          }) => void
+          prompt: (momentListener?: (moment: {
+            isNotDisplayed: () => boolean
+            isSkippedMoment: () => boolean
+            isDismissedMoment: () => boolean
+            getNotDisplayedReason: () => string
+            getSkippedReason: () => string
+            getDismissedReason: () => string
+          }) => void) => void
+          renderButton: (parent: HTMLElement, options: Record<string, unknown>) => void
+        }
+      }
+    }
+  }
+}
+
+const waitForGoogleId = async (ms = 3000): Promise<boolean> => {
+  const start = Date.now()
+  while (Date.now() - start < ms) {
+    if (window.google?.accounts?.id) return true
+    await new Promise((r) => setTimeout(r, 50))
+  }
+  return Boolean(window.google?.accounts?.id)
+}
+
 export const signInWithGoogle = async () => {
   if (!isSupabaseConfigured || !supabase) {
     throw new Error('Supabase belum dikonfigurasi. Periksa file .env Anda.')
   }
+
+  // Jika Google Client ID tersedia, gunakan Google Sign-In Direct (signInWithIdToken)
+  if (googleClientId) {
+    const ready = await waitForGoogleId()
+    if (ready && window.google?.accounts?.id) {
+      const idToken = await new Promise<string>((resolve, reject) => {
+        try {
+          window.google!.accounts.id.initialize({
+            client_id: googleClientId,
+            cancel_on_tap_outside: true,
+            callback: (res) => {
+              if (res.credential) {
+                resolve(res.credential)
+              } else {
+                reject(new Error('Gagal mendapatkan kredensial Google.'))
+              }
+            }
+          })
+
+          // Buat invisible container untuk memicu dialog resmi Google
+          const btnContainer = document.createElement('div')
+          btnContainer.style.position = 'fixed'
+          btnContainer.style.top = '-9999px'
+          btnContainer.style.left = '-9999px'
+          btnContainer.style.opacity = '0'
+          document.body.appendChild(btnContainer)
+
+          window.google!.accounts.id.renderButton(btnContainer, {
+            type: 'standard',
+            theme: 'outline',
+            size: 'large'
+          })
+
+          const innerBtn = btnContainer.querySelector('div[role="button"]') as HTMLElement | null
+          if (innerBtn) {
+            innerBtn.click()
+            setTimeout(() => {
+              try {
+                document.body.removeChild(btnContainer)
+              } catch {}
+            }, 1000)
+          } else {
+            // Fallback ke prompt Google One Tap
+            window.google!.accounts.id.prompt((notification) => {
+              if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
+                reject(new Error('Dialog Google ditutup atau diblokir.'))
+              }
+            })
+          }
+        } catch (err) {
+          reject(err)
+        }
+      })
+
+      const { error } = await supabase.auth.signInWithIdToken({
+        provider: 'google',
+        token: idToken
+      })
+      if (error) throw error
+      return
+    }
+  }
+
+  // Fallback ke OAuth standar jika client id belum siap
   const { error } = await supabase.auth.signInWithOAuth({
     provider: 'google',
     options: {
