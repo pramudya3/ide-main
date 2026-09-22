@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
-import { Btn, Card, Chip, SectionLabel } from '../components/Ui'
+import { Btn } from '../components/Ui'
 import { DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META } from '../data/activities'
-import { childBucket } from '../lib/child'
+import { bucketLabel, childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
 import { isoToday } from '../store/store'
-import { useChild } from '../store/useStore'
+import { useActiveChildren } from '../store/useStore'
 import { shareActivity } from './share'
 
 const fmt = (total: number): string => {
@@ -16,18 +16,25 @@ const fmt = (total: number): string => {
 }
 
 export const Activity = ({ id }: { id: string }) => {
-  const child = useChild()
+  const activeChildren = useActiveChildren()
   const [mode, setMode] = useState<'detail' | 'play'>('detail')
   const [remaining, setRemaining] = useState(0)
   const [running, setRunning] = useState(false)
 
   const activity = ACTIVITIES.find((a) => a.id === id) ?? null
-  const bucket = child ? childBucket(child, isoToday()) : null
-  const allowed = activity && bucket && activity.ageBuckets.includes(bucket)
+  const now = isoToday()
+  const activeBuckets = activeChildren
+    .map((c) => childBucket(c, now))
+    .filter((b): b is NonNullable<typeof b> => !!b)
+
+  const isAgeMatched =
+    !activity ||
+    activeBuckets.length === 0 ||
+    activity.ageBuckets.some((b) => activeBuckets.includes(b))
 
   useEffect(() => {
-    if (!allowed) navigate('#/home')
-  }, [allowed])
+    if (!activity) navigate('#/home')
+  }, [activity])
 
   useEffect(() => {
     if (activity && mode === 'play' && remaining === 0 && !running) {
@@ -46,149 +53,229 @@ export const Activity = ({ id }: { id: string }) => {
     return () => clearInterval(t)
   }, [running, remaining])
 
-  if (!allowed || !activity) return null
+  if (!activity) return null
 
   const goDone = () => {
     setRunning(false)
     navigate(`#/selesai/${activity.id}`)
   }
 
-  return (
-    <AppShell active="home">
-      <a href="#/home" className="inline-flex items-center gap-1 text-sm font-bold text-ink/60 min-h-[44px]">
-        ← Kembali
-      </a>
+  const goBack = () => {
+    if (window.history.length > 1) {
+      window.history.back()
+    } else {
+      navigate('#/library')
+    }
+  }
 
-      <Card className="mt-3">
-        <p className="emoji-kid text-4xl">{ACTIVITY_EMOJI[activity.id] ?? '🧸'}</p>
-        <div className="mt-2 flex items-start justify-between gap-3">
-          <h1 className="text-2xl font-extrabold leading-tight">{activity.title}</h1>
-          <Btn color="white" className="shrink-0 px-3 min-h-[44px] text-ink/60" onClick={() => shareActivity(activity)}>
+  return (
+    <AppShell active="home" hideNav={true}>
+      <div className="flex items-center justify-between mb-3">
+        <button
+          type="button"
+          onClick={goBack}
+          className="inline-flex items-center gap-1.5 text-sm font-extrabold text-ink/70 hover:text-ink min-h-[44px]"
+        >
+          <span className="text-lg">←</span> Kembali
+        </button>
+        <div className="flex items-center gap-2">
+          <Btn color="white" className="p-2 min-h-[40px] rounded-xl text-ink/60" onClick={() => shareActivity(activity)}>
             Bagikan
           </Btn>
         </div>
-        <div className="mt-2 flex flex-wrap gap-3">
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
+      </div>
+
+      <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+        <div className="flex items-center justify-center h-36 rounded-2xl bg-amber-50/70 border border-amber-100/60 mb-4">
+          <span className="emoji-kid text-6xl">{ACTIVITY_EMOJI[activity.id] ?? '🧸'}</span>
+        </div>
+
+        <h1 className="text-2xl font-black leading-tight text-ink">{activity.title}</h1>
+
+        {!isAgeMatched ? (
+          <div className="mt-2.5 rounded-2xl bg-amber-50 border border-amber-200/80 px-3.5 py-2 text-sm font-black text-amber-900 flex items-center gap-2">
+            <span>💡</span>
+            <span>
+              Aktivitas untuk usia {activity.ageBuckets.map((b) => bucketLabel(b)).join(', ')}
+            </span>
+          </div>
+        ) : null}
+
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-extrabold text-ink/75">
+          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-xl border border-border-subtle">
+            👶 {activity.ageBuckets.map((b) => bucketLabel(b)).join(', ')}
+          </span>
+          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-xl border border-border-subtle">
             <Durasi className="w-4 h-4" /> {activity.durationMin} menit
           </span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
+          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-xl border border-border-subtle">
+            {activity.location === 'outdoor' ? <LuarRumah className="w-4 h-4" /> : <DalamRumah className="w-4 h-4" />}
+            {activity.location === 'outdoor' ? 'Outdoor' : 'Indoor'}
+          </span>
+          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-xl border border-border-subtle">
             <MainSekarang className="w-4 h-4" /> {ENERGY_META[activity.energy]?.label ?? activity.energy}
           </span>
-          <span className="inline-flex items-center gap-1.5 text-sm font-semibold">
-            {activity.location === 'outdoor' ? <LuarRumah className="w-4 h-4" /> : <DalamRumah className="w-4 h-4" />}
-            {activity.location === 'outdoor' ? 'Di luar' : 'Di dalam'}
-          </span>
         </div>
-        <div className="mt-4">
-          <SectionLabel>Melatih</SectionLabel>
-          <div className="mt-1.5 flex flex-wrap gap-2">
-            {activity.skills.map((s) => (
-              <Chip key={s}>{SKILL_META[s]?.label ?? s}</Chip>
-            ))}
-          </div>
-        </div>
-        <div className="mt-4">
-          <SectionLabel>Bahan</SectionLabel>
-          <div className="mt-1.5 flex flex-wrap gap-2">
+
+        <div className="mt-5">
+          <p className="text-xs font-black uppercase tracking-wider text-ink/45 mb-2.5">Yang dibutuhkan</p>
+          <div className="flex flex-wrap gap-2">
             {activity.materials.length ? (
-              activity.materials.map((m) => <Chip key={m}>{m}</Chip>)
+              activity.materials.map((m) => (
+                <span key={m} className="inline-flex items-center gap-1.5 bg-paper border border-border-subtle rounded-xl px-3.5 py-2 text-sm font-black text-ink">
+                  <span>📦</span> {m}
+                </span>
+              ))
             ) : (
-              <span className="text-sm">Tanpa bahan</span>
+              <span className="inline-flex items-center gap-1.5 bg-paper border border-border-subtle rounded-xl px-3.5 py-2 text-sm font-black text-ink/75">
+                ✨ Tanpa bahan khusus
+              </span>
             )}
           </div>
         </div>
-      </Card>
 
-      <Card band="peach" className="mt-4">
-        <h2 className="text-lg font-extrabold">Cara bermain</h2>
-        <ol className="mt-2 space-y-2.5">
+        <div className="mt-4">
+          <p className="text-xs font-black uppercase tracking-wider text-ink/45 mb-2.5">Yang dilatih</p>
+          <div className="flex flex-wrap gap-2">
+            {activity.skills.map((s) => (
+              <span key={s} className="chip bg-paper/60 border-border-subtle text-xs font-extrabold py-1 px-3">
+                {SKILL_META[s]?.label ?? s}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+        <h2 className="text-lg font-black text-ink">Cara bermain</h2>
+        <ol className="mt-3.5 space-y-3.5">
           {activity.steps.map((s, i) => (
-            <li key={i} className="flex gap-3">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-sm font-extrabold">
+            <li key={i} className="flex items-start gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-candy-yellow text-sm font-black text-ink shadow-[0_1px_2px_rgba(0,0,0,0.12)]">
                 {i + 1}
               </span>
-              <span className="font-semibold">{s}</span>
+              <span className="text-base font-bold text-ink leading-relaxed pt-0.5">{s}</span>
             </li>
           ))}
         </ol>
-      </Card>
+      </div>
 
-      <Card band="pink" className="mt-4">
-        <h2 className="text-lg font-extrabold">Yang bisa dikatakan</h2>
-        <ul className="mt-2 space-y-1 text-sm font-semibold">
+      <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+        <h2 className="text-lg font-black text-ink">Yang bisa dikatakan</h2>
+        <ul className="mt-3 space-y-2.5">
           {activity.parentScript.map((p, i) => (
-            <li key={i} className="rounded-lg border-2 border-dashed border-ink/40 px-3 py-1.5">{p}</li>
+            <li key={i} className="rounded-2xl bg-amber-50/70 border border-amber-200/60 px-4 py-2.5 text-base font-bold text-amber-950 leading-relaxed">
+              {p}
+            </li>
           ))}
         </ul>
-      </Card>
+      </div>
 
-      <Card band="sky" className="mt-4">
-        <h2 className="text-lg font-extrabold">Kalau si kecil tidak mau</h2>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm font-semibold">
-          {activity.ifNotInterested.map((x, i) => (
-            <li key={i}>{x}</li>
-          ))}
-        </ul>
-        {activity.variation ? (
-          <p className="mt-3 text-sm"><span className="font-bold">Variasi:</span> {activity.variation}</p>
-        ) : null}
-      </Card>
+      {activity.ifNotInterested.length ? (
+        <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+          <h2 className="text-lg font-black text-ink">Kalau si kecil tidak mau</h2>
+          <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm font-bold text-ink/80 leading-relaxed">
+            {activity.ifNotInterested.map((x, i) => (
+              <li key={i}>{x}</li>
+            ))}
+          </ul>
+          {activity.variation ? (
+            <p className="mt-3 text-sm text-ink/90 pt-2.5 border-t border-border-subtle">
+              <span className="font-black">Variasi:</span> {activity.variation}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* Spacer for floating buttons */}
+      <div className="h-36" aria-hidden="true" />
 
       {mode === 'detail' ? (
-        <div className="mt-5 flex flex-col gap-2.5">
-          <Btn color="yellow" full onClick={() => setMode('play')}>
-            Mulai Bermain (Fokus)
-          </Btn>
-          <Btn color="mint" full onClick={goDone}>
-            Selesai bermain
-          </Btn>
+        <div className="fixed bottom-0 inset-x-0 z-30 bg-gradient-to-t from-paper via-paper/95 to-transparent pb-6 pt-5 px-4 backdrop-blur-sm">
+          <div className="max-w-md mx-auto flex flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={() => setMode('play')}
+              className="btn btn-yellow w-full min-h-[56px] rounded-2xl text-lg font-black shadow-[0_4px_16px_rgba(0,0,0,0.1)]"
+            >
+              Mulai Bermain (Fokus)
+            </button>
+            <button
+              type="button"
+              onClick={goDone}
+              className="checkin-option w-full min-h-[48px] rounded-2xl text-base font-extrabold text-ink/70 bg-white/90 border border-border-subtle"
+            >
+              Selesai bermain
+            </button>
+          </div>
         </div>
       ) : null}
 
       {mode === 'play' ? (
-        <div className="fixed inset-0 z-50 bg-paper p-5 flex flex-col justify-between overflow-y-auto">
-          <div>
-            <div className="flex items-center justify-between max-w-md mx-auto w-full">
-              <span className="text-xs font-extrabold uppercase tracking-wide text-ink/50">Mode Fokus Bermain</span>
-              <Btn color="white" className="px-3 min-h-[36px] text-ink/60" onClick={() => { setRunning(false); setMode('detail') }}>
-                Tutup
-              </Btn>
+        <div className="fixed inset-0 z-50 bg-[#8EAF9D] p-5 flex flex-col justify-between overflow-y-auto text-white">
+          <div className="max-w-md mx-auto w-full pb-28">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-black uppercase tracking-wider text-white/80">Mode Main</span>
+              <button
+                type="button"
+                onClick={() => { setRunning(false); setMode('detail') }}
+                className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center font-black text-xl"
+              >
+                ✕
+              </button>
             </div>
-            <div className="mt-4 text-center max-w-md mx-auto w-full">
-              <p className="emoji-kid text-5xl mb-2">{ACTIVITY_EMOJI[activity.id] ?? '🧸'}</p>
-              <h1 className="text-2xl font-black">{activity.title}</h1>
-              <p className="text-sm font-semibold text-ink/60 mt-1">Taruh HP di samping & nikmati waktu bersama si kecil.</p>
+
+            <div className="mt-6 text-center">
+              <span className="emoji-kid text-6xl mb-2 drop-shadow-md">{ACTIVITY_EMOJI[activity.id] ?? '🧸'}</span>
+              <h1 className="text-2xl font-black mt-2 text-white">{activity.title}</h1>
             </div>
-            <Card solid="yellow" className="mt-5 p-4 max-w-md mx-auto w-full">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold uppercase tracking-wide text-ink/60">Waktu Main ({activity.durationMin} mnt)</span>
-                <span className="font-black text-2xl tracking-wider">{fmt(remaining)}</span>
-              </div>
-              <div className="mt-3 flex gap-2">
-                <Btn color="white" className="flex-1 py-1.5 min-h-[40px] text-xs" onClick={() => setRunning((r) => !r)}>
-                  {running ? 'Jeda' : 'Mulai'}
-                </Btn>
-                <Btn
-                  color="white"
-                  className="px-3 py-1.5 min-h-[40px] text-xs"
-                  onClick={() => { setRunning(false); setRemaining(activity.durationMin * 60) }}
+
+            <div className="mt-6 mx-auto w-52 bg-white/95 rounded-3xl py-3 px-5 text-center shadow-xl border border-white">
+              <span className="font-black text-4xl tracking-wider text-ink font-mono">{fmt(remaining)}</span>
+              <div className="mt-2 flex justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setRunning((r) => !r)}
+                  className="text-xs font-black text-emerald-800 bg-emerald-100 hover:bg-emerald-200 px-3.5 py-1.5 rounded-xl"
                 >
-                  Ulangi
-                </Btn>
+                  {running ? 'Jeda' : 'Mulai'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setRunning(false); setRemaining(activity.durationMin * 60) }}
+                  className="text-xs font-black text-ink/60 bg-paper px-3 py-1.5 rounded-xl"
+                >
+                  Reset
+                </button>
               </div>
-            </Card>
-            <Card className="mt-4 p-4 max-w-md mx-auto w-full">
-              <SectionLabel>Langkah Singkat</SectionLabel>
-              <ol className="mt-2 space-y-2 text-sm font-bold text-ink/80">
+            </div>
+
+            <div className="mt-6 p-5 bg-white text-ink rounded-3xl shadow-xl">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-ink/40 mb-3">Langkah-langkah</p>
+              <ol className="space-y-3.5 text-base font-bold">
                 {activity.steps.map((s, i) => (
-                  <li key={i}>{i + 1}. {s}</li>
+                  <li key={i} className="flex items-start gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-candy-yellow text-xs font-black text-ink">
+                      {i + 1}
+                    </span>
+                    <span className="leading-snug pt-0.5">{s}</span>
+                  </li>
                 ))}
               </ol>
-            </Card>
+            </div>
           </div>
-          <Btn color="mint" full className="mt-4 max-w-md mx-auto w-full" onClick={goDone}>
-            Selesai Bermain
-          </Btn>
+
+          <div className="fixed bottom-0 inset-x-0 z-50 bg-gradient-to-t from-[#8EAF9D] via-[#8EAF9D]/95 to-transparent pb-6 pt-4 px-4">
+            <div className="max-w-md mx-auto w-full">
+              <button
+                type="button"
+                onClick={goDone}
+                className="btn btn-yellow w-full min-h-[54px] rounded-2xl text-lg font-black shadow-[0_4px_16px_rgba(0,0,0,0.15)]"
+              >
+                Selesai Bermain
+              </button>
+            </div>
+          </div>
         </div>
       ) : null}
     </AppShell>

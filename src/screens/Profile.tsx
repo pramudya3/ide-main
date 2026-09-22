@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { AppShell } from '../components/AppShell'
-import { Btn, Card, Field, PageHeader, SectionLabel } from '../components/Ui'
+import { Btn, Card, ConfirmModal, Field, PageHeader, SectionLabel } from '../components/Ui'
 import { bucketLabel, bucketForMonths, birthDateRange, monthsBetween } from '../lib/child'
 import { DURATIONS, DurationPills, HOME_ITEMS, ItemsGrid } from '../components/ChildDefaults'
 import { DatePicker } from '../components/DatePicker'
@@ -22,6 +22,22 @@ export const Profile = () => {
   const [editingId, setEditingId] = useState<string | null>(null)
   const [editDuration, setEditDuration] = useState('10')
   const [editItems, setEditItems] = useState<string[]>([])
+
+  const [confirmConfig, setConfirmConfig] = useState<{
+    open: boolean
+    title: string
+    message: string
+    confirmText: string
+    isDestructive: boolean
+    onConfirm: () => void
+  }>({
+    open: false,
+    title: '',
+    message: '',
+    confirmText: 'Ya, Lanjutkan',
+    isDestructive: false,
+    onConfirm: () => {}
+  })
 
   const showMsg = (text: string, ok: boolean) => {
     setMsg(text)
@@ -56,8 +72,17 @@ export const Profile = () => {
   }
 
   const onReset = () => {
-    if (!window.confirm('Hapus semua data di perangkat ini?')) return
-    void clearAllData().then(() => navigate('#/onboarding'))
+    setConfirmConfig({
+      open: true,
+      title: 'Hapus Semua Data?',
+      message: 'Seluruh profil anak, preferensi, dan riwayat bermain akan dihapus permanen dari perangkat ini.',
+      confirmText: 'Ya, Hapus Semua',
+      isDestructive: true,
+      onConfirm: () => {
+        setConfirmConfig((prev) => ({ ...prev, open: false }))
+        void clearAllData().then(() => navigate('#/onboarding'))
+      }
+    })
   }
 
   const submitAdd = (e: FormEvent) => {
@@ -79,10 +104,19 @@ export const Profile = () => {
   }
 
   const onRemove = (id: string, childName: string) => {
-    if (!window.confirm(`Hapus ${childName} beserta catatannya?`)) return
-    const wasLast = children.length <= 1
-    removeChild(id)
-    if (wasLast) navigate('#/onboarding')
+    setConfirmConfig({
+      open: true,
+      title: `Hapus Profil ${childName}?`,
+      message: `Seluruh riwayat bermain dan catatan bersama ${childName} akan ikut terhapus.`,
+      confirmText: 'Ya, Hapus Anak',
+      isDestructive: true,
+      onConfirm: () => {
+        setConfirmConfig((prev) => ({ ...prev, open: false }))
+        const wasLast = children.length <= 1
+        removeChild(id)
+        if (wasLast) navigate('#/onboarding')
+      }
+    })
   }
 
   const defaultsLine = (c: Child): string | null => {
@@ -121,8 +155,8 @@ export const Profile = () => {
                     {c.name[0]?.toUpperCase() ?? '?'}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-extrabold leading-tight">{c.name}</p>
-                    <p className="text-sm font-semibold text-ink/60">
+                    <p className="text-lg font-black leading-tight text-ink">{c.name}</p>
+                    <p className="text-sm font-bold text-ink/70 mt-0.5">
                       {c.birthDate ? `Umur ${monthsBetween(c.birthDate, isoToday())} bulan` : bucketLabel(c.bucket)}
                       {active.some((a) => a.id === c.id) ? ' · Ikut main' : ''}
                     </p>
@@ -224,6 +258,16 @@ export const Profile = () => {
       </div>
       {msg ? <p className={`mt-3 text-sm font-semibold ${msgOk ? 'text-green-600' : 'text-red-600'}`}>{msg}</p> : null}
       <p className="mt-6 text-xs font-semibold text-ink/40">Data tersimpan hanya di perangkat ini. Unduh cadangan berkala untuk berjaga-jaga.</p>
+
+      <ConfirmModal
+        open={confirmConfig.open}
+        title={confirmConfig.title}
+        message={confirmConfig.message}
+        confirmText={confirmConfig.confirmText}
+        isDestructive={confirmConfig.isDestructive}
+        onConfirm={confirmConfig.onConfirm}
+        onCancel={() => setConfirmConfig((prev) => ({ ...prev, open: false }))}
+      />
     </AppShell>
   )
 }

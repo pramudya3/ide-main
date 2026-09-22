@@ -13,6 +13,16 @@ describe('filterActivities', () => {
     expect(res.every((a) => a.ageBuckets.includes('6-9'))).toBe(true)
   })
 
+  it('filter duration mencocokkan durasi secara eksak', () => {
+    const res10 = filterActivities(ACTIVITIES, { duration: 10 })
+    expect(res10.length).toBeGreaterThan(0)
+    expect(res10.every((a) => a.durationMin === 10)).toBe(true)
+
+    const res5 = filterActivities(ACTIVITIES, { duration: 5 })
+    expect(res5.length).toBeGreaterThan(0)
+    expect(res5.every((a) => a.durationMin === 5)).toBe(true)
+  })
+
   it('filter maxDuration membatasi durasi maksimal', () => {
     const res = filterActivities(ACTIVITIES, { maxDuration: 5 })
     expect(res.length).toBeGreaterThan(0)
@@ -51,5 +61,11 @@ describe('filterActivities', () => {
 
   it('mengembalikan array kosong jika tidak ada yang cocok', () => {
     expect(filterActivities(ACTIVITIES, { maxDuration: 1 })).toEqual([])
+  })
+
+  it('filter searchQuery mencari kecocokan pada judul atau bahan', () => {
+    const res = filterActivities(ACTIVITIES, { searchQuery: 'bola' })
+    expect(res.length).toBeGreaterThan(0)
+    expect(res.every((a) => a.title.toLowerCase().includes('bola') || a.materials.some((m) => m.toLowerCase().includes('bola')) || a.steps.some((st) => st.toLowerCase().includes('bola')))).toBe(true)
   })
 })

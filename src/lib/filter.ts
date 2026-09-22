@@ -8,19 +8,31 @@ export const matchMaterial = (activity: Activity, material: string): boolean => 
 }
 
 interface FilterOpts {
+  searchQuery?: string
   bucket?: Bucket | ''
+  duration?: number
   maxDuration?: number
   energy?: string
   skill?: string
   material?: string
 }
 
-export const filterActivities = (activities: Activity[], { bucket, maxDuration, energy, skill, material }: FilterOpts = {}): Activity[] =>
-  activities.filter((a) => {
+export const filterActivities = (activities: Activity[], { searchQuery, bucket, duration, maxDuration, energy, skill, material }: FilterOpts = {}): Activity[] => {
+  const query = searchQuery?.trim().toLowerCase()
+  return activities.filter((a) => {
     if (bucket && !a.ageBuckets.includes(bucket)) return false
+    if (duration && a.durationMin !== duration) return false
     if (maxDuration && a.durationMin > maxDuration) return false
     if (energy && a.energy !== energy) return false
     if (skill && !a.skills.includes(skill)) return false
     if (material && !matchMaterial(a, material)) return false
+    if (query) {
+      const matchTitle = a.title.toLowerCase().includes(query)
+      const matchMat = a.materials.some((m) => m.toLowerCase().includes(query))
+      const matchSkill = a.skills.some((s) => s.toLowerCase().includes(query))
+      const matchSteps = a.steps.some((st) => st.toLowerCase().includes(query))
+      if (!matchTitle && !matchMat && !matchSkill && !matchSteps) return false
+    }
     return true
   })
+}

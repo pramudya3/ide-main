@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
-import { Btn, Card, SectionLabel } from '../components/Ui'
 import { ACTIVITIES, ACTIVITY_EMOJI } from '../data/activities'
 import { childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
@@ -49,56 +48,70 @@ export const Done = ({ id }: { id: string }) => {
     setBehaviors((prev) => (prev.includes(v) ? prev.filter((b) => b !== v) : [...prev, v]))
 
   return (
-    <AppShell active="home">
-      <Card solid="mint" className="text-center mt-4">
-        <p className="emoji-kid text-5xl">{ACTIVITY_EMOJI[activity.id] ?? '🎉'}</p>
-        <h1 className="mt-2 text-2xl font-extrabold">Hebat!</h1>
-        <p className="mt-1 text-sm font-semibold text-ink/60">
-          Kalian sudah bermain {activity.title} selama {activity.durationMin} menit.
+    <AppShell active="home" hideNav={true}>
+      <div className="card text-center mt-2 p-6 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+        <p className="emoji-kid text-6xl">{ACTIVITY_EMOJI[activity.id] ?? '🎉'}</p>
+        <h1 className="mt-3 text-3xl font-black text-ink">Hebat!</h1>
+        <p className="mt-1.5 text-sm font-semibold text-ink/70">
+          Kalian sudah bermain <span className="font-extrabold text-ink">{activity.title}</span> selama <span className="font-extrabold text-ink">{activity.durationMin} menit</span>.
         </p>
-      </Card>
-      <Card className="mt-4">
-        <h2 className="text-lg font-extrabold">Selesai bermain!</h2>
-        <p className="mt-1 text-sm text-ink/60">Bagaimana respons si kecil? Catatan ini untukmu, bukan penilaian.</p>
-        <div className="mt-3">
-          <SectionLabel>Respons</SectionLabel>
-          <div className="grid grid-cols-2 gap-2 mt-1.5">
-            {MOODS.map((o) => (
-              <button
-                key={o.v}
-                type="button"
-                data-mood={o.v}
-                onClick={() => setMood(o.v)}
-                className={`checkin-option font-bold${mood === o.v ? ' is-selected' : ''}`}
-              >
-                {o.emoji} {o.label}
-              </button>
-            ))}
-          </div>
+      </div>
+
+      <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+        <h2 className="text-lg font-extrabold text-ink">Selesai bermain!</h2>
+        <p className="text-xs font-semibold text-ink/50 mt-0.5">Bagaimana respons si kecil? Catatan ini untukmu, bukan penilaian.</p>
+
+        <div className="grid grid-cols-4 gap-2 mt-4">
+          {MOODS.map((o) => (
+            <button
+              key={o.v}
+              type="button"
+              data-mood={o.v}
+              onClick={() => setMood(o.v)}
+              className={`checkin-option flex flex-col items-center justify-center gap-1 p-2 rounded-2xl min-h-[72px] text-center ${
+                mood === o.v ? ' is-selected' : ''
+              }`}
+            >
+              <span className="text-2xl">{o.emoji}</span>
+              <span className="text-[11px] font-bold leading-tight">{o.label}</span>
+            </button>
+          ))}
         </div>
-        <div className="mt-3">
-          <SectionLabel>Si kecil tadi...</SectionLabel>
-          <div className="flex flex-wrap gap-2 mt-1.5">
+
+        <div className="mt-5">
+          <p className="text-xs font-extrabold uppercase tracking-wider text-ink/40 mb-2">Apa yang dilakukan si kecil?</p>
+          <div className="flex flex-wrap gap-2">
             {BEHAVIORS.map((o) => (
               <button
                 key={o.v}
                 type="button"
                 data-behavior={o.v}
                 onClick={() => toggleBehavior(o.v)}
-                className={`checkin-option${behaviors.includes(o.v) ? ' is-selected' : ''}`}
+                className={`checkin-option rounded-xl py-2 px-3 text-xs font-bold${behaviors.includes(o.v) ? ' is-selected' : ''}`}
               >
                 {o.label}
               </button>
             ))}
           </div>
         </div>
-        <Btn color="yellow" full className="mt-4" onClick={() => finish(mood ? { mood, behaviors } : { behaviors })}>
-          Simpan catatan
-        </Btn>
-        <Btn color="white" full className="mt-2 text-sm font-bold" onClick={() => finish()}>
-          Lewati catatan
-        </Btn>
-      </Card>
+
+        <div className="mt-6 flex flex-col gap-2">
+          <button
+            type="button"
+            className="btn btn-yellow w-full min-h-[50px] rounded-2xl text-base font-extrabold shadow-[0_2px_0_var(--color-ink)]"
+            onClick={() => finish(mood ? { mood, behaviors } : { behaviors })}
+          >
+            Simpan catatan
+          </button>
+          <button
+            type="button"
+            className="checkin-option w-full min-h-[44px] rounded-2xl text-xs font-bold text-ink/60"
+            onClick={() => finish()}
+          >
+            Lewati catatan
+          </button>
+        </div>
+      </div>
     </AppShell>
   )
 }

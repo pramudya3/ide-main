@@ -5,8 +5,7 @@ import type { ComponentType } from 'react'
 export const DURATIONS = [
   { v: '5', label: '5 menit' },
   { v: '10', label: '10 menit' },
-  { v: '15', label: '15 menit' },
-  { v: '20', label: '20+ menit' }
+  { v: '15', label: '15 menit' }
 ]
 
 export const HOME_ITEMS: Array<{ v: string; label: string; Icon: ComponentType<IconProps> }> = [
@@ -36,7 +35,7 @@ export const DurationPills = ({ value, onChange }: { value: string | null; onCha
         type="button"
         data-duration={o.v}
         onClick={() => onChange(o.v)}
-        className={`checkin-option w-full min-h-[60px] py-3 text-lg font-bold${value === o.v ? ' is-selected' : ''}`}
+        className={`checkin-option w-full min-h-[58px] py-3 text-lg font-black${value === o.v ? ' is-selected' : ''}`}
       >
         {o.label}
       </button>
@@ -55,7 +54,7 @@ export const ItemsGrid = ({ values, onToggle }: { values: string[]; onToggle: (v
         className={`checkin-option flex min-h-[114px] flex-col items-center justify-center gap-2 py-3 px-1.5${values.includes(v) ? ' is-selected' : ''}`}
       >
         <Icon className="w-14 h-14" />
-        <span className="text-sm font-bold leading-tight text-center">{label}</span>
+        <span className="text-sm font-extrabold leading-tight text-center">{label}</span>
       </button>
     ))}
   </div>

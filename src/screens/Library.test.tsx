@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Library } from './Library'
 import { addChild, storeReady, resetStore } from '../store/store'
-import { clickOn, renderScreen } from '../test/render'
+import { clickOn, renderScreen, typeInto } from '../test/render'
 
 beforeEach(async () => {
   document.body.innerHTML = ''
@@ -39,5 +39,13 @@ describe('Library', () => {
     clickOn(aktif!)
     expect(host.textContent).toMatch(/\d+ aktivitas/)
     expect(aktif!.className).toContain('is-selected')
+  })
+
+  it('input pencarian menyaring hasil berdasarkan kata kunci', () => {
+    const host = renderScreen(<Library />)
+    const input = host.querySelector('input[type="text"]') as HTMLInputElement
+    expect(input).not.toBeNull()
+    typeInto(input, 'bola')
+    expect(host.textContent).toContain('bola')
   })
 })

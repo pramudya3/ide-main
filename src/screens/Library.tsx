@@ -1,54 +1,77 @@
 import { useState } from 'react'
 import { AppShell } from '../components/AppShell'
-import { Btn, Card, PageHeader, SectionLabel } from '../components/Ui'
+import { SectionLabel } from '../components/Ui'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META } from '../data/activities'
 import { filterActivities } from '../lib/filter'
-import { bucketLabel, BUCKETS, childBucket } from '../lib/child'
+import { bucketLabel, BUCKETS } from '../lib/child'
 import type { Activity, Bucket } from '../lib/types'
-import { isoToday } from '../store/store'
-import { useChild } from '../store/useStore'
 
 const Pill = ({ selected, onClick, label }: { selected: boolean; onClick: () => void; label: string }) => (
-  <button type="button" onClick={onClick} className={`checkin-option${selected ? ' is-selected' : ''}`}>
+  <button
+    type="button"
+    onClick={onClick}
+    className={`checkin-option px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-black transition-colors ${
+      selected ? ' is-selected' : 'text-ink/75 bg-white'
+    }`}
+  >
     {label}
   </button>
 )
 
 const ResultCard = ({ a }: { a: Activity }) => (
-  <a href={`#/activity/${a.id}`} className="card flex items-center gap-3 p-3 card-enter">
-    <div className="emoji-kid text-3xl shrink-0">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</div>
+  <a
+    href={`#/activity/${a.id}`}
+    className="card p-3.5 bg-white border border-border-subtle rounded-2xl flex items-center gap-3.5 card-enter hover:shadow-md transition-shadow"
+  >
+    <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50/80 border border-amber-100/60 shrink-0">
+      <span className="emoji-kid text-3xl drop-shadow-sm">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
+    </div>
     <div className="flex-1 min-w-0">
-      <p className="font-extrabold leading-tight">{a.title}</p>
-      <p className="text-sm font-semibold text-ink/60">{a.durationMin} mnt · {ENERGY_META[a.energy]?.label ?? a.energy}</p>
-      <div className="mt-1.5 flex flex-wrap gap-1.5">
+      <p className="font-black text-base leading-snug text-ink">{a.title}</p>
+      <p className="text-xs font-extrabold text-ink/65 mt-1">
+        {a.durationMin} mnt · {ENERGY_META[a.energy]?.label ?? a.energy}
+      </p>
+      <div className="mt-1.5 flex flex-wrap gap-1">
         {a.skills.slice(0, 2).map((s) => (
-          <span key={s} className="chip">{SKILL_META[s]?.label ?? s}</span>
+          <span key={s} className="chip bg-paper/60 border-border-subtle text-[11px] font-bold py-0.5 px-2">
+            {SKILL_META[s]?.label ?? s}
+          </span>
         ))}
       </div>
     </div>
-    <span className="text-ink/40 shrink-0 font-extrabold">›</span>
+    <span className="text-ink/40 shrink-0 font-black text-xl">›</span>
   </a>
 )
 
 export const Library = () => {
-  const child = useChild()
-  const defaultBucket = (child ? childBucket(child, isoToday()) : null) ?? ''
-  const [bucket, setBucket] = useState<Bucket | ''>(defaultBucket)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [showFilters, setShowFilters] = useState(false)
+  const [bucket, setBucket] = useState<Bucket | ''>('')
   const [material, setMaterial] = useState('')
   const [duration, setDuration] = useState('')
   const [energy, setEnergy] = useState('')
   const [focus, setFocus] = useState('')
 
   const list = filterActivities(ACTIVITIES, {
+    searchQuery: searchQuery || undefined,
     bucket: bucket || undefined,
     skill: focus || undefined,
     material: material || undefined,
-    maxDuration: duration ? Number(duration) : undefined,
+    duration: duration ? Number(duration) : undefined,
     energy: energy || undefined
   })
 
+  const activeFilterCount = [
+    bucket !== '',
+    material !== '',
+    duration !== '',
+    energy !== '',
+    focus !== ''
+  ].filter(Boolean).length
+
   const reset = () => {
-    setBucket(defaultBucket)
+    setSearchQuery('')
+    setBucket('')
     setMaterial('')
     setDuration('')
     setEnergy('')
@@ -57,68 +80,144 @@ export const Library = () => {
 
   return (
     <AppShell active="library">
-      <PageHeader title="Cari aktivitas" subtitle="Telusuri semua ide sesuai kebutuhan." />
-      <Card band="lav" className="mb-4">
-        <SectionLabel>Usia</SectionLabel>
-        <div className="flex flex-wrap gap-2 mt-1.5">
-          {BUCKETS.map((b) => (
-            <Pill key={b} label={bucketLabel(b)} selected={bucket === b} onClick={() => setBucket(b)} />
-          ))}
-          <Pill label="Semua" selected={bucket === ''} onClick={() => setBucket('')} />
+      <header className="mb-4">
+        <h1 className="text-2xl font-black text-ink">Cari aktivitas</h1>
+        <p className="text-xs font-bold text-ink/50 mt-0.5">Telusuri seluruh 250 ide bermain di rumah.</p>
+      </header>
+
+      {/* Search Input Bar */}
+      <div className="relative mb-3">
+        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink/40">
+          <span className="text-base">🔍</span>
         </div>
-        <div className="mt-4 space-y-4">
+        <input
+          type="text"
+          value={searchQuery}
+          onChange={(e) => setSearchQuery(e.target.value)}
+          placeholder="Cari ide bermain... (cth: bola, tepuk, kardus)"
+          className="w-full rounded-2xl border-1.5 border-border-subtle bg-white pl-10 pr-10 py-3 text-base font-bold text-ink placeholder:text-ink/35 placeholder:font-medium shadow-[0_2px_12px_rgba(0,0,0,0.03)] focus:outline-none focus:border-candy-yellow focus:ring-2 focus:ring-candy-yellow/40 transition-all"
+        />
+        {searchQuery ? (
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-ink/40 hover:text-ink text-sm font-black"
+          >
+            ✕
+          </button>
+        ) : null}
+      </div>
+
+      {/* Filter Toggle Button Bar */}
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <button
+          type="button"
+          onClick={() => setShowFilters((prev) => !prev)}
+          className={`inline-flex items-center gap-2 px-4 py-2.5 min-h-[48px] rounded-2xl text-sm font-black border transition-all ${
+            showFilters || activeFilterCount > 0
+              ? 'bg-candy-yellow/40 border-amber-300 text-amber-950'
+              : 'bg-white border-border-subtle text-ink/80'
+          }`}
+        >
+          <span className="text-base">⚙️</span>
+          <span>{showFilters ? 'Tutup Filter' : 'Filter Kategori'}</span>
+          {activeFilterCount > 0 ? (
+            <span className="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-xs font-black">
+              {activeFilterCount}
+            </span>
+          ) : null}
+        </button>
+
+        {activeFilterCount > 0 || searchQuery ? (
+          <button
+            type="button"
+            onClick={reset}
+            className="text-sm font-black text-red-600 hover:text-red-700 px-3 py-2"
+          >
+            Reset Semua
+          </button>
+        ) : null}
+      </div>
+
+      {/* Collapsible Filter Panel */}
+      <div className={`${showFilters ? 'block' : 'hidden'} card p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.04)] mb-4 card-enter`}>
+        <div className="space-y-4">
+          <div>
+            <SectionLabel>Usia</SectionLabel>
+            <div className="flex flex-wrap gap-2 mt-1.5">
+              <Pill label="Semua" selected={bucket === ''} onClick={() => setBucket('')} />
+              {BUCKETS.map((b) => (
+                <Pill key={b} label={bucketLabel(b)} selected={bucket === b} onClick={() => setBucket(b)} />
+              ))}
+            </div>
+          </div>
+
           <div>
             <SectionLabel>Benda di rumah</SectionLabel>
             <div className="flex flex-wrap gap-2 mt-1.5">
+              <Pill label="Semua" selected={material === ''} onClick={() => setMaterial('')} />
               <Pill label="Tanpa alat" selected={material === 'none'} onClick={() => setMaterial('none')} />
               <Pill label="Kardus" selected={material === 'kardus'} onClick={() => setMaterial('kardus')} />
               <Pill label="Bola" selected={material === 'bola'} onClick={() => setMaterial('bola')} />
               <Pill label="Gelas" selected={material === 'gelas'} onClick={() => setMaterial('gelas')} />
               <Pill label="Kain" selected={material === 'kain'} onClick={() => setMaterial('kain')} />
-              <Pill label="Semua" selected={material === ''} onClick={() => setMaterial('')} />
             </div>
           </div>
+
           <div>
             <SectionLabel>Durasi</SectionLabel>
             <div className="flex flex-wrap gap-2 mt-1.5">
+              <Pill label="Semua" selected={duration === ''} onClick={() => setDuration('')} />
               <Pill label="5 mnt" selected={duration === '5'} onClick={() => setDuration('5')} />
               <Pill label="10 mnt" selected={duration === '10'} onClick={() => setDuration('10')} />
               <Pill label="15 mnt" selected={duration === '15'} onClick={() => setDuration('15')} />
-              <Pill label="Semua" selected={duration === ''} onClick={() => setDuration('')} />
             </div>
           </div>
+
           <div>
             <SectionLabel>Energi</SectionLabel>
             <div className="flex flex-wrap gap-2 mt-1.5">
+              <Pill label="Semua" selected={energy === ''} onClick={() => setEnergy('')} />
               <Pill label="Tenang" selected={energy === 'calm'} onClick={() => setEnergy('calm')} />
               <Pill label="Santai" selected={energy === 'chill'} onClick={() => setEnergy('chill')} />
               <Pill label="Aktif" selected={energy === 'active'} onClick={() => setEnergy('active')} />
-              <Pill label="Semua" selected={energy === ''} onClick={() => setEnergy('')} />
             </div>
           </div>
+
           <div>
             <SectionLabel>Fokus</SectionLabel>
             <div className="flex flex-wrap gap-2 mt-1.5">
+              <Pill label="Semua" selected={focus === ''} onClick={() => setFocus('')} />
               {Object.entries(SKILL_META).map(([v, meta]) => (
                 <Pill key={v} label={meta.label} selected={focus === v} onClick={() => setFocus(v)} />
               ))}
-              <Pill label="Semua" selected={focus === ''} onClick={() => setFocus('')} />
             </div>
           </div>
         </div>
-      </Card>
-      <p className="mb-2 text-sm font-extrabold uppercase tracking-wide text-ink/50">{list.length} aktivitas</p>
+      </div>
+
+      <div className="flex items-center justify-between mb-2.5">
+        <p className="text-sm font-black uppercase tracking-wider text-ink/55">
+          {list.length} aktivitas {searchQuery ? `untuk "${searchQuery}"` : 'tersedia'}
+        </p>
+      </div>
+
       <div className="space-y-3">
         {list.length ? (
           list.map((a) => <ResultCard key={a.id} a={a} />)
         ) : (
-          <Card className="text-center">
-            <p className="font-bold">Tidak ada aktivitas yang cocok</p>
-            <p className="mt-1 text-sm text-ink/60">Coba ubah atau reset filter.</p>
-            <Btn color="yellow" full className="mt-4" onClick={reset}>
-              Atur ulang filter
-            </Btn>
-          </Card>
+          <div className="card text-center p-8 bg-white border border-border-subtle rounded-3xl">
+            <p className="text-4xl mb-2">🔍</p>
+            <p className="font-black text-lg text-ink">Tidak ada aktivitas yang cocok</p>
+            <p className="mt-1.5 text-sm font-bold text-ink/70">Coba ubah kata kunci pencarian atau reset filter.</p>
+            <button
+              type="button"
+              className="btn btn-yellow mt-5 min-h-[48px] text-sm font-black px-6 rounded-2xl"
+              onClick={reset}
+            >
+              Atur ulang pencarian & filter
+            </button>
+          </div>
         )}
       </div>
     </AppShell>

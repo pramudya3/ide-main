@@ -1,11 +1,16 @@
-import { Svg } from './base'
+import { Svg, INK } from './base'
 import type { IconProps } from './base'
 
 export const Progress = ({ className }: IconProps) => (
-  <Svg viewBox="0 0 100 100" className={className} title="Progress">
-    <path d="M22 75 Q50 62 78 75 Q50 82 22 75 Z" fill="#9C6B53" />
-    <path d="M50 72 V46" stroke="#75B86B" strokeWidth="5" strokeLinecap="round" />
-    <path d="M49 52 C35 52 28 35 48 35 C50 43 50 49 49 52 Z" fill="#88C764" />
-    <path d="M51 46 C65 46 76 25 56 31 C51 35 50 42 51 46 Z" fill="#75B86B" />
+  <Svg viewBox="0 0 48 48" className={className} title="Progress">
+    {/* Flower Pot */}
+    <path d="M16 30L18 40C18.3 41.5 19.5 42 21 42H27C28.5 42 29.7 41.5 30 40L32 30H16Z" fill="#FFC7A6" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />
+    <rect x="14" y="27" width="20" height="4" rx="2" fill="#FFE28A" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+    {/* Stem */}
+    <path d="M24 27V15" stroke={INK} strokeWidth="2.5" strokeLinecap="round" />
+    {/* Left Leaf */}
+    <path d="M24 20C17 20 15 13 24 14" fill="#BAF0DD" stroke={INK} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    {/* Right Leaf */}
+    <path d="M24 16C31 16 33 9 24 10" fill="#D7F5A8" stroke={INK} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
   </Svg>
 )

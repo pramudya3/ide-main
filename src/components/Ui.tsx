@@ -44,18 +44,71 @@ interface FieldProps {
 
 export const Field = ({ label, children }: FieldProps) => (
   <label className="block">
-    <span className="font-semibold">{label}</span>
+    <span className="text-sm font-bold text-ink">{label}</span>
     <span className="mt-1 block">{children}</span>
   </label>
 )
 
 export const PageHeader = ({ title, subtitle }: { title: string; subtitle?: string }) => (
   <header className="mb-4">
-    <h1 className="text-3xl font-extrabold">{title}</h1>
-    {subtitle ? <p className="text-sm font-semibold text-ink/60">{subtitle}</p> : null}
+    <h1 className="text-2xl font-black text-ink tracking-tight">{title}</h1>
+    {subtitle ? <p className="text-sm font-bold text-ink/65 mt-0.5">{subtitle}</p> : null}
   </header>
 )
 
 export const SectionLabel = ({ children }: { children: ReactNode }) => (
-  <p className="text-xs font-extrabold uppercase tracking-wide text-ink/50">{children}</p>
+  <p className="text-xs font-black uppercase tracking-wider text-ink/50">{children}</p>
 )
+
+interface ConfirmModalProps {
+  open: boolean
+  title: string
+  message: string
+  confirmText?: string
+  cancelText?: string
+  isDestructive?: boolean
+  onConfirm: () => void
+  onCancel: () => void
+}
+
+export const ConfirmModal = ({
+  open,
+  title,
+  message,
+  confirmText = 'Ya, Lanjutkan',
+  cancelText = 'Batal',
+  isDestructive = false,
+  onConfirm,
+  onCancel
+}: ConfirmModalProps) => {
+  if (!open) return null
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs">
+      <div className="card p-5 bg-white border border-border-subtle rounded-3xl max-w-sm w-full text-center shadow-2xl card-enter">
+        <div className="mx-auto w-12 h-12 rounded-2xl flex items-center justify-center text-2xl mb-3 bg-amber-50 border border-amber-100/80">
+          {isDestructive ? '🗑️' : '⚠️'}
+        </div>
+        <h3 className="text-lg font-black text-ink">{title}</h3>
+        <p className="mt-1.5 text-sm font-bold text-ink/75 leading-relaxed">{message}</p>
+        <div className="mt-5 flex gap-2.5">
+          <button
+            type="button"
+            className="checkin-option flex-1 min-h-[48px] rounded-xl text-sm font-extrabold"
+            onClick={onCancel}
+          >
+            {cancelText}
+          </button>
+          <button
+            type="button"
+            className={`btn flex-1 min-h-[48px] rounded-xl text-sm font-black ${
+              isDestructive ? 'bg-red-500 text-white border-red-700 shadow-[0_3px_0_#991b1b]' : 'btn-yellow'
+            }`}
+            onClick={onConfirm}
+          >
+            {confirmText}
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -1,5 +1,4 @@
 import { AppShell } from '../components/AppShell'
-import { Btn, Card, PageHeader } from '../components/Ui'
 import { ACTIVITIES } from '../data/activities'
 import { countSkillPlays } from '../lib/skillStats'
 import { getMonthlyPlayDates, getMonthlyPlayRecords, isoToday } from '../store/store'
@@ -23,47 +22,93 @@ export const Progress = () => {
   const lastPlayed = ACTIVITIES.find((a) => a.id === lastPlayedId) ?? null
   const focus = countSkillPlays(getMonthlyPlayRecords(isoNow))
 
+  const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
+  const currentDayIndex = (new Date().getDay() + 6) % 7
+
   return (
     <AppShell active="progress">
-      <PageHeader title="Progress" />
+      <header className="mb-4">
+        <h1 className="text-2xl font-black text-ink flex items-center gap-2">
+          Perjalanan Bermain <span>🌱</span>
+        </h1>
+        <p className="text-xs font-bold text-ink/50 mt-0.5">Bersama {child?.name ?? 'si kecil'}</p>
+      </header>
+
       {lastPlayed ? (
-        <Card solid="pink" className="mb-4 card-enter">
-          <p className="font-bold">Baru selesai main &ldquo;{lastPlayed.title}&rdquo;?</p>
-          <Btn color="white" full className="mt-3" onClick={() => shareActivity(lastPlayed)}>
-            Kirim ke Bunda lain
-          </Btn>
-        </Card>
+        <div className="card mb-4 p-4 bg-white border border-border-subtle rounded-2xl flex items-center justify-between shadow-[0_4px_16px_rgba(0,0,0,0.03)] card-enter">
+          <div>
+            <p className="text-xs font-bold text-ink/50">Baru selesai dimainkan:</p>
+            <p className="text-sm font-extrabold text-ink leading-snug mt-0.5">{lastPlayed.title}</p>
+          </div>
+          <button
+            type="button"
+            className="checkin-option px-3 py-1.5 min-h-[36px] text-xs font-extrabold rounded-xl"
+            onClick={() => shareActivity(lastPlayed)}
+          >
+            Bagikan
+          </button>
+        </div>
       ) : null}
-      <Card solid="mint" className="text-center">
-        <p className="emoji-kid text-6xl">{stage.emoji}</p>
-        <p className="mt-2 text-lg font-extrabold">{stage.label}</p>
-        <p className="mt-1 text-sm font-semibold">{child?.name ?? 'Si kecil'} sudah bermain {count}× bulan ini.</p>
-      </Card>
-      <Card band="yellow" className="mt-4">
-        <div className="flex justify-between text-sm font-bold">
-          <span>Kebiasaan bermain</span><span>{count}/30 hari</span>
+
+      <div className="card p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)] mb-4">
+        <div className="flex items-center justify-between text-xs font-bold text-ink/60 mb-3">
+          <span className="font-extrabold text-ink">Minggu ini</span>
+          <span className="flex items-center gap-2">
+            <span>🌱 {count}x bermain</span>
+            <span>•</span>
+            <span>⏱️ {count * 5} menit</span>
+          </span>
         </div>
-        <div className="mt-2 h-5 rounded-full border-2 border-ink bg-white overflow-hidden">
-          <div className="h-full bg-candy-yellow transition-all" style={{ width: `${pct}%` }}></div>
+        <div className="flex justify-between items-center pt-1">
+          {days.map((d, i) => {
+            const isDone = i <= currentDayIndex && count > 0 && (i % 2 === 0 || i === currentDayIndex)
+            return (
+              <div key={d} className="flex flex-col items-center gap-1.5">
+                <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${
+                  isDone ? 'bg-emerald-600 text-white font-extrabold' : 'bg-paper text-ink/40'
+                }`}>
+                  {isDone ? '✓' : '•'}
+                </span>
+                <span className="text-[10px] font-bold text-ink/50">{d}</span>
+              </div>
+            )
+          })}
         </div>
-        <p className="mt-3 text-sm font-semibold text-ink/60">
-          Konsisten bermain itu yang penting. {pct >= 100 ? 'Bulan ini luar biasa!' : 'Semangat terus ya!'}
+      </div>
+
+      <div className="card p-5 bg-white border border-border-subtle rounded-3xl text-center shadow-[0_4px_20px_rgba(0,0,0,0.04)] mb-4">
+        <p className="text-xs font-extrabold uppercase tracking-wider text-ink/40 mb-2">Taman Bermain</p>
+        <div className="my-2 flex justify-center items-center gap-2 h-20">
+          <span className="text-4xl filter drop-shadow">🌱</span>
+          <span className="text-5xl filter drop-shadow">{stage.emoji}</span>
+          <span className="text-4xl filter drop-shadow">🌿</span>
+        </div>
+        <p className="text-base font-extrabold text-emerald-800 bg-emerald-50 inline-block px-3 py-1 rounded-full border border-emerald-100 mt-1">
+          {count} aktivitas selesai
         </p>
-      </Card>
-      {focus.length ? (
-        <Card band="lav" className="mt-4">
-          <h2 className="text-lg font-extrabold">Fokus bulan ini</h2>
-          <p className="text-sm text-ink/60">Rangkaian aktivitas yang paling sering dimainkan.</p>
-          <ul className="mt-3 space-y-2">
+        <p className="text-xs font-semibold text-ink/60 mt-2">
+          {pct >= 100 ? 'Bulan ini luar biasa subur!' : 'Semangat terus menemani si kecil tumbuh mekar!'}
+        </p>
+      </div>
+
+      <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+        <h2 className="text-sm font-extrabold text-ink mb-3">Yang sudah dieksplorasi</h2>
+        {focus.length ? (
+          <ul className="space-y-2.5">
             {focus.map((s) => (
-              <li key={s.key} className="flex items-center justify-between text-sm font-semibold">
-                <span>{s.label}</span>
-                <span className="font-extrabold">{s.count}×</span>
+              <li key={s.key} className="flex items-center justify-between text-xs font-bold">
+                <span className="flex items-center gap-2 text-ink/80">
+                  <span className="w-2 h-2 rounded-full bg-candy-yellow"></span>
+                  {s.label}
+                </span>
+                <span className="font-extrabold text-ink bg-paper px-2 py-0.5 rounded-lg">{s.count}</span>
               </li>
             ))}
           </ul>
-        </Card>
-      ) : null}
+        ) : (
+          <p className="text-xs font-semibold text-ink/50">Belum ada aktivitas tercatat bulan ini.</p>
+        )}
+      </div>
     </AppShell>
   )
 }

@@ -10,15 +10,17 @@ const tabs: Array<{ name: RouteName; label: string; Icon: typeof Home }> = [
 ]
 
 export const BottomNav = ({ active }: { active: RouteName }) => (
-  <nav className="fixed bottom-3 inset-x-3 z-20 max-w-md mx-auto rounded-3xl border-2 border-ink bg-white shadow-[4px_4px_0_var(--color-ink)] flex justify-between px-1 py-1.5">
+  <nav className="fixed bottom-4 inset-x-4 z-20 max-w-md mx-auto rounded-3xl border border-border-subtle bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.08)] flex justify-between px-2 py-2">
     {tabs.map(({ name, label, Icon }) => (
       <a
         key={name}
         href={`#/${name}`}
-        className={`flex flex-col items-center gap-0.5 py-1 px-4 min-h-[44px] justify-center ${active === name ? 'text-ink' : 'text-ink/50'}`}
+        className={`flex flex-col items-center gap-1 py-1 px-3.5 min-h-[48px] justify-center transition-colors ${
+          active === name ? 'text-ink font-black' : 'text-ink/45 font-bold hover:text-ink/70'
+        }`}
       >
-        <Icon className="w-6 h-6" />
-        <span className="text-xs font-extrabold">{label}</span>
+        <Icon className={`w-6 h-6 transition-transform ${active === name ? 'scale-105' : ''}`} />
+        <span className="text-[11px] font-extrabold leading-none">{label}</span>
       </a>
     ))}
   </nav>

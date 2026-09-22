@@ -23,9 +23,10 @@ describe('Activity', () => {
     expect(host.textContent).toBe('')
   })
 
-  it('aktivitas di luar bucket tidak render apa-apa', () => {
+  it('aktivitas di luar bucket tetap bisa dilihat dengan info usia', () => {
     const host = renderScreen(<Activity id="lihat-mainan-warna" />)
-    expect(host.textContent).toBe('')
+    expect(host.textContent).toContain('Lihat Mainan Warna')
+    expect(host.textContent).toContain('Aktivitas untuk usia')
   })
 
   it('selesai bermain pindah ke halaman catatan', () => {
