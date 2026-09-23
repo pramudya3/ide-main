@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { ACTIVITIES, ACTIVITY_EMOJI } from '../data/activities'
-import { childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
 import { addPlayRecord, isoToday, setLastPlayedId } from '../store/store'
-import { useChild } from '../store/useStore'
 
 const MOODS = [
   { v: 'sangat-tertarik', label: 'Sangat tertarik', emoji: '😊' },
@@ -23,19 +21,16 @@ const BEHAVIORS = [
 ]
 
 export const Done = ({ id }: { id: string }) => {
-  const child = useChild()
   const [mood, setMood] = useState<string | null>(null)
   const [behaviors, setBehaviors] = useState<string[]>([])
 
   const activity = ACTIVITIES.find((a) => a.id === id) ?? null
-  const bucket = child ? childBucket(child, isoToday()) : null
-  const allowed = activity && bucket && activity.ageBuckets.includes(bucket)
 
   useEffect(() => {
-    if (!allowed) navigate('#/home')
-  }, [allowed])
+    if (!activity) navigate('#/home')
+  }, [activity])
 
-  if (!allowed || !activity) return null
+  if (!activity) return null
 
   const finish = (extras?: { mood?: string; behaviors?: string[] }) => {
     let autoRecorded = false

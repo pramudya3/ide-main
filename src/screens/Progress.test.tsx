@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { act } from 'react'
 import { Progress } from './Progress'
 import { addChild, storeReady, resetStore, addPlayRecord } from '../store/store'
 import { renderScreen } from '../test/render'
@@ -56,6 +57,23 @@ describe('Progress screen', () => {
     const dayCols = [...host.querySelectorAll('.flex.flex-col.items-center.gap-1\\.5')]
     const selCol = dayCols.find((col) => col.textContent?.includes('Sel'))
     expect(selCol?.textContent).toContain('✓')
+
+    vi.useRealTimers()
+  })
+
+  it('memperbarui tampilan secara reaktif saat addPlayRecord dipanggil', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-09-22T10:00:00.000Z'))
+
+    const host = renderScreen(<Progress />)
+    expect(host.textContent).toContain('0x bermain')
+    expect(host.textContent).toContain('0 aktivitas selesai')
+
+    act(() => {
+      addPlayRecord('masuk-keluar')
+    })
+    expect(host.textContent).toContain('1x bermain')
+    expect(host.textContent).toContain('1 aktivitas selesai')
 
     vi.useRealTimers()
   })

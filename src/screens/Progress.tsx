@@ -2,7 +2,7 @@ import { AppShell } from '../components/AppShell'
 import { ACTIVITIES } from '../data/activities'
 import { countSkillPlays } from '../lib/skillStats'
 import { getMonthlyPlayRecords, getWeekDays, getWeeklyPlayRecords, isoToday } from '../store/store'
-import { useChild, useLastPlayedId } from '../store/useStore'
+import { useActiveChildren, useChild, useHistory, useLastPlayedId } from '../store/useStore'
 import { shareActivity } from './share'
 
 const stageFor = (count: number): { emoji: string; label: string } => {
@@ -14,9 +14,12 @@ const stageFor = (count: number): { emoji: string; label: string } => {
 
 export const Progress = () => {
   const child = useChild()
+  const activeChildren = useActiveChildren()
   const lastPlayedId = useLastPlayedId()
+  useHistory()
+  const activeIds = activeChildren.map((c) => c.id)
   const isoNow = isoToday()
-  const monthlyRecords = getMonthlyPlayRecords(isoNow)
+  const monthlyRecords = getMonthlyPlayRecords(isoNow, activeIds)
   const count = monthlyRecords.length
   const stage = stageFor(count)
   const pct = Math.min(100, Math.round((count / 30) * 100))
@@ -24,7 +27,7 @@ export const Progress = () => {
   const focus = countSkillPlays(monthlyRecords)
 
   const weekDays = getWeekDays(isoNow)
-  const weeklyRecords = getWeeklyPlayRecords(isoNow)
+  const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)
   const playedDatesThisWeek = new Set(weeklyRecords.map((r) => r.date))
   const weeklyMinutes = weeklyRecords.reduce((total, r) => {
     const act = ACTIVITIES.find((a) => a.id === r.activityId)
