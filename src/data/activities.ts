@@ -4831,8 +4831,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Tambahkan tetes pewarna makanan ke beras untuk variasi warna."
   },
   {
-      "id": "gulingkan-bola-ke-jari-kaki",
-      "title": "Gulingkan Bola ke Jari Kaki",
+      "id": "aroma-segar-daun-pandan-bayi",
+      "title": "Mencium Aroma Segar Daun Pandan",
       "ageBuckets": [
           "6-9"
       ],
@@ -4840,32 +4840,32 @@ export const ACTIVITIES: Activity[] = [
       "energy": "calm",
       "location": "indoor",
       "materials": [
-          "bola"
+          "daun"
       ],
       "prep": "none",
       "steps": [
-          "Baringkan si kecil di atas matras empuk dengan nyaman.",
-          "Gulingkan bola karet atau bola kain lembut dari pangkal paha menuju ujung jari kakinya.",
-          "Sentuhkan bola ke telapak kakinya sambil berucap ceria: \"Sentuh jemari!\"",
-          "Biarkan si kecil mencoba menendang atau menghentakkan kakinya."
+          "Ambil selembar daun pandan segar yang bersih dari dapur.",
+          "Remas sedikit daun pandan di jemari Anda hingga mengeluarkan aroma wangi alami yang lembut.",
+          "Dekatkan perlahan ke dekat hidung si kecil berjarak beberapa sentimeter dan biarkan ia menghirup aromanya.",
+          "Perhatikan ekspresi wajah dan kedipan mata si kecil yang mengenali sensasi aroma baru."
       ],
       "parentScript": [
-          "\"Bolanya menggelinding turun: sreeet!\"",
-          "\"Sentuh jari kaki adik, geli ya?\"",
-          "\"Ayo tendang bolanya pelan-pelan!\"",
-          "\"Wah, kaki adik kuat sekali!\""
+          "\"Hmm... wangi sekali daun pandan hijau ini sayang.\"",
+          "\"Cium aromanya pelan-pelan: hirup napas yang segar...\"",
+          "\"Indah sekali anugerah indra penciuman adik.\"",
+          "\"Adik tersenyum mencium wangi daun alami ini!\""
       ],
       "skills": [
           "sensorik",
-          "motorik-kasar",
-          "sebab-akibat"
+          "kognitif",
+          "bahasa"
       ],
       "ifNotInterested": [
-          "Ganti arah gelinding ke bagian lengan dan tangan",
-          "Gunakan bola dengan tekstur berbeda yang lembut",
-          "Ucapkan kata berirama saat bola digulingkan"
+          "Gunakan daun jeruk purut yang harum lembut sebagai alternatif",
+          "Kibaskan daun perlahan agar angin beraroma lembut menghampirinya",
+          "Ajak si kecil meraba permukaan daun pandan yang halus"
       ],
-      "variation": "Gulingkan bola di atas punggung si kecil saat tummy time."
+      "variation": "Kenalkan aroma buah pisang matang yang baru dikupas kulitnya."
   },
   {
       "id": "intip-wajah-dari-kardus",
@@ -5820,8 +5820,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Tantang anak menendang bola pelan menggunakan kaki ke arah gawang."
   },
   {
-      "id": "menara-tiga-balok-kayu",
-      "title": "Menara Tiga Balok Kayu",
+      "id": "meremas-spons-air-warna",
+      "title": "Meremas Busa Spons di Mangkuk",
       "ageBuckets": [
           "12-18"
       ],
@@ -5829,32 +5829,34 @@ export const ACTIVITIES: Activity[] = [
       "energy": "chill",
       "location": "indoor",
       "materials": [
-          "balok"
+          "spons",
+          "mangkuk",
+          "air"
       ],
-      "prep": "none",
+      "prep": "minimal",
       "steps": [
-          "Sediakan 3 buah balok kayu berukuran kubus yang sama.",
-          "Letakkan balok pertama di lantai, lalu tumpuk balok kedua di atasnya.",
-          "Berikan balok ketiga ke tangan anak dan arahkan meletakkannya di puncak menara.",
-          "Tepuk tangan saat ketiga balok berdiri seimbang."
+          "Sediakan dua buah mangkuk plastik di atas nampan, satu berisi air suam kuku dan satu mangkuk kosong.",
+          "Celupkan spons cuci piring baru yang bersih ke dalam air hingga menyerap basah.",
+          "Bimbing kedua tangan si kecil meremas spons kuat-kuat di atas mangkuk kosong: kucuuuur!",
+          "Biarkan si kecil mengamati air yang mengucur deras keluar dari pori-pori spons."
       ],
       "parentScript": [
-          "\"Satu balok di bawah, dua di tengah...\"",
-          "\"Taruh yang ketiga di paling atas: hap!\"",
-          "\"Seimbang menara tingginya!\"",
-          "\"Pintar sekali konsentrasi tangan adik!\""
+          "\"Celupkan spons empuknya ke dalam air... serap airnya!\"",
+          "\"Bawa ke mangkuk sebelah lalu remas kuat-kuat: crooot!\"",
+          "\"Lihat airnya mengucur turun seperti hujan rintik-rintik.\"",
+          "\"Kedua tangan mungilmu sangat kuat meremas spons!\""
       ],
       "skills": [
+          "sensorik",
           "motorik-halus",
-          "kognitif",
-          "kesabaran"
+          "sebab-akibat"
       ],
       "ifNotInterested": [
-          "Mulai dengan menara dua balok dulu",
-          "Biarkan anak merobohkan menara yang Anda buat terlebih dahulu",
-          "Gunakan balok dengan warna favoritnya"
+          "Biarkan anak meremas spons dalam keadaan kering terlebih dahulu",
+          "Bunda yang meremas spons dan biarkan air menetes lembut di punggung tangan anak",
+          "Gunakan spons warna-warni yang dipotong seukuran genggaman tangan"
       ],
-      "variation": "Ajak anak menyusun balok secara mendatar membentuk barisan kereta api."
+      "variation": "Hitung bersama berapa kali remasan hingga air di spons habis terkuras."
   },
   {
       "id": "baca-buku-tunjuk-gambar-kucing",
@@ -6080,39 +6082,39 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Ajak anak menepuk balon saat melayang turun perlahan."
   },
   {
-      "id": "bermain-cilukba-balik-pintu-kamar",
-      "title": "Cilukba di Balik Pintu Kamar",
+      "id": "merangkak-menerobos-kaki-meja",
+      "title": "Terowongan Seru Kaki Meja",
       "ageBuckets": [
           "12-18"
       ],
-      "durationMin": 5,
+      "durationMin": 10,
       "energy": "active",
       "location": "indoor",
       "materials": [],
-      "prep": "none",
+      "prep": "minimal",
       "steps": [
-          "Pastikan pintu kamar dalam posisi terkunci ganjal agar tidak terjepit.",
-          "Berdirilah di balik kusen pintu dan sembunyikan badan Anda.",
-          "Munculkan kepala sambil tersenyum lebar: \"Ciluk... baa!\".",
-          "Sembunyi kembali dan tunggu si kecil melangkah mendekat mencari Anda."
+          "Bentangkan kain atau selimut tipis menutupi bagian atas meja makan rendah sehingga membentuk lorong terowongan.",
+          "Duduklah di ujung seberang terowongan meja sambil tersenyum menyambut si kecil.",
+          "Ajak si kecil merangkak menembus lorong di bawah meja menuju arah Anda.",
+          "Sambut si kecil dengan pelukan hangat saat berhasil keluar dari ujung terowongan."
       ],
       "parentScript": [
-          "\"Di mana Bunda bersembunyi ya?\"",
-          "\"Ciluk... baa! Ada Bunda di balik pintu!\"",
-          "\"Adik melangkah ke sini mencari Bunda.\"",
-          "\"Peluk erat Bunda, anak pintar yang berani!\""
+          "\"Lihat ada terowongan gua rahasia di bawah meja!\"",
+          "\"Ayo merangkak masuk ke dalam terowongan: maju pelan-pelan...\"",
+          "\"Bunda menunggu di ujung sini, senyum manismu sudah kelihatan!\"",
+          "\"Hore, penjelajah cilik berhasil keluar terowongan dengan hebat!\""
       ],
       "skills": [
-          "sosial-emosional",
           "motorik-kasar",
-          "kognitif"
+          "spasial",
+          "keberanian"
       ],
       "ifNotInterested": [
-          "Munculkan tangan Anda terlebih dahulu sambil melambai",
-          "Panggil namanya dengan suara berbisik lucu",
-          "Ajak boneka ikut mengintip dari balik pintu"
+          "Buka sedikit kain penutup agar cahaya masuk lebih terang",
+          "Gelindingkan bola mainan melewati kolong meja terlebih dahulu",
+          "Temani merangkak bersama di sisinya"
       ],
-      "variation": "Tukar peran: biarkan si kecil bersembunyi dan Anda yang mencarinya."
+      "variation": "Letakkan bantal empuk di dalam kolong meja sebagai rintangan mendaki."
   },
   {
       "id": "jalan-membawa-botol-air-kecil",
@@ -6854,39 +6856,41 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Buat garis halte berhenti di mana mobil harus berhenti menjemput boneka."
   },
   {
-      "id": "jalan-mundur-langkah-kereta",
-      "title": "Langkah Mundur Kereta Api",
+      "id": "melompat-seperti-katak-ke-daun",
+      "title": "Lompat Katak dari Daun Teratai",
       "ageBuckets": [
           "24-36"
       ],
       "durationMin": 10,
       "energy": "active",
       "location": "indoor",
-      "materials": [],
-      "prep": "none",
+      "materials": [
+          "kertas"
+      ],
+      "prep": "minimal",
       "steps": [
-          "Pegang kedua tangan si kecil sambil berdiri berhadapan.",
-          "Ajak si kecil melangkah mundur perlahan satu demi satu: \"Mundur... satu, dua, tiga!\".",
-          "Tirukan bunyi peluit kereta api saat bergerak mundur: \"Tuuut tuuut!\".",
-          "Lepaskan pegangan tangan perlahan saat si kecil sudah percaya diri melangkah mundur sendiri."
+          "Letakkan 3 lembar kertas bekas atau keset kecil di lantai dengan jarak dekat sebagai 'daun teratai'.",
+          "Tunjukkan posisi jongkok dengan kedua tangan menyentuh lantai seperti katak bersiap melompat.",
+          "Ajak si kecil melompat ke depan mendarat di atas kertas: \"Katak lompat... hap!\".",
+          "Ajak menirukan suara katak riang gembira setiap kali mendarat di atas daun."
       ],
       "parentScript": [
-          "\"Kereta apinya mau mundur ke stasiun!\"",
-          "\"Lihat ke belakang sedikit dan langkahkan kaki: mundur, mundur!\"",
-          "\"Hati-hati langkah kakimu sayang.\"",
-          "\"Hebat, keseimbangan tubuh adik luar biasa mantap!\""
+          "\"Jongkok rendah seperti katak hijau yang lincah.\"",
+          "\"Bersiap... satu, dua, tiga: lompaaat... hap!\"",
+          "\"Kwek-kwek atau ungkkk! Kataknya mendarat di daun teratai.\"",
+          "\"Kedua kakimu melompat dan mendarat dengan sangat seimbang!\""
       ],
       "skills": [
           "motorik-kasar",
           "keseimbangan",
-          "proprioseptif"
+          "koordinasi"
       ],
       "ifNotInterested": [
-          "Tarik mainan beroda ke belakang bersama-sama",
-          "Gunakan garis lurus di ubin lantai sebagai panduan",
-          "Pegang erat pinggangnya memberi rasa aman"
+          "Cukup melangkah lebar terlebih dahulu tanpa melompat tinggi",
+          "Ajak boneka melompat dari satu kertas ke kertas lainnya",
+          "Pegang kedua tangan anak saat ia melompat pelan"
       ],
-      "variation": "Lakukan langkah mundur melewati deretan bantal tipis di lantai."
+      "variation": "Hitung jumlah lompatan dari daun pertama hingga daun terakhir."
   },
   {
       "id": "cuci-piring-gelas-plastik-busa",
@@ -10283,8 +10287,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Kombinasikan dengan suara khas hewan masing-masing saat bergerak."
   },
   {
-      "id": "meronce-sedotan-ke-tali-sepatu",
-      "title": "Meronce Sedotan Warna-Warni",
+      "id": "menjiplak-bentuk-daun-krayon",
+      "title": "Usap Jiplak Daun dengan Krayon",
       "ageBuckets": [
           "36-48"
       ],
@@ -10292,33 +10296,34 @@ export const ACTIVITIES: Activity[] = [
       "energy": "calm",
       "location": "indoor",
       "materials": [
-          "sedotan",
-          "tali"
+          "daun",
+          "kertas",
+          "krayon"
       ],
       "prep": "minimal",
       "steps": [
-          "Potong sedotan kertas atau plastik bersih menjadi ruas-ruas sepanjang 3 sentimeter.",
-          "Siapkan seutas tali sepatu bersih yang memiliki ujung kaku agar mudah dimasukkan.",
-          "Tunjukkan cara memegang sedotan di satu tangan dan memasukkan ujung tali dengan tangan lainnya.",
-          "Tarik sedotan sampai ke ujung tali dan ulangi hingga membentuk kalung panjang."
+          "Ambil selembar daun gugur dengan tulang daun yang menonjol jelas dan letakkan di bawah selembar kertas putih.",
+          "Gunakan krayon dengan posisi dimiringkan atau rebah di atas kertas tepat di area daun berada.",
+          "Bimbing tangan anak mengusap krayon bolak-balik dengan tekanan lembut.",
+          "Amati bersama saat pola tulang-tulang daun muncul di permukaan kertas seperti keajaiban gambar."
       ],
       "parentScript": [
-          "\"Pegang tali yang kaku ini seperti memegang pensil kecil.\"",
-          "\"Masukkan ke dalam lubang sedotan, dorong perlahan sampai tembus ke belakang.\"",
-          "\"Tarik sedotannya ke bawah, hore satu manik sudah masuk!\"",
-          "\"Kedua tanganmu bekerja sama dengan sangat kompak dan sabar.\""
+          "\"Raba tulang daun ini di bawah kertas, terasa menonjol ya.\"",
+          "\"Pegang krayonnya rebah dan usap perlahan: sreeek... sreeek!\"",
+          "\"Wah, garis-garis tulang daunnya mulai muncul di kertas putih!\"",
+          "\"Karya cetak alam buatan jemari terampilmu sangat indah dan rapi!\""
       ],
       "skills": [
           "motorik-halus",
-          "konsentrasi",
-          "koordinasi-mata-tangan"
+          "kreativitas",
+          "kognitif"
       ],
       "ifNotInterested": [
-          "Gunakan sedotan yang dipotong lebih panjang agar lubang lebih mudah dipegang.",
-          "Gunakan benda berlubang besar seperti cincin kardus.",
-          "Pegang tali bersama-sama saat memasukkan manik pertama."
+          "Gunakan koin koinan di bawah kertas sebagai gantinya",
+          "Bunda yang mengusap dan biarkan anak melihat garis yang muncul secara bertahap",
+          "Gunakan krayon warna cerah kesukaannya"
       ],
-      "variation": "Ikat kedua ujung tali setelah selesai untuk dijadikan kalung mainan atau gelang tangan."
+      "variation": "Gunakan dua jenis bentuk daun yang berbeda untuk membandingkan pola urat daunnya."
   },
   {
       "id": "membuat-teropong-kardus-bintang",
@@ -14527,8 +14532,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Jinjit melangkah mengikuti garis tepi karpet tanpa keluar jalur."
   },
   {
-      "id": "mengaduk-air-dengan-sendok-sup",
-      "title": "Mengaduk Pusaran Air di Mangkuk",
+      "id": "menuang-air-dari-cangkir-ke-mangkuk",
+      "title": "Menuang Air Cangkir ke Mangkuk",
       "ageBuckets": [
           "12-18",
           "18-24"
@@ -14537,34 +14542,34 @@ export const ACTIVITIES: Activity[] = [
       "energy": "chill",
       "location": "indoor",
       "materials": [
+          "cangkir",
           "mangkuk",
-          "air",
-          "sendok"
+          "air"
       ],
       "prep": "minimal",
       "steps": [
-          "Isi mangkuk plastik besar dengan air bersih setinggi dua jari.",
-          "Berikan sendok sup besar kepada anak.",
-          "Tunjukkan cara memutar sendok di dalam air membentuk pusaran melingkar yang indah.",
-          "Biarkan anak mengaduk air dan mengamati pusaran air yang berputar di tengah mangkuk."
+          "Siapkan nampan plastik, lalu taruh mangkuk lebar dan cangkir plastik kecil berisi sedikit air.",
+          "Bimbing si kecil memegang telinga atau badan cangkir dengan kedua tangannya.",
+          "Ajak si kecil memiringkan cangkir perlahan untuk mengucurkan air ke dalam mangkuk: kucuuuur!",
+          "Biarkan si kecil mengulang menuang air bolak-balik dengan asyik di atas nampan."
       ],
       "parentScript": [
-          "\"Pegang gagang sendok sup ini dengan mantap ya koki cilik.\"",
-          "\"Putar sendoknya di dalam air: aduk... aduk... memutar cepat!\"",
-          "\"Lihat ada pusaran air kecil berputar di tengah mangkuk seperti angin puyuh!\"",
-          "\"Pergelangan tanganmu bergerak memutar dengan sangat luwes dan terampil!\""
+          "\"Pegang cangkirnya dengan dua tangan yang kuat ya sayang.\"",
+          "\"Miringkan pelan-pelan: currr... airnya mengalir masuk ke mangkuk!\"",
+          "\"Dengar suara gemericik airnya yang segar.\"",
+          "\"Hebat, tangan adik semakin stabil dan pintar mengontrol gerakan!\""
       ],
       "skills": [
           "motorik-halus",
-          "sebab-akibat",
-          "pretend-play"
+          "koordinasi-mata-tangan",
+          "kemandirian"
       ],
       "ifNotInterested": [
-          "Masukkan selembar daun kecil agar anak bisa melihat daun berputar mengikuti pusaran air.",
-          "Gunakan mangkuk tanpa air untuk pura-pura mengaduk sup terlebih dahulu.",
-          "Bunda yang mengaduk dan biarkan anak menyentuh pusaran airnya."
+          "Gunakan beras atau biji kacang hijau kering sebagai pengganti air terlebih dahulu",
+          "Pegang tangan si kecil saat menuangkan kucuran pertama",
+          "Biarkan si kecil mencelupkan jemarinya ke air di dalam mangkuk"
       ],
-      "variation": "Teteskan satu tetes pewarna makanan alami untuk melihat warna berputar membaur."
+      "variation": "Gunakan dua cangkir berbeda ukuran untuk menuang bergantian."
   },
   {
       "id": "bermain-mobil-kardus-tali-panjang",
@@ -15033,8 +15038,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Bentuk tali melengkung seperti ular dan ajak anak meniti jalan yang berbelok-belok."
   },
   {
-      "id": "menangkap-ikan-tutup-botol-sendok",
-      "title": "Memancing Ikan Tutup Botol di Air",
+      "id": "meneteskan-air-dengan-pipet-atau-sedotan",
+      "title": "Tetesan Air Pelangi di Kapas",
       "ageBuckets": [
           "24-36",
           "36-48"
@@ -15043,35 +15048,35 @@ export const ACTIVITIES: Activity[] = [
       "energy": "chill",
       "location": "indoor",
       "materials": [
-          "baskom",
+          "kapas",
           "air",
-          "tutup botol",
-          "sendok"
+          "sedotan",
+          "piring"
       ],
       "prep": "minimal",
       "steps": [
-          "Isi baskom dengan air setinggi dua ruas jari dan apungkan 5 tutup botol plastik warna-warni.",
-          "Berikan sendok sup atau saringan teh kecil kepada anak sebagai alat pancing.",
-          "Ajak anak menyerok tutup botol yang terapung satu per satu tanpa menggunakan bantuan tangan lain.",
-          "Pindahkan 'ikan' tutup botol yang berhasil ditangkap ke dalam mangkuk kering di sebelahnya."
+          "Tata beberapa keping kapas bulat di atas piring plastik datar.",
+          "Siapkan mangkuk kecil air berwarna dengan sedikit tetesan pewarna makanan.",
+          "Tunjukkan cara mencelupkan ujung sedotan ke air, menutup lubang atasnya dengan jempol, lalu melepasnya di atas kapas.",
+          "Biarkan anak asyik meneteskan air ke kapas dan mengamati air terserap menyebar dengan indah."
       ],
       "parentScript": [
-          "\"Lihat ikan-ikan tutup botol warna-warni berenang lincah di kolam air!\"",
-          "\"Serok perlahan dengan sendok supmu: angkat ke atas... hap! Tertangkap satu ikan merah!\"",
-          "\"Pindahkan ke mangkuk nelayan cilik, jangan sampai airnya tumpah banyak ya.\"",
-          "\"Kesabaran dan ketepatan koordinasi tanganmu sungguh luar biasa hebat!\""
+          "\"Tutup lubang atas sedotan dengan jempolmu yang kuat: tahan airnya!\"",
+          "\"Bawa ke atas kapas, lalu buka jempolmu: tik... tik... menetes!\"",
+          "\"Lihat kapas putihnya menyerap air warna-warni seperti bunga mekar.\"",
+          "\"Jari-jemarimu sungguh sangat teliti mengontrol tetesan air ini!\""
       ],
       "skills": [
           "motorik-halus",
-          "koordinasi-mata-tangan",
+          "sebab-akibat",
           "konsentrasi"
       ],
       "ifNotInterested": [
-          "Gunakan mangkuk kecil untuk menyerok jika sendok terasa terlalu sulit.",
-          "Biarkan anak mengambil tutup botol menggunakan kedua tangannya langsung.",
-          "Ajak meniup tutup botol agar berlayar sebelum ditangkap."
+          "Gunakan sendok teh kecil untuk menuang tetesan air bila menutup sedotan masih sulit",
+          "Biarkan anak meremas kapas yang sudah basah warna-warni",
+          "Bunda yang meneteskan dan biarkan anak menunjuk kapas mana yang ingin ditetesi"
       ],
-      "variation": "Tantang anak menangkap tutup botol dengan warna tertentu sesuai instruksi Bunda."
+      "variation": "Gunakan dua warna air berbeda pada satu kapas untuk melihat percampuran warnanya."
   },
   {
       "id": "bermain-pasar-buah-kardus-koin",
@@ -15195,8 +15200,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Tantang anak mencari benda tertentu di dalam tas berdasarkan instruksi: \"Tolong carikan benda yang bulat!\""
   },
   {
-      "id": "meronce-cincin-kardus-ke-tali-panjang",
-      "title": "Meronce Gelang Cincin Kardus",
+      "id": "stempel-tutup-botol-kertas",
+      "title": "Mengecap Lingkaran Tutup Botol",
       "ageBuckets": [
           "24-36",
           "36-48"
@@ -15205,33 +15210,34 @@ export const ACTIVITIES: Activity[] = [
       "energy": "chill",
       "location": "indoor",
       "materials": [
-          "kardus",
-          "tali"
+          "tutup botol",
+          "kertas",
+          "piring"
       ],
       "prep": "minimal",
       "steps": [
-          "Potong karton kardus bekas menjadi 6 keping lingkaran dan buat lubang sebesar koin di tengahnya.",
-          "Siapkan seutas tali sepatu bersih yang ujungnya kaku.",
-          "Bimbing anak memegang cincin kardus dengan satu tangan dan memasukkan ujung tali dengan tangan lainnya.",
-          "Tarik cincin kardus sampai ke ujung simpul tali hingga berjejer membentuk gelang panjang."
+          "Tuang sedikit pewarna makanan alami ke atas piring plastik beralas spons basah sebagai bantalan cap.",
+          "Sediakan selembar kertas gambar dan beberapa tutup botol bekas dengan ukuran berbeda.",
+          "Bimbing si kecil mencelupkan bibir lingkaran tutup botol ke bantal cap lalu menekannya ke atas kertas: cap... cap!",
+          "Biarkan si kecil bebas berkreasi mencetak lingkaran warna-warni seperti balon-balon indah di udara."
       ],
       "parentScript": [
-          "\"Pegang cincin kardusnya di tangan kiri, dan pegang ujung tali di tangan kanan.\"",
-          "\"Masukkan talinya menembus lubang cincin: cusss! Tarik ke bawah sampai mentok.\"",
-          "\"Satu cincin sudah terpasang, sekarang ambil cincin kedua yang berwarna cerah!\"",
-          "\"Kedua tanganmu bekerja sama dengan sangat teliti dan penuh kesabaran yang indah.\""
+          "\"Celupkan bibir tutup botol ke cap warna: satu, dua, angkat!\"",
+          "\"Tekan ke kertas putih: caaap! Lihat ada lingkaran sempurna!\"",
+          "\"Bagus sekali polanya, seperti gelembung udara yang terbang tinggi.\"",
+          "\"Tanganmu sangat kreatif dan terampil mencetak pola rapi!\""
       ],
       "skills": [
           "motorik-halus",
-          "koordinasi-mata-tangan",
-          "kesabaran"
+          "kreativitas",
+          "spasial"
       ],
       "ifNotInterested": [
-          "Gunakan cincin kardus dengan lubang yang lebih besar.",
-          "Ganti tali dengan stik kayu panjang sehingga anak cukup menusukkan cincin kardus ke stik.",
-          "Warnai cincin kardus bersama krayon sebelum dironce."
+          "Gunakan cetakan potongan pelepah pisang atau kentang",
+          "Bunda yang mengecap pola pertama lalu ajak anak melanjutkannya",
+          "Buat garis bulat di kertas dan ajak anak mengecap di dalam garis tersebut"
       ],
-      "variation": "Ikat kedua ujung tali setelah selesai untuk dijadikan kalung mainan boneka."
+      "variation": "Hubungkan beberapa lingkaran cap dengan garis pensil membentuk ulat bulu yang lucu."
   },
   {
       "id": "menyelamatkan-mainan-dari-selotip-lantai",
@@ -15350,42 +15356,43 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Ajak anak menyanyikan lagu anak favorit lewat corong gelas telepon kaleng."
   },
   {
-      "id": "meniup-bola-kapas-lintas-meja-lebar",
-      "title": "Lomba Tiup Bola Kapas di Meja",
+      "id": "meniup-kincir-angin-kertas",
+      "title": "Meniup Kincir Angin Berputar",
       "ageBuckets": [
           "24-36",
           "36-48"
       ],
-      "durationMin": 15,
-      "energy": "active",
+      "durationMin": 10,
+      "energy": "chill",
       "location": "indoor",
       "materials": [
-          "kapas"
+          "kertas",
+          "sedotan"
       ],
       "prep": "minimal",
       "steps": [
-          "Tentukan garis start dan finis di atas meja makan beralas rata berjarak satu langkah.",
-          "Letakkan satu bola kapas kecil yang ringan di garis start.",
-          "Tunjukkan cara merendahkan posisi kepala sejajar dengan meja dan meniup bola kapas: fuuuh!",
-          "Ajak anak meniup berulang-ulang hingga bola kapas meluncur menyeberangi meja ke garis finis."
+          "Siapkan kincir angin kertas sederhana yang ditancapkan longgar pada ujung sedotan atau sumpit.",
+          "Pegang kincir angin sejajar di depan wajah anak berjarak sejengkal.",
+          "Ajak anak menarik napas lewat hidung lalu meniup kuat-kuat ke arah baling-baling kincir: fuuuh!",
+          "Saksikan bersama saat kincir angin berputar kencang menghasilkan hembusan angin sejuk."
       ],
       "parentScript": [
-          "\"Sejajarkan dagumu dengan meja, ambil napas panjang lewat hidung.\"",
-          "\"Sekarang tiup bola kapasnya kuat-kuat: fuuuuh! Meluncur cepat!\"",
-          "\"Lihat bola kapasnya melayang ringan seperti kepingan salju tertiup angin.\"",
-          "\"Hore, bola kapasmu berhasil mencapai garis finis! Kekuatan napasmu hebat sekali!\""
+          "\"Tarik napas panjang dari hidung yang dalam...\"",
+          "\"Lalu hembuskan tiupan bibirmu kencang-kencang: fuuuuh!\"",
+          "\"Lihat baling-baling kincirnya berputar cepat sekali: wusss!\"",
+          "\"Hebat, tiupan napasmu sangat terarah dan kuat!\""
       ],
       "skills": [
           "motorik-oral",
           "koordinasi-napas",
-          "daya-fokus"
+          "sebab-akibat"
       ],
       "ifNotInterested": [
-          "Gunakan sedotan untuk mengarahkan tiupan angin jika anak lelah merendahkan badan.",
-          "Kipas bola kapas menggunakan selembar kardus bekas.",
-          "Dekatkan garis finis cukup 20 sentimeter dari posisi bola."
+          "Ajak anak berlari keliling ruangan sambil memegang kincir agar berputar ditiup angin lari",
+          "Bunda yang meniup kincirnya terlebih dahulu ke arah rambut anak",
+          "Gunakan kertas berwarna terang untuk kincir anginnya"
       ],
-      "variation": "Buat pembatas jalan dari buku di kiri dan kanan meja agar bola kapas meluncur lurus."
+      "variation": "Hitung bersama berapa detik kincir terus berputar setelah ditiup satu kali."
   },
   {
       "id": "bermain-lintang-rintangan-kursi-dan-tali",
@@ -15581,13 +15588,13 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Lebarkan jarak sungai sedikit demi sedikit seiring bertambahnya rasa percaya diri anak."
   },
   {
-      "id": "mengupas-kulit-telur-rebus-batita",
-      "title": "Mengupas Telur Rebus Bersama Bunda",
+      "id": "mengupas-buah-jeruk-manis-bersama",
+      "title": "Mengupas Buah Jeruk Manis",
       "ageBuckets": [
           "24-36",
           "36-48"
       ],
-      "durationMin": 15,
+      "durationMin": 10,
       "energy": "chill",
       "location": "indoor",
       "materials": [
@@ -15595,29 +15602,28 @@ export const ACTIVITIES: Activity[] = [
       ],
       "prep": "minimal",
       "steps": [
-          "Sediakan sebutir telur ayam rebus matang yang sudah dingin di piring plastik.",
-          "Ketuk pelan telur ke meja hingga cangkangnya retak halus merata di sekelilingnya.",
-          "Bimbing jemari anak menjumput dan mengelupas kepingan cangkang telur sedikit demi sedikit.",
-          "Kumpulkan serpihan cangkang ke piring kecil dan amati telur putih yang mulus bersih."
+          "Sediakan buah jeruk manis yang berkulit empuk dan buat sobekan kecil di pucuknya sebagai awalan.",
+          "Letakkan jeruk di piring plastik di hadapan si kecil.",
+          "Bimbing jempol dan telunjuk si kecil mencungkil dan menarik kulit jeruk sedikit demi sedikit.",
+          "Kumpulkan kulit jeruk di tepi piring dan pisahkan bulir jeruk manis untuk dicicipi bersama."
       ],
       "parentScript": [
-          "\"Ketuk pelan cangkang telurnya: tok... tok! Lihat kulitnya retak seperti mozaik indah.\"",
-          "\"Gunakan jempol dan telunjukmu untuk mencungkil cangkangnya: tarik perlahan!\"",
-          "\"Wah, putih telurnya mulai terlihat bersih dan mulus di balik cangkangnya.\"",
-          "\"Jemari tanganmu sangat sabar dan tekun mengupas makanan sehat ini!\""
+          "\"Pegang buah jeruk bulat ini dengan mantap sayang.\"",
+          "\"Jepit kulit oranyenya dengan jari telunjuk dan jempol: tarik ke luar pelan-pelan!\"",
+          "\"Hmm... harum sekali aroma segar kulit jeruknya ya!\"",
+          "\"Jemari tanganmu sangat terampil dan mandiri mengupas buah!\""
       ],
       "skills": [
           "motorik-halus",
           "pincer-grasp",
-          "kemandirian",
-          "kesabaran"
+          "kemandirian"
       ],
       "ifNotInterested": [
-          "Kupas separuh cangkang terlebih dahulu agar anak tinggal menyelesaikan sisa ujungnya.",
-          "Ganti dengan mengupas buah jeruk manis yang kulitnya lebih empuk.",
-          "Biarkan anak meremas serpihan cangkang telur kering di piring."
+          "Kupas separuh jeruk terlebih dahulu agar anak tinggal melepas sisa kulitnya",
+          "Ajak anak mencium aroma kulit jeruk yang baru disobek",
+          "Biarkan anak memisahkan juring-juring buah jeruknya"
       ],
-      "variation": "Potong telur rebus menjadi dua bagian dan cicipi bersama sebagai camilan sehat bergizi."
+      "variation": "Hitung bersama ada berapa juring buah jeruk yang siap dimakan."
   },
   {
       "id": "bermain-meniup-baling-kertas",
@@ -17797,7 +17803,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "meraih-gelas-plastik-susun": "🥤",
   "tuang-beras-gelas": "🍚",
   "raba-beras-nampan": "🍚",
-  "gulingkan-bola-ke-jari-kaki": "⚽",
+  "aroma-segar-daun-pandan-bayi": "🌿",
   "intip-wajah-dari-kardus": "📦",
   "genggam-balok-dua-tangan": "🪵",
   "sentuhan-gelas-air-sejuk": "🥛",
@@ -17824,14 +17830,13 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "berdiri-topang-sofa-raih-mainan": "🛋️",
   "cium-wangi-daun-jeruk": "🍃",
   "gelinding-bola-ke-gawang-kardus": "🥅",
-  "menara-tiga-balok-kayu": "🧱",
+  "meremas-adonan-tepung-hangat": "🥟",
   "baca-buku-tunjuk-gambar-kucing": "📖",
   "pindah-kancing-pakai-sendok": "🥄",
   "susun-piramida-tiga-gelas-terbalik": "🥤",
   "genggam-dan-lempar-kaos-kaki": "🧦",
-  "meremas-adonan-tepung-hangat": "🥟",
   "tiup-balon-lepas-terbang": "🎈",
-  "bermain-cilukba-balik-pintu-kamar": "🚪",
+  "merangkak-menerobos-kaki-meja": "⛺",
   "jalan-membawa-botol-air-kecil": "🍼",
   "berbagi-biskuit-patah-dua": "🍪",
   "sapu-lantai-kain-lap-bersama": "🧽",
@@ -17852,7 +17857,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "bermain-pasar-buah-di-rumah": "🍎",
   "jepitkan-kaos-kaki-ke-baskom": "🧺",
   "lintasan-mobil-kardus-berkelok": "🏎️",
-  "jalan-mundur-langkah-kereta": "🚂",
+  "melompat-seperti-katak-ke-daun": "🐸",
   "cuci-piring-gelas-plastik-busa": "🧽",
   "tebak-benda-dalam-tas-kain": "🎒",
   "jemur-kaos-kaki-di-tali-jemuran": "🧦",
@@ -17944,7 +17949,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "pesta-teh-tata-meja-santun": "🫖",
   "meraba-es-batu-mencair": "🧊",
   "senam-gerak-hewan-cerita": "🐒",
-  "meronce-sedotan-ke-tali-sepatu": "🧵",
+  "menjiplak-bentuk-daun-krayon": "🖍️",
   "membuat-teropong-kardus-bintang": "🔭",
   "tepuk-irama-suku-kata-nama": "👏",
   "terapung-atau-tenggelam-baskom": "🚢",
@@ -18056,7 +18061,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "petak-umpet-suara-bel-kecil": "🔔",
   "kelompokkan-sendok-dan-garpu-plastik": "🍴",
   "berjalan-jinjit-seperti-anak-ayam": "🐥",
-  "mengaduk-air-dengan-sendok-sup": "🥣",
+  "menuang-air-dari-cangkir-ke-mangkuk": "🥛",
   "bermain-mobil-kardus-tali-panjang": "🚂",
   "menatap-bayangan-dedaunan-matahari": "☀️",
   "bermain-telepon-cangkir-kain": "📞",
@@ -18069,21 +18074,21 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "mencelup-dan-memeras-spons-air": "🧽",
   "bermain-koki-menggulung-kain-handuk": "🥐",
   "berjalan-mengikuti-tali-lurus-lantai": "〰️",
-  "menangkap-ikan-tutup-botol-sendok": "🎣",
+  "meneteskan-air-dengan-pipet-atau-sedotan": "💧",
   "bermain-pasar-buah-kardus-koin": "🍎",
   "lintasan-mobil-kardus-tanjakan": "🚗",
   "tebak-benda-dalam-tas-kain-misteri": "🎒",
-  "meronce-cincin-kardus-ke-tali-panjang": "⭕",
+  "stempel-tutup-botol-kertas": "🎨",
   "menyelamatkan-mainan-dari-selotip-lantai": "🩹",
   "melipat-kain-lap-makan-dua-kali": "📐",
   "bermain-telepon-kaleng-tali-klasik": "🥫",
-  "meniup-bola-kapas-lintas-meja-lebar": "💨",
+  "meniup-kincir-angin-kertas": "🌀",
   "bermain-lintang-rintangan-kursi-dan-tali": "⛺",
   "bermain-ketukan-panci-dapur-berirama": "🥁",
   "sensasi-jejak-kain-basah-kering": "👣",
   "bermain-bayangan-hewan-tangan-lampu": "🔦",
   "melompat-alur-sungai-kertas-lantai": "🌊",
-  "mengupas-kulit-telur-rebus-batita": "🥚",
+  "mengupas-buah-jeruk-manis-bersama": "🍊",
   "bermain-meniup-baling-kertas": "🌀",
   "bermain-suara-bisik-dan-sorak": "🗣️",
   "bermain-meniup-perahu-kertas-baskom-air": "⛵",
@@ -18135,7 +18140,8 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "merapikan-mainan-berdasarkan-kategori-wadah": "📦",
   "bermain-tangkap-bola-satu-tangan": "⚾",
   "membuat-origami-topi-nahkoda-koran": "👨‍✈️",
-  "wawancara-cerita-kebaikan-hari-ini": "🌟"
+  "wawancara-cerita-kebaikan-hari-ini": "🌟",
+  "meremas-spons-air-warna": "🧽"
 }
 
 
