@@ -1,6 +1,6 @@
 # AGENTS.md — Ide Main
 
-PWA React + TypeScript untuk ide bermain harian bayi 6–24 bulan, untuk orang tua Indonesia.
+PWA React + TypeScript untuk ide bermain harian anak usia 6 bulan hingga 5 tahun (6–60 bulan), untuk orang tua Indonesia.
 
 ## Perintah
 
@@ -30,15 +30,15 @@ Semua materi aktivitas bermain wajib mematuhi standar berikut:
 - **Bebas takhayul & mistis**: Tidak boleh memasukkan ramalan zodiak, nasib, dewa/dewi, keberuntungan mistis, atau konsep animisme/dinamisme.
 
 ### 2. Standar Medis & Pediatrik (WHO, CDC Milestones, AAP)
-- Berbasis pedoman **WHO/UNICEF Care for Child Development (CCD)**, **CDC Developmental Milestones**, dan **American Academy of Pediatrics (AAP)** untuk anak usia 6–36 bulan (bayi & batita).
+- Berbasis pedoman **WHO/UNICEF Care for Child Development (CCD)**, **CDC Developmental Milestones**, dan **American Academy of Pediatrics (AAP)** untuk anak usia 6–60 bulan (bayi, batita, dan prasekolah hingga 5 tahun).
 - **Bebas Screen Time**: Stimulasi 100% interaksi fisik nyata orang tua–anak di dunia nyata. HP hanya sebagai panduan awal orang tua lalu ditaruh.
 - **Keamanan Anak (Safety First)**: Tidak ada benda kecil berbahaya tertelan (*choking hazard*) tanpa pengawasan ketat, tidak ada sudut tajam, tidak ada cairan beracun/kimia.
 - **Kategori Stimulasi & Sensorik yang Diakomodasi**:
-  - **Motorik Kasar**: *Tummy time*, merangkak, mendaki rintangan bantal, berdiri bertopang, melangkah, jinjit, menendang, melompat katak, berjalan mundur.
-  - **Motorik Halus**: *Raking grasp* ke *pincer grasp*, memindahkan benda, menjepit, meronce, merobek, memutar tutup toples, memegang krayon.
+  - **Motorik Kasar**: *Tummy time*, merangkak, mendaki rintangan bantal, berdiri bertopang, melangkah, jinjit, menendang, melompat katak, berjalan mundur, keseimbangan satu kaki.
+  - **Motorik Halus**: *Raking grasp* ke *pincer grasp*, memindahkan benda, menjepit, meronce, merobek, memutar tutup toples, memegang krayon, menggunting kertas tumpul, melipat kertas.
   - **Sensorik**: Taktil/rabaan (halus, kasar, basah, kenyal), visual (kontras, bayangan, cermin), auditori (bunyi gemerisik, perkusi ritmis), penciuman alami (aroma buah segar, pandan).
-  - **Bahasa & Sosial-Emosional**: Tiruan ekspresi wajah, suara hewan/kendaraan, kontak mata, giliran respon (*serve-and-return*), empati (menyayangi boneka), *pretend play* (koki cilik, dokter boneka), kalimat 2–3 kata.
-- **Ketersediaan Materi**: Minimal 50 aktivitas per rentang usia (`6-9`, `9-12`, `12-18`, `18-24`, `24-36`).
+  - **Bahasa & Sosial-Emosional**: Tiruan ekspresi wajah, suara hewan/kendaraan, kontak mata, giliran respon (*serve-and-return*), empati (menyayangi boneka), *pretend play* (koki cilik, dokter boneka, pasar-pasaran), kalimat 2–3 kata hingga cerita bersambung.
+- **Ketersediaan Materi**: Minimal 50 aktivitas per rentang usia (`6-9`, `9-12`, `12-18`, `18-24`, `24-36`, `36-48`, `48-60`).
 - **Pemanfaatan Benda di Rumah**: 100% mengutamakan benda yang sudah ada di rumah (tanpa alat, kardus, kaus kaki, gelas plastik, sendok, bantal, air suam kuku). Tidak membebani orang tua untuk belanja mainan mahal.
 
 ### 3. Standar Bahasa & Diksi Positif (Parenting Ramah Anak & Kesantunan)
@@ -117,7 +117,7 @@ Semua animasi **wajib** dihormati oleh `prefers-reduced-motion` (sudah global di
 
 ## Data & Aturan Bisnis
 
-- Child: `{ id: string, name: string, bucket: string }`, bucket ∈ `['6-9','9-12','12-18','18-24','24-36']` (konstanta `BUCKETS` + `bucketLabel` di `src/lib/child.ts`). Anak tersimpan sebagai daftar (`getChildren`); yang ikut main via `activeIds` (1 = solo, >1 = main bersama).
+- Child: `{ id: string, name: string, bucket: string }`, bucket ∈ `['6-9','9-12','12-18','18-24','24-36','36-48','48-60']` (konstanta `BUCKETS` + `bucketLabel` di `src/lib/child.ts`). Anak tersimpan sebagai daftar (`getChildren`); yang ikut main via `activeIds` (1 = solo, >1 = main bersama).
 - Rekomendasi harian: `dailyRecommendation` di `src/lib/recommend.ts` — deterministik (hash tanggal). Jangan ubah logika engine. Pool bersama = `jointPool` (irisan bucket, fallback gabungan bila kosong).
 - Preferensi harian: `getTodayPrefs`/`setTodayPrefs` per tanggal (`hima:todayPrefs`); `setTodayPrefs(isoNow, null)` menghapus.
 - Backup: `version: 2` (`children` + `activeIds` + `history`); impor `version: 1` lama tetap diterima. Validasi bucket saat impor.

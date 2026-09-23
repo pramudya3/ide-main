@@ -1,9 +1,13 @@
 import type { Bucket, Child } from './types'
 
-export const BUCKETS: Bucket[] = ['6-9', '9-12', '12-18', '18-24', '24-36']
+export const BUCKETS: Bucket[] = ['6-9', '9-12', '12-18', '18-24', '24-36', '36-48', '48-60']
 
-export const bucketLabel = (bucket: Bucket): string =>
-  bucket === '24-36' ? '2–3 tahun' : `${bucket.replace('-', '–')} bulan`
+export const bucketLabel = (bucket: Bucket): string => {
+  if (bucket === '24-36') return '2–3 tahun'
+  if (bucket === '36-48') return '3–4 tahun'
+  if (bucket === '48-60') return '4–5 tahun'
+  return `${bucket.replace('-', '–')} bulan`
+}
 
 export const monthsBetween = (birthISO: string, nowISO: string): number => {
   const [by, bm, bd] = birthISO.split('-').map(Number)
@@ -19,7 +23,9 @@ export const bucketForMonths = (months: number): Bucket | null => {
   if (months < 12) return '9-12'
   if (months < 18) return '12-18'
   if (months < 24) return '18-24'
-  return '24-36'
+  if (months < 36) return '24-36'
+  if (months < 48) return '36-48'
+  return '48-60'
 }
 
 export const childBucket = (child: Child, nowISO: string): Bucket | null => {

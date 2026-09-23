@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { monthsBetween, bucketForMonths, birthDateRange, formatBirthDateID } from './child'
+import { monthsBetween, bucketForMonths, birthDateRange, formatBirthDateID, bucketLabel } from './child'
 
 describe('monthsBetween', () => {
   it('menghitung bulan penuh', () => {
@@ -29,10 +29,14 @@ describe('bucketForMonths', () => {
     expect(bucketForMonths(23)).toBe('18-24')
     expect(bucketForMonths(24)).toBe('24-36')
     expect(bucketForMonths(35)).toBe('24-36')
+    expect(bucketForMonths(36)).toBe('36-48')
+    expect(bucketForMonths(47)).toBe('36-48')
+    expect(bucketForMonths(48)).toBe('48-60')
+    expect(bucketForMonths(59)).toBe('48-60')
   })
-  it('toleransi di luar rentang standar 6-36', () => {
+  it('toleransi di luar rentang standar 6-60', () => {
     expect(bucketForMonths(3)).toBe('6-9')
-    expect(bucketForMonths(40)).toBe('24-36')
+    expect(bucketForMonths(65)).toBe('48-60')
     expect(bucketForMonths(-1)).toBeNull()
   })
 })
@@ -48,5 +52,14 @@ describe('birthDateRange', () => {
 describe('formatBirthDateID', () => {
   it('format Indonesia', () => {
     expect(formatBirthDateID('2023-08-15')).toBe('15 Agustus 2023')
+  })
+})
+
+describe('bucketLabel', () => {
+  it('format label bulan dan tahun', () => {
+    expect(bucketLabel('6-9')).toBe('6–9 bulan')
+    expect(bucketLabel('24-36')).toBe('2–3 tahun')
+    expect(bucketLabel('36-48')).toBe('3–4 tahun')
+    expect(bucketLabel('48-60')).toBe('4–5 tahun')
   })
 })

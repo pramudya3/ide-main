@@ -53,11 +53,11 @@ describe('Onboarding', () => {
     expect(getChild()).toBeNull()
   })
 
-  it('tanggal lahir di atas 36 bulan diterima dengan pesan edukatif toleransi', () => {
+  it('tanggal lahir di atas 60 bulan diterima dengan pesan edukatif toleransi', () => {
     const host = renderScreen(<Onboarding />)
     clickStart(host)
     typeInto(host.querySelector('#child-name') as HTMLInputElement, 'Raka')
-    changeDatePicker(host, 'child-birthdate', isoMonthsAgo(40))
+    changeDatePicker(host, 'child-birthdate', isoMonthsAgo(65))
     expect(host.textContent).toContain('kami siapkan materi bermain pra-TK eksplorasi ya, Bunda!')
     submitForm(host.querySelector('form')!)
     expect(host.textContent).toContain('berapa lama?')

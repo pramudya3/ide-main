@@ -67,7 +67,7 @@ export const Profile = () => {
   }) => {
     const bucket = bucketForMonths(monthsBetween(data.birthDate, isoToday()))
     if (!bucket) {
-      showMsg('Umur si kecil belum masuk rentang 6–36 bulan.', false)
+      showMsg('Umur si kecil belum masuk rentang 6 bulan – 5 tahun.', false)
       return
     }
 

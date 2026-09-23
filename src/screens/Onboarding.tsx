@@ -86,7 +86,7 @@ export const Onboarding = () => {
       return false
     }
     if (!profileBucket) {
-      setError('Umur si kecil belum masuk rentang 6–36 bulan.')
+      setError('Umur si kecil belum masuk rentang 6 bulan – 5 tahun.')
       return false
     }
     setStep(2)
@@ -296,10 +296,10 @@ export const Onboarding = () => {
             {name.trim() && profileMonths !== null && profileMonths >= 0 ? (
               <div className="card band-candy-mint p-3 text-center space-y-1">
                 <p className="font-extrabold">{name.trim()} sekarang umur {profileMonths} bulan{birthDate ? ` (${formatBirthDateID(birthDate)})` : ''}</p>
-                {profileMonths > 36 ? (
-                  <p className="text-xs font-semibold text-ink/70">Ide Main dioptimasi untuk fase 6–36 bulan. Untuk {name.trim()}, kami siapkan materi bermain pra-TK eksplorasi ya, Bunda!</p>
+                {profileMonths > 60 ? (
+                  <p className="text-xs font-semibold text-ink/70">Ide Main dioptimasi untuk fase 6 bulan–5 tahun. Untuk {name.trim()}, kami siapkan materi bermain pra-TK eksplorasi ya, Bunda!</p>
                 ) : profileMonths < 6 ? (
-                  <p className="text-xs font-semibold text-ink/70">Ide Main dioptimasi untuk fase 6–36 bulan. Untuk {name.trim()}, kami sesuaikan dengan stimulasi sensorik awal.</p>
+                  <p className="text-xs font-semibold text-ink/70">Ide Main dioptimasi untuk fase 6 bulan–5 tahun. Untuk {name.trim()}, kami sesuaikan dengan stimulasi sensorik awal.</p>
                 ) : null}
               </div>
             ) : null}

@@ -46,7 +46,7 @@ export const ChildModal = ({ open, child, onClose, onSave }: ChildModalProps) =>
       return
     }
     if (!bucket) {
-      setError('Umur si kecil belum masuk rentang 6–36 bulan.')
+      setError('Umur si kecil belum masuk rentang 6 bulan – 5 tahun.')
       return
     }
 

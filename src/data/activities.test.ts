@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ACTIVITIES, eligibleActivities } from './activities'
+import { ACTIVITIES, eligibleActivities, ACTIVITY_EMOJI } from './activities'
 import type { Bucket } from '../lib/types'
 
 describe('ACTIVITIES', () => {
@@ -18,11 +18,28 @@ describe('ACTIVITIES', () => {
       expect(a.parentScript.length).toBeLessThanOrEqual(5)
     }
   })
+  it('mematuhi standar tauhid, diksi positif, dan kesantunan', () => {
+    for (const a of ACTIVITIES) {
+      const text = JSON.stringify(a).toLowerCase()
+      expect(text).not.toContain('ciptaan alam')
+      expect(text).not.toContain('ibu pertiwi')
+      expect(text).not.toContain('mother nature')
+      expect(text).not.toContain('alam mengatur')
+      expect(/\bpukul\b/.test(text)).toBe(false)
+      expect(/\btelanjang\b/.test(text)).toBe(false)
+    }
+  })
+  it('setiap aktivitas memiliki pemetaan emoji', () => {
+    for (const a of ACTIVITIES) {
+      expect(ACTIVITY_EMOJI[a.id]).toBeDefined()
+      expect(typeof ACTIVITY_EMOJI[a.id]).toBe('string')
+    }
+  })
 })
 
 describe('eligibleActivities', () => {
   it('hanya mengembalikan aktivitas yang mencakup bucket dengan minimal 50 per rentang usia', () => {
-    for (const bucket of ['6-9', '9-12', '12-18', '18-24', '24-36'] as Bucket[]) {
+    for (const bucket of ['6-9', '9-12', '12-18', '18-24', '24-36', '36-48', '48-60'] as Bucket[]) {
       const pool = eligibleActivities(bucket)
       expect(pool.length).toBeGreaterThanOrEqual(50)
       expect(pool.every((a) => a.ageBuckets.includes(bucket))).toBe(true)
