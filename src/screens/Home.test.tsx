@@ -78,4 +78,21 @@ describe('main bersama', () => {  it('memilih dua anak menampilkan badge bersama
     clickOn(dinda)
     expect(shown()).not.toBe('#/activity/masuk-keluar')
   })
+
+  it('seleksi anak tunggal tersimpan persisten dan memfilter data mingguan dengan benar', () => {
+    addChild({ name: 'Dinda', bucket: '6-9' })
+    let host = renderScreen(<Home />)
+    const byName = (n: string) => [...host.querySelectorAll('button')].find((b) => b.textContent === n)!
+
+    clickOn(byName('Dinda'))
+    clickOn(byName('Raka'))
+
+    expect(host.textContent).toContain('Dinda')
+    expect(host.textContent).not.toContain('Raka & Dinda')
+
+    document.body.innerHTML = ''
+    host = renderScreen(<Home />)
+    expect(host.textContent).toContain('Dinda')
+    expect(host.textContent).not.toContain('Raka & Dinda')
+  })
 })

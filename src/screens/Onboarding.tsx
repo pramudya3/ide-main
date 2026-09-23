@@ -86,7 +86,7 @@ export const Onboarding = () => {
       return false
     }
     if (!profileBucket) {
-      setError('Umur si kecil belum masuk rentang 6–24 bulan.')
+      setError('Umur si kecil belum masuk rentang 6–36 bulan.')
       return false
     }
     setStep(2)

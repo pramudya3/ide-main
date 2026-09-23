@@ -8,7 +8,7 @@ import { dailyRecommendation, applyDefaults, jointPool, nextAlternative } from '
 import type { Activity, Bucket, Child } from '../lib/types'
 import { getActiveChildren, getDailyOffers, getLastPlayedId, getPlayedIdsLast7Days, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild } from '../store/store'
 import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
-import { useActiveChildren, useChildren, useIsPro } from '../store/useStore'
+import { useActiveChildren, useChildren, useHistory, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
@@ -137,6 +137,7 @@ const namesLine = (active: Child[]): string => {
 
 export const Home = () => {
   const isPro = useIsPro()
+  useHistory()
   const [paywallOpen, setPaywallOpen] = useState(false)
   const [installOpen, setInstallOpen] = useState(false)
   const children = useChildren()
@@ -257,7 +258,8 @@ export const Home = () => {
         currentId: rec.id
       })
     : false
-  const weeklyRecords = getWeeklyPlayRecords(isoNow)
+  const activeIds = active.map((c) => c.id)
+  const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)
   const weeklyMinutes = weeklyRecords.reduce((total, r) => {
     const act = ACTIVITIES.find((a) => a.id === r.activityId)
     return total + (act?.durationMin ?? 5)
