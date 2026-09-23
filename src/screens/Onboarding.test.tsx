@@ -65,7 +65,9 @@ describe('Onboarding', () => {
 
   it('alur lengkap menyimpan anak dengan bawaan lalu siap bermain', () => {
     const host = renderScreen(<Onboarding />)
+    expect(getConsent()).toBeNull()
     clickStart(host)
+    expect(getConsent()).toMatchObject({ v: 1 })
     typeInto(host.querySelector('#child-name') as HTMLInputElement, 'Raka')
     const lahir = isoMonthsAgo(14)
     changeDatePicker(host, 'child-birthdate', lahir)
@@ -80,9 +82,6 @@ describe('Onboarding', () => {
     expect(host.querySelector('[data-items-scroll]')).not.toBeNull()
     clickOn(host.querySelector('[data-item="bola"]')!)
     clickOn(host.querySelector('[data-item="kardus"]')!)
-    const consentBox = host.querySelector('#onboarding-consent') as HTMLInputElement
-    expect(consentBox).not.toBeNull()
-    clickOn(consentBox)
     const finishBtn = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Selesai')
     expect(finishBtn).not.toBeUndefined()
     expect(host.textContent).not.toContain('Masuk dengan Google')
@@ -91,21 +90,6 @@ describe('Onboarding', () => {
     expect(getChild()).toMatchObject({ name: 'Raka', bucket: '12-18', birthDate: lahir, defaultDuration: '5', items: ['bola', 'kardus'] })
     expect(getConsent()).toMatchObject({ v: 1 })
     expect(location.hash).toBe('#/home')
-  })
-
-  it('tombol selesai menolak bila persetujuan belum dicentang', () => {
-    const host = renderScreen(<Onboarding />)
-    clickStart(host)
-    typeInto(host.querySelector('#child-name') as HTMLInputElement, 'Raka')
-    changeDatePicker(host, 'child-birthdate', isoMonthsAgo(14))
-    submitForm(host.querySelector('form')!)
-    const lanjut = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Lanjut')
-    clickOn(lanjut!)
-    const finishBtn = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Selesai')
-    clickOn(finishBtn!)
-    expect(host.textContent).toContain('persetujuan')
-    expect(getChild()).toBeNull()
-    expect(getConsent()).toBeNull()
   })
 
   it('swipe kanan maju, swipe kiri mundur', () => {
