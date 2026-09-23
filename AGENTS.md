@@ -38,7 +38,7 @@ Semua materi aktivitas bermain wajib mematuhi standar berikut:
   - **Motorik Halus**: *Raking grasp* ke *pincer grasp*, memindahkan benda, menjepit, meronce, merobek, memutar tutup toples, memegang krayon, menggunting kertas tumpul, melipat kertas.
   - **Sensorik**: Taktil/rabaan (halus, kasar, basah, kenyal), visual (kontras, bayangan, cermin), auditori (bunyi gemerisik, perkusi ritmis), penciuman alami (aroma buah segar, pandan).
   - **Bahasa & Sosial-Emosional**: Tiruan ekspresi wajah, suara hewan/kendaraan, kontak mata, giliran respon (*serve-and-return*), empati (menyayangi boneka), *pretend play* (koki cilik, dokter boneka, pasar-pasaran), kalimat 2–3 kata hingga cerita bersambung.
-- **Ketersediaan Materi**: Minimal 50 aktivitas per rentang usia (`6-9`, `9-12`, `12-18`, `18-24`, `24-36`, `36-48`, `48-60`).
+- **Ketersediaan Materi**: Minimal 100 aktivitas per rentang usia (`6-9`, `9-12`, `12-18`, `18-24`, `24-36`, `36-48`, `48-60`).
 - **Pemanfaatan Benda di Rumah**: 100% mengutamakan benda yang sudah ada di rumah (tanpa alat, kardus, kaus kaki, gelas plastik, sendok, bantal, air suam kuku). Tidak membebani orang tua untuk belanja mainan mahal.
 
 ### 3. Standar Bahasa & Diksi Positif (Parenting Ramah Anak & Kesantunan)

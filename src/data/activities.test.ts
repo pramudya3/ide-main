@@ -3,8 +3,8 @@ import { ACTIVITIES, eligibleActivities, ACTIVITY_EMOJI } from './activities'
 import type { Bucket } from '../lib/types'
 
 describe('ACTIVITIES', () => {
-  it('memiliki minimal 100 aktivitas', () => {
-    expect(ACTIVITIES.length).toBeGreaterThanOrEqual(100)
+  it('memiliki minimal 400 aktivitas total', () => {
+    expect(ACTIVITIES.length).toBeGreaterThanOrEqual(400)
   })
   it('id unik', () => {
     const ids = ACTIVITIES.map((a) => a.id)
@@ -38,10 +38,10 @@ describe('ACTIVITIES', () => {
 })
 
 describe('eligibleActivities', () => {
-  it('hanya mengembalikan aktivitas yang mencakup bucket dengan minimal 50 per rentang usia', () => {
+  it('hanya mengembalikan aktivitas yang mencakup bucket dengan minimal 100 per rentang usia', () => {
     for (const bucket of ['6-9', '9-12', '12-18', '18-24', '24-36', '36-48', '48-60'] as Bucket[]) {
       const pool = eligibleActivities(bucket)
-      expect(pool.length).toBeGreaterThanOrEqual(50)
+      expect(pool.length).toBeGreaterThanOrEqual(100)
       expect(pool.every((a) => a.ageBuckets.includes(bucket))).toBe(true)
     }
   })
