@@ -18,11 +18,6 @@
       href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400..900;1,400..900&amp;display=swap"
       rel="stylesheet"
     />
-    <!-- Material Symbols Outlined -->
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-      rel="stylesheet"
-    />
     <!-- Tailwind CSS CDN with plugins -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <!-- Tailwind Theme Configuration -->
@@ -242,24 +237,6 @@
           transform: scale(1) translateY(0);
         }
       }
-
-      .material-symbols-outlined {
-        font-family: 'Material Symbols Outlined';
-        font-weight: normal;
-        font-style: normal;
-        font-size: 24px;
-        line-height: 1;
-        letter-spacing: normal;
-        text-transform: none;
-        display: inline-block;
-        white-space: nowrap;
-        word-wrap: normal;
-        direction: ltr;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-        -moz-osx-font-smoothing: grayscale;
-        font-feature-settings: 'liga';
-      }
     </style>
   </head>
   <body class="bg-background text-on-surface antialiased selection:bg-primary-container selection:text-on-surface">
@@ -289,7 +266,9 @@
             href="https://play.idemain.my.id/#/onboarding"
           >
             <span class="">Coba Gratis</span>
-            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </a>
         </div>
       </div>
@@ -322,7 +301,9 @@
               href="#finder"
             >
               <span>Mulai Eksplorasi Sekarang</span>
-              <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M19 12l-7 7-7-7" />
+              </svg>
             </a>
           </div>
         </div>
@@ -336,9 +317,12 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
             <span
-              class="bg-secondary-container text-on-secondary-fixed text-[11px] font-black px-2.5 py-0.5 rounded border border-on-surface uppercase inline-flex items-center gap-1"
+              class="bg-secondary-container text-on-secondary-fixed text-[11px] font-black px-2.5 py-0.5 rounded border border-on-surface uppercase inline-flex items-center gap-1.5"
             >
-              <span class="material-symbols-outlined text-[13px]">touch_app</span> Coba Langsung
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+              </svg>
+              <span>Coba Langsung</span>
             </span>
             <h2 class="text-headline-md font-black text-on-surface mt-1">Cari Ide Stimulasi Dalam 2 Detik</h2>
           </div>
@@ -432,8 +416,11 @@
                 </button>
               </div>
             </div>
-            <div class="pt-1 text-[12px] text-on-surface-variant font-medium flex items-center gap-1">
-              <span class="material-symbols-outlined text-[16px] text-primary">info</span>
+            <div class="pt-1 text-[12px] text-on-surface-variant font-medium flex items-center gap-1.5">
+              <svg class="w-4 h-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg>
               <span>Hasil simulasi di samping berubah otomatis secara instan.</span>
             </div>
           </div>
@@ -458,7 +445,11 @@
                       class="text-[12px] font-black text-on-surface-variant flex items-center gap-1 shrink-0"
                       id="res-time"
                     >
-                      <span class="material-symbols-outlined text-[15px] text-primary">timer</span> 5 Menit
+                      <svg class="w-3.5 h-3.5 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                      </svg>
+                      <span>5 Menit</span>
                     </span>
                   </div>
                   <h3 class="font-black text-[19px] text-on-surface leading-tight" id="res-title">
@@ -487,8 +478,10 @@
                     id="res-link"
                     href="https://play.idemain.my.id/#/activity/tebak-bunyi-kotak-rahasia"
                   >
-                    <span class="material-symbols-outlined text-[16px]">open_in_new</span> Buka Panduan Lengkap di
-                    Aplikasi
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
+                    </svg>
+                    <span>Buka Panduan Lengkap di Aplikasi</span>
                   </a>
                 </div>
               </div>
@@ -631,19 +624,31 @@
             </div>
             <ul class="space-y-2 text-[13px] font-medium text-on-surface">
               <li class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                <svg class="w-4 h-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
                 <span><strong>2 ide bermain</strong> tiap rentang usia</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                <svg class="w-4 h-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
                 <span>Rekomendasi harian otomatis</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                <svg class="w-4 h-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
                 <span>Catatan riwayat &amp; progres</span>
               </li>
               <li class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+                <svg class="w-4 h-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
                 <span>Bisa offline tanpa iklan</span>
               </li>
             </ul>
@@ -684,43 +689,38 @@
             </div>
             <ul class="space-y-2 text-[13px] font-bold text-on-surface">
               <li class="flex items-center gap-2">
-                <span
-                  class="material-symbols-outlined text-on-surface text-[18px]"
-                  style="font-variation-settings: 'FILL' 1"
-                  >check_circle</span
-                >
+                <svg class="w-4 h-4 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
                 <span>Buka SEMUA <strong>460+ Ide Bermain</strong> (6 bln - 5 thn)</span>
               </li>
               <li class="flex items-center gap-2">
-                <span
-                  class="material-symbols-outlined text-on-surface text-[18px]"
-                  style="font-variation-settings: 'FILL' 1"
-                  >check_circle</span
-                >
+                <svg class="w-4 h-4 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
                 <span>Filter bahan benda di rumah</span>
               </li>
               <li class="flex items-center gap-2">
-                <span
-                  class="material-symbols-outlined text-on-surface text-[18px]"
-                  style="font-variation-settings: 'FILL' 1"
-                  >check_circle</span
-                >
+                <svg class="w-4 h-4 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
                 <span>Mode main bersama kakak-adik</span>
               </li>
               <li class="flex items-center gap-2">
-                <span
-                  class="material-symbols-outlined text-on-surface text-[18px]"
-                  style="font-variation-settings: 'FILL' 1"
-                  >check_circle</span
-                >
+                <svg class="w-4 h-4 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
                 <span>Checklist tumbuh kembang standar dokter anak (WHO &amp; CDC)</span>
               </li>
               <li class="flex items-center gap-2">
-                <span
-                  class="material-symbols-outlined text-on-surface text-[18px]"
-                  style="font-variation-settings: 'FILL' 1"
-                  >check_circle</span
-                >
+                <svg class="w-4 h-4 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
                 <span>Tanpa langganan bulanan selamanya</span>
               </li>
             </ul>
@@ -732,8 +732,11 @@
             >
               Beli Akses PRO Rp 25.000
             </a>
-            <p class="text-center text-[11px] font-bold text-on-surface mt-2 flex items-center justify-center gap-1">
-              <span class="material-symbols-outlined text-[14px]">bolt</span> Bayar sekali via QRIS, aktif seumur hidup
+            <p class="text-center text-[11px] font-bold text-on-surface mt-2 flex items-center justify-center gap-1.5">
+              <svg class="w-3.5 h-3.5 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+              </svg>
+              <span>Bayar sekali via QRIS, aktif seumur hidup</span>
             </p>
           </div>
         </div>
@@ -760,10 +763,9 @@
             type="button"
           >
             <span>Apakah anak menatap layar HP?</span>
-            <span
-              class="material-symbols-outlined faq-arrow text-[22px] transition-transform duration-300 transform rotate-180 shrink-0"
-              >expand_more</span
-            >
+            <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300 transform rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
           </button>
           <div
             class="faq-content transition-[max-height,opacity] duration-300 ease-in-out px-4"
@@ -785,9 +787,9 @@
             type="button"
           >
             <span>Benarkah 100% bisa dibuka offline tanpa kuota internet?</span>
-            <span class="material-symbols-outlined faq-arrow text-[22px] transition-transform duration-300 shrink-0"
-              >expand_more</span
-            >
+            <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
           </button>
           <div
             class="faq-content transition-[max-height,opacity] duration-300 ease-in-out px-4 overflow-hidden"
@@ -809,9 +811,9 @@
             type="button"
           >
             <span>Apakah alat dan bahan mainnya butuh biaya tambahan?</span>
-            <span class="material-symbols-outlined faq-arrow text-[22px] transition-transform duration-300 shrink-0"
-              >expand_more</span
-            >
+            <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
           </button>
           <div
             class="faq-content transition-[max-height,opacity] duration-300 ease-in-out px-4 overflow-hidden"
@@ -833,9 +835,9 @@
             type="button"
           >
             <span>Bagaimana cara pembayaran paket PRO?</span>
-            <span class="material-symbols-outlined faq-arrow text-[22px] transition-transform duration-300 shrink-0"
-              >expand_more</span
-            >
+            <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
           </button>
           <div
             class="faq-content transition-[max-height,opacity] duration-300 ease-in-out px-4 overflow-hidden"
@@ -857,9 +859,9 @@
             type="button"
           >
             <span>Mengapa stimulasi Ide Main merujuk standar WHO &amp; CDC?</span>
-            <span class="material-symbols-outlined faq-arrow text-[22px] transition-transform duration-300 shrink-0"
-              >expand_more</span
-            >
+            <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
           </button>
           <div
             class="faq-content transition-[max-height,opacity] duration-300 ease-in-out px-4 overflow-hidden"
@@ -1384,7 +1386,7 @@
         el('res-emoji').textContent = item.emoji;
         el('res-title').textContent = item.title;
         el('res-category').textContent = item.cat;
-        el('res-time').innerHTML = `<span class="material-symbols-outlined text-[15px] text-primary">timer</span> ${item.durationMin} Menit`;
+        el('res-time').innerHTML = `<svg class="w-3.5 h-3.5 shrink-0 text-primary inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span>${item.durationMin} Menit</span>`;
         el('res-meta').innerHTML = [
           chip(`👶 ${item.age}`),
           chip(`⏱ ${item.durationMin} menit`),
