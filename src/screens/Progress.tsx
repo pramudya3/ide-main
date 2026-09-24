@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { ACTIVITIES } from '../data/activities'
 import { countSkillPlays } from '../lib/skillStats'
 import { getMonthlyPlayRecords, getWeekDays, getWeeklyPlayRecords, isoToday } from '../store/store'
 import { useActiveChildren, useChild, useHistory, useLastPlayedId } from '../store/useStore'
 import { shareActivity } from './share'
+import { SkillInfoModal } from '../components/SkillInfoModal'
 
 const stageFor = (count: number): { emoji: string; label: string } => {
   if (count >= 30) return { emoji: '🌸', label: 'Taman Mekar' }
@@ -13,6 +15,7 @@ const stageFor = (count: number): { emoji: string; label: string } => {
 }
 
 export const Progress = () => {
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
   const child = useChild()
   const activeChildren = useActiveChildren()
   const lastPlayedId = useLastPlayedId()
@@ -101,16 +104,28 @@ export const Progress = () => {
       </div>
 
       <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-        <h2 className="text-sm font-extrabold text-ink mb-3">Yang sudah dieksplorasi</h2>
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-sm font-extrabold text-ink">Yang sudah dieksplorasi</h2>
+          <span className="text-[11px] font-bold text-ink/40">Ketuk untuk detail 💡</span>
+        </div>
         {focus.length ? (
-          <ul className="space-y-2.5">
+          <ul className="space-y-2">
             {focus.map((s) => (
-              <li key={s.key} className="flex items-center justify-between text-xs font-bold">
-                <span className="flex items-center gap-2 text-ink/80">
-                  <span className="w-2 h-2 rounded-full bg-candy-yellow"></span>
-                  {s.label}
-                </span>
-                <span className="font-extrabold text-ink bg-paper px-2 py-0.5 rounded-lg">{s.count}</span>
+              <li key={s.key}>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSkill(s.key)}
+                  className="w-full flex items-center justify-between text-xs font-bold p-2 -mx-2 rounded-xl hover:bg-paper/80 transition-colors text-left cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 text-ink/80">
+                    <span className="w-2 h-2 rounded-full bg-candy-yellow shrink-0"></span>
+                    <span>{s.label}</span>
+                    <span className="text-[10px] text-ink/35">ℹ️</span>
+                  </span>
+                  <span className="font-extrabold text-ink bg-paper px-2 py-0.5 rounded-lg border border-border-subtle/40">
+                    {s.count}x
+                  </span>
+                </button>
               </li>
             ))}
           </ul>
@@ -118,6 +133,11 @@ export const Progress = () => {
           <p className="text-xs font-semibold text-ink/50">Belum ada aktivitas tercatat bulan ini.</p>
         )}
       </div>
+
+      <SkillInfoModal
+        skillKey={selectedSkill}
+        onClose={() => setSelectedSkill(null)}
+      />
     </AppShell>
   )
 }

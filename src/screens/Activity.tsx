@@ -11,6 +11,7 @@ import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
 import { PaywallModal } from '../components/PaywallModal'
 import { Gembok } from '../components/icons'
 import { shareActivity } from './share'
+import { SkillInfoModal } from '../components/SkillInfoModal'
 
 const fmt = (total: number): string => {
   const m = Math.floor(total / 60).toString().padStart(2, '0')
@@ -21,6 +22,7 @@ const fmt = (total: number): string => {
 export const Activity = ({ id }: { id: string }) => {
   const isPro = useIsPro()
   const [paywallOpen, setPaywallOpen] = useState(false)
+  const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
   const activeChildren = useActiveChildren()
   const [mode, setMode] = useState<'detail' | 'play'>('detail')
   const [remaining, setRemaining] = useState(0)
@@ -151,12 +153,21 @@ export const Activity = ({ id }: { id: string }) => {
         </div>
 
         <div className="mt-4">
-          <p className="text-xs font-black uppercase tracking-wider text-ink/45 mb-2.5">Yang dilatih</p>
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-xs font-black uppercase tracking-wider text-ink/45">Yang dilatih</p>
+            <span className="text-[11px] font-bold text-ink/40">Ketuk untuk penjelasan 💡</span>
+          </div>
           <div className="flex flex-wrap gap-2">
             {activity.skills.map((s) => (
-              <span key={s} className="chip bg-paper/60 border-border-subtle text-xs font-extrabold py-1 px-3">
-                {SKILL_META[s]?.label ?? s}
-              </span>
+              <button
+                key={s}
+                type="button"
+                onClick={() => setSelectedSkill(s)}
+                className="chip bg-paper/60 hover:bg-candy-yellow/40 border-border-subtle text-xs font-extrabold py-1 px-3 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <span>{SKILL_META[s]?.label ?? s}</span>
+                <span className="text-[10px] text-ink/40">ℹ️</span>
+              </button>
             ))}
           </div>
         </div>
@@ -332,6 +343,11 @@ export const Activity = ({ id }: { id: string }) => {
       <PaywallModal
         open={paywallOpen}
         onClose={() => setPaywallOpen(false)}
+      />
+
+      <SkillInfoModal
+        skillKey={selectedSkill}
+        onClose={() => setSelectedSkill(null)}
       />
     </AppShell>
   )

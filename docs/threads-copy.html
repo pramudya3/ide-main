@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi & Strategi Posting Threads — Ide Main</title>
+  <style>
+    :root {
+      --bg: #F8F9FA;
+      --card-bg: #FFFFFF;
+      --text: #2D2A26;
+      --text-muted: #6B7280;
+      --primary: #2563EB;
+      --border: #E5E7EB;
+      --tag-bg: #EFF6FF;
+      --tag-text: #1D4ED8;
+      --copy-btn: #F3F4F6;
+      --copy-btn-hover: #E5E7EB;
+      --accent-pill: #FEF3C7;
+      --accent-pill-text: #92400E;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 32px 16px 80px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 32px;
+      padding-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .recommendation-banner {
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      padding: 16px 20px;
+      border-radius: 12px;
+      margin-bottom: 32px;
+      font-size: 14px;
+    }
+
+    .recommendation-banner strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 36px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-gold {
+      background: var(--accent-pill);
+      color: var(--accent-pill-text);
+    }
+
+    .badge-real {
+      background: #FEE2E2;
+      color: #991B1B;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .char-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #F3F4F6;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .post-box {
+      position: relative;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 12px;
+      font-size: 14.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+    }
+
+    .thread-item {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 18px;
+      border-left: 3px solid #D1D5DB;
+    }
+
+    .thread-item-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--copy-btn);
+      border: 1px solid #D1D5DB;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-top: 8px;
+    }
+
+    .btn-copy:hover {
+      background: var(--copy-btn-hover);
+    }
+
+    .btn-copy.copied {
+      background: #10B981;
+      color: #FFFFFF;
+      border-color: #10B981;
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .strategy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .strategy-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 14px;
+    }
+
+    .strategy-item strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F2937;
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Materi & Strategi Posting Threads</h1>
+    <p class="subtitle">Koleksi materi peluncuran Ide Main tanpa formula jualan klise. Menggunakan contoh aktivitas asli dari <code>activities.ts</code>. Langsung klik tombol "Salin Teks" untuk copas ke Threads.</p>
+  </header>
+
+  <div class="recommendation-banner">
+    <strong>Rekomendasi Utama: Pendekatan 1 (Build in Public) atau Pendekatan 2 (Curated Utility)</strong>
+    Audiens Threads saat ini sangat skeptis terhadap akun yang memakai hook dramatis lalu berujung jualan. Cerita jujur seorang kreator atau pembagian 3 ide nyata langsung tuntas terbukti menghasilkan interaksi paling organik dan dipercaya.
+  </div>
+
+  <!-- PENDEKATAN 1 -->
+  <div class="section-title">
+    <span>1. Pendekatan "Build in Public" / Transparan</span>
+    <span class="badge badge-gold">Paling Direkomendasikan</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Opsi 1A: Single Post (Langsung Tuntas)</div>
+      <span class="char-count">480 Karakter (Batas Threads: 500)</span>
+    </div>
+    <div class="post-box" id="p1-single">Sebagai orang tua, saya sering merasa bersalah tiap sore karena kehabisan ide main dan akhirnya ngasih HP ke anak. Padahal di rumah banyak kardus, sendok, dan bantal nganggur.
+
+Beberapa bulan terakhir saya merapikan 460+ panduan stimulasi bermain anak (usia 6 bulan – 5 tahun) berdasarkan pedoman CDC dan WHO, lalu saya buatkan web app kecil yang ringan dan bisa dibuka offline namanya Ide Main.
+
+Bisa dicoba gratis tanpa install:
+[link website]
+
+Semoga berguna buat orang tua yang relate.</div>
+    <button class="btn-copy" onclick="copyText('p1-single', this)">Salin Teks Single Post</button>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Opsi 1B: Thread Bersambung (5 Post)</div>
+      <span class="badge">Format Utas</span>
+    </div>
+
+    <div class="thread-item">
+      <span class="thread-item-num">Post 1 (Postingan Utama)</span>
+      <div class="post-box" id="p1-t1">Sebagai orang tua, saya sempat di fase frustrasi tiap jam 4 sore: cucian belum beres, anak merengek bosan, dan mainan plastik di keranjang sudah diabaikan semua. Refleks termudah saat itu cuma satu: kasih layar HP.</div>
+      <button class="btn-copy" onclick="copyText('p1-t1', this)">Salin Post 1</button>
+    </div>
+
+    <div class="thread-item">
+      <span class="thread-item-num">Post 2</span>
+      <div class="post-box" id="p1-t2">Setelah baca-baca pedoman WHO (Care for Child Development) dan CDC Milestones, sebetulnya anak balita cuma butuh stimulasi 10-15 menit sehari dengan interaksi nyata. Bukan mainan mahal, tapi benda rumahan: kardus, baskom air, sendok plastik, atau kaus kaki.</div>
+      <button class="btn-copy" onclick="copyText('p1-t2', this)">Salin Post 2</button>
+    </div>
+
+    <div class="thread-item">
+      <span class="thread-item-num">Post 3</span>
+      <div class="post-box" id="p1-t3">Masalahnya, orang tua modern nggak punya waktu riset jurnal setiap hari. Jadi saya rangkum 460+ ide stimulasi bermain berdasarkan rentang usia (6 bulan sampai 5 tahun) dan bahan yang ada di rumah, lalu saya jadikan web app mandiri: Ide Main.</div>
+      <button class="btn-copy" onclick="copyText('p1-t3', this)">Salin Post 3</button>
+    </div>
+
+    <div class="thread-item">
+      <span class="thread-item-num">Post 4</span>
+      <div class="post-box" id="p1-t4">Fiturnya sengaja saya buat seringan mungkin:
+• Tanpa iklan
+• Bisa dibuka offline (PWA)
+• Ada naskah dialog sederhana buat orang tua
+• Gratis dicoba langsung di browser tanpa login: [link website]</div>
+      <button class="btn-copy" onclick="copyText('p1-t4', this)">Salin Post 4</button>
+    </div>
+
+    <div class="thread-item">
+      <span class="thread-item-num">Post 5 (Komentar Penutup)</span>
+      <div class="post-box" id="p1-t5">Untuk yang mau akses seumur hidup tanpa batas dan fitur sinkronisasi cloud, ada akses PRO Rp29.000 (sekali bayar). Tapi versi gratisnya sudah sangat cukup untuk dipakai bermain sehari-hari. Silakan dicoba ya.</div>
+      <button class="btn-copy" onclick="copyText('p1-t5', this)">Salin Post 5</button>
+    </div>
+  </div>
+
+
+  <!-- PENDEKATAN 2 -->
+  <div class="section-title">
+    <span>2. Pendekatan "Value-First / Curated List"</span>
+    <span class="badge badge-real">Contoh Aktivitas Asli (activities.ts)</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Opsi 2A: Single Post (3 Ide Main Cuma Pakai Benda Rumahan)</div>
+      <span class="char-count">485 Karakter</span>
+    </div>
+    <div class="post-box" id="p2-single">3 ide main 10 menit untuk batita cuma pakai benda rumahan:
+
+1. Menara Gelas Plastik: Tumpuk 4-5 gelas bekas, ajak anak meruntuhkan lalu menata ulang (motorik halus & logika sebab-akibat).
+2. Cari Pasangan Kaus Kaki: Acak 3 pasang kaus kaki beda warna di lantai, ajak mencocokkan pasangannya (kognitif & fokus).
+3. Mendaki Bukit Bantal: Susun 3 bantal lantai jadi rintangan merangkak/melangkah (motorik kasar).
+
+Ada 460+ ide lain di Ide Main. Gratis di: [link website]</div>
+    <button class="btn-copy" onclick="copyText('p2-single', this)">Salin Teks Single Post</button>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Opsi 2B: Thread Bersambung (Panduan Langkah Nyata Per Usia)</div>
+      <span class="badge">Format Utas Edukatif</span>
+    </div>
+
+    <div class="thread-item">
+      <span class="thread-item-num">Post 1</span>
+      <div class="post-box" id="p2-t1">Kalau sore ini anak rewel dan Anda kehabisan ide tanpa mau menyalakan layar, ini 3 ide bermain 10 menit dari bank data aplikasi Ide Main cuma pakai benda di rumah:</div>
+      <button class="btn-copy" onclick="copyText('p2-t1', this)">Salin Post 1</button>
+    </div>
+
+    <div class="thread-item">
+      <span class="thread-item-num">Post 2</span>
+      <div class="post-box" id="p2-t2">1. Usia 9–18 bulan: "Menara Gelas Plastik"
+Bahan: 4–5 gelas plastik bekas bersih.
+Cara: Tumpuk jadi menara, bilang "Tinggi sekali!", lalu runtuhkan perlahan sambil bilang "Jatuh!". Biarkan anak menumpuk ulang atau meruntuhkannya sendiri.
+Fungsi: Melatih motorik halus dan logika sebab-akibat (anak belajar bahwa dorongan tangannya memicu benda jatuh dan berbunyi).</div>
+      <button class="btn-copy" onclick="copyText('p2-t2', this)">Salin Post 2</button>
+    </div>
+
+    <div class="thread-item">
+      <span class="thread-item-num">Post 3</span>
+      <div class="post-box" id="p2-t3">2. Usia 12–24 bulan: "Tarik Selotip Lantai"
+Bahan: Selotip kertas / masking tape.
+Cara: Tempelkan beberapa strip selotip di lantai atau meja. Minta anak mengelupas ujungnya dengan jari jempol dan telunjuk.
+Fungsi: Stimulasi pincer grasp (persiapan penting sebelum anak belajar memegang sendok dan pensil).</div>
+      <button class="btn-copy" onclick="copyText('p2-t3', this)">Salin Post 3</button>
+    </div>
+
+    <div class="thread-item">
+      <span class="thread-item-num">Post 4</span>
+      <div class="post-box" id="p2-t4">3. Usia 18–36 bulan: "Pindahkan Air Pakai Spons"
+Bahan: 2 mangkuk & 1 spons cuci piring baru.
+Cara: Isi satu mangkuk dengan sedikit air. Ajak anak mencelupkan spons, lalu meremasnya sampai air berpindah ke mangkuk kosong.
+Fungsi: Memperkuat otot telapak tangan dan eksplorasi sensori basah-kering.</div>
+      <button class="btn-copy" onclick="copyText('p2-t4', this)">Salin Post 4</button>
+    </div>
+
+    <div class="thread-item">
+      <span class="thread-item-num">Post 5</span>
+      <div class="post-box" id="p2-t5">Seluruh aktivitas ini dilengkapi naskah dialog orang tua dan panduan alternatif jika anak belum tertarik. Bisa dicoba gratis langsung di browser: [link website]</div>
+      <button class="btn-copy" onclick="copyText('p2-t5', this)">Salin Post 5</button>
+    </div>
+  </div>
+
+
+  <!-- PENDEKATAN 3 -->
+  <div class="section-title">
+    <span>3. Pendekatan "Skeptis / Dekonstruksi Masalah"</span>
+    <span class="badge">Edukasi Realistis</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Single Post: Mitos Mainan Edukatif Berbaterai</div>
+      <span class="char-count">475 Karakter</span>
+    </div>
+    <div class="post-box" id="p3-single">Banyak mainan berlabel "edukatif" di toko sebetulnya cuma bikin anak pasif menonton lampu dan suara tombol.
+
+Padahal stimulasi otak terbaik anak usia 0-5 tahun menurut AAP & CDC justru interaksi sederhana: meremas spons basah, menyortir sendok plastik, atau main cilukba saputangan.
+
+Kami mengumpulkan 460+ ide stimulasi bermain berbahan benda rumahan tanpa perlu beli mainan baru.
+
+Bisa dicoba gratis langsung di browser:
+[link website]</div>
+    <button class="btn-copy" onclick="copyText('p3-single', this)">Salin Teks Single Post</button>
+  </div>
+
+
+  <!-- PENDEKATAN 4 -->
+  <div class="section-title">
+    <span>4. Pendekatan "Interaktif / Diskusi Komunitas"</span>
+    <span class="badge">Engagement Pancingan</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Single Post: Pancingan Obrolan Benda Favorit Anak</div>
+      <span class="char-count">470 Karakter</span>
+    </div>
+    <div class="post-box" id="p4-single">Mainan apa di rumah yang harganya murah (atau gratis dari barang bekas) tapi malah paling awet dimainin anak berbulan-bulan?
+
+Di tempat saya: dorong kardus kosong dan tumpuk gelas plastik.
+
+Saking seringnya nemu fakta bahwa anak lebih suka benda rumahan dibanding mainan mall, saya sampai mendokumentasikan 460+ kurasi ide main berbasis benda rumah tangga di web app Ide Main.
+
+Bisa dicoba gratis di: [link website]</div>
+    <button class="btn-copy" onclick="copyText('p4-single', this)">Salin Teks Single Post</button>
+  </div>
+
+
+  <!-- REKOMENDASI TAKTIK -->
+  <div class="section-title">
+    <span>Strategi & Taktik Eksekusi di Threads</span>
+  </div>
+
+  <div class="strategy-grid">
+    <div class="strategy-item">
+      <strong>1. Utamakan Format Single Post Dulu</strong>
+      Saat pertama kali memposting topik ini, format single post (< 500 karakter) lebih mudah diselesaikan pembaca dalam sekali pandang dan mendapat distribusi jangkauan lebih luas di algoritma Threads.
+    </div>
+    <div class="strategy-item">
+      <strong>2. Jangan Tampilkan Harga di Post Utama</strong>
+      Biarkan orang tua membuka web app, mencoba filter usia, dan melihat kartu bermainnya secara gratis terlebih dahulu. Konversi ke PRO Rp29.000 akan jauh lebih tinggi saat mereka sudah merasakan langsung manfaatnya.
+    </div>
+    <div class="strategy-item">
+      <strong>3. Balas Komentar Secara Personal</strong>
+      Jika ada yang membalas (misal: "Anak saya umur 15 bulan suka gigit barang"), jangan balas dengan template jualan. Berikan saran 1 aktivitas konkret, lalu sebutkan bahwa ada ratusan ide lain di web app.
+    </div>
+    <div class="strategy-item">
+      <strong>4. Tambahkan 1 Gambar Tangkapan Layar Bersih</strong>
+      Sertakan 1 screenshot kartu bermain dari aplikasi dengan warna Candy Pop yang ceria agar pembaca langsung tahu bahwa ini adalah produk nyata dan bukan sekadar artikel blog.
+    </div>
+    <div class="strategy-item" style="grid-column: 1 / -1; background: #FEF9C3; border-color: #FDE047;">
+      <strong style="color: #854D0E;">💡 Catatan Istilah: "Sebab-Akibat" (Cause & Effect)</strong>
+      <p style="color: #713F12; font-size: 13.5px; margin-top: 4px;">
+        Jika ditanya oleh audiens di kolom komentar: sebab-akibat adalah pemahaman bahwa tindakan anak menghasilkan reaksi nyata di lingkungan (misal: tangan mendorong gelas &rarr; gelas jatuh berbunyi <em>klotak</em>). Ini adalah fondasi logika & cara berpikir kritis paling awal pada anak usia 6–18 bulan sebelum mereka belajar problem solving di usia sekolah.
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Teks berhasil disalin ke clipboard!</div>
+
+<script>
+  function copyText(elementId, btn) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const originalText = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = '<span>Tersalin!</span>';
+      
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = originalText;
+        toast.style.display = 'none';
+      }, 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
