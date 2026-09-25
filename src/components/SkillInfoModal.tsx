@@ -1,14 +1,28 @@
 import { SKILL_DETAILS } from '../data/skillsGuide'
+import type { SkillDetail } from '../data/skillsGuide'
+import { SKILL_META } from '../data/activities'
 
 interface SkillInfoModalProps {
   skillKey: string | null
   onClose: () => void
 }
 
+const fallbackDetail = (skillKey: string): SkillDetail => ({
+  label: SKILL_META[skillKey]?.label ?? skillKey,
+  emoji: '🌟',
+  shortDesc: 'Salah satu kemampuan yang dilatih si kecil lewat bermain.',
+  description: 'Setiap pengulangan kecil saat bermain menumbuhkan kemampuan ini sedikit demi sedikit. Ikuti irama si kecil dan rayakan setiap usahanya.',
+  benefits: [
+    'Terlatih lewat pengulangan bermain yang menyenangkan',
+    'Tumbuh bersama rasa percaya diri si kecil',
+    'Menguat saat Bunda mendampingi dengan sabar'
+  ],
+  homeExamples: 'Ulangi permainan yang disukai si kecil dengan variasi benda di rumah, lalu amati hal baru yang ia coba.'
+})
+
 export const SkillInfoModal = ({ skillKey, onClose }: SkillInfoModalProps) => {
   if (!skillKey) return null
-  const detail = SKILL_DETAILS[skillKey]
-  if (!detail) return null
+  const detail = SKILL_DETAILS[skillKey] ?? fallbackDetail(skillKey)
 
   return (
     <div

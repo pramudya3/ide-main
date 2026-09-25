@@ -19758,6 +19758,201 @@ export const SKILL_META: Record<string, { label: string }> = {
   },
   "sensorik": {
     "label": "Sensorik"
+  },
+  "kognitif": {
+    "label": "Kognitif"
+  },
+  "keseimbangan": {
+    "label": "Keseimbangan"
+  },
+  "kemandirian": {
+    "label": "Kemandirian"
+  },
+  "rasa-syukur": {
+    "label": "Rasa syukur"
+  },
+  "koordinasi-mata-tangan": {
+    "label": "Koordinasi mata-tangan"
+  },
+  "spasial": {
+    "label": "Spasial"
+  },
+  "auditori": {
+    "label": "Auditori"
+  },
+  "kreativitas": {
+    "label": "Kreativitas"
+  },
+  "fokus": {
+    "label": "Fokus"
+  },
+  "pretend-play": {
+    "label": "Bermain pura-pura"
+  },
+  "daya-fokus": {
+    "label": "Daya fokus"
+  },
+  "imajinasi": {
+    "label": "Imajinasi"
+  },
+  "tanggung-jawab": {
+    "label": "Tanggung jawab"
+  },
+  "konsentrasi": {
+    "label": "Konsentrasi"
+  },
+  "sensorik-taktil": {
+    "label": "Sensorik taktil"
+  },
+  "empati": {
+    "label": "Empati"
+  },
+  "ritme": {
+    "label": "Ritme"
+  },
+  "konsep-angka": {
+    "label": "Konsep angka"
+  },
+  "regulasi-emosi": {
+    "label": "Regulasi emosi"
+  },
+  "visual": {
+    "label": "Visual"
+  },
+  "kesabaran": {
+    "label": "Kesabaran"
+  },
+  "koordinasi-bilateral": {
+    "label": "Koordinasi bilateral"
+  },
+  "visual-tracking": {
+    "label": "Mengikuti gerak"
+  },
+  "kesadaran-tubuh": {
+    "label": "Kesadaran tubuh"
+  },
+  "sains-awal": {
+    "label": "Sains awal"
+  },
+  "pemecahan-masalah": {
+    "label": "Pemecahan masalah"
+  },
+  "kekuatan-kaki": {
+    "label": "Kekuatan kaki"
+  },
+  "keberanian": {
+    "label": "Keberanian"
+  },
+  "pincer-grasp": {
+    "label": "Jumput jari"
+  },
+  "klasifikasi": {
+    "label": "Mengelompokkan"
+  },
+  "daya-ingat": {
+    "label": "Daya ingat"
+  },
+  "bonding-keluarga": {
+    "label": "Ikatan keluarga"
+  },
+  "peniruan": {
+    "label": "Meniru"
+  },
+  "perencanaan-gerak": {
+    "label": "Perencanaan gerak"
+  },
+  "motorik-oral": {
+    "label": "Motorik oral"
+  },
+  "kelincahan": {
+    "label": "Kelincahan"
+  },
+  "koordinasi": {
+    "label": "Koordinasi"
+  },
+  "koordinasi-napas": {
+    "label": "Koordinasi napas"
+  },
+  "perbandingan": {
+    "label": "Membandingkan"
+  },
+  "visual-spatial": {
+    "label": "Ruang visual"
+  },
+  "kekuatan-jari": {
+    "label": "Kekuatan jari"
+  },
+  "diskriminasi-sensorik": {
+    "label": "Membedakan rangsang"
+  },
+  "visual-matching": {
+    "label": "Mencocokkan"
+  },
+  "peduli-lingkungan": {
+    "label": "Peduli lingkungan"
+  },
+  "konsep-ukuran": {
+    "label": "Konsep ukuran"
+  },
+  "klasifikasi-warna": {
+    "label": "Mengelompokkan warna"
+  },
+  "ketelitian": {
+    "label": "Ketelitian"
+  },
+  "kekuatan-otot": {
+    "label": "Kekuatan otot"
+  },
+  "kekuatan-tangan": {
+    "label": "Kekuatan tangan"
+  },
+  "auditori-spasial": {
+    "label": "Arah bunyi"
+  },
+  "visual-fokus": {
+    "label": "Fokus visual"
+  },
+  "logika-sekuensial": {
+    "label": "Urutan langkah"
+  },
+  "kewaspadaan-spasial": {
+    "label": "Waspada sekitar"
+  },
+  "penciuman": {
+    "label": "Penciuman"
+  },
+  "gravitasi": {
+    "label": "Gravitasi"
+  },
+  "sensorik-pengecap": {
+    "label": "Indra pengecap"
+  },
+  "kontrol-suara": {
+    "label": "Kontrol suara"
+  },
+  "kepercayaan-diri": {
+    "label": "Percaya diri"
+  },
+  "proprioseptif": {
+    "label": "Posisi tubuh"
+  },
+  "pemilahan-warna": {
+    "label": "Memilah warna"
+  },
+  "keingintahuan": {
+    "label": "Rasa ingin tahu"
+  },
+  "minat-baca": {
+    "label": "Minat baca"
+  },
+  "pemahaman-bahasa": {
+    "label": "Memahami kata"
+  },
+  "koordinasi-kaki": {
+    "label": "Koordinasi kaki"
+  },
+  "humor-positif": {
+    "label": "Canda ceria"
   }
 }
 
