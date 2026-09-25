@@ -130,6 +130,7 @@ export const Onboarding = () => {
     try {
       setConsent()
       await loginWithGoogle()
+      setGoogleLoading(false)
     } catch (err: unknown) {
       setGoogleLoading(false)
       setError(err instanceof Error ? err.message : 'Gagal menghubungkan ke Google')
@@ -137,7 +138,6 @@ export const Onboarding = () => {
   }
 
   const finishOnboarding = () => {
-    if (googleLoading) return
     const saved = saveChildLocal()
     if (saved) {
       setConsent()

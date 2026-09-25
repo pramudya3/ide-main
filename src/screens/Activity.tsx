@@ -180,7 +180,7 @@ export const Activity = ({ id }: { id: string }) => {
           </div>
           <h2 className="text-lg font-black text-ink">Aktivitas Khusus Versi Pro</h2>
           <p className="mt-1 text-sm font-bold text-ink/75 leading-relaxed">
-            Buka cara bermain lengkap, panduan bicara orang tua, dan 250+ ide bermain lainnya cuma {PRO_PRICE_LABEL} sekali bayar.
+            Buka cara bermain lengkap, panduan bicara orang tua, dan {ACTIVITIES.length} ide bermain lainnya cuma {PRO_PRICE_LABEL} sekali bayar.
           </p>
           <button
             type="button"

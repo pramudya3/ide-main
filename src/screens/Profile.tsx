@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, ConfirmModal, PageHeader, SectionLabel } from '../components/Ui'
+import { ACTIVITIES } from '../data/activities'
 import { bucketLabel, bucketForMonths, monthsBetween } from '../lib/child'
 import { DURATIONS, HOME_ITEMS } from '../components/ChildDefaults'
 import { ChildModal } from '../components/ChildModal'
@@ -22,6 +23,7 @@ export const Profile = () => {
   const [paywallOpen, setPaywallOpen] = useState(false)
   const [installOpen, setInstallOpen] = useState(false)
   const [localImportAvailable, setLocalImportAvailable] = useState(false)
+  const [loginLoading, setLoginLoading] = useState(false)
   const outboxCount = useOutboxCount()
   const storageError = useStorageError()
 
@@ -102,8 +104,8 @@ export const Profile = () => {
   const onDeleteLocal = () => {
     setConfirmConfig({
       open: true,
-      title: 'Hapus Data di Perangkat Ini?',
-      message: 'Seluruh profil anak dan riwayat bermain di perangkat ini akan dihapus permanen. Cadangan cloud (bila pernah masuk Google) tidak ikut terhapus.',
+      title: 'Hapus Data di HP Ini?',
+      message: 'Profil anak dan riwayat bermain di HP ini akan dihapus. Data cadangan di akun Google Bunda (bila pernah masuk) tetap aman dan bisa dimuat ulang.',
       confirmText: 'Ya, Hapus',
       isDestructive: true,
       onConfirm: async () => {
@@ -126,15 +128,15 @@ export const Profile = () => {
     const uid = user.id
     setConfirmConfig({
       open: true,
-      title: 'Hapus Data Cloud?',
-      message: 'Data anak, riwayat bermain, dan status Pro di cloud akan dihapus permanen dan tidak bisa dikembalikan. Lanjut?',
+      title: 'Hapus Seluruh Data Permanen?',
+      message: 'Data anak, riwayat bermain, riwayat pembayaran, dan status Pro Bunda akan dihapus permanen dari cloud dan tidak bisa dikembalikan. Bunda juga akan keluar dari akun di HP ini.',
       confirmText: 'Ya, Lanjut',
       isDestructive: true,
       onConfirm: () => {
         setConfirmConfig({
           open: true,
-          title: 'Terakhir: yakin dihapus semua?',
-          message: 'Tekan Hapus Permanen untuk menghapus seluruh data cloud dan keluar dari akun.',
+          title: 'Terakhir: Yakin Hapus Semua?',
+          message: 'Termasuk status Pro yang sudah dibeli. Akun Google Bunda sendiri tidak dihapus, hanya data Ide Main. Tekan Hapus Permanen untuk lanjut.',
           confirmText: 'Hapus Permanen',
           isDestructive: true,
           onConfirm: async () => {
@@ -217,9 +219,10 @@ export const Profile = () => {
   useEffect(() => {
     if (user && sessionStorage.getItem('open_paywall_after_login') === 'true') {
       sessionStorage.removeItem('open_paywall_after_login')
-      setPaywallOpen(true)
+      setLoginLoading(false)
+      if (!isPro) setPaywallOpen(true)
     }
-  }, [user])
+  }, [user, isPro])
 
   useEffect(() => {
     if (!user) {
@@ -239,15 +242,14 @@ export const Profile = () => {
     }
   }
 
-  const [loginLoading, setLoginLoading] = useState(false)
-
   const handleBuyPro = async () => {
-    if (loginLoading) return
+    if (isPro || loginLoading) return
     if (hasSupabase && !user) {
       setLoginLoading(true)
       try {
         sessionStorage.setItem('open_paywall_after_login', 'true')
         await loginWithGoogle()
+        setLoginLoading(false)
       } catch (err: unknown) {
         try {
           sessionStorage.removeItem('open_paywall_after_login')
@@ -369,7 +371,7 @@ export const Profile = () => {
                 {isPro ? 'Versi Pro Aktif' : 'Versi Uji Coba (Gratis)'}
               </p>
               <p className="text-xs font-bold text-ink/60 mt-0.5">
-                {isPro ? 'Semua 250+ ide bermain terbuka' : 'Terbuka 2 ide bermain tiap umur'}
+                {isPro ? `Semua ${ACTIVITIES.length} ide bermain terbuka` : 'Terbuka 2 ide bermain tiap umur'}
               </p>
             </div>
           </div>
@@ -490,18 +492,27 @@ export const Profile = () => {
         )}
       </Card>
 
-      <div className="mt-4 space-y-2.5">
-        <button
-          type="button"
-          onClick={() => setInstallOpen(true)}
-          className="btn btn-white w-full min-h-[48px] rounded-2xl text-xs font-black flex items-center justify-between px-4 shadow-[0_2px_0px_rgba(45,42,38,1)] text-ink border-0"
-        >
-          <span className="flex items-center gap-2">
+      <div
+        className="mt-4 cursor-pointer"
+        role="button"
+        tabIndex={0}
+        onClick={() => setInstallOpen(true)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') setInstallOpen(true)
+        }}
+      >
+        <Card>
+          <p className="flex items-center gap-2 text-base font-black text-ink">
             <span>📱</span>
-            <span>Cara Pasang Aplikasi di HP</span>
-          </span>
-          <span className="text-ink/40">›</span>
-        </button>
+            <span>Pasang Aplikasi di HP</span>
+          </p>
+          <p className="mt-1 text-sm font-medium leading-relaxed text-ink/70">
+            Buka cepat tanpa browser dan bisa dimainkan offline kapan saja.
+          </p>
+          <p className="mt-1.5 text-sm font-extrabold text-ink underline">
+            Cara pasang aplikasi di HP ›
+          </p>
+        </Card>
       </div>
 
       <Card className="mt-4">
@@ -514,20 +525,28 @@ export const Profile = () => {
             Persetujuan privasi v{consent.v} · {consent.at.slice(0, 10)}
           </p>
         ) : null}
-        <div className="mt-3 flex gap-2">
-          <Btn color="white" className="flex-1 min-h-[44px] text-sm text-red-600" onClick={onDeleteLocal}>
-            Hapus data perangkat
-          </Btn>
-        </div>
-        {hasSupabase && user ? (
-          <button
-            type="button"
-            onClick={onDeleteCloud}
-            className="mt-2 w-full min-h-[44px] rounded-xl text-sm font-bold text-red-600 underline"
-          >
-            Hapus data cloud permanen
-          </button>
-        ) : null}
+        <details className="group mt-3 rounded-2xl border border-border-subtle bg-paper/60 px-3">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-2 py-2 text-sm font-extrabold text-ink/70 [&::-webkit-details-marker]:hidden">
+            <span>Opsi lanjutan: hapus data</span>
+            <span aria-hidden="true" className="text-ink/40 transition-transform group-open:rotate-90">›</span>
+          </summary>
+          <div className="pb-3">
+            <div className="flex gap-2">
+              <Btn color="white" className="flex-1 min-h-[44px] text-sm text-red-600" onClick={onDeleteLocal}>
+                Hapus data perangkat
+              </Btn>
+            </div>
+            {hasSupabase && user ? (
+              <button
+                type="button"
+                onClick={onDeleteCloud}
+                className="mt-2 w-full min-h-[44px] rounded-xl text-sm font-bold text-red-600 underline"
+              >
+                Hapus data cloud permanen
+              </button>
+            ) : null}
+          </div>
+        </details>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold">
           <a href="#/privasi" className="underline text-ink/70">Kebijakan Privasi</a>
           <a href="#/syarat" className="underline text-ink/70">Syarat dan Ketentuan</a>

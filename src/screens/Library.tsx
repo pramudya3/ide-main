@@ -162,7 +162,7 @@ export const Library = () => {
     <AppShell active="library">
       <header className="mb-4">
         <h1 className="text-2xl font-black text-ink">Cari aktivitas</h1>
-        <p className="text-xs font-bold text-ink/50 mt-0.5">Telusuri seluruh 250 ide bermain di rumah.</p>
+        <p className="text-xs font-bold text-ink/50 mt-0.5">Telusuri seluruh {ACTIVITIES.length} ide bermain di rumah.</p>
       </header>
 
       {/* Search Input Bar */}

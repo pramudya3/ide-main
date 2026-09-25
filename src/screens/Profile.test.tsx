@@ -30,9 +30,27 @@ describe('Profile', () => {
     expect(host.querySelector('a[href="#/syarat"]')).not.toBeNull()
   })
 
+  it('kontrol hapus tersembunyi dalam lipatan tertutup', () => {
+    const host = renderScreen(<Profile />)
+    const details = host.querySelector('details')
+    expect(details).not.toBeNull()
+    expect(details!.hasAttribute('open')).toBe(false)
+    expect(details!.textContent).toContain('Opsi lanjutan: hapus data')
+    expect(details!.textContent).toContain('Hapus data perangkat')
+  })
+
   it('tidak menyediakan penukaran kode voucher', () => {
     const host = renderScreen(<Profile />)
     expect(host.querySelector('input[placeholder="MAIN-XXXX-YYYY"]')).toBeNull()
+  })
+
+  it('mengetuk kartu pasang aplikasi membuka panduan', () => {
+    const host = renderScreen(<Profile />)
+    const card = host.querySelector('[role="button"]')
+    expect(card).not.toBeNull()
+    expect(card!.textContent).toContain('Cara pasang aplikasi di HP')
+    clickOn(card!)
+    expect(host.textContent).toContain('Pasang di Layar Utama HP')
   })
 
   it('ketika anak dihapus semua tidak kembali ke onboarding dan menampilkan empty state tambah anak', () => {

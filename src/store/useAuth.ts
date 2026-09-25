@@ -9,6 +9,7 @@ import {
 } from '../lib/supabase'
 import { LOCAL_WORKSPACE, getWorkspaceDataAvailable, setWorkspace, storeReady } from './store'
 import { setSyncUser } from './sync'
+import { navigate } from '../router/useHashRoute'
 
 export interface CachedAccount {
   id: string
@@ -103,6 +104,11 @@ const handleAuthUser = async (user: User | null, event: string): Promise<void> =
       await activateWorkspace(user.id)
     }
     setSyncUser(user.id)
+    try {
+      if (sessionStorage.getItem('open_paywall_after_login') === 'true' && !location.hash.startsWith('#/profil')) {
+        navigate('#/profil')
+      }
+    } catch {}
     return
   }
 

@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { recordPaymentSuccess } from '../lib/supabase'
+import { ACTIVITIES } from '../data/activities'
+import { ensureProProfile, recordPaymentSuccess } from '../lib/supabase'
+import { isValidVoucher } from '../lib/voucher'
+import { navigate } from '../router/useHashRoute'
 import { setProStatus } from '../store/store'
 import { useAuth } from '../store/useAuth'
+import { useIsPro } from '../store/useStore'
 import { Google } from './icons/Google'
 import { PRO_PRICE, PRO_PRICE_LABEL, formatRupiah } from '../lib/pro'
 
@@ -22,11 +26,16 @@ interface QrisData {
 
 export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) => {
   const { user, loginWithGoogle, isConfigured: hasSupabase } = useAuth()
+  const isPro = useIsPro()
   const [step, setStep] = useState<'offer' | 'qris' | 'success'>('offer')
   const [loading, setLoading] = useState(false)
   const [loginLoading, setLoginLoading] = useState(false)
   const [simulating, setSimulating] = useState(false)
   const [error, setError] = useState('')
+  const [voucherCode, setVoucherCode] = useState('')
+  const [voucherError, setVoucherError] = useState('')
+  const [redeeming, setRedeeming] = useState(false)
+  const [voucherApplied, setVoucherApplied] = useState(false)
   const [qrisData, setQrisData] = useState<QrisData | null>(null)
   const [secondsLeft, setSecondsLeft] = useState(900) // 15 menit
   const pollIntervalRef = useRef<any>(null)
@@ -36,6 +45,10 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
     if (open) {
       setStep('offer')
       setError('')
+      setVoucherCode('')
+      setVoucherError('')
+      setRedeeming(false)
+      setVoucherApplied(false)
       setLoading(false)
       setLoginLoading(false)
       setSimulating(false)
@@ -45,6 +58,10 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
       if (pollIntervalRef.current) clearInterval(pollIntervalRef.current)
     }
   }, [open])
+
+  useEffect(() => {
+    if (open && isPro && step === 'offer') onClose()
+  }, [open, isPro, step, onClose])
 
   // Countdown timer saat di step QRIS
   useEffect(() => {
@@ -75,8 +92,8 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
         // Status sukses di Midtrans untuk QRIS: 'settlement' atau 'capture'
         if (status === 'settlement' || status === 'capture') {
           if (pollIntervalRef.current) clearInterval(pollIntervalRef.current)
-          setProStatus(true)
           setStep('success')
+          setProStatus(true)
 
           // Catat ke Supabase jika user sudah login
           if (user?.id) {
@@ -107,17 +124,29 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
     }
   }, [step, qrisData, user, onSuccess])
 
-  const handleGenerateQris = async () => {
-    // Jika Supabase aktif dan user belum login, minta login Google dulu
-    if (hasSupabase && !user) {
-      if (loginLoading) return
-      setLoginLoading(true)
+  const loginAndGoProfile = async () => {
+    if (loginLoading) return
+    setLoginLoading(true)
+    try {
       try {
-        await loginWithGoogle()
-      } catch (err: unknown) {
-        setLoginLoading(false)
-        setError(err instanceof Error ? err.message : 'Gagal masuk dengan Google')
-      }
+        sessionStorage.setItem('open_paywall_after_login', 'true')
+      } catch {}
+      await loginWithGoogle()
+      setLoginLoading(false)
+      onClose()
+      navigate('#/profil')
+    } catch (err: unknown) {
+      try {
+        sessionStorage.removeItem('open_paywall_after_login')
+      } catch {}
+      setLoginLoading(false)
+      setError(err instanceof Error ? err.message : 'Gagal masuk dengan Google')
+    }
+  }
+
+  const handleGenerateQris = async () => {
+    if (hasSupabase && !user) {
+      await loginAndGoProfile()
       return
     }
 
@@ -150,6 +179,32 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
     }
   }
 
+  const handleRedeemVoucher = async () => {
+    if (redeeming) return
+    const code = voucherCode.trim()
+    if (!code) {
+      setVoucherError('Isi kode voucher dulu.')
+      return
+    }
+    if (!isValidVoucher(code)) {
+      setVoucherError('Kode tidak dikenal. Periksa kembali kode voucher.')
+      return
+    }
+    setRedeeming(true)
+    setVoucherError('')
+    try {
+      setVoucherApplied(true)
+      setStep('success')
+      setProStatus(true)
+      if (user?.id) {
+        await ensureProProfile(user.id).catch(() => {})
+      }
+      if (onSuccess) onSuccess()
+    } finally {
+      setRedeeming(false)
+    }
+  }
+
   const handleSimulatePayment = async () => {
     if (!qrisData?.deeplink_url) return
     setSimulating(true)
@@ -170,6 +225,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
   }
 
   if (!open) return null
+  if (isPro && step === 'offer') return null
 
   const formatTimer = (totalSec: number) => {
     const m = Math.floor(totalSec / 60).toString().padStart(2, '0')
@@ -205,7 +261,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
             <div className="mt-4 text-left space-y-2.5 bg-paper/60 p-3.5 rounded-2xl border border-border-subtle text-xs font-extrabold text-ink/80">
               <div className="flex items-center gap-2">
                 <span className="text-base">🔓</span>
-                <span>Buka 250+ ide bermain (update bertahap)</span>
+                <span>Buka {ACTIVITIES.length} ide bermain</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-base">📦</span>
@@ -226,6 +282,42 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
               <span className="text-2xl font-black text-ink">{PRO_PRICE_LABEL}</span>
             </div>
 
+            <div className="mt-3 rounded-2xl border border-border-subtle bg-paper/60 p-3 text-left">
+              <label htmlFor="kode-voucher" className="text-xs font-extrabold uppercase tracking-wide text-ink/50">
+                Punya kode voucher?
+              </label>
+              <div className="mt-1.5 flex gap-2">
+                <input
+                  id="kode-voucher"
+                  type="text"
+                  value={voucherCode}
+                  onChange={(e) => {
+                    setVoucherCode(e.target.value)
+                    if (voucherError) setVoucherError('')
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') void handleRedeemVoucher()
+                  }}
+                  placeholder="Masukkan kode voucher"
+                  autoComplete="off"
+                  autoCapitalize="characters"
+                  spellCheck={false}
+                  className="input flex-1 min-w-0 text-sm font-bold uppercase placeholder:normal-case placeholder:font-semibold"
+                />
+                <button
+                  type="button"
+                  onClick={() => void handleRedeemVoucher()}
+                  disabled={redeeming}
+                  className="btn btn-mint min-h-[44px] px-4 rounded-xl text-sm font-extrabold shrink-0 disabled:opacity-50"
+                >
+                  {redeeming ? 'Menukar...' : 'Tukar'}
+                </button>
+              </div>
+              {voucherError ? (
+                <p className="mt-1.5 text-xs font-bold text-red-600">{voucherError}</p>
+              ) : null}
+            </div>
+
             {error ? (
               <p className="mt-2 text-xs font-bold text-red-600 bg-red-50 p-2 rounded-xl border border-red-100">{error}</p>
             ) : null}
@@ -235,16 +327,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
                 <div className="space-y-2">
                   <button
                     type="button"
-                    onClick={async () => {
-                      if (loginLoading) return
-                      setLoginLoading(true)
-                      try {
-                        await loginWithGoogle()
-                      } catch (err: unknown) {
-                        setLoginLoading(false)
-                        setError(err instanceof Error ? err.message : 'Gagal masuk dengan Google')
-                      }
-                    }}
+                    onClick={() => void loginAndGoProfile()}
                     disabled={loginLoading}
                     className="btn btn-white w-full min-h-[52px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] disabled:opacity-75"
                   >
@@ -405,7 +488,9 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
             </div>
             <h3 className="text-xl font-black text-ink">Alhamdulillah, Versi Pro Aktif!</h3>
             <p className="mt-2 text-sm font-bold text-ink/75 leading-relaxed">
-              Pembayaran terverifikasi otomatis. Seluruh 250+ ide bermain dan fitur pencarian lengkap sudah terbuka selamanya.
+              {voucherApplied
+                ? `Kode voucher valid. Seluruh ${ACTIVITIES.length} ide bermain dan fitur pencarian lengkap sudah terbuka selamanya.`
+                : `Pembayaran terverifikasi otomatis. Seluruh ${ACTIVITIES.length} ide bermain dan fitur pencarian lengkap sudah terbuka selamanya.`}
             </p>
             <button
               type="button"

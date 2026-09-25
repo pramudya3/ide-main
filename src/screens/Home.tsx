@@ -357,7 +357,7 @@ export const Home = () => {
             <span className="text-[10px] font-black uppercase tracking-wider text-amber-900 bg-candy-yellow/60 px-2 py-0.5 rounded-full">
               PRO {PRO_PRICE_LABEL}
             </span>
-            <p className="font-black text-sm text-ink mt-1">Buka Seluruh 250+ Ide Bermain</p>
+            <p className="font-black text-sm text-ink mt-1">Buka Seluruh {ACTIVITIES.length} Ide Bermain</p>
             <p className="text-xs font-bold text-ink/65 mt-0.5">Sekali beli aktif selamanya tanpa langganan.</p>
           </div>
           <button
