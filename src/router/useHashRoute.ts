@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react'
-import type { Route } from '../lib/types'
+import type { Route, RouteName } from '../lib/types'
 
 export const parseRoute = (hash: string = location.hash): Route => {
   const [name, id] = hash.replace(/^#\//, '').split('/')
   if (name === 'activity') return { name: 'activity', id }
   if (name === 'selesai') return { name: 'selesai', id }
   if (name === 'home' || name === 'progress' || name === 'profil' || name === 'onboarding' || name === 'library' || name === 'privasi' || name === 'syarat') return { name }
-  return { name: 'home' }
+  return { name: 'onboarding' }
+}
+
+export const guardRoute = (hasChild: boolean, name: RouteName): RouteName | null => {
+  if (hasChild && name === 'onboarding') return 'home'
+  if (!hasChild && name !== 'onboarding' && name !== 'privasi' && name !== 'syarat') return 'onboarding'
+  return null
 }
 
 export const navigate = (path: string): void => {

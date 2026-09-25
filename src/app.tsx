@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react'
 import { AppShell } from './components/AppShell'
 import { LoadingSpinner } from './components/LoadingSpinner'
-import { replace, useHashRoute } from './router/useHashRoute'
+import { replace, guardRoute, useHashRoute } from './router/useHashRoute'
 import { storeReady } from './store/store'
 import { useChild } from './store/useStore'
 import { useAuth } from './store/useAuth'
@@ -26,7 +26,7 @@ export default function App() {
   const [ready, setReady] = useState(false)
   const route = useHashRoute()
   const child = useChild()
-  useAuth()
+  const { loading: authLoading } = useAuth()
 
   useEffect(() => {
     let alive = true
@@ -39,11 +39,12 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (!ready) return
-    if (child && route.name === 'onboarding') replace('#/home')
-  }, [ready, child, route])
+    if (!ready || authLoading) return
+    const next = guardRoute(!!child, route.name)
+    if (next) replace(`#/${next}`)
+  }, [ready, authLoading, child, route])
 
-  if (!ready) {
+  if (!ready || authLoading) {
     return (
       <AppShell active={tabFor(route.name)} hideNav={route.name === 'onboarding'}>
         <LoadingSpinner />
