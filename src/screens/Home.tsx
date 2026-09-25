@@ -150,7 +150,6 @@ export const Home = () => {
       return null
     }
   })
-  const [changed, setChanged] = useState(false)
 
   const activeKey = active.map((c) => c.id).sort().join(',')
   const overrideKey = 'home_override_idea_' + isoToday() + '_' + activeKey
@@ -159,7 +158,6 @@ export const Home = () => {
     try {
       setOverrideId(sessionStorage.getItem(overrideKey))
     } catch {}
-    setChanged(false)
   }, [overrideKey])
 
   useEffect(() => {
@@ -282,7 +280,6 @@ export const Home = () => {
       try {
         sessionStorage.setItem(overrideKey, next.id)
       } catch {}
-      setChanged(true)
     }
   }
 
@@ -334,7 +331,7 @@ export const Home = () => {
             Usia berjauhan — tidak ada yang pas untuk semuanya, ini gabungan. Dampingi sesuai umur masing-masing ya.
           </p>
         ) : null}
-        <IdeaCard activity={rec} onOther={!changed && hasAlt ? changeIdea : null} />
+        <IdeaCard activity={rec} onOther={hasAlt ? changeIdea : null} />
       </div>
       <div className="card mt-4 p-4 bg-white border border-border-subtle rounded-2xl flex items-center justify-between shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
         <div>

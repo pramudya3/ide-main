@@ -19,6 +19,14 @@ describe('Home', () => {
     expect(host.textContent).toContain('Mulai bermain')
   })
 
+  it('tombol Ide lain tetap ada setelah ditekan', () => {
+    const host = renderScreen(<Home />)
+    const ideLain = () => [...host.querySelectorAll('button')].find((b) => b.textContent === 'Ide lain')
+    expect(ideLain()).not.toBeUndefined()
+    clickOn(ideLain()!)
+    expect(ideLain()).not.toBeUndefined()
+  })
+
   it('menampilkan tombol Tambah Anak saat data anak kosong dan membuka modal create saat ditekan', async () => {
     await resetStore()
     const host = renderScreen(<Home />)
