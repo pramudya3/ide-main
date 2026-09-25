@@ -504,16 +504,6 @@ export const Profile = () => {
         </button>
       </div>
 
-      <Card className="mt-4" band="sky">
-        <SectionLabel>Offline dan Sinkronisasi</SectionLabel>
-        <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/80">
-          Pasang aplikasi di Layar Utama dan buka sekali saat online agar semua aset siap. Setelah itu, aktivitas, data anak, riwayat, dan progress bisa dipakai tanpa internet.
-        </p>
-        <p className="mt-2 text-xs font-semibold leading-relaxed text-ink/60">
-          Jika sudah masuk, perubahan otomatis menunggu dan disinkronkan saat koneksi tersedia. Login, pembayaran, avatar, dan WhatsApp tetap membutuhkan internet.
-        </p>
-      </Card>
-
       <Card className="mt-4">
         <SectionLabel>Data dan Privasi</SectionLabel>
         <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/70">
