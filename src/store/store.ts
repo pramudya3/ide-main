@@ -1,8 +1,17 @@
 import { BUCKETS, newChildId } from '../lib/child'
 import { PRIVACY_VERSION } from '../data/legal'
-import type { Bucket, Child, PlayRecord, TodayPrefs } from '../lib/types'
-import { getCurrentUserId, pushChildrenToCloud, pushPlayHistoryToCloud, deleteChildHistoryFromCloud } from '../lib/supabase'
-import { idbClear, idbGet, idbSet } from './idb'
+import type {
+  Bucket,
+  Child,
+  ChildTombstone,
+  CloudData,
+  PlayRecord,
+  SyncOperation,
+  TodayPrefs
+} from '../lib/types'
+import { idbClear, idbDeleteKeys, idbDeletePrefix, idbGet, idbSetMany } from './idb'
+
+export const LOCAL_WORKSPACE = 'local'
 
 const CHILD_KEY = 'hima:child'
 const CHILDREN_KEY = 'hima:children'
@@ -13,9 +22,22 @@ const PREFS_KEY = 'hima:todayPrefs'
 const LAST_PLAYED_KEY = 'hima:lastPlayed'
 const PRO_KEY = 'hima:proStatus'
 const CONSENT_KEY = 'hima:consent'
-const MAX_HISTORY = 400
+const OUTBOX_KEY = 'hima:outbox'
+const TOMBSTONES_KEY = 'hima:tombstones'
 
-export const isoToday = (): string => new Date().toISOString().slice(0, 10)
+const STATE_KEYS = [
+  CHILD_KEY,
+  CHILDREN_KEY,
+  ACTIVE_KEY,
+  HISTORY_KEY,
+  DAILY_KEY,
+  PREFS_KEY,
+  LAST_PLAYED_KEY,
+  PRO_KEY,
+  CONSENT_KEY,
+  OUTBOX_KEY,
+  TOMBSTONES_KEY
+]
 
 interface State {
   children: Child[]
@@ -26,9 +48,12 @@ interface State {
   lastPlayedId: string | null
   isPro: boolean
   consent: { v: number; at: string } | null
+  outbox: SyncOperation[]
+  tombstones: ChildTombstone[]
+  storageError: string | null
 }
 
-let state: State = {
+const emptyState = (): State => ({
   children: [],
   activeIds: [],
   history: [],
@@ -36,36 +61,34 @@ let state: State = {
   todayPrefs: {},
   lastPlayedId: null,
   isPro: false,
-  consent: null
-}
+  consent: null,
+  outbox: [],
+  tombstones: [],
+  storageError: null
+})
 
+let state: State = emptyState()
+let workspaceId: string = LOCAL_WORKSPACE
 let version = 0
+let loadPromise: Promise<void> | null = null
+let writePromise: Promise<void> = Promise.resolve()
+let persistenceRequested = false
 const listeners = new Set<() => void>()
 
-export const subscribe = (listener: () => void): (() => void) => {
-  listeners.add(listener)
-  return () => { listeners.delete(listener) }
+const requestPersistentStorage = (): void => {
+  if (persistenceRequested || typeof navigator === 'undefined' || !navigator.storage?.persist) return
+  persistenceRequested = true
+  void navigator.storage.persist().catch(() => {})
 }
 
-export const getVersion = (): number => version
+export const isoToday = (): string => new Date().toISOString().slice(0, 10)
 
-const commit = (): void => {
-  version += 1
-  listeners.forEach((l) => l())
-}
+const nowIso = (): string => new Date().toISOString()
 
-const persist = (key: string, value: unknown): void => {
-  idbSet(key, value).catch(() => {})
-}
-
-const persistChildren = (): void => {
-  persist(CHILDREN_KEY, state.children)
-  persist(ACTIVE_KEY, state.activeIds)
-  getCurrentUserId().then((uid) => {
-    if (uid) {
-      pushChildrenToCloud(uid, state.children)
-    }
-  }).catch(() => {})
+const storageKey = (key: string, workspace = workspaceId): string => {
+  if (workspace === LOCAL_WORKSPACE) return key
+  const suffix = key.startsWith('hima:') ? key.slice(5) : key
+  return `hima:workspace:${workspace}:${suffix}`
 }
 
 const readLocal = (key: string): unknown => {
@@ -77,123 +100,311 @@ const readLocal = (key: string): unknown => {
   }
 }
 
-const isBucket = (v: unknown): v is Bucket => typeof v === 'string' && (BUCKETS as string[]).includes(v)
+const isBucket = (value: unknown): value is Bucket =>
+  typeof value === 'string' && (BUCKETS as string[]).includes(value)
 
-const isChild = (v: unknown): v is Child => {
-  if (!v || typeof v !== 'object') return false
-  const c = v as { id?: unknown; name?: unknown; bucket?: unknown }
-  return typeof c.id === 'string' && typeof c.name === 'string' && isBucket(c.bucket)
+const isChild = (value: unknown): value is Child => {
+  if (!value || typeof value !== 'object') return false
+  const child = value as { id?: unknown; name?: unknown; bucket?: unknown; updatedAt?: unknown }
+  return (
+    typeof child.id === 'string' &&
+    typeof child.name === 'string' &&
+    isBucket(child.bucket) &&
+    (child.updatedAt === undefined || typeof child.updatedAt === 'string')
+  )
+}
+
+const isLegacyChild = (value: unknown): value is { name: string; bucket: Bucket; id?: string; birthDate?: string; defaultDuration?: string; items?: string[]; updatedAt?: string } => {
+  if (!value || typeof value !== 'object') return false
+  const child = value as { id?: unknown; name?: unknown; bucket?: unknown; updatedAt?: unknown }
+  return typeof child.name === 'string' && isBucket(child.bucket) && (child.updatedAt === undefined || typeof child.updatedAt === 'string')
+}
+
+const isPlayRecord = (value: unknown): value is PlayRecord => {
+  if (!value || typeof value !== 'object') return false
+  const record = value as { date?: unknown; activityId?: unknown; childId?: unknown; behaviors?: unknown }
+  return (
+    typeof record.date === 'string' &&
+    typeof record.activityId === 'string' &&
+    (record.childId === undefined || typeof record.childId === 'string') &&
+    (record.behaviors === undefined || Array.isArray(record.behaviors))
+  )
+}
+
+const isTombstone = (value: unknown): value is ChildTombstone => {
+  if (!value || typeof value !== 'object') return false
+  const tombstone = value as { id?: unknown; deletedAt?: unknown }
+  return typeof tombstone.id === 'string' && typeof tombstone.deletedAt === 'string'
+}
+
+const isSyncOperation = (value: unknown): value is SyncOperation => {
+  if (!value || typeof value !== 'object') return false
+  const operation = value as { id?: unknown; type?: unknown; child?: unknown; updatedAt?: unknown; childId?: unknown; deletedAt?: unknown; record?: unknown; isPro?: unknown }
+  if (typeof operation.id !== 'string') return false
+  if (operation.type === 'upsert-child') return isChild(operation.child) && typeof operation.updatedAt === 'string'
+  if (operation.type === 'delete-child') return typeof operation.childId === 'string' && typeof operation.deletedAt === 'string'
+  if (operation.type === 'append-history') return isPlayRecord(operation.record)
+  return operation.type === 'set-pro' && operation.isPro === true
+}
+
+const hash = (value: string): string => {
+  let result = 2166136261
+  for (let index = 0; index < value.length; index += 1) {
+    result ^= value.charCodeAt(index)
+    result = Math.imul(result, 16777619)
+  }
+  return (result >>> 0).toString(36)
+}
+
+const recordSignature = (record: PlayRecord): string =>
+  [record.date, record.activityId, record.childId ?? '', record.mood ?? '', (record.behaviors ?? []).join(',')].join('|')
+
+const normalizeRecord = (value: PlayRecord, index: number): PlayRecord => {
+  const id = typeof value.id === 'string' && value.id ? value.id : `legacy-${hash(recordSignature(value))}-${index}`
+  const createdAt = typeof value.createdAt === 'string' ? value.createdAt : `${value.date}T12:00:00.000Z`
+  return { ...value, id, createdAt }
 }
 
 const withChildIds = (history: PlayRecord[], fallbackId: string | null): PlayRecord[] =>
-  fallbackId ? history.map((r) => (r.childId ? r : { ...r, childId: fallbackId })) : history
+  fallbackId ? history.map((record) => (record.childId ? record : { ...record, childId: fallbackId })) : history
+
+const timestamp = (value: string | undefined): number => {
+  if (!value) return 0
+  const parsed = Date.parse(value)
+  return Number.isNaN(parsed) ? 0 : parsed
+}
+
+const readState = async (workspace: string): Promise<State> => {
+  const [childrenValue, activeValue, historyValue, dailyValue, prefsValue, lastPlayedValue, proValue, consentValue, outboxValue, tombstonesValue] =
+    await Promise.all([
+      idbGet(storageKey(CHILDREN_KEY, workspace)),
+      idbGet(storageKey(ACTIVE_KEY, workspace)),
+      idbGet(storageKey(HISTORY_KEY, workspace)),
+      idbGet(storageKey(DAILY_KEY, workspace)),
+      idbGet(storageKey(PREFS_KEY, workspace)),
+      idbGet(storageKey(LAST_PLAYED_KEY, workspace)),
+      idbGet(storageKey(PRO_KEY, workspace)),
+      idbGet(storageKey(CONSENT_KEY, workspace)),
+      idbGet(storageKey(OUTBOX_KEY, workspace)),
+      idbGet(storageKey(TOMBSTONES_KEY, workspace))
+    ])
+
+  let children = Array.isArray(childrenValue) ? childrenValue.filter(isChild) : []
+  let activeIds = Array.isArray(activeValue) ? activeValue.filter((id): id is string => typeof id === 'string') : []
+  let history = Array.isArray(historyValue) ? historyValue.filter(isPlayRecord).map(normalizeRecord) : []
+  const dailyOffers = (dailyValue as Record<string, string[]> | null) ?? {}
+  const todayPrefs = (prefsValue as Record<string, TodayPrefs> | null) ?? {}
+  const proObj = (proValue as { isPro?: boolean } | null) ?? null
+  const consentValueTyped = consentValue as { v?: unknown; at?: unknown } | null
+  const consent = consentValueTyped?.v === PRIVACY_VERSION ? { v: PRIVACY_VERSION, at: String(consentValueTyped.at) } : null
+  const outbox = Array.isArray(outboxValue) ? outboxValue.filter(isSyncOperation) : []
+  const tombstones = Array.isArray(tombstonesValue) ? tombstonesValue.filter(isTombstone) : []
+
+  if (workspace === LOCAL_WORKSPACE) {
+    if (children.length === 0) {
+      const legacy = readLocal(CHILD_KEY) as { name: string; bucket: Bucket; id?: string; birthDate?: string; defaultDuration?: string; items?: string[]; updatedAt?: string } | undefined
+      if (isLegacyChild(legacy)) {
+        const migrated: Child = {
+          ...legacy,
+          id: legacy.id || newChildId(),
+          updatedAt: legacy.updatedAt || nowIso()
+        }
+        children = [migrated]
+        activeIds = [migrated.id]
+      }
+    }
+    if (history.length === 0) {
+      const legacy = readLocal(HISTORY_KEY)
+      if (Array.isArray(legacy) && legacy.length) history = legacy.filter(isPlayRecord).map(normalizeRecord)
+    }
+    if (Object.keys(dailyOffers).length === 0) {
+      const legacy = readLocal(DAILY_KEY)
+      if (legacy && typeof legacy === 'object') Object.assign(dailyOffers, legacy)
+    }
+    if (Object.keys(todayPrefs).length === 0) {
+      const legacy = readLocal(PREFS_KEY)
+      if (legacy && typeof legacy === 'object') Object.assign(todayPrefs, legacy)
+    }
+  }
+
+  let lastPlayedId: string | null = typeof lastPlayedValue === 'string' && lastPlayedValue ? lastPlayedValue : null
+  if (lastPlayedId === null && workspace === LOCAL_WORKSPACE) {
+    const legacy = readLocal(LAST_PLAYED_KEY)
+    if (typeof legacy === 'string' && legacy) lastPlayedId = legacy
+  }
+
+  children = children.filter((child) => !tombstones.some((tombstone) => tombstone.id === child.id && timestamp(child.updatedAt) <= timestamp(tombstone.deletedAt)))
+  activeIds = activeIds.filter((id) => children.some((child) => child.id === id))
+  if (!activeIds.length && children.length) activeIds = [children[0].id]
+  history = withChildIds(history, children[0]?.id ?? null)
+
+  return {
+    children,
+    activeIds,
+    history,
+    dailyOffers,
+    todayPrefs,
+    lastPlayedId,
+    isPro: Boolean(proObj?.isPro),
+    consent,
+    outbox,
+    tombstones,
+    storageError: null
+  }
+}
+
+const stateEntries = (snapshot: State, workspace: string): Array<[string, unknown]> => [
+  [storageKey(CHILDREN_KEY, workspace), snapshot.children],
+  [storageKey(ACTIVE_KEY, workspace), snapshot.activeIds],
+  [storageKey(HISTORY_KEY, workspace), snapshot.history],
+  [storageKey(DAILY_KEY, workspace), snapshot.dailyOffers],
+  [storageKey(PREFS_KEY, workspace), snapshot.todayPrefs],
+  [storageKey(LAST_PLAYED_KEY, workspace), snapshot.lastPlayedId],
+  [storageKey(PRO_KEY, workspace), { isPro: snapshot.isPro }],
+  [storageKey(CONSENT_KEY, workspace), snapshot.consent],
+  [storageKey(OUTBOX_KEY, workspace), snapshot.outbox],
+  [storageKey(TOMBSTONES_KEY, workspace), snapshot.tombstones]
+]
+
+const commit = (): void => {
+  version += 1
+  listeners.forEach((listener) => listener())
+}
+
+const schedulePersist = (): void => {
+  const snapshot: State = {
+    ...state,
+    children: [...state.children],
+    activeIds: [...state.activeIds],
+    history: [...state.history],
+    outbox: [...state.outbox],
+    tombstones: [...state.tombstones]
+  }
+  const workspace = workspaceId
+  const write = idbSetMany(stateEntries(snapshot, workspace))
+  writePromise = writePromise
+    .then(() => write)
+    .catch(() => {
+      if (!state.storageError) {
+        state = { ...state, storageError: 'Penyimpanan perangkat gagal. Jangan tutup aplikasi sebelum menyimpan ulang.' }
+        commit()
+      }
+    })
+}
+
+export const subscribe = (listener: () => void): (() => void) => {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
+}
+
+export const getVersion = (): number => version
+
+export const getWorkspaceId = (): string => workspaceId
+
+export const getStorageError = (): string | null => state.storageError
+
+export const getOutbox = (): SyncOperation[] => state.outbox.map((operation) => ({ ...operation }))
+
+export const getOutboxCount = (): number => state.outbox.length
+
+export const getTombstones = (): ChildTombstone[] => state.tombstones.map((tombstone) => ({ ...tombstone }))
 
 export const initStore = async (): Promise<void> => {
-  const [children, activeIds, legacyChild, history, dailyOffers, todayPrefs, proStatus, consent] = await Promise.all([
-    idbGet(CHILDREN_KEY),
-    idbGet(ACTIVE_KEY),
-    idbGet(CHILD_KEY),
-    idbGet(HISTORY_KEY),
-    idbGet(DAILY_KEY),
-    idbGet(PREFS_KEY),
-    idbGet(PRO_KEY),
-    idbGet(CONSENT_KEY)
-  ])
-  const proObj = (proStatus as { isPro?: boolean } | null) ?? null
-  const next: State = {
-    children: Array.isArray(children) ? (children as Child[]).filter(isChild) : [],
-    activeIds: Array.isArray(activeIds) ? (activeIds as string[]).filter((id) => typeof id === 'string') : [],
-    history: Array.isArray(history) ? (history as PlayRecord[]) : [],
-    dailyOffers: (dailyOffers as Record<string, string[]>) ?? {},
-    todayPrefs: (todayPrefs as Record<string, TodayPrefs>) ?? {},
-    lastPlayedId: null,
-    isPro: !!proObj?.isPro,
-    consent: (consent as { v?: unknown; at?: unknown } | null)?.v === PRIVACY_VERSION ? (consent as { v: number; at: string }) : null
+  if (loadPromise) return loadPromise
+  loadPromise = (async () => {
+    requestPersistentStorage()
+    const next = await readState(workspaceId)
+    state = next
+    schedulePersist()
+    commit()
+  })()
+  try {
+    await loadPromise
+  } finally {
+    loadPromise = null
   }
-  next.activeIds = next.activeIds.filter((id) => next.children.some((c) => c.id === id))
-  const migrated: Array<[string, unknown]> = []
-  if (next.children.length === 0) {
-    const legacy = (legacyChild as Child | null) ?? (readLocal(CHILD_KEY) as Child | null | undefined)
-    if (legacy && typeof legacy.name === 'string' && isBucket(legacy.bucket)) {
-      const only: Child = { id: typeof legacy.id === 'string' ? legacy.id : newChildId(), name: legacy.name, bucket: legacy.bucket }
-      next.children = [only]
-      next.activeIds = [only.id]
-      migrated.push([CHILDREN_KEY, next.children], [ACTIVE_KEY, next.activeIds])
+}
+
+export const storeReady: Promise<void> = initStore().catch(() => {
+  state = { ...emptyState(), storageError: 'Penyimpanan perangkat tidak dapat dibaca.' }
+  commit()
+})
+
+const clearWorkspaceStorage = async (workspace: string): Promise<void> => {
+  if (workspace === LOCAL_WORKSPACE) {
+    await idbDeleteKeys(STATE_KEYS)
+    for (const key of [CHILD_KEY, HISTORY_KEY, DAILY_KEY, PREFS_KEY, LAST_PLAYED_KEY]) {
+      try {
+        localStorage.removeItem(key)
+      } catch {}
     }
+    return
   }
-  if (next.history.length === 0) {
-    const legacy = readLocal(HISTORY_KEY)
-    if (Array.isArray(legacy) && legacy.length > 0) {
-      next.history = (legacy as PlayRecord[]).slice(0, MAX_HISTORY)
-      migrated.push([HISTORY_KEY, next.history])
-    }
-  }
-  next.history = withChildIds(next.history, next.children[0]?.id ?? null).slice(0, MAX_HISTORY)
-  if (Object.keys(next.dailyOffers).length === 0) {
-    const legacy = readLocal(DAILY_KEY)
-    if (legacy && typeof legacy === 'object') {
-      next.dailyOffers = legacy as Record<string, string[]>
-      migrated.push([DAILY_KEY, next.dailyOffers])
-    }
-  }
-  if (Object.keys(next.todayPrefs).length === 0) {
-    const legacy = readLocal(PREFS_KEY)
-    if (legacy && typeof legacy === 'object') {
-      next.todayPrefs = legacy as Record<string, TodayPrefs>
-      migrated.push([PREFS_KEY, next.todayPrefs])
-    }
-  }
-  if (next.lastPlayedId === null) {
-    try {
-      const raw = localStorage.getItem(LAST_PLAYED_KEY)
-      if (raw) {
-        try {
-          const parsed: unknown = JSON.parse(raw)
-          if (typeof parsed === 'string' && parsed) next.lastPlayedId = parsed
-        } catch {
-          next.lastPlayedId = raw
-        }
-      }
-    } catch {
-    }
-  }
+  await idbDeletePrefix(`hima:workspace:${workspace}:`)
+}
+
+const loadAfterClear = async (workspace: string): Promise<State> => readState(workspace)
+
+export const setWorkspace = async (workspace: string): Promise<void> => {
+  if (workspace === workspaceId) return
+  await storeReady
+  await flushStore()
+  const next = await readState(workspace)
+  workspaceId = workspace
   state = next
-  await Promise.all(migrated.map(([k, v]) => idbSet(k, v).catch(() => {})))
   commit()
 }
 
-export const storeReady: Promise<void> = initStore().catch(() => {})
-
 export const resetStore = async (): Promise<void> => {
-  await idbClear()
-  const doomed: string[] = []
-  for (let i = 0; i < localStorage.length; i++) {
-    const k = localStorage.key(i)
-    if (k && k.startsWith('hima:')) doomed.push(k)
-  }
-  doomed.forEach((k) => localStorage.removeItem(k))
+  await storeReady
+  await flushStore()
+  await clearWorkspaceStorage(workspaceId)
   try {
     sessionStorage.clear()
   } catch {}
-  state = {
-    children: [],
-    activeIds: [],
-    history: [],
-    dailyOffers: {},
-    todayPrefs: {},
-    lastPlayedId: null,
-    isPro: false,
-    consent: null
+  state = emptyState()
+  commit()
+}
+
+export const clearWorkspace = async (workspace: string): Promise<void> => {
+  await storeReady
+  await flushStore()
+  await clearWorkspaceStorage(workspace)
+  if (workspace === workspaceId) {
+    workspaceId = LOCAL_WORKSPACE
+    state = await loadAfterClear(LOCAL_WORKSPACE)
   }
   commit()
+}
+
+export const clearAllData = async (): Promise<void> => {
+  await storeReady
+  await flushStore()
+  await idbClear()
+  const doomed: string[] = []
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index)
+    if (key?.startsWith('hima:')) doomed.push(key)
+  }
+  doomed.forEach((key) => localStorage.removeItem(key))
+  try {
+    sessionStorage.clear()
+  } catch {}
+  workspaceId = LOCAL_WORKSPACE
+  state = emptyState()
+  commit()
+}
+
+export const flushStore = async (): Promise<void> => {
+  await writePromise
 }
 
 export const getConsent = (): { v: number; at: string } | null => state.consent
 
 export const setConsent = (v: number = PRIVACY_VERSION): void => {
-  const consent = { v, at: new Date().toISOString() }
+  const consent = { v, at: nowIso() }
   state = { ...state, consent }
-  persist(CONSENT_KEY, consent)
+  schedulePersist()
   commit()
 }
 
@@ -202,20 +413,31 @@ export const getChildren = (): Child[] => state.children
 export const getActiveIds = (): string[] => state.activeIds
 
 export const getActiveChildren = (): Child[] => state.activeIds
-  .map((id) => state.children.find((c) => c.id === id))
-  .filter((c): c is Child => !!c)
+  .map((id) => state.children.find((child) => child.id === id))
+  .filter((child): child is Child => Boolean(child))
 
 export const getChild = (): Child | null => getActiveChildren()[0] ?? null
 
+const enqueue = (operation: SyncOperation): void => {
+  state = { ...state, outbox: [...state.outbox, operation] }
+  if (typeof window !== 'undefined') window.dispatchEvent(new Event('hima:sync-request'))
+}
+
 export const addChild = (input: { name: string; bucket: Bucket; birthDate?: string; defaultDuration?: string; items?: string[] }): Child => {
-  const child: Child = { id: newChildId(), name: input.name, bucket: input.bucket }
+  const child: Child = {
+    id: newChildId(),
+    name: input.name,
+    bucket: input.bucket,
+    updatedAt: nowIso()
+  }
   if (typeof input.birthDate === 'string') child.birthDate = input.birthDate
   if (typeof input.defaultDuration === 'string') child.defaultDuration = input.defaultDuration
   if (Array.isArray(input.items)) child.items = input.items
   const children = [...state.children, child]
   const activeIds = state.children.length === 0 ? [child.id] : state.activeIds
   state = { ...state, children, activeIds }
-  persistChildren()
+  enqueue({ id: newChildId(), type: 'upsert-child', child: { ...child }, updatedAt: child.updatedAt as string })
+  schedulePersist()
   commit()
   return child
 }
@@ -224,10 +446,12 @@ export const updateChild = (
   id: string,
   patch: { name?: string; bucket?: Bucket; birthDate?: string; defaultDuration?: string; items?: string[] }
 ): void => {
-  if (!state.children.some((c) => c.id === id)) return
-  const children = state.children.map((c) => {
-    if (c.id !== id) return c
-    const next: Child = { ...c }
+  const current = state.children.find((child) => child.id === id)
+  if (!current) return
+  const updatedAt = nowIso()
+  const children = state.children.map((child) => {
+    if (child.id !== id) return child
+    const next: Child = { ...child }
     if (typeof patch.name === 'string' && patch.name.trim()) next.name = patch.name.trim()
     if (patch.bucket) next.bucket = patch.bucket
     if ('birthDate' in patch) {
@@ -242,45 +466,46 @@ export const updateChild = (
       if (Array.isArray(patch.items)) next.items = patch.items
       else delete next.items
     }
+    next.updatedAt = updatedAt
     return next
   })
+  const child = children.find((entry) => entry.id === id)
+  if (!child) return
   state = { ...state, children }
-  persistChildren()
+  enqueue({ id: newChildId(), type: 'upsert-child', child: { ...child }, updatedAt })
+  schedulePersist()
   commit()
 }
 
 export const setActiveIds = (ids: string[]): void => {
-  const clean = ids.filter((id) => state.children.some((c) => c.id === id))
+  const clean = ids.filter((id) => state.children.some((child) => child.id === id))
   if (!clean.length) return
   state = { ...state, activeIds: clean }
-  persistChildren()
+  schedulePersist()
   commit()
 }
 
 export const toggleActiveId = (id: string): void => {
-  if (!state.children.some((c) => c.id === id)) return
+  if (!state.children.some((child) => child.id === id)) return
   if (state.activeIds.includes(id)) {
     if (state.activeIds.length <= 1) return
-    setActiveIds(state.activeIds.filter((x) => x !== id))
+    setActiveIds(state.activeIds.filter((value) => value !== id))
   } else {
     setActiveIds([...state.activeIds, id])
   }
 }
 
 export const removeChild = (id: string): void => {
-  if (!state.children.some((c) => c.id === id)) return
-  const children = state.children.filter((c) => c.id !== id)
-  const history = state.history.filter((r) => r.childId !== id)
-  let activeIds = state.activeIds.filter((x) => x !== id)
+  if (!state.children.some((child) => child.id === id)) return
+  const children = state.children.filter((child) => child.id !== id)
+  const history = state.history.filter((record) => record.childId !== id)
+  let activeIds = state.activeIds.filter((value) => value !== id)
   if (!activeIds.length && children.length) activeIds = [children[0].id]
-  state = { ...state, children, activeIds, history }
-  persistChildren()
-  persist(HISTORY_KEY, history)
-  getCurrentUserId().then((uid) => {
-    if (uid) {
-      deleteChildHistoryFromCloud(uid, id)
-    }
-  }).catch(() => {})
+  const deletedAt = nowIso()
+  const tombstones = [...state.tombstones.filter((tombstone) => tombstone.id !== id), { id, deletedAt }]
+  state = { ...state, children, activeIds, history, tombstones }
+  enqueue({ id: newChildId(), type: 'delete-child', childId: id, deletedAt })
+  schedulePersist()
   commit()
 }
 
@@ -288,7 +513,7 @@ export const getHistory = (): PlayRecord[] => state.history
 
 export const getHistoryFor = (ids: string[]): PlayRecord[] => {
   const set = new Set(ids)
-  return state.history.filter((r) => r.childId && set.has(r.childId))
+  return state.history.filter((record) => record.childId && set.has(record.childId))
 }
 
 export const addPlayRecord = (
@@ -296,65 +521,96 @@ export const addPlayRecord = (
   extras: { mood?: string; behaviors?: string[] } = {},
   childIds: string[] = getActiveIds()
 ): void => {
-  const targets = childIds.length ? childIds : getActiveIds()
-  let history = state.history
+  const targets = [...new Set(childIds.length ? childIds : getActiveIds())]
+  const createdAt = nowIso()
+  let history = [...state.history]
   for (const childId of targets) {
-    const record: PlayRecord = { date: isoToday(), activityId, childId }
+    const record: PlayRecord = {
+      id: newChildId(),
+      createdAt,
+      date: isoToday(),
+      activityId,
+      childId
+    }
     if (typeof extras.mood === 'string') record.mood = extras.mood
     if (Array.isArray(extras.behaviors)) record.behaviors = extras.behaviors
-    history = [...history, record]
+    history.push(record)
+    enqueue({ id: newChildId(), type: 'append-history', record: { ...record } })
   }
-  while (history.length > MAX_HISTORY) history.shift()
   state = { ...state, history }
-  persist(HISTORY_KEY, history)
-  getCurrentUserId().then((uid) => {
-    if (uid && history.length) {
-      pushPlayHistoryToCloud(uid, history)
+  schedulePersist()
+  commit()
+}
+
+export const updatePlayRecordFeedback = (
+  activityId: string,
+  extras: { mood?: string; behaviors?: string[] },
+  childIds: string[] = getActiveIds()
+): void => {
+  const targets = new Set(childIds)
+  const date = isoToday()
+  const latestByChild = new Map<string, string>()
+  for (let index = state.history.length - 1; index >= 0; index -= 1) {
+    const record = state.history[index]
+    if (record.activityId !== activityId || record.date !== date || !record.childId || !targets.has(record.childId)) continue
+    if (!latestByChild.has(record.childId)) latestByChild.set(record.childId, record.id ?? recordSignature(record))
+  }
+  let changed = false
+  const history = state.history.map((record) => {
+    if (!record.childId || latestByChild.get(record.childId) !== (record.id ?? recordSignature(record))) return record
+    const next: PlayRecord = { ...record }
+    if (typeof extras.mood === 'string') next.mood = extras.mood
+    if (Array.isArray(extras.behaviors) && extras.behaviors.length) next.behaviors = extras.behaviors
+    if (next.mood !== record.mood || JSON.stringify(next.behaviors) !== JSON.stringify(record.behaviors)) {
+      changed = true
+      enqueue({ id: newChildId(), type: 'append-history', record: { ...next } })
     }
-  }).catch(() => {})
+    return next
+  })
+  if (!changed) return
+  state = { ...state, history }
+  schedulePersist()
   commit()
 }
 
 export const getPlayedIdsLast7Days = (isoNow: string = isoToday(), ids: string[] = getActiveIds()): Set<string> => {
   const last7 = new Set<string>()
   const now = new Date(isoNow)
-  for (let i = 0; i < 7; i++) {
-    last7.add(new Date(now.getTime() - i * 86400000).toISOString().slice(0, 10))
+  for (let offset = 0; offset < 7; offset += 1) {
+    last7.add(new Date(now.getTime() - offset * 86400000).toISOString().slice(0, 10))
   }
   const set = new Set(ids)
-  return new Set(
-    state.history.filter((r) => last7.has(r.date) && (!r.childId || set.has(r.childId))).map((r) => r.activityId)
-  )
+  return new Set(state.history.filter((record) => last7.has(record.date) && (!record.childId || set.has(record.childId))).map((record) => record.activityId))
 }
 
 export const getWeekDays = (isoNow: string = isoToday()): { dayName: string; iso: string }[] => {
-  const [y, m, d] = isoNow.split('-').map(Number)
-  const ref = new Date(y, m - 1, d)
+  const [year, month, day] = isoNow.split('-').map(Number)
+  const ref = new Date(year, month - 1, day)
   const dayOfWeek = (ref.getDay() + 6) % 7
-  const monday = new Date(y, m - 1, d - dayOfWeek)
+  const monday = new Date(year, month - 1, day - dayOfWeek)
   const days = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
-  return days.map((dayName, i) => {
-    const cur = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i)
-    const cy = cur.getFullYear()
-    const cm = String(cur.getMonth() + 1).padStart(2, '0')
-    const cd = String(cur.getDate()).padStart(2, '0')
-    return { dayName, iso: `${cy}-${cm}-${cd}` }
+  return days.map((dayName, index) => {
+    const current = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + index)
+    const currentYear = current.getFullYear()
+    const currentMonth = String(current.getMonth() + 1).padStart(2, '0')
+    const currentDay = String(current.getDate()).padStart(2, '0')
+    return { dayName, iso: `${currentYear}-${currentMonth}-${currentDay}` }
   })
 }
 
 export const getWeeklyPlayRecords = (isoNow: string = isoToday(), ids: string[] = getActiveIds()): PlayRecord[] => {
-  const weekSet = new Set(getWeekDays(isoNow).map((w) => w.iso))
+  const weekSet = new Set(getWeekDays(isoNow).map((day) => day.iso))
   const set = new Set(ids)
-  return state.history.filter((r) => weekSet.has(r.date) && (!r.childId || set.has(r.childId)))
+  return state.history.filter((record) => weekSet.has(record.date) && (!record.childId || set.has(record.childId)))
 }
 
 export const getMonthlyPlayRecords = (isoNow: string = isoToday(), ids: string[] = getActiveIds()): PlayRecord[] => {
   const set = new Set(ids)
-  return state.history.filter((r) => r.date.startsWith(isoNow.slice(0, 7)) && (!r.childId || set.has(r.childId)))
+  return state.history.filter((record) => record.date.startsWith(isoNow.slice(0, 7)) && (!record.childId || set.has(record.childId)))
 }
 
 export const getMonthlyPlayDates = (isoNow: string = isoToday(), ids: string[] = getActiveIds()): Set<string> =>
-  new Set(getMonthlyPlayRecords(isoNow, ids).map((r) => r.date))
+  new Set(getMonthlyPlayRecords(isoNow, ids).map((record) => record.date))
 
 export const getDailyOffers = (isoNow: string = isoToday()): string[] => state.dailyOffers[isoNow] ?? []
 
@@ -364,7 +620,7 @@ export const pushDailyOffer = (isoNow: string, activityId: string): void => {
     [isoNow]: [...new Set([...(state.dailyOffers[isoNow] ?? []), activityId])]
   }
   state = { ...state, dailyOffers }
-  persist(DAILY_KEY, dailyOffers)
+  schedulePersist()
   commit()
 }
 
@@ -375,7 +631,7 @@ export const setTodayPrefs = (isoNow: string, prefs: TodayPrefs | null): void =>
   if (prefs === null) delete todayPrefs[isoNow]
   else todayPrefs[isoNow] = prefs
   state = { ...state, todayPrefs }
-  persist(PREFS_KEY, todayPrefs)
+  schedulePersist()
   commit()
 }
 
@@ -383,7 +639,7 @@ export const getLastPlayedId = (): string | null => state.lastPlayedId
 
 export const setLastPlayedId = (id: string): void => {
   state = { ...state, lastPlayedId: id }
-  persist(LAST_PLAYED_KEY, id)
+  schedulePersist()
   commit()
 }
 
@@ -391,45 +647,119 @@ export const getIsPro = (): boolean => state.isPro
 
 export const setProStatus = (isPro: boolean): void => {
   state = { ...state, isPro }
-  persist(PRO_KEY, { isPro })
+  if (isPro) enqueue({ id: newChildId(), type: 'set-pro', isPro: true })
+  schedulePersist()
   commit()
 }
 
-export const replaceLocalFromCloud = (cloudData: {
-  children?: Child[]
-  history?: PlayRecord[]
-  isPro?: boolean
-}): void => {
-  const cloudChildren = Array.isArray(cloudData.children) ? cloudData.children.filter(isChild) : []
-  const seen = new Set<string>()
-  const history = (Array.isArray(cloudData.history) ? cloudData.history : [])
-    .filter((r) => {
-      const sig = `${r.date}-${r.activityId}-${r.childId || ''}`
-      if (seen.has(sig)) return false
-      seen.add(sig)
-      return true
-    })
-    .slice(0, MAX_HISTORY)
+export const acknowledgeSyncOperation = (id: string): void => {
+  if (!state.outbox.some((operation) => operation.id === id)) return
+  state = { ...state, outbox: state.outbox.filter((operation) => operation.id !== id) }
+  schedulePersist()
+  commit()
+}
+
+export const getLocalDataAvailable = async (): Promise<boolean> => {
+  const local = await readState(LOCAL_WORKSPACE)
+  return local.children.length > 0 || local.history.length > 0
+}
+
+export const importLocalData = async (): Promise<boolean> => {
+  if (workspaceId === LOCAL_WORKSPACE) return false
+  const local = await readState(LOCAL_WORKSPACE)
+  if (!local.children.length && !local.history.length) return false
+  const now = nowIso()
+  const childMap = new Map(state.children.map((child) => [child.id, child]))
+  const outbox = [...state.outbox]
+  for (const child of local.children) {
+    const candidate = { ...child, updatedAt: child.updatedAt || now }
+    const current = childMap.get(child.id)
+    if (!current || timestamp(candidate.updatedAt) >= timestamp(current.updatedAt)) {
+      childMap.set(child.id, candidate)
+      outbox.push({ id: newChildId(), type: 'upsert-child', child: { ...candidate }, updatedAt: candidate.updatedAt as string })
+    }
+  }
+  const historyMap = new Map(state.history.map((record) => [record.id ?? recordSignature(record), record]))
+  for (const record of local.history) {
+    const normalized = normalizeRecord(record, historyMap.size)
+    const key = normalized.id ?? recordSignature(normalized)
+    if (!historyMap.has(key)) {
+      historyMap.set(key, normalized)
+      outbox.push({ id: newChildId(), type: 'append-history', record: { ...normalized } })
+    }
+  }
+  const children = [...childMap.values()]
+  const history = [...historyMap.values()]
+  const activeIds = state.activeIds.filter((id) => children.some((child) => child.id === id))
+  if (!activeIds.length && children.length) activeIds.push(children[0].id)
+  const hadPro = state.isPro
+  const isPro = state.isPro || local.isPro
   state = {
     ...state,
-    children: cloudChildren,
-    activeIds: cloudChildren.map((c) => c.id),
+    children,
     history,
-    dailyOffers: {},
-    lastPlayedId: null,
-    isPro: state.isPro || cloudData.isPro === true
+    activeIds,
+    dailyOffers: { ...local.dailyOffers, ...state.dailyOffers },
+    todayPrefs: { ...local.todayPrefs, ...state.todayPrefs },
+    isPro,
+    consent: state.consent ?? local.consent,
+    outbox
   }
-  try {
-    sessionStorage.clear()
-  } catch {}
-  persistChildren()
-  persist(HISTORY_KEY, history)
-  persist(DAILY_KEY, {})
-  persist(LAST_PLAYED_KEY, null)
-  persist(PRO_KEY, { isPro: state.isPro })
+  if (local.isPro && !hadPro) enqueue({ id: newChildId(), type: 'set-pro', isPro: true })
+  schedulePersist()
+  await flushStore()
+  await clearWorkspaceStorage(LOCAL_WORKSPACE)
   commit()
+  return true
 }
 
-export const clearAllData = async (): Promise<void> => {
-  await resetStore()
+export const replaceLocalFromCloud = (cloudData: CloudData): void => {
+  const childMap = new Map(state.children.map((child) => [child.id, child]))
+  const tombstoneMap = new Map(state.tombstones.map((tombstone) => [tombstone.id, tombstone]))
+  for (const tombstone of cloudData.tombstones ?? []) {
+    if (!isTombstone(tombstone)) continue
+    const current = childMap.get(tombstone.id)
+    if (!current || timestamp(current.updatedAt) <= timestamp(tombstone.deletedAt)) {
+      childMap.delete(tombstone.id)
+      tombstoneMap.set(tombstone.id, tombstone)
+    }
+  }
+  for (const child of cloudData.children ?? []) {
+    if (!isChild(child)) continue
+    const tombstone = tombstoneMap.get(child.id)
+    if (tombstone && timestamp(child.updatedAt) <= timestamp(tombstone.deletedAt)) continue
+    const current = childMap.get(child.id)
+    if (!current || timestamp(child.updatedAt) > timestamp(current.updatedAt)) {
+      childMap.set(child.id, child)
+      tombstoneMap.delete(child.id)
+    }
+  }
+  const historyMap = new Map(state.history.map((record) => [record.id ?? recordSignature(record), record]))
+  const localSignatures = new Set(state.history.map(recordSignature))
+  for (const value of cloudData.history ?? []) {
+    if (!isPlayRecord(value)) continue
+    const record = normalizeRecord(value, historyMap.size)
+    const legacyId = !value.id || value.id.startsWith(`${record.date}-${record.activityId}-`) || value.id.startsWith('legacy-')
+    if (legacyId && localSignatures.has(recordSignature(record))) continue
+    const key = record.id ?? recordSignature(record)
+    if (!historyMap.has(key)) {
+      historyMap.set(key, record)
+      localSignatures.add(recordSignature(record))
+    }
+  }
+  const children = [...childMap.values()].filter((child) => !tombstoneMap.has(child.id) || timestamp(child.updatedAt) > timestamp(tombstoneMap.get(child.id)?.deletedAt))
+  const childIds = new Set(children.map((child) => child.id))
+  const history = [...historyMap.values()].filter((record) => !record.childId || !tombstoneMap.has(record.childId) || childIds.has(record.childId))
+  const activeIds = state.activeIds.filter((id) => children.some((child) => child.id === id))
+  if (!activeIds.length && children.length) activeIds.push(children[0].id)
+  state = {
+    ...state,
+    children,
+    history,
+    activeIds,
+    tombstones: [...tombstoneMap.values()],
+    isPro: state.isPro || cloudData.isPro === true
+  }
+  schedulePersist()
+  commit()
 }

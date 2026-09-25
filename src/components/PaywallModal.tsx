@@ -80,14 +80,14 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
 
           // Catat ke Supabase jika user sudah login
           if (user?.id) {
-            recordPaymentSuccess({
+            void recordPaymentSuccess({
               userId: user.id,
               orderId: qrisData.order_id,
               grossAmount: qrisData.gross_amount,
               paymentType: 'qris',
               transactionStatus: status,
               settlementTime: data.settlement_time || undefined
-            })
+            }).catch(() => {})
           }
 
           if (onSuccess) onSuccess()

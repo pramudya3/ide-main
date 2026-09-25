@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import type { Child, ChildTombstone, CloudData, PlayRecord } from './types'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || ''
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
@@ -38,9 +39,9 @@ declare global {
             cancel_on_tap_outside?: boolean
           }) => void
           prompt: (momentListener?: (moment: {
-            isNotDisplayed: () => boolean
-            isSkippedMoment: () => boolean
-            isDismissedMoment: () => boolean
+            isNotDisplayed: () => string
+            isSkippedMoment: () => string
+            isDismissedMoment: () => string
             getNotDisplayedReason: () => string
             getSkippedReason: () => string
             getDismissedReason: () => string
@@ -52,21 +53,22 @@ declare global {
   }
 }
 
+const clientOrThrow = (): SupabaseClient => {
+  if (!supabase) throw new Error('Supabase belum dikonfigurasi.')
+  return supabase
+}
+
 const waitForGoogleId = async (ms = 3000): Promise<boolean> => {
   const start = Date.now()
   while (Date.now() - start < ms) {
     if (window.google?.accounts?.id) return true
-    await new Promise((r) => setTimeout(r, 50))
+    await new Promise((resolve) => setTimeout(resolve, 50))
   }
   return Boolean(window.google?.accounts?.id)
 }
 
-export const signInWithGoogle = async () => {
-  if (!isSupabaseConfigured || !supabase) {
-    throw new Error('Supabase belum dikonfigurasi. Periksa file .env Anda.')
-  }
-
-  // Jika Google Client ID tersedia, gunakan Google Sign-In Direct (signInWithIdToken)
+export const signInWithGoogle = async (): Promise<void> => {
+  const client = clientOrThrow()
   if (googleClientId) {
     const ready = await waitForGoogleId()
     if (ready && window.google?.accounts?.id) {
@@ -75,93 +77,67 @@ export const signInWithGoogle = async () => {
           window.google!.accounts.id.initialize({
             client_id: googleClientId,
             cancel_on_tap_outside: true,
-            callback: (res) => {
-              if (res.credential) {
-                resolve(res.credential)
-              } else {
-                reject(new Error('Gagal mendapatkan kredensial Google.'))
-              }
+            callback: (response) => {
+              if (response.credential) resolve(response.credential)
+              else reject(new Error('Gagal mendapatkan kredensial Google.'))
             }
           })
-
-          // Buat invisible container untuk memicu dialog resmi Google
-          const btnContainer = document.createElement('div')
-          btnContainer.style.position = 'fixed'
-          btnContainer.style.top = '-9999px'
-          btnContainer.style.left = '-9999px'
-          btnContainer.style.opacity = '0'
-          document.body.appendChild(btnContainer)
-
-          window.google!.accounts.id.renderButton(btnContainer, {
-            type: 'standard',
-            theme: 'outline',
-            size: 'large'
-          })
-
-          const innerBtn = btnContainer.querySelector('div[role="button"]') as HTMLElement | null
-          if (innerBtn) {
-            innerBtn.click()
+          const buttonContainer = document.createElement('div')
+          buttonContainer.style.position = 'fixed'
+          buttonContainer.style.top = '-9999px'
+          buttonContainer.style.left = '-9999px'
+          buttonContainer.style.opacity = '0'
+          document.body.appendChild(buttonContainer)
+          window.google!.accounts.id.renderButton(buttonContainer, { type: 'standard', theme: 'outline', size: 'large' })
+          const innerButton = buttonContainer.querySelector('div[role="button"]') as HTMLButtonElement | null
+          if (innerButton) {
+            innerButton.click()
             setTimeout(() => {
-              try {
-                document.body.removeChild(btnContainer)
-              } catch {}
+              try { document.body.removeChild(buttonContainer) } catch {}
             }, 1000)
           } else {
-            // Fallback ke prompt Google One Tap
             window.google!.accounts.id.prompt((notification) => {
               if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
                 reject(new Error('Dialog Google ditutup atau diblokir.'))
               }
             })
           }
-        } catch (err) {
-          reject(err)
+        } catch (error) {
+          reject(error)
         }
       })
-
-      const { error } = await supabase.auth.signInWithIdToken({
-        provider: 'google',
-        token: idToken
-      })
+      const { error } = await client.auth.signInWithIdToken({ provider: 'google', token: idToken })
       if (error) throw error
       return
     }
   }
-
-  // Fallback ke OAuth standar jika client id belum siap
-  const { error } = await supabase.auth.signInWithOAuth({
+  const { error } = await client.auth.signInWithOAuth({
     provider: 'google',
-    options: {
-      redirectTo: window.location.origin
-    }
+    options: { redirectTo: window.location.origin }
   })
   if (error) throw error
 }
 
-export const signOut = async () => {
-  if (!isSupabaseConfigured || !supabase) return
-  await supabase.auth.signOut()
+export const signOut = async (): Promise<void> => {
+  if (!supabase) return
+  const { error } = await supabase.auth.signOut()
+  if (error) throw error
 }
 
 export const getCurrentUserId = async (): Promise<string | null> => {
-  if (!isSupabaseConfigured || !supabase) return null
+  if (!supabase) return null
   try {
     const { data } = await supabase.auth.getSession()
-    return data.session?.user?.id ?? null
+    return data.session?.user.id ?? null
   } catch {
     return null
   }
 }
 
 export const fetchProfileProStatus = async (userId: string): Promise<boolean> => {
-
-  if (!isSupabaseConfigured || !supabase || !userId) return false
+  if (!supabase || !userId) return false
   try {
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('is_pro')
-      .eq('id', userId)
-      .maybeSingle()
+    const { data, error } = await supabase.from('profiles').select('is_pro').eq('id', userId).maybeSingle()
     if (error || !data) return false
     return Boolean(data.is_pro)
   } catch {
@@ -176,156 +152,165 @@ export const recordPaymentSuccess = async (paymentData: {
   paymentType: string
   transactionStatus: string
   settlementTime?: string
-}) => {
-  if (!isSupabaseConfigured || !supabase) return
-  try {
-    // 1. Simpan riwayat transaksi
-    await supabase.from('payments').upsert({
-      user_id: paymentData.userId,
-      order_id: paymentData.orderId,
-      gross_amount: paymentData.grossAmount,
-      payment_type: paymentData.paymentType,
-      transaction_status: paymentData.transactionStatus,
-      settlement_time: paymentData.settlementTime || new Date().toISOString()
-    })
-
-    // 2. Tandai akun sebagai Pro
-    await supabase.from('profiles').upsert({
-      id: paymentData.userId,
-      is_pro: true,
-      updated_at: new Date().toISOString()
-    })
-  } catch (err) {
-    console.error('Gagal mencatat pembayaran ke Supabase:', err)
-  }
+}): Promise<void> => {
+  if (!supabase) return
+  const payment = await supabase.from('payments').upsert({
+    user_id: paymentData.userId,
+    order_id: paymentData.orderId,
+    gross_amount: paymentData.grossAmount,
+    payment_type: paymentData.paymentType,
+    transaction_status: paymentData.transactionStatus,
+    settlement_time: paymentData.settlementTime || new Date().toISOString()
+  })
+  if (payment.error) throw payment.error
+  const profile = await supabase.from('profiles').upsert({
+    id: paymentData.userId,
+    is_pro: true,
+    updated_at: new Date().toISOString()
+  })
+  if (profile.error) throw profile.error
 }
 
-// 3. Sinkronisasi Data Anak ke Cloud
 export const ensureProProfile = async (userId: string): Promise<void> => {
-  if (!isSupabaseConfigured || !supabase || !userId) return
-  try {
-    await supabase.from('profiles').upsert({
-      id: userId,
-      is_pro: true,
-      updated_at: new Date().toISOString()
-    })
-  } catch (err) {
-    console.error('Gagal menyinkronkan status Pro ke Supabase:', err)
-  }
+  const client = clientOrThrow()
+  if (!userId) return
+  const { error } = await client.from('profiles').upsert({
+    id: userId,
+    is_pro: true,
+    updated_at: new Date().toISOString()
+  })
+  if (error) throw error
 }
 
-export const pushChildrenToCloud = async (userId: string, children: any[]) => {
-  if (!isSupabaseConfigured || !supabase || !userId) return
-  try {
-    const payload = children.map((c) => ({
-      id: c.id,
-      user_id: userId,
-      name: c.name,
-      bucket: c.bucket,
-      birth_date: c.birthDate || null,
-      default_duration: c.defaultDuration || null,
-      items: Array.isArray(c.items) ? c.items : [],
-      updated_at: new Date().toISOString()
-    }))
-    if (payload.length) {
-      await supabase.from('children').upsert(payload)
-    }
-    const { data: existing } = await supabase.from('children').select('id').eq('user_id', userId)
-    const stale = (Array.isArray(existing) ? existing : [])
-      .map((r) => r.id)
-      .filter((id) => !children.some((c) => c.id === id))
-    if (stale.length) {
-      await supabase.from('children').delete().eq('user_id', userId).in('id', stale)
-    }
-  } catch (err) {
-    console.error('Gagal menyinkronkan data anak ke Supabase:', err)
-  }
+const childFromRow = (row: Record<string, unknown>): Child => ({
+  id: String(row.id),
+  name: String(row.name),
+  bucket: row.bucket as Child['bucket'],
+  birthDate: row.birth_date ? String(row.birth_date) : undefined,
+  defaultDuration: row.default_duration ? String(row.default_duration) : undefined,
+  items: Array.isArray(row.items) ? row.items.map(String) : undefined,
+  updatedAt: row.updated_at ? String(row.updated_at) : undefined
+})
+
+const historyFromRow = (row: Record<string, unknown>): PlayRecord => ({
+  id: String(row.id),
+  createdAt: row.played_at ? String(row.played_at) : undefined,
+  date: row.played_at ? String(row.played_at).slice(0, 10) : new Date().toISOString().slice(0, 10),
+  activityId: String(row.activity_id),
+  childId: row.child_id === 'default' ? undefined : String(row.child_id),
+  mood: row.notes ? String(row.notes) : undefined,
+  behaviors: Array.isArray(row.behaviors) ? row.behaviors.map(String) : undefined
+})
+
+const tombstoneFromRow = (row: Record<string, unknown>): ChildTombstone => ({
+  id: String(row.id),
+  deletedAt: String(row.deleted_at)
+})
+
+const requireUserId = (userId: string): void => {
+  if (!userId) throw new Error('Akun belum tersedia.')
 }
 
-export const deleteChildHistoryFromCloud = async (userId: string, childId: string) => {  if (!isSupabaseConfigured || !supabase || !userId || !childId) return
-  try {
-    await supabase.from('play_history').delete().eq('user_id', userId).eq('child_id', childId)
-  } catch (err) {
-    console.error('Gagal menghapus riwayat anak di Supabase:', err)
-  }
+export const upsertChildToCloud = async (userId: string, child: Child): Promise<void> => {
+  const client = clientOrThrow()
+  requireUserId(userId)
+  const { error } = await client.from('children').upsert({
+    id: child.id,
+    user_id: userId,
+    name: child.name,
+    bucket: child.bucket,
+    birth_date: child.birthDate || null,
+    default_duration: child.defaultDuration || null,
+    items: Array.isArray(child.items) ? child.items : [],
+    updated_at: child.updatedAt || new Date().toISOString(),
+    deleted_at: null
+  })
+  if (error) throw error
 }
 
-// 4. Sinkronisasi Riwayat Bermain ke Cloud
-export const pushPlayHistoryToCloud = async (userId: string, history: any[]) => {
-  if (!isSupabaseConfigured || !supabase || !userId || !history.length) return
-  try {
-    const payload = history.map((r, i) => ({
-      id: `${r.date}-${r.activityId}-${r.childId || 'default'}-${i}`,
-      user_id: userId,
-      child_id: r.childId || 'default',
-      activity_id: r.activityId,
-      played_at: `${r.date}T12:00:00Z`,
-      stars: r.stars || null,
-      notes: r.mood || null
-    }))
-    await supabase.from('play_history').upsert(payload)
-  } catch (err) {
-    console.error('Gagal menyinkronkan riwayat bermain ke Supabase:', err)
-  }
+export const markChildDeletedToCloud = async (userId: string, childId: string, deletedAt: string): Promise<void> => {
+  const client = clientOrThrow()
+  requireUserId(userId)
+  if (!childId) return
+  const child = await client.from('children').update({ deleted_at: deletedAt }).eq('user_id', userId).eq('id', childId)
+  if (child.error) throw child.error
+  const history = await client.from('play_history').delete().eq('user_id', userId).eq('child_id', childId)
+  if (history.error) throw history.error
 }
 
-// 5. Tarik Data Cloud saat Login di Perangkat Baru
-export const pullCloudData = async (userId: string) => {
-  if (!isSupabaseConfigured || !supabase || !userId) return null
-  try {
-    const [childrenRes, historyRes, profileRes] = await Promise.all([
-      supabase.from('children').select('*').eq('user_id', userId),
-      supabase.from('play_history').select('*').eq('user_id', userId),
-      supabase.from('profiles').select('is_pro').eq('id', userId).maybeSingle()
-    ])
+export const deleteChildHistoryFromCloud = async (userId: string, childId: string): Promise<void> => {
+  const client = clientOrThrow()
+  requireUserId(userId)
+  if (!childId) return
+  const { error } = await client.from('play_history').delete().eq('user_id', userId).eq('child_id', childId)
+  if (error) throw error
+}
 
-    const cloudChildren = Array.isArray(childrenRes.data)
-      ? childrenRes.data.map((row) => ({
-          id: row.id,
-          name: row.name,
-          bucket: row.bucket,
-          birthDate: row.birth_date || undefined,
-          defaultDuration: row.default_duration || undefined,
-          items: Array.isArray(row.items) ? row.items : undefined
-        }))
-      : []
+export const upsertPlayHistoryToCloud = async (userId: string, record: PlayRecord): Promise<void> => {
+  const client = clientOrThrow()
+  requireUserId(userId)
+  const id = record.id || `${record.date}-${record.activityId}-${record.childId || 'default'}-${record.createdAt || 'legacy'}`
+  const { error } = await client.from('play_history').upsert({
+    id,
+    user_id: userId,
+    child_id: record.childId || 'default',
+    activity_id: record.activityId,
+    played_at: record.createdAt || `${record.date}T12:00:00.000Z`,
+    stars: null,
+    notes: record.mood || null,
+    behaviors: Array.isArray(record.behaviors) ? record.behaviors : []
+  })
+  if (error) throw error
+}
 
-    const cloudHistory = Array.isArray(historyRes.data)
-      ? historyRes.data.map((row) => ({
-          date: row.played_at ? row.played_at.slice(0, 10) : new Date().toISOString().slice(0, 10),
-          activityId: row.activity_id,
-          childId: row.child_id === 'default' ? undefined : row.child_id,
-          mood: row.notes || undefined
-        }))
-      : []
+export const pushChildrenToCloud = async (userId: string, children: Child[]): Promise<void> => {
+  for (const child of children) await upsertChildToCloud(userId, child)
+}
 
-    const isPro = Boolean(profileRes.data?.is_pro)
+export const pushPlayHistoryToCloud = async (userId: string, history: PlayRecord[]): Promise<void> => {
+  for (const record of history) await upsertPlayHistoryToCloud(userId, record)
+}
 
-    return {
-      children: cloudChildren,
-      history: cloudHistory,
-      isPro
-    }
-  } catch (err) {
-    console.error('Gagal mengambil data dari Supabase:', err)
-    return null
+export const pullCloudData = async (userId: string): Promise<CloudData | null> => {
+  const client = clientOrThrow()
+  requireUserId(userId)
+  const [childrenResult, historyResult, profileResult] = await Promise.all([
+    client.from('children').select('*').eq('user_id', userId).order('updated_at', { ascending: true }),
+    client.from('play_history').select('*').eq('user_id', userId).order('played_at', { ascending: true }),
+    client.from('profiles').select('is_pro').eq('id', userId).maybeSingle()
+  ])
+  if (childrenResult.error || historyResult.error || profileResult.error) return null
+  const childRows = (Array.isArray(childrenResult.data) ? childrenResult.data : []) as Record<string, unknown>[]
+  const historyRows = (Array.isArray(historyResult.data) ? historyResult.data : []) as Record<string, unknown>[]
+  const tombstones = childRows
+    .filter((row) => row.deleted_at)
+    .map(tombstoneFromRow)
+  const children = childRows
+    .filter((row) => !row.deleted_at)
+    .map(childFromRow)
+    .filter((child) => Boolean(child.id && child.name && child.bucket))
+  const history = historyRows.map(historyFromRow)
+  return {
+    children,
+    history,
+    tombstones,
+    isPro: Boolean(profileResult.data?.is_pro)
   }
 }
 
 export const deleteCloudDataForUser = async (userId: string): Promise<void> => {
-  if (!isSupabaseConfigured || !supabase || !userId) {
-    throw new Error('Sinkronisasi cloud belum dikonfigurasi.')
-  }
+  const client = clientOrThrow()
+  requireUserId(userId)
   const tables: Array<{ table: string; column: string }> = [
     { table: 'play_history', column: 'user_id' },
     { table: 'children', column: 'user_id' },
     { table: 'payments', column: 'user_id' }
   ]
   for (const { table, column } of tables) {
-    const { error } = await supabase.from(table).delete().eq(column, userId)
+    const { error } = await client.from(table).delete().eq(column, userId)
     if (error) throw error
   }
-  const { error } = await supabase.from('profiles').upsert({
+  const { error } = await client.from('profiles').upsert({
     id: userId,
     is_pro: false,
     updated_at: new Date().toISOString()

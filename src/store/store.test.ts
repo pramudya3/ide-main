@@ -6,7 +6,9 @@ import {
   getDailyOffers, pushDailyOffer,
   getTodayPrefs, setTodayPrefs, initStore, resetStore,
   getIsPro, setProStatus, replaceLocalFromCloud, isoToday,
-  getConsent, setConsent
+  getConsent, setConsent,
+  acknowledgeSyncOperation, flushStore, getLocalDataAvailable, getOutbox, getOutboxCount,
+  getTombstones, importLocalData, setWorkspace, LOCAL_WORKSPACE
 } from './store'
 
 const ISO = (d: Date): string => d.toISOString().slice(0, 10)
@@ -106,10 +108,11 @@ describe('play history', () => {
     expect(h.every((r) => r.mood === 'tertarik')).toBe(true)
   })
 
-  it('cap 400 entri (drop tertua)', () => {
+  it('menyimpan seluruh riwayat tanpa dropping oldest', () => {
     addChild({ name: 'Raka', bucket: '12-18' })
-    for (let i = 0; i < 405; i++) addPlayRecord('a')
-    expect(getHistory().length).toBe(400)
+    for (let index = 0; index < 405; index += 1) addPlayRecord('a')
+    expect(getHistory()).toHaveLength(405)
+    expect(new Set(getHistory().map((record) => record.id)).size).toBe(405)
   })
 
   it('addPlayRecord menyimpan respons (mood + behaviors)', () => {
@@ -193,8 +196,10 @@ describe('migrasi localStorage', () => {
     localStorage.setItem('hima:history', JSON.stringify([{ date: '2026-01-10', activityId: 'x' }]))
     await initStore()
     expect(getChildren()).toHaveLength(1)
-    expect(getChild()).toEqual({ id: getChildren()[0].id, name: 'Lama', bucket: '6-9' })
-    expect(getHistory()).toEqual([{ date: '2026-01-10', activityId: 'x', childId: getChildren()[0].id }])
+     expect(getChild()).toMatchObject({ id: getChildren()[0].id, name: 'Lama', bucket: '6-9' })
+     expect(getHistory()).toHaveLength(1)
+     expect(getHistory()[0]).toMatchObject({ date: '2026-01-10', activityId: 'x', childId: getChildren()[0].id })
+
   })
   it('idempoten: init kedua tidak menduplikasi', async () => {
     localStorage.setItem('hima:child', JSON.stringify({ name: 'Lama', bucket: '6-9' }))
@@ -206,7 +211,9 @@ describe('migrasi localStorage', () => {
     const a = addChild({ name: 'Baru', bucket: '12-18' })
     localStorage.setItem('hima:child', JSON.stringify({ name: 'Lama', bucket: '6-9' }))
     await initStore()
-    expect(getChildren()).toEqual([a])
+     expect(getChildren()).toHaveLength(1)
+     expect(getChildren()[0]).toMatchObject(a)
+
   })
 })
 
@@ -230,8 +237,8 @@ describe('resetStore', () => {
 })
 
 describe('replaceLocalFromCloud', () => {
-  it('mengganti total data lokal dengan data cloud', () => {
-    addChild({ name: 'Lokal', bucket: '6-9' })
+  it('menggabung anak cloud tanpa menghapus anak lokal', () => {
+    const lokal = addChild({ name: 'Lokal', bucket: '6-9' })
     addPlayRecord('main-tepuk')
     setLastPlayedId('main-tepuk')
     pushDailyOffer(isoToday(), 'main-tepuk')
@@ -241,13 +248,31 @@ describe('replaceLocalFromCloud', () => {
       history: [{ date: isoToday(), activityId: 'bola-masuk-keranjang', childId: 'c1' }],
       isPro: true
     })
-    expect(getChildren()).toEqual([{ id: 'c1', name: 'Awan', bucket: '18-24' }])
-    expect(getActiveIds()).toEqual(['c1'])
-    expect(getHistory()).toHaveLength(1)
-    expect(getHistory()[0].activityId).toBe('bola-masuk-keranjang')
+    expect(getChildren()).toEqual([lokal, { id: 'c1', name: 'Awan', bucket: '18-24' }])
+    expect(getActiveIds()).toEqual([lokal.id])
+    expect(getHistory()).toHaveLength(2)
     expect(getIsPro()).toBe(true)
-    expect(getLastPlayedId()).toBeNull()
-    expect(getDailyOffers(isoToday())).toEqual([])
+    expect(getLastPlayedId()).toBe('main-tepuk')
+    expect(getDailyOffers(isoToday())).toEqual(['main-tepuk'])
+  })
+
+  it('cloud kosong tidak menghapus data lokal', () => {
+    const lokal = addChild({ name: 'Lokal', bucket: '6-9' })
+    addPlayRecord('main-tepuk')
+    replaceLocalFromCloud({ children: [], history: [], isPro: false })
+    expect(getChildren()).toEqual([lokal])
+    expect(getHistory()).toHaveLength(1)
+  })
+
+  it('konflik id dimenangkan data lokal, riwayat ganda tidak diduplikasi', () => {
+    const lokal = addChild({ name: 'Lokal', bucket: '6-9' })
+    addPlayRecord('main-tepuk')
+    replaceLocalFromCloud({
+      children: [{ id: lokal.id, name: 'Awan', bucket: '18-24' }],
+      history: [{ date: isoToday(), activityId: 'main-tepuk', childId: lokal.id }]
+    })
+    expect(getChildren()).toEqual([lokal])
+    expect(getHistory()).toHaveLength(1)
   })
 
   it('tidak downgrade Pro lokal saat cloud tidak Pro', () => {
@@ -256,10 +281,70 @@ describe('replaceLocalFromCloud', () => {
     expect(getIsPro()).toBe(true)
   })
 
-  it('membersihkan sessionStorage pra-login', () => {
+  it('mempertahankan penanda sesi saat merge cloud', () => {
     sessionStorage.setItem('pick_next_play_idea', 'true')
     replaceLocalFromCloud({ children: [], history: [] })
-    expect(sessionStorage.getItem('pick_next_play_idea')).toBeNull()
+    expect(sessionStorage.getItem('pick_next_play_idea')).toBe('true')
+  })
+})
+
+describe('offline queue dan workspace', () => {
+  it('menyimpan operasi durable dan menghapus hanya operasi yang sudah dikonfirmasi', async () => {
+    addChild({ name: 'Raka', bucket: '12-18' })
+    addPlayRecord('main-tepuk')
+    const operations = getOutbox()
+    expect(operations.some((operation) => operation.type === 'upsert-child')).toBe(true)
+    expect(operations.some((operation) => operation.type === 'append-history')).toBe(true)
+    acknowledgeSyncOperation(operations[0].id)
+    expect(getOutboxCount()).toBe(operations.length - 1)
+    await flushStore()
+    await initStore()
+    expect(getOutboxCount()).toBe(operations.length - 1)
+  })
+
+  it('memilih data anak terbaru dan menerapkan tombstone', () => {
+    const child = addChild({ name: 'Lama', bucket: '12-18' })
+    replaceLocalFromCloud({
+      children: [{ ...child, name: 'Cloud terbaru', updatedAt: '2999-01-01T00:00:00.000Z' }]
+    })
+    expect(getChildren()[0].name).toBe('Cloud terbaru')
+    replaceLocalFromCloud({ tombstones: [{ id: child.id, deletedAt: '3000-01-01T00:00:00.000Z' }] })
+    expect(getChildren()).toHaveLength(0)
+    expect(getTombstones()).toHaveLength(1)
+  })
+
+  it('tidak membangkitkan anak yang sudah dihapus lokal', () => {
+    const child = addChild({ name: 'Lama', bucket: '12-18' })
+    removeChild(child.id)
+    replaceLocalFromCloud({
+      children: [{ ...child, name: 'Cloud lama', updatedAt: '2000-01-01T00:00:00.000Z' }]
+    })
+    expect(getChildren()).toHaveLength(0)
+  })
+
+  it('menjaga dua permainan sah dengan ID event berbeda', () => {
+    addChild({ name: 'Raka', bucket: '12-18' })
+    addPlayRecord('main-tepuk')
+    addPlayRecord('main-tepuk')
+    expect(getHistory()).toHaveLength(2)
+    expect(getHistory()[0].id).not.toBe(getHistory()[1].id)
+  })
+
+  it('memulihkan lastPlayedId dan mengisolakan workspace akun', async () => {
+    addChild({ name: 'Lokal', bucket: '6-9' })
+    setLastPlayedId('main-tepuk')
+    await flushStore()
+    await initStore()
+    expect(getLastPlayedId()).toBe('main-tepuk')
+
+    await setWorkspace('user-a')
+    expect(getChildren()).toHaveLength(0)
+    expect(await getLocalDataAvailable()).toBe(true)
+    expect(await importLocalData()).toBe(true)
+    expect(getChildren()[0].name).toBe('Lokal')
+    expect(getOutboxCount()).toBeGreaterThan(0)
+    await setWorkspace(LOCAL_WORKSPACE)
+    expect(getChildren()).toHaveLength(0)
   })
 })
 

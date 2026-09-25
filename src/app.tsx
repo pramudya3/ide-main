@@ -26,7 +26,7 @@ export default function App() {
   const [ready, setReady] = useState(false)
   const route = useHashRoute()
   const child = useChild()
-  const { loading: authLoading } = useAuth()
+  useAuth()
 
   useEffect(() => {
     let alive = true
@@ -39,11 +39,11 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    if (!ready || authLoading) return
+    if (!ready) return
     if (child && route.name === 'onboarding') replace('#/home')
-  }, [ready, authLoading, child, route])
+  }, [ready, child, route])
 
-  if (!ready || authLoading) {
+  if (!ready) {
     return (
       <AppShell active={tabFor(route.name)} hideNav={route.name === 'onboarding'}>
         <LoadingSpinner />

@@ -19,40 +19,110 @@ const openDb = (): Promise<IDBDatabase> => {
       }
       req.onsuccess = () => {
         dbHandle = req.result
+        dbHandle.onversionchange = () => {
+          dbHandle?.close()
+          dbHandle = null
+          dbPromise = null
+        }
         resolve(req.result)
       }
-      req.onerror = () => reject(req.error)
+      req.onerror = () => {
+        dbPromise = null
+        reject(req.error ?? new Error('IndexedDB tidak dapat dibuka.'))
+      }
+      req.onblocked = () => {
+        dbPromise = null
+        reject(req.error ?? new Error('IndexedDB sedang digunakan tab lain.'))
+      }
     })
   }
   return dbPromise
 }
 
-const tx = async <T>(mode: IDBTransactionMode, run: (store: IDBObjectStore) => IDBRequest<T>): Promise<T> =>
-  new Promise<T>((resolve, reject) => {
-    openDb().then((db) => {
-      const t = db.transaction(STORE_NAME, mode)
-      const req = run(t.objectStore(STORE_NAME))
-      req.onsuccess = () => resolve(req.result)
-      req.onerror = () => reject(req.error)
-    }, reject)
+const runTransaction = async (
+  mode: IDBTransactionMode,
+  run: (store: IDBObjectStore) => void
+): Promise<void> => {
+  await new Promise<void>((resolve, reject) => {
+    void openDb().then(
+      (db) => {
+        let transaction: IDBTransaction
+        try {
+          transaction = db.transaction(STORE_NAME, mode)
+          transaction.oncomplete = () => resolve()
+          transaction.onerror = () => reject(transaction.error ?? new Error('Penyimpanan browser gagal.'))
+          transaction.onabort = () => reject(transaction.error ?? new Error('Penyimpanan browser dibatalkan.'))
+          run(transaction.objectStore(STORE_NAME))
+        } catch (error) {
+          reject(error)
+        }
+      },
+      reject
+    )
   })
+}
 
 export const idbGet = async (key: string): Promise<unknown> => {
   if (!supported()) return memory.get(key)
-  try {
-    return await tx('readonly', (s) => s.get(key))
-  } catch {
-    return memory.get(key)
-  }
+  return new Promise<unknown>((resolve, reject) => {
+    void openDb().then(
+      (db) => {
+        try {
+          const request = db.transaction(STORE_NAME, 'readonly').objectStore(STORE_NAME).get(key)
+          request.onsuccess = () => resolve(request.result)
+          request.onerror = () => reject(request.error ?? new Error('Data lokal tidak dapat dibaca.'))
+        } catch (error) {
+          reject(error)
+        }
+      },
+      reject
+    )
+  })
 }
 
 export const idbSet = async (key: string, value: unknown): Promise<void> => {
   memory.set(key, value)
   if (!supported()) return
-  try {
-    await tx('readwrite', (s) => s.put(value, key))
-  } catch {
+  await runTransaction('readwrite', (store) => {
+    store.put(value, key)
+  })
+}
+
+export const idbSetMany = async (entries: Array<[string, unknown]>): Promise<void> => {
+  entries.forEach(([key, value]) => memory.set(key, value))
+  if (!supported()) return
+  await runTransaction('readwrite', (store) => {
+    entries.forEach(([key, value]) => store.put(value, key))
+  })
+}
+
+export const idbDeleteKeys = async (keys: string[]): Promise<void> => {
+  const deleting = new Set(keys)
+  keys.forEach((key) => memory.delete(key))
+  if (!supported() || deleting.size === 0) return
+  await runTransaction('readwrite', (store) => {
+    const request = store.getAllKeys()
+    request.onsuccess = () => {
+      request.result.forEach((key) => {
+        if (typeof key === 'string' && deleting.has(key)) store.delete(key)
+      })
+    }
+  })
+}
+
+export const idbDeletePrefix = async (prefix: string): Promise<void> => {
+  for (const key of memory.keys()) {
+    if (key.startsWith(prefix)) memory.delete(key)
   }
+  if (!supported()) return
+  await runTransaction('readwrite', (store) => {
+    const request = store.getAllKeys()
+    request.onsuccess = () => {
+      request.result.forEach((key) => {
+        if (typeof key === 'string' && key.startsWith(prefix)) store.delete(key)
+      })
+    }
+  })
 }
 
 export const idbClear = async (): Promise<void> => {
@@ -61,13 +131,10 @@ export const idbClear = async (): Promise<void> => {
   dbHandle = null
   dbPromise = null
   if (!supported()) return
-  try {
+  await new Promise<void>((resolve, reject) => {
     const req = indexedDB.deleteDatabase(DB_NAME)
-    await new Promise<void>((resolve) => {
-      req.onsuccess = () => resolve()
-      req.onerror = () => resolve()
-      req.onblocked = () => resolve()
-    })
-  } catch {
-  }
+    req.onsuccess = () => resolve()
+    req.onerror = () => reject(req.error ?? new Error('Data lokal tidak dapat dihapus.'))
+    req.onblocked = () => reject(req.error ?? new Error('Tabs lain masih menyimpan data lokal.'))
+  })
 }

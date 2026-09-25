@@ -1,98 +1,168 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import type { User } from '@supabase/supabase-js'
 import {
-  ensureProProfile,
   isSupabaseConfigured,
-  pullCloudData,
-  pushChildrenToCloud,
-  pushPlayHistoryToCloud,
-  signInWithGoogle,
-  signOut,
-  supabase
+  signInWithGoogle as supabaseSignInWithGoogle,
+  signOut as supabaseSignOut,
+  supabase,
+  withTimeout
 } from '../lib/supabase'
-import { getChildren, getHistory, getIsPro, replaceLocalFromCloud } from './store'
-import { withTimeout } from '../lib/supabase'
+import { LOCAL_WORKSPACE, setWorkspace, storeReady } from './store'
+import { setSyncUser } from './sync'
 
-let lastSyncedUserId: string | null = null
+export interface CachedAccount {
+  id: string
+  email?: string
+  fullName?: string
+  avatarUrl?: string
+}
 
-const syncAuthData = async (userId: string, isFirstSync: boolean): Promise<void> => {
-  if (isFirstSync) {
-    try {
-      const cloudData = await withTimeout(pullCloudData(userId))
-      if (cloudData) {
-        replaceLocalFromCloud(cloudData)
-      }
-    } catch {
-    }
+interface AuthSnapshot {
+  user: User | null
+  loading: boolean
+  cachedAccount: CachedAccount | null
+  isConfigured: boolean
+}
+
+const ACCOUNT_KEY = 'hima:account'
+let authStarted = false
+let activeUserId: string | null = null
+let explicitSignOut = false
+let snapshot: AuthSnapshot = {
+  user: null,
+  loading: isSupabaseConfigured,
+  cachedAccount: readCachedAccount(),
+  isConfigured: isSupabaseConfigured
+}
+const listeners = new Set<() => void>()
+
+function readCachedAccount(): CachedAccount | null {
+  if (typeof localStorage === 'undefined') return null
+  try {
+    const raw = localStorage.getItem(ACCOUNT_KEY)
+    if (!raw) return null
+    const parsed: unknown = JSON.parse(raw)
+    if (parsed && typeof (parsed as CachedAccount).id === 'string') return parsed as CachedAccount
+  } catch {}
+  return null
+}
+
+const saveCachedAccount = (user: User): CachedAccount => {
+  const account: CachedAccount = {
+    id: user.id,
+    email: user.email ?? undefined,
+    fullName: (user.user_metadata?.full_name as string | undefined) ?? undefined,
+    avatarUrl: ((user.user_metadata?.avatar_url ?? user.user_metadata?.picture) as string | undefined) ?? undefined
   }
   try {
-    if (getIsPro()) {
-      await ensureProProfile(userId)
-    }
-    const localChildren = getChildren()
-    if (localChildren.length) {
-      await withTimeout(pushChildrenToCloud(userId, localChildren))
-    }
-    const localHistory = getHistory()
-    if (localHistory.length) {
-      await withTimeout(pushPlayHistoryToCloud(userId, localHistory))
-    }
+    localStorage.setItem(ACCOUNT_KEY, JSON.stringify(account))
+  } catch {}
+  return account
+}
+
+const clearCachedAccount = (): void => {
+  try {
+    localStorage.removeItem(ACCOUNT_KEY)
+  } catch {}
+}
+
+const updateSnapshot = (patch: Partial<AuthSnapshot>): void => {
+  snapshot = { ...snapshot, ...patch }
+  listeners.forEach((listener) => listener())
+}
+
+const subscribeAuth = (listener: () => void): (() => void) => {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
+}
+
+const getAuthSnapshot = (): AuthSnapshot => snapshot
+
+const isOffline = (): boolean => typeof navigator !== 'undefined' && navigator.onLine === false
+
+const activateWorkspace = async (userId: string | null): Promise<void> => {
+  await storeReady
+  try {
+    await setWorkspace(userId ?? LOCAL_WORKSPACE)
   } catch {
   }
 }
 
-const markSynced = (userId: string): boolean => {
-  const isFirst = lastSyncedUserId !== userId
-  lastSyncedUserId = userId
-  return isFirst
+const handleAuthUser = async (user: User | null, event: string): Promise<void> => {
+  if (user) {
+    explicitSignOut = false
+    const cachedAccount = saveCachedAccount(user)
+    updateSnapshot({ user, loading: false, cachedAccount })
+    if (activeUserId !== user.id) {
+      activeUserId = user.id
+      await activateWorkspace(user.id)
+    }
+    setSyncUser(user.id)
+    return
+  }
+
+  activeUserId = null
+  setSyncUser(null)
+  updateSnapshot({ user: null, loading: false })
+  const cachedAccount = readCachedAccount()
+  if (event === 'SIGNED_OUT' && explicitSignOut) {
+    clearCachedAccount()
+    updateSnapshot({ cachedAccount: null })
+    await activateWorkspace(LOCAL_WORKSPACE)
+    return
+  }
+  await activateWorkspace(cachedAccount?.id ?? LOCAL_WORKSPACE)
+  updateSnapshot({ cachedAccount })
 }
 
-export const useAuth = () => {
-  const [user, setUser] = useState<User | null>(null)
-  const [loading, setLoading] = useState(isSupabaseConfigured)
+const startAuth = async (): Promise<void> => {
+  if (authStarted) return
+  authStarted = true
+  if (!isSupabaseConfigured || !supabase) {
+    updateSnapshot({ loading: false })
+    return
+  }
 
+  supabase.auth.onAuthStateChange((event, session) => {
+    void handleAuthUser(session?.user ?? null, event)
+  })
+
+  try {
+    const result = await withTimeout(supabase.auth.getSession(), 4000)
+    await handleAuthUser(result.data.session?.user ?? null, 'INITIAL_SESSION')
+  } catch {
+    if (isOffline()) {
+      const cachedAccount = readCachedAccount()
+      await handleAuthUser(null, 'INITIAL_SESSION')
+      updateSnapshot({ cachedAccount })
+    } else {
+      updateSnapshot({ loading: false })
+    }
+  }
+}
+
+const logout = async (): Promise<void> => {
+  explicitSignOut = true
+  try {
+    await supabaseSignOut()
+  } catch (error) {
+    explicitSignOut = false
+    throw error
+  }
+  setSyncUser(null)
+  clearCachedAccount()
+  updateSnapshot({ user: null, cachedAccount: null, loading: false })
+  await activateWorkspace(LOCAL_WORKSPACE)
+}
+
+export const useAuth = (): AuthSnapshot & { loginWithGoogle: () => Promise<void>; logout: () => Promise<void> } => {
   useEffect(() => {
-    if (!isSupabaseConfigured || !supabase) {
-      setLoading(false)
-      return
-    }
-
-    // Ambil sesi awal
-    supabase.auth.getSession().then(({ data }: { data: { session: any } }) => {
-      const currentUser: User | null = data.session?.user ?? null
-      setUser(currentUser)
-      setLoading(false)
-      if (currentUser) {
-        void syncAuthData(currentUser.id, markSynced(currentUser.id))
-      } else {
-        lastSyncedUserId = null
-      }
-    })
-
-    // Dengarkan perubahan auth (login / logout / token refresh)
-    const {
-      data: { subscription }
-    } = supabase.auth.onAuthStateChange((_event: string, session: any) => {
-      const currentUser: User | null = session?.user ?? null
-      setUser(currentUser)
-      setLoading(false)
-      if (currentUser) {
-        void syncAuthData(currentUser.id, markSynced(currentUser.id))
-      } else {
-        lastSyncedUserId = null
-      }
-    })
-
-    return () => {
-      subscription.unsubscribe()
-    }
+    void startAuth()
   }, [])
-
+  const value = useSyncExternalStore(subscribeAuth, getAuthSnapshot, getAuthSnapshot)
   return {
-    user,
-    loading,
-    isConfigured: isSupabaseConfigured,
-    loginWithGoogle: signInWithGoogle,
-    logout: signOut
+    ...value,
+    loginWithGoogle: supabaseSignInWithGoogle,
+    logout
   }
 }

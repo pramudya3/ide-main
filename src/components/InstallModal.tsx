@@ -25,7 +25,13 @@ export const isStandalone = (): boolean => {
 export const isIosDevice = (): boolean => {
   if (typeof window === 'undefined') return false
   const ua = window.navigator.userAgent.toLowerCase()
-  return /iphone|ipad|ipod/.test(ua)
+  const isIpadOsDesktop = ua.includes('macintosh') && window.navigator.maxTouchPoints > 1
+  return /iphone|ipad|ipod/.test(ua) || isIpadOsDesktop
+}
+
+export const isAndroidDevice = (): boolean => {
+  if (typeof window === 'undefined') return false
+  return /android/.test(window.navigator.userAgent.toLowerCase())
 }
 
 export const InstallModal = ({ open, onClose }: InstallModalProps) => {
@@ -36,6 +42,7 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
     return null
   })
   const isIos = isIosDevice()
+  const isAndroid = isAndroidDevice()
 
   useEffect(() => {
     if (typeof window !== 'undefined' && (window as unknown as { deferredPrompt?: PromptEvent }).deferredPrompt) {
@@ -94,6 +101,9 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
         <p className="mt-1 text-sm font-bold text-ink/70">
           Buka cepat tanpa buka browser, lebih hemat kuota, dan bisa dimainkan offline kapan saja.
         </p>
+        <p className="mt-2 text-xs font-semibold leading-relaxed text-ink/60">
+          Setelah dipasang, buka Ide Main sekali saat online. Aktivitas, data anak, dan riwayat tersimpan di perangkat; perubahan akun akan disinkronkan otomatis saat koneksi tersedia.
+        </p>
 
         {isIos ? (
           /* PANDUAN UNTUK IPHONE / IPAD (SAFARI) */
@@ -117,11 +127,16 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
                 Ketuk <span className="font-black bg-white px-1.5 py-0.5 rounded-md border border-border-subtle">Tambah</span> di pojok kanan atas. Ikon Ide Main siap dipakai!
               </div>
             </div>
+            <p className="pt-1 text-ink/60">
+              Jika halaman dibuka dari Instagram, Facebook, atau browser dalam aplikasi, buka dulu di Safari agar menu ini selalu tersedia.
+            </p>
           </div>
         ) : (
           /* PANDUAN UNTUK ANDROID / CHROME */
           <div className="mt-4 text-left space-y-3 bg-paper/70 p-4 rounded-2xl border border-border-subtle text-xs font-extrabold text-ink">
-            <p className="font-black text-xs text-amber-950 uppercase tracking-wide">Langkah di Android / Chrome:</p>
+            <p className="font-black text-xs text-amber-950 uppercase tracking-wide">
+              {isAndroid ? 'Langkah di Android / Chrome / Samsung Internet:' : 'Langkah lewat browser:'}
+            </p>
             {prompt ? (
               <p className="text-xs text-ink/80">
                 Klik tombol di bawah untuk memasang aplikasi langsung ke layar utama ponsel Anda.
@@ -142,8 +157,15 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
                 </div>
               </div>
             )}
+            <p className="pt-1 text-ink/60">
+              {isAndroid ? 'Jika tombol install tidak muncul, buka halaman ini langsung di Chrome atau Samsung Internet, lalu muat ulang sekali saat online.' : 'Jika opsi install tidak muncul, gunakan browser HP seperti Chrome atau Safari dan muat ulang halaman saat online.'}
+            </p>
           </div>
         )}
+
+        <p className="mt-4 text-center text-xs font-bold text-ink/50">
+          Sudah terpasang? Buka Ide Main dari ikon di Layar Utama, bukan dari browser.
+        </p>
 
         <div className="mt-5 space-y-2">
           {!isIos && prompt ? (

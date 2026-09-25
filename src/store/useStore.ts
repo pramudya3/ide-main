@@ -8,6 +8,8 @@ import {
   getIsPro,
   getLastPlayedId,
   getTodayPrefs,
+  getOutboxCount,
+  getStorageError,
   getVersion,
   storeReady,
   subscribe
@@ -54,4 +56,14 @@ export const useIsPro = (): boolean => {
 export const useConsent = (): { v: number; at: string } | null => {
   useSyncExternalStore(subscribe, getVersion)
   return getConsent()
+}
+
+export const useOutboxCount = (): number => {
+  useSyncExternalStore(subscribe, getVersion)
+  return getOutboxCount()
+}
+
+export const useStorageError = (): string | null => {
+  useSyncExternalStore(subscribe, getVersion)
+  return getStorageError()
 }

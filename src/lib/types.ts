@@ -7,6 +7,7 @@ export interface Child {
   birthDate?: string
   defaultDuration?: string
   items?: string[]
+  updatedAt?: string
 }
 
 export interface PlayDefaults {
@@ -35,12 +36,32 @@ export interface Activity {
 }
 
 export interface PlayRecord {
+  id?: string
+  createdAt?: string
   date: string
   activityId: string
   childId?: string
   mood?: string
   behaviors?: string[]
 }
+
+export interface ChildTombstone {
+  id: string
+  deletedAt: string
+}
+
+export interface CloudData {
+  children?: Child[]
+  history?: PlayRecord[]
+  tombstones?: ChildTombstone[]
+  isPro?: boolean
+}
+
+export type SyncOperation =
+  | { id: string; type: 'upsert-child'; child: Child; updatedAt: string }
+  | { id: string; type: 'delete-child'; childId: string; deletedAt: string }
+  | { id: string; type: 'append-history'; record: PlayRecord }
+  | { id: string; type: 'set-pro'; isPro: true }
 
 export interface TodayPrefs {
   mood?: string

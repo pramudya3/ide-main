@@ -6,20 +6,24 @@ import { DURATIONS, HOME_ITEMS } from '../components/ChildDefaults'
 import { ChildModal } from '../components/ChildModal'
 import type { Child } from '../lib/types'
 import { navigate } from '../router/useHashRoute'
-import { addChild, clearAllData, isoToday, removeChild, updateChild } from '../store/store'
-import { useActiveChildren, useChildren, useConsent, useIsPro } from '../store/useStore'
+import { addChild, clearAllData, clearWorkspace, getLocalDataAvailable, importLocalData, isoToday, removeChild, updateChild } from '../store/store'
+import { useActiveChildren, useChildren, useConsent, useIsPro, useOutboxCount, useStorageError } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal } from '../components/InstallModal'
 import { useAuth } from '../store/useAuth'
-import { deleteCloudDataForUser, withTimeout } from '../lib/supabase'
+import { deleteCloudDataForUser } from '../lib/supabase'
+import { syncNow } from '../store/sync'
 import { DATA_CONTACT_EMAIL } from '../data/legal'
 
 export const Profile = () => {
-  const { user, loginWithGoogle, logout, isConfigured: hasSupabase } = useAuth()
+  const { user, loginWithGoogle, logout, cachedAccount, isConfigured: hasSupabase } = useAuth()
   const isPro = useIsPro()
   const consent = useConsent()
   const [paywallOpen, setPaywallOpen] = useState(false)
   const [installOpen, setInstallOpen] = useState(false)
+  const [localImportAvailable, setLocalImportAvailable] = useState(false)
+  const outboxCount = useOutboxCount()
+  const storageError = useStorageError()
 
   const children = useChildren()
   const active = useActiveChildren()
@@ -104,8 +108,12 @@ export const Profile = () => {
       isDestructive: true,
       onConfirm: async () => {
         setConfirmConfig((prev) => ({ ...prev, open: false }))
-        await clearAllData()
-        navigate('#/onboarding')
+        try {
+          await clearAllData()
+          navigate('#/onboarding')
+        } catch {
+          showMsg('Data lokal belum berhasil dihapus. Tutup tab lain lalu coba lagi.', false)
+        }
       }
     })
   }
@@ -118,7 +126,7 @@ export const Profile = () => {
     const uid = user.id
     setConfirmConfig({
       open: true,
-      title: 'Hapus Akun dan Data Cloud?',
+      title: 'Hapus Data Cloud?',
       message: 'Data anak, riwayat bermain, dan status Pro di cloud akan dihapus permanen dan tidak bisa dikembalikan. Lanjut?',
       confirmText: 'Ya, Lanjut',
       isDestructive: true,
@@ -132,16 +140,18 @@ export const Profile = () => {
           onConfirm: async () => {
             setConfirmConfig((prev) => ({ ...prev, open: false }))
             try {
-              await withTimeout(deleteCloudDataForUser(uid), 15000)
+              await deleteCloudDataForUser(uid)
             } catch {
               showMsg('Gagal menghapus data cloud. Coba lagi saat online.', false)
               return
             }
             try {
-              await withTimeout(logout(), 10000)
+              await logout()
             } catch {
+              showMsg('Data cloud sudah dihapus, tetapi sesi akun belum keluar. Coba lagi saat online.', false)
+              return
             }
-            await clearAllData()
+            await clearWorkspace(uid)
             navigate('#/onboarding')
           }
         })
@@ -156,12 +166,26 @@ export const Profile = () => {
       confirmText: 'Ya, Keluar',
       isDestructive: false,
       onConfirm: async () => {
-        setConfirmConfig((prev) => ({ ...prev, open: false }))
-        try {
-          await withTimeout(logout(), 10000)
-        } catch {
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          setConfirmConfig((prev) => ({ ...prev, open: false }))
+          showMsg('Sambungkan internet dulu untuk keluar. Data si kecil tetap aman di perangkat ini.', false)
+          return
         }
-        await clearAllData()
+        setConfirmConfig((prev) => ({ ...prev, open: false }))
+        if (user) {
+          const synced = await syncNow(user.id)
+          if (!synced) {
+            showMsg('Perubahan belum berhasil tersinkron. Sambungkan internet lalu coba lagi.', false)
+            return
+          }
+        }
+        try {
+          await logout()
+        } catch {
+          showMsg('Gagal keluar dari akun. Coba lagi saat online.', false)
+          return
+        }
+        if (user) await clearWorkspace(user.id)
         navigate('#/onboarding')
       }
     })
@@ -196,6 +220,24 @@ export const Profile = () => {
       setPaywallOpen(true)
     }
   }, [user])
+
+  useEffect(() => {
+    if (!user) {
+      setLocalImportAvailable(false)
+      return
+    }
+    void getLocalDataAvailable().then(setLocalImportAvailable)
+  }, [user])
+
+  const handleImportLocal = async () => {
+    try {
+      const imported = await importLocalData()
+      setLocalImportAvailable(!imported)
+      showMsg(imported ? 'Data dari perangkat berhasil dimasukkan ke akun.' : 'Tidak ada data lokal yang perlu diimpor.', imported)
+    } catch {
+      showMsg('Data lokal belum berhasil diimpor. Coba lagi.', false)
+    }
+  }
 
   const [loginLoading, setLoginLoading] = useState(false)
 
@@ -249,6 +291,33 @@ export const Profile = () => {
           <button type="button" onClick={() => setMsg('')} className="text-sm font-black px-1">
             ✕
           </button>
+        </div>
+      ) : null}
+
+      {storageError ? (
+        <div className="card mb-4 p-3.5 rounded-2xl text-xs font-black bg-red-50 text-red-900 border border-red-200">
+          {storageError}
+        </div>
+      ) : null}
+
+      {user && outboxCount > 0 ? (
+        <div className="card mb-4 p-3.5 rounded-2xl text-xs font-black bg-candy-yellow/40 text-ink border-2 border-ink">
+          {outboxCount} perubahan menunggu sinkronisasi. Data tetap tersimpan di perangkat.
+        </div>
+      ) : null}
+
+      {user && localImportAvailable ? (
+        <div className="card mb-4 p-4 bg-candy-mint border-2 border-ink">
+          <p className="font-black text-sm text-ink">Ada data anak di perangkat ini</p>
+          <p className="text-xs font-semibold text-ink/70 mt-1">Masukkan data lokal ke akun ini agar bisa dicadangkan di perangkat lain?</p>
+          <div className="flex gap-2 mt-3">
+            <Btn color="mint" className="flex-1 min-h-[44px] text-xs" onClick={() => void handleImportLocal()}>
+              Masukkan
+            </Btn>
+            <Btn color="white" className="flex-1 min-h-[44px] text-xs" onClick={() => setLocalImportAvailable(false)}>
+              Nanti
+            </Btn>
+          </div>
         </div>
       ) : null}
 
@@ -322,6 +391,27 @@ export const Profile = () => {
             </button>
           )}
         </div>
+
+        {hasSupabase && !user && cachedAccount ? (
+          <div className="card mt-3 p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-black bg-candy-peach border-2 border-ink">
+                {cachedAccount.email?.slice(0, 1).toUpperCase() || '👤'}
+              </div>
+              <div>
+                <p className="font-black text-sm text-ink">
+                  {cachedAccount.fullName || 'Akun Google'}
+                </p>
+                <p className="text-xs font-bold text-ink/60">
+                  {cachedAccount.email || 'Terakhir masuk di perangkat ini'}
+                </p>
+                <p className="text-[11px] font-bold text-ink/50 mt-0.5">
+                  Sedang offline. Sambungkan internet untuk masuk kembali.
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : null}
 
         {!isPro && hasSupabase && !user ? (
           <div className="mt-2.5 pt-2.5 border-t border-border-subtle">
@@ -414,6 +504,16 @@ export const Profile = () => {
         </button>
       </div>
 
+      <Card className="mt-4" band="sky">
+        <SectionLabel>Offline dan Sinkronisasi</SectionLabel>
+        <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/80">
+          Pasang aplikasi di Layar Utama dan buka sekali saat online agar semua aset siap. Setelah itu, aktivitas, data anak, riwayat, dan progress bisa dipakai tanpa internet.
+        </p>
+        <p className="mt-2 text-xs font-semibold leading-relaxed text-ink/60">
+          Jika sudah masuk, perubahan otomatis menunggu dan disinkronkan saat koneksi tersedia. Login, pembayaran, avatar, dan WhatsApp tetap membutuhkan internet.
+        </p>
+      </Card>
+
       <Card className="mt-4">
         <SectionLabel>Data dan Privasi</SectionLabel>
         <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/70">
@@ -435,7 +535,7 @@ export const Profile = () => {
             onClick={onDeleteCloud}
             className="mt-2 w-full min-h-[44px] rounded-xl text-sm font-bold text-red-600 underline"
           >
-            Hapus akun dan data cloud permanen
+            Hapus data cloud permanen
           </button>
         ) : null}
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold">

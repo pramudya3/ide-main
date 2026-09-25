@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { ACTIVITIES, ACTIVITY_EMOJI } from '../data/activities'
 import { navigate } from '../router/useHashRoute'
-import { addPlayRecord, isoToday, setLastPlayedId } from '../store/store'
+import { addPlayRecord, isoToday, setLastPlayedId, updatePlayRecordFeedback } from '../store/store'
 
 const MOODS = [
   { v: 'sangat-tertarik', label: 'Sangat tertarik', emoji: '😊' },
@@ -41,6 +41,7 @@ export const Done = ({ id }: { id: string }) => {
       try {
         sessionStorage.removeItem('auto_recorded_play')
       } catch {}
+      if (extras) updatePlayRecordFeedback(activity.id, extras)
     } else if (extras) addPlayRecord(activity.id, extras)
     else addPlayRecord(activity.id)
     setLastPlayedId(activity.id)

@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { Done } from './Done';
 import { Home } from './Home';
-import { getHistory, addChild, storeReady, resetStore, isoToday, setProStatus } from '../store/store';
+import { getHistory, addChild, addPlayRecord, storeReady, resetStore, isoToday, setProStatus } from '../store/store';
 import { clickOn, renderScreen } from '../test/render';
 
 beforeEach(async () => {
@@ -52,6 +52,19 @@ describe('Done', () => {
     expect(getHistory()).toHaveLength(0);
     expect(sessionStorage.getItem('auto_recorded_play')).toBeNull();
     expect(location.hash).toBe('#/progress');
+  });
+
+  it('memperbarui catatan permainan yang otomatis tercatat', () => {
+    addPlayRecord('masuk-keluar');
+    sessionStorage.setItem('auto_recorded_play', `masuk-keluar|${isoToday()}`);
+    const host = renderScreen(<Done id="masuk-keluar" />);
+    clickOn(host.querySelector('[data-mood="tertarik"]')!);
+    clickOn(host.querySelector('[data-behavior="meniru"]')!);
+    const saveBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Simpan catatan'));
+    clickOn(saveBtn!);
+    expect(getHistory()).toHaveLength(1);
+    expect(getHistory()[0].mood).toBe('tertarik');
+    expect(getHistory()[0].behaviors).toEqual(['meniru']);
   });
 
   it('alur penuh Pro: simpan di Done lalu Beranda menampilkan ide berbeda', () => {
