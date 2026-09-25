@@ -18531,6 +18531,1198 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan ia mengacak-acak gundukan bebas"
       ],
       "variation": "Ganti berseru dengan bernyanyi sambil mengubur."
+  },
+  {
+      "id": "lempar-tangkap-balon-bunda",
+      "title": "Lempar Tangkap Balon dengan Bunda",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "active",
+      "location": "indoor",
+      "materials": [
+          "balon"
+      ],
+      "prep": "minimal",
+      "steps": [
+          "Tiup satu balon utuh dan ikat kuat, pastikan tidak ada serpihan balon di sekitar.",
+          "Berdiri berhadapan dengan anak dalam jarak dua langkah.",
+          "Lempar balon pelan ke arah anak dan minta ia menangkapnya.",
+          "Bergantian melempar dan menangkap sambil menghitung bersama."
+      ],
+      "parentScript": [
+          "\"Tangkap balonnya, Bunda lempar sekarang!\"",
+          "\"Bagus! Sekarang lempar balik ke Bunda.\"",
+          "\"Kita hitung: satu, dua, tiga!\"",
+          "\"Seru ya main tangkap-tangkapan balon!\""
+      ],
+      "skills": [
+          "motorik-kasar",
+          "sosial-emosional",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Biarkan anak melempar tanpa perlu menangkap",
+          "Dekatkan jarak menjadi satu langkah",
+          "Tangkap bersama dengan kedua tangan Bunda membantu"
+      ],
+      "variation": "Lempar makin jauh sedikit demi sedikit."
+  },
+  {
+      "id": "balon-joget-lagu-berhenti",
+      "title": "Balon Berjoget Saat Lagu Berhenti",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "active",
+      "location": "indoor",
+      "materials": [
+          "balon"
+      ],
+      "prep": "minimal",
+      "steps": [
+          "Siapkan balon utuh yang sudah ditiup dan awasi setiap saat.",
+          "Berikan balon ke anak dan nyanyikan lagu ceria bersama.",
+          "Berhenti bernyanyi tiba-tiba dan minta semua diam mematung.",
+          "Lanjutkan lagi beberapa kali sambil tertawa bersama."
+      ],
+      "parentScript": [
+          "\"Pegang balonnya, kita berjoget!\"",
+          "\"Lagunya berhenti, diam! Jangan bergerak!\"",
+          "\"Siapa yang masih bergerak? Ketahuan!\"",
+          "\"Seru sekali, main lagi yuk!\""
+      ],
+      "skills": [
+          "motorik-kasar",
+          "fokus",
+          "ritme"
+      ],
+      "ifNotInterested": [
+          "Berjoget bebas tanpa aturan berhenti",
+          "Bunda yang mencontohkan diam mematung dulu",
+          "Perpendek lagunya agar cepat berhenti"
+      ],
+      "variation": "Ganti mematung dengan jongkok saat lagu berhenti."
+  },
+  {
+      "id": "lompat-katak-tiga-bantal",
+      "title": "Lompat Katak Tiga Bantal",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "active",
+      "location": "indoor",
+      "materials": [
+          "bantal"
+      ],
+      "prep": "none",
+      "steps": [
+          "Jajarkan tiga bantal di lantai sebagai rintangan.",
+          "Contohkan jongkok lalu melompat seperti katak melewati bantal.",
+          "Ajak anak melompat satu bantal, lalu dua, lalu tiga.",
+          "Tirukan suara katak \"kung-kung\" setiap melompat."
+      ],
+      "parentScript": [
+          "\"Lihat Bunda jadi katak: hop!\"",
+          "\"Jongkok dulu, lalu lompat tinggi!\"",
+          "\"Satu bantal, dua bantal, tiga bantal!\"",
+          "\"Lompatan katakmu jauh sekali!\""
+      ],
+      "skills": [
+          "motorik-kasar",
+          "keberanian",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Melangkah melewati bantal tanpa melompat",
+          "Mulai dari satu bantal saja",
+          "Biarkan anak melompat di tempat di atas bantal"
+      ],
+      "variation": "Susun bantal zig-zag dan lompat mengikuti alurnya."
+  },
+  {
+      "id": "kurir-bantal-antar-rumah",
+      "title": "Kurir Bantal Antar ke Rumah",
+      "ageBuckets": [
+          "36-48",
+          "48-60"
+      ],
+      "durationMin": 10,
+      "energy": "active",
+      "location": "indoor",
+      "materials": [
+          "bantal"
+      ],
+      "prep": "none",
+      "steps": [
+          "Tentukan sudut ruangan sebagai \"rumah\" tujuan paket.",
+          "Minta anak memeluk satu bantal sebagai paket kiriman.",
+          "Ajak anak mengantar paket ke rumah tujuan sambil berjalan cepat.",
+          "Ucapkan terima kasih seperti menerima paket sungguhan."
+      ],
+      "parentScript": [
+          "\"Paket untuk Bunda, tolong antar ya Kurir!\"",
+          "\"Peluk paketnya, antar ke rumah sana.\"",
+          "\"Terima kasih paketnya sudah sampai!\"",
+          "\"Kurir hebat, antar satu paket lagi yuk!\""
+      ],
+      "skills": [
+          "motorik-kasar",
+          "imajinasi",
+          "kemandirian"
+      ],
+      "ifNotInterested": [
+          "Antar bersama bergandengan tangan",
+          "Perpendek jarak antarnya",
+          "Biarkan anak yang menjadi penerima paket"
+      ],
+      "variation": "Tambah aturan hanya boleh jalan, tidak boleh lari."
+  },
+  {
+      "id": "guling-bola-kolong-kaki",
+      "title": "Guling Bola Kolong Kaki",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "active",
+      "location": "indoor",
+      "materials": [
+          "bola"
+      ],
+      "prep": "none",
+      "steps": [
+          "Bunda berdiri dengan kaki terbuka sebagai gawang.",
+          "Minta anak menggulingkan bola dari jarak tiga langkah.",
+          "Sambut bola yang lewat kolong kaki dengan sorak.",
+          "Bergantian: Bunda menggulingkan, anak menjadi gawang."
+      ],
+      "parentScript": [
+          "\"Bidik kolong kaki Bunda, gulingkan!\"",
+          "\"Gol! Bolanya masuk kolong!\"",
+          "\"Sekarang Bunda yang menggulingkan.\"",
+          "\"Bidikkanmu tepat sekali!\""
+      ],
+      "skills": [
+          "motorik-kasar",
+          "sebab-akibat",
+          "sosial-emosional"
+      ],
+      "ifNotInterested": [
+          "Dekatkan jarak menjadi satu langkah",
+          "Biarkan anak menggulingkan tanpa target",
+          "Gunakan bola yang lebih besar"
+      ],
+      "variation": "Persempit gawang dengan merapatkan kaki sedikit."
+  },
+  {
+      "id": "hitung-pantulan-tiga-bola",
+      "title": "Hitung Pantulan Tiga Bola",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 5,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "bola"
+      ],
+      "prep": "none",
+      "steps": [
+          "Pegang bola di depan anak setinggi dada.",
+          "Jatuhkan bola dan hitung pantulannya bersama: \"satu!\"",
+          "Minta anak menebak berapa kali memantul sebelum berhenti.",
+          "Ulangi dan bandingkan tebakan dengan hitungan."
+      ],
+      "parentScript": [
+          "\"Lihat bolanya jatuh, kita hitung pantulannya!\"",
+          "\"Satu! Tebak, masih memantul lagi tidak?\"",
+          "\"Betul tebakanmu, dua kali!\"",
+          "\"Alhamdulillah, hitunganmu tepat!\""
+      ],
+      "skills": [
+          "bahasa",
+          "fokus",
+          "sebab-akibat"
+      ],
+      "ifNotInterested": [
+          "Hitung sampai satu pantulan saja",
+          "Biarkan anak menjatuhkan bolanya sendiri",
+          "Tepuk tangan setiap pantulan sebagai gantinya"
+      ],
+      "variation": "Jatuhkan dari ketinggian berbeda dan bandingkan pantulannya."
+  },
+  {
+      "id": "dokter-boneka-sakit-perut",
+      "title": "Dokter Boneka Sakit Perut",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "calm",
+      "location": "indoor",
+      "materials": [
+          "boneka"
+      ],
+      "prep": "none",
+      "steps": [
+          "Baringkan boneka dan katakan perutnya sedang sakit.",
+          "Minta anak menjadi dokter yang memeriksa boneka.",
+          "Ajak anak mengelus perut boneka sambil bertanya \"sakit di sini?\"",
+          "Tutup dengan boneka sembuh dan ucapkan terima kasih dokter."
+      ],
+      "parentScript": [
+          "\"Bonekanya sakit perut, tolong jadi dokternya!\"",
+          "\"Periksa dulu, sakitnya di mana?\"",
+          "\"Elus perutnya biar sembuh.\"",
+          "\"Terima kasih Dokter, bonekanya sembuh!\""
+      ],
+      "skills": [
+          "imajinasi",
+          "empati",
+          "bahasa"
+      ],
+      "ifNotInterested": [
+          "Bunda jadi dokter dan anak membantu memegang",
+          "Periksa bagian tubuh yang ditunjuk anak",
+          "Ganti cerita menjadi boneka demam perlu selimut"
+      ],
+      "variation": "Tambahkan antrean dua boneka pasien berikutnya."
+  },
+  {
+      "id": "sekolah-boneka-berbaris",
+      "title": "Sekolah Boneka Berbaris",
+      "ageBuckets": [
+          "36-48",
+          "48-60"
+      ],
+      "durationMin": 10,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "boneka"
+      ],
+      "prep": "none",
+      "steps": [
+          "Kumpulkan semua boneka yang ada di rumah.",
+          "Ajak anak memanggil dan menghitung boneka satu per satu.",
+          "Bariskan boneka seperti murid sekolah menghadap \"Bu Guru\".",
+          "Minta anak menjadi guru yang menyapa setiap murid."
+      ],
+      "parentScript": [
+          "\"Kumpulkan semua bonekanya, kita buka sekolah!\"",
+          "\"Hitung muridnya: satu, dua, tiga!\"",
+          "\"Selamat pagi anak-anak!\" kata Bu Guru.",
+          "\"Sekolah bonekamu ramai sekali!\""
+      ],
+      "skills": [
+          "bahasa",
+          "imajinasi",
+          "sosial-emosional"
+      ],
+      "ifNotInterested": [
+          "Mulai dengan dua boneka saja",
+          "Bunda jadi guru dan anak muridnya",
+          "Biarkan anak memeluk dan menyusun bebas"
+      ],
+      "variation": "Absen murid satu per satu yang menjawab \"hadir\"."
+  },
+  {
+      "id": "tuang-botol-dua-ukuran",
+      "title": "Tuang Botol Dua Ukuran",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "calm",
+      "location": "indoor",
+      "materials": [
+          "botol",
+          "botol kecil"
+      ],
+      "prep": "none",
+      "steps": [
+          "Isi sepertiga botol besar dengan air.",
+          "Contohkan menuang pelan ke botol kecil tanpa tumpah.",
+          "Biarkan anak mencoba menuang sendiri.",
+          "Lap tumpahan bersama sebagai bagian main."
+      ],
+      "parentScript": [
+          "\"Tuang pelan-pelan ke botol kecil.\"",
+          "\"Fokus ke aliran airnya.\"",
+          "\"Tumpah sedikit tidak apa, kita lap bersama.\"",
+          "\"Tanganmu makin mantap menuang!\""
+      ],
+      "skills": [
+          "kemandirian",
+          "fokus",
+          "motorik-halus"
+      ],
+      "ifNotInterested": [
+          "Menuang bersama dengan tangan Bunda memandu",
+          "Gunakan air lebih sedikit",
+          "Tuang tanpa target botol dulu"
+      ],
+      "variation": "Tandai garis isi dengan jari dan tuang sampai garis itu."
+  },
+  {
+      "id": "kocok-botol-isi-beda",
+      "title": "Kocok Botol Isi Beda",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "botol",
+          "botol kecil"
+      ],
+      "prep": "none",
+      "steps": [
+          "Siapkan dua botol: satu kosong, satu berisi sedikit air, tutup rapat keduanya.",
+          "Kocok botol kosong: \"plak-plak!\" lalu botol berisi: \"bluk-bluk!\"",
+          "Minta anak menutup mata dan menebak botol mana yang dikocok.",
+          "Bergantian: anak mengocok, Bunda menebak."
+      ],
+      "parentScript": [
+          "\"Dengar bedanya: plak-plak dan bluk-bluk!\"",
+          "\"Tutup matamu, Bunda mengocok sekarang.\"",
+          "\"Betul! Itu botol yang berisi air.\"",
+          "\"Telingamu tajam sekali!\""
+      ],
+      "skills": [
+          "auditori",
+          "sensorik",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Biarkan mata terbuka sambil menebak dulu",
+          "Bedakan isi sangat jauh: kosong dan penuh",
+          "Biarkan anak mengocok bebas mengeksplorasi bunyi"
+      ],
+      "variation": "Isi tiga botol dengan takaran beda untuk tiga bunyi."
+  },
+  {
+      "id": "tebak-gambar-buka-tutup",
+      "title": "Tebak Gambar Buka Tutup",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "calm",
+      "location": "indoor",
+      "materials": [
+          "buku"
+      ],
+      "prep": "none",
+      "steps": [
+          "Pilih buku bergambar yang disukai anak.",
+          "Buka halaman dan tutup cepat dengan tangan Bunda.",
+          "Minta anak menebak gambar apa yang tadi terlihat.",
+          "Buka lagi untuk membuktikan tebakan bersama."
+      ],
+      "parentScript": [
+          "\"Lihat cepat, tutup! Gambar apa tadi?\"",
+          "\"Tebak, hewan atau buah?\"",
+          "\"Buka lagi, betul tebakanmu!\"",
+          "\"Ingatanmu kuat sekali!\""
+      ],
+      "skills": [
+          "bahasa",
+          "fokus",
+          "sosial-emosional"
+      ],
+      "ifNotInterested": [
+          "Tunjukkan gambar lebih lama sebelum menutup",
+          "Bunda menebak dan anak membuka bukunya",
+          "Baca halaman itu seperti biasa dulu"
+      ],
+      "variation": "Tutup sebagian gambar dengan jari untuk tebakan sulit."
+  },
+  {
+      "id": "dongeng-gambar-buat-cerita",
+      "title": "Dongeng Gambar Buat Cerita",
+      "ageBuckets": [
+          "36-48",
+          "48-60"
+      ],
+      "durationMin": 15,
+      "energy": "calm",
+      "location": "indoor",
+      "materials": [
+          "buku"
+      ],
+      "prep": "none",
+      "steps": [
+          "Buka buku bergambar di halaman favorit anak.",
+          "Minta anak bercerita: \"Sedang apa mereka di gambar ini?\"",
+          "Pancing dengan pertanyaan \"lalu apa?\" setiap anak berhenti.",
+          "Tutup dengan pujian untuk cerita karangannya."
+      ],
+      "parentScript": [
+          "\"Coba Bunda dengar ceritamu tentang gambar ini.\"",
+          "\"Lalu apa yang terjadi? Seru!\"",
+          "\"Siapa lagi yang datang? Ceritakan.\"",
+          "\"Masyaallah, pendongeng hebat!\""
+      ],
+      "skills": [
+          "bahasa",
+          "imajinasi",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Bunda bercerita dulu lalu anak melanjutkan",
+          "Pilih gambar hewan kesukaan anak",
+          "Ceritakan satu kalimat bergantian"
+      ],
+      "variation": "Rekam suara cerita anak lalu dengarkan bersama."
+  },
+  {
+      "id": "susun-gelas-piramida-tiga",
+      "title": "Susun Gelas Piramida Tiga",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "calm",
+      "location": "indoor",
+      "materials": [
+          "gelas"
+      ],
+      "prep": "none",
+      "steps": [
+          "Kumpulkan tiga gelas plastik yang ringan.",
+          "Contohkan menyusun: dua di bawah, satu di atas.",
+          "Biarkan anak mencoba menyusun sendiri.",
+          "Rayakan piramida berdiri lalu robohkan bersama."
+      ],
+      "parentScript": [
+          "\"Susun dua di bawah, satu di atas.\"",
+          "\"Pelan-pelan, jangan sampai goyang.\"",
+          "\"Piramidanya jadi! Hore!\"",
+          "\"Robohkan! Prang! Susun lagi yuk.\""
+      ],
+      "skills": [
+          "motorik-halus",
+          "kesabaran",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Susun dua gelas saja dulu",
+          "Susun berdampingan seperti kereta",
+          "Bunda menyusun dan anak merobohkan"
+      ],
+      "variation": "Susun empat gelas: tiga di bawah, satu di atas."
+  },
+  {
+      "id": "tuang-gelas-tanpa-tumpah",
+      "title": "Tuang Gelas Tanpa Tumpah",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "calm",
+      "location": "indoor",
+      "materials": [
+          "gelas"
+      ],
+      "prep": "none",
+      "steps": [
+          "Isi sepertiga gelas plastik dengan air.",
+          "Contohkan menuang pelan ke gelas kosong lain.",
+          "Biarkan anak mencoba menuang sendiri.",
+          "Lap tumpahan bersama sebagai bagian main."
+      ],
+      "parentScript": [
+          "\"Tuang pelan-pelan ke gelas kosong.\"",
+          "\"Lihat airnya pindah dengan rapi.\"",
+          "\"Tumpah sedikit tidak apa, kita lap.\"",
+          "\"Kamu menuang seperti orang besar!\""
+      ],
+      "skills": [
+          "kemandirian",
+          "fokus",
+          "motorik-halus"
+      ],
+      "ifNotInterested": [
+          "Menuang bersama dengan tangan Bunda memandu",
+          "Gunakan air sangat sedikit",
+          "Tuang ulang dari gelas ke gelas yang sama"
+      ],
+      "variation": "Lomba siapa menuang paling sedikit tumpah."
+  },
+  {
+      "id": "jas-hujan-plastik-hujan",
+      "title": "Jas Hujan Plastik Hujan-Hujanan",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "plastik"
+      ],
+      "prep": "minimal",
+      "steps": [
+          "Siapkan lembaran plastik bersih yang lebar dan awasi setiap saat.",
+          "Bunda yang melubangi tengah plastik untuk kepala, jangan tutup wajah anak.",
+          "Pakaikan sebagai jas hujan dan ajak anak berjalan keliling rumah.",
+          "Tirukan suara hujan \"tik-tik\" sambil melangkah bersama."
+      ],
+      "parentScript": [
+          "\"Pakai jas hujannya, kita hujan-hujanan!\"",
+          "\"Dengar hujannya: tik-tik-tik!\"",
+          "\"Jalan keliling rumah, jangan sampai basah!\"",
+          "\"Seru ya main hujan di dalam rumah!\""
+      ],
+      "skills": [
+          "imajinasi",
+          "bahasa",
+          "motorik-kasar"
+      ],
+      "ifNotInterested": [
+          "Gelar plastik sebagai karpet piknik saja",
+          "Biarkan anak memakai sebentar lalu lepas",
+          "Mainkan hujan-hujanan tanpa jas hujan"
+      ],
+      "variation": "Ketuk-ketuk plastiknya sebagai bunyi guntur jauh."
+  },
+  {
+      "id": "layang-plastik-tarik-lari",
+      "title": "Layang Plastik Tarik Lari",
+      "ageBuckets": [
+          "36-48"
+      ],
+      "durationMin": 10,
+      "energy": "active",
+      "location": "outdoor",
+      "materials": [
+          "plastik"
+      ],
+      "prep": "none",
+      "steps": [
+          "Ajak anak ke halaman yang lapang dan awasi setiap saat.",
+          "Beri anak lembaran plastik untuk dipegang ujungnya.",
+          "Ajak berlari pelan agar plastik berkibar seperti layangan.",
+          "Berhenti dan lihat plastik melayang turun perlahan."
+      ],
+      "parentScript": [
+          "\"Pegang ujungnya, kita lari pelan!\"",
+          "\"Lihat plastiknya terbang seperti layangan!\"",
+          "\"Wah indahnya berkibar ditiup angin.\"",
+          "\"Larimu kencang, layangannya tinggi!\""
+      ],
+      "skills": [
+          "motorik-kasar",
+          "sosial-emosional",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Berjalan saja tanpa berlari",
+          "Bunda yang menarik plastiknya mengelilingi anak",
+          "Kibaskan plastik dari tempat duduk"
+      ],
+      "variation": "Lomba siapa plastiknya paling lama melayang."
+  },
+  {
+      "id": "susun-dua-balok-menara",
+      "title": "Susun Dua Balok Menara",
+      "ageBuckets": [
+          "12-18"
+      ],
+      "durationMin": 5,
+      "energy": "calm",
+      "location": "indoor",
+      "materials": [
+          "balok"
+      ],
+      "prep": "none",
+      "steps": [
+          "Letakkan dua balok kayu di depan anak.",
+          "Contohkan menumpuk satu balok di atas yang lain.",
+          "Biarkan anak mencoba menumpuk sendiri.",
+          "Tepuk tangan meriah saat menara berdiri."
+      ],
+      "parentScript": [
+          "\"Taruh satu di atas yang lain.\"",
+          "\"Pelan-pelan, jangan goyang.\"",
+          "\"Menaranya jadi! Hore!\"",
+          "\"Hebat, kamu bisa menumpuk!\""
+      ],
+      "skills": [
+          "motorik-halus",
+          "sebab-akibat",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Biarkan anak memukul-mukulkan balok dulu",
+          "Susun berdampingan seperti kereta",
+          "Bunda menumpuk dan anak merobohkan"
+      ],
+      "variation": "Tambah balok ketiga bila dua sudah mudah."
+  },
+  {
+      "id": "dorong-balok-jadi-kereta",
+      "title": "Dorong Balok Jadi Kereta",
+      "ageBuckets": [
+          "12-18",
+          "18-24"
+      ],
+      "durationMin": 5,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "balok"
+      ],
+      "prep": "none",
+      "steps": [
+          "Jajarkan tiga balok berderet di lantai.",
+          "Dorong balok paling belakang: \"Tut-tut, kereta jalan!\"",
+          "Biarkan anak mendorong rangkaian baloknya.",
+          "Belokkan kereta ke kanan dan kiri bersama."
+      ],
+      "parentScript": [
+          "\"Ini keretanya: tut-tut!\"",
+          "\"Dorong dari belakang, jalan!\"",
+          "\"Kereta belok kanan, belok kiri!\"",
+          "\"Masinis hebat, keretanya jauh!\""
+      ],
+      "skills": [
+          "imajinasi",
+          "motorik-kasar",
+          "sebab-akibat"
+      ],
+      "ifNotInterested": [
+          "Dorong satu balok saja dulu",
+          "Bunda mendorong dan anak menonton",
+          "Susun balok tanpa didorong"
+      ],
+      "variation": "Tambah gerbong keempat dan kelima."
+  },
+  {
+      "id": "guling-bola-bunda-balik",
+      "title": "Guling Bola Bunda Balik",
+      "ageBuckets": [
+          "12-18"
+      ],
+      "durationMin": 5,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "bola"
+      ],
+      "prep": "none",
+      "steps": [
+          "Duduk berhadapan dengan anak di lantai.",
+          "Gulingkan bola pelan ke arah anak.",
+          "Tunggu anak menggulingkan kembali ke Bunda.",
+          "Sambut setiap gulingan balik dengan sorak gembira."
+      ],
+      "parentScript": [
+          "\"Bunda gulingkan bolanya ke kamu!\"",
+          "\"Sekarang gulingkan balik ke Bunda.\"",
+          "\"Dapat! Bolanya kembali!\"",
+          "\"Main bergantian itu seru ya!\""
+      ],
+      "skills": [
+          "sosial-emosional",
+          "sebab-akibat",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Biarkan anak memeluk bolanya dulu",
+          "Gulingkan sangat pelan jarak dekat",
+          "Ganti bola yang lebih besar dan empuk"
+      ],
+      "variation": "Gulingkan bergantian tangan kanan dan kiri."
+  },
+  {
+      "id": "kejar-bola-guling-pelan",
+      "title": "Kejar Bola Guling Pelan",
+      "ageBuckets": [
+          "12-18"
+      ],
+      "durationMin": 5,
+      "energy": "active",
+      "location": "indoor",
+      "materials": [
+          "bola"
+      ],
+      "prep": "none",
+      "steps": [
+          "Pastikan lantai aman dari sudut tajam dan awasi setiap saat.",
+          "Gulingkan bola pelan menjauhi anak yang merangkak atau berdiri bertopang.",
+          "Ajak anak mengejar bola: \"Kejar bolanya!\"",
+          "Rayakan saat anak berhasil menyentuh bola."
+      ],
+      "parentScript": [
+          "\"Bolanya kabur! Kejar!\"",
+          "\"Merangkak cepat, hampir sampai!\"",
+          "\"Dapat! Bolanya ketangkap!\"",
+          "\"Kejaranmu cepat sekali!\""
+      ],
+      "skills": [
+          "motorik-kasar",
+          "keberanian",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Gulingkan sangat dekat agar mudah diraih",
+          "Biarkan anak menonton bola berguling dulu",
+          "Kejar bersama bergandengan tangan"
+      ],
+      "variation": "Gulingkan bergantian ke kiri dan kanan."
+  },
+  {
+      "id": "kibas-kain-kupu-kupu",
+      "title": "Kibas Kain Kupu-Kupu",
+      "ageBuckets": [
+          "12-18"
+      ],
+      "durationMin": 5,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "kain"
+      ],
+      "prep": "none",
+      "steps": [
+          "Beri anak selembar kain ringan.",
+          "Contohkan mengibaskan kain ke atas-bawah seperti sayap.",
+          "Ajak anak mengibaskan kainnya bersama.",
+          "Tirukan kupu-kupu terbang mengelilingi ruangan."
+      ],
+      "parentScript": [
+          "\"Kibaskan kainnya: wus-wus!\"",
+          "\"Kita jadi kupu-kupu terbang!\"",
+          "\"Terbang tinggi, lalu hinggap!\"",
+          "\"Sayap kupumu indah sekali!\""
+      ],
+      "skills": [
+          "imajinasi",
+          "motorik-kasar",
+          "bahasa"
+      ],
+      "ifNotInterested": [
+          "Biarkan anak meremas dan menarik kain dulu",
+          "Bunda mengibaskan dan anak menonton",
+          "Selimuti boneka dengan kain sebagai gantinya"
+      ],
+      "variation": "Kibaskan cepat untuk angin kencang, pelan untuk sepoi."
+  },
+  {
+      "id": "sembunyi-wajah-balik-kain",
+      "title": "Sembunyi Wajah Balik Kain",
+      "ageBuckets": [
+          "12-18",
+          "18-24"
+      ],
+      "durationMin": 5,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "kain"
+      ],
+      "prep": "none",
+      "steps": [
+          "Tutup wajah Bunda dengan kain tipis yang tembus pandang.",
+          "Tanyakan ceria: \"Bunda di mana?\" lalu buka: \"Cilukba!\"",
+          "Berikan kain dan biarkan anak menutup wajahnya.",
+          "Buka bersama sambil tertawa."
+      ],
+      "parentScript": [
+          "\"Bunda hilang! Di mana Bunda?\"",
+          "\"Cilukba! Ketemu!\"",
+          "\"Sekarang kamu yang sembunyi.\"",
+          "\"Kamu pintar main sembunyi!\""
+      ],
+      "skills": [
+          "sosial-emosional",
+          "bahasa",
+          "sebab-akibat"
+      ],
+      "ifNotInterested": [
+          "Bunda yang bersembunyi terus",
+          "Tutup sebagian wajah saja agar tidak kaget",
+          "Mainkan tanpa kain, pakai tangan"
+      ],
+      "variation": "Sembunyikan boneka di balik kain untuk ditemukan."
+  },
+  {
+      "id": "remas-kertas-jadi-bola",
+      "title": "Remas Kertas Jadi Bola",
+      "ageBuckets": [
+          "12-18"
+      ],
+      "durationMin": 5,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "kertas"
+      ],
+      "prep": "none",
+      "steps": [
+          "Siapkan kertas bekas yang bersih dan aman.",
+          "Contohkan meremas kertas menjadi bola: \"kresek-kresek!\"",
+          "Biarkan anak meremas kertasnya sendiri.",
+          "Gulingkan bola kertasnya di lantai bersama."
+      ],
+      "parentScript": [
+          "\"Remas kertasnya: kresek-kresek!\"",
+          "\"Remas kuat pakai dua tangan.\"",
+          "\"Jadi bola kertas! Gulingkan!\"",
+          "\"Tanganmu kuat sekali meremas!\""
+      ],
+      "skills": [
+          "motorik-halus",
+          "sebab-akibat",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Biarkan anak merobek kertas dulu",
+          "Remas bersama dengan tangan Bunda membantu",
+          "Gunakan kertas tisu yang lebih empuk"
+      ],
+      "variation": "Lempar bola kertas ke keranjang cucian."
+  },
+  {
+      "id": "robek-kertas-panjang-pelan",
+      "title": "Robek Kertas Panjang Pelan",
+      "ageBuckets": [
+          "12-18"
+      ],
+      "durationMin": 5,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "kertas"
+      ],
+      "prep": "none",
+      "steps": [
+          "Siapkan kertas bekas dan awasi agar tidak masuk mulut.",
+          "Contohkan merobek perlahan menjadi setrip panjang: \"srek!\"",
+          "Biarkan anak merobek dengan kedua tangannya.",
+          "Kumpulkan robekan menjadi hujan kertas bersama."
+      ],
+      "parentScript": [
+          "\"Robek pelan: srek!\"",
+          "\"Tarik dengan dua tanganmu.\"",
+          "\"Hujan kertas! Hore!\"",
+          "\"Robekanmu panjang sekali!\""
+      ],
+      "skills": [
+          "motorik-halus",
+          "fokus",
+          "kemandirian"
+      ],
+      "ifNotInterested": [
+          "Buatkan sobekan awal agar mudah ditarik",
+          "Robek bersama dengan tangan Bunda memandu",
+          "Biarkan anak meremas tanpa merobek"
+      ],
+      "variation": "Tempel robekan ke kertas lain menjadi kolase."
+  },
+  {
+      "id": "buka-tutup-tiga-wadah",
+      "title": "Buka Tutup Tiga Wadah",
+      "ageBuckets": [
+          "12-18"
+      ],
+      "durationMin": 10,
+      "energy": "calm",
+      "location": "indoor",
+      "materials": [
+          "wadah"
+      ],
+      "prep": "none",
+      "steps": [
+          "Siapkan tiga wadah plastik bertutup yang mudah dibuka.",
+          "Contohkan membuka tutup: \"buka!\" lalu menutup: \"tutup!\"",
+          "Biarkan anak mencoba membuka dan menutup sendiri.",
+          "Sembunyikan satu benda aman di dalam untuk ditemukan."
+      ],
+      "parentScript": [
+          "\"Buka tutupnya: buka!\"",
+          "\"Sekarang tutup lagi: tutup!\"",
+          "\"Ada apa di dalamnya? Buka!\"",
+          "\"Kamu bisa membuka sendiri, hebat!\""
+      ],
+      "skills": [
+          "motorik-halus",
+          "sebab-akibat",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Mulai dari tutup yang paling longgar",
+          "Bunda membuka dan anak menutup saja",
+          "Biarkan anak menumpuk wadahnya"
+      ],
+      "variation": "Pasangkan setiap tutup ke wadah yang benar."
+  },
+  {
+      "id": "raba-air-dalam-wadah",
+      "title": "Raba Air dalam Wadah",
+      "ageBuckets": [
+          "12-18"
+      ],
+      "durationMin": 5,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "wadah"
+      ],
+      "prep": "none",
+      "steps": [
+          "Isi wadah dengan sedikit air suam kuku.",
+          "Celupkan jari anak perlahan ke air.",
+          "Ajak menepuk permukaan air: \"pluk-pluk!\"",
+          "Keringkan tangan anak setelah selesai."
+      ],
+      "parentScript": [
+          "\"Celup jarinya, dingin ya airnya.\"",
+          "\"Tepuk airnya: pluk-pluk!\"",
+          "\"Rasakan airnya mengalir di jari.\"",
+          "\"Seru ya main air!\""
+      ],
+      "skills": [
+          "sensorik",
+          "bahasa",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Celup satu jari saja dulu",
+          "Biarkan anak menonton Bunda bermain air",
+          "Gunakan air lebih hangat sedikit"
+      ],
+      "variation": "Apungkan tutup wadah sebagai perahu kecil."
+  },
+  {
+      "id": "kejar-balon-terbang-rendah",
+      "title": "Kejar Balon Terbang Rendah",
+      "ageBuckets": [
+          "18-24"
+      ],
+      "durationMin": 10,
+      "energy": "active",
+      "location": "outdoor",
+      "materials": [
+          "balon"
+      ],
+      "prep": "minimal",
+      "steps": [
+          "Ajak anak ke halaman yang lapang dan awasi setiap saat.",
+          "Siapkan balon utuh dan tepuk agar melayang rendah.",
+          "Ajak anak mengejar balon: \"Kejar balonnya!\"",
+          "Tepuk balon kembali ke udara setiap anak menyentuhnya."
+      ],
+      "parentScript": [
+          "\"Balonnya kabur! Kejar cepat!\"",
+          "\"Lari kecil, hampir sampai!\"",
+          "\"Dapat! Tepuk lagi ke udara!\"",
+          "\"Kakimu lincah sekali mengejar!\""
+      ],
+      "skills": [
+          "motorik-kasar",
+          "keberanian",
+          "sosial-emosional"
+      ],
+      "ifNotInterested": [
+          "Tepuk balon di tempat agar mudah diraih",
+          "Kejar bersama bergandengan tangan",
+          "Biarkan anak memeluk balonnya dulu"
+      ],
+      "variation": "Singkirkan balon bila pecah dan ganti yang baru."
+  },
+  {
+      "id": "peluk-balon-besar-jalan",
+      "title": "Peluk Balon Besar Jalan",
+      "ageBuckets": [
+          "18-24"
+      ],
+      "durationMin": 5,
+      "energy": "active",
+      "location": "indoor",
+      "materials": [
+          "balon"
+      ],
+      "prep": "minimal",
+      "steps": [
+          "Siapkan balon besar yang ditiup penuh dan awasi setiap saat.",
+          "Minta anak memeluk balon dengan kedua tangannya.",
+          "Ajak berjalan keliling ruangan membawa balon.",
+          "Minta anak menjaga balon tidak jatuh sampai finish."
+      ],
+      "parentScript": [
+          "\"Peluk balon besarnya erat-erat!\"",
+          "\"Jalan keliling, jangan sampai jatuh.\"",
+          "\"Hati-hati belok, peluk terus!\"",
+          "\"Sampai finish! Balonnya selamat!\""
+      ],
+      "skills": [
+          "keseimbangan",
+          "motorik-kasar",
+          "kemandirian"
+      ],
+      "ifNotInterested": [
+          "Berjalan jarak sangat pendek dulu",
+          "Bunda membantu memegangi sisi balon",
+          "Biarkan anak mendorong balon berguling"
+      ],
+      "variation": "Tambah rintangan bantal untuk dilewati."
+  },
+  {
+      "id": "tendang-bola-ke-arah-bunda",
+      "title": "Tendang Bola ke Arah Bunda",
+      "ageBuckets": [
+          "18-24"
+      ],
+      "durationMin": 5,
+      "energy": "active",
+      "location": "indoor",
+      "materials": [
+          "bola"
+      ],
+      "prep": "none",
+      "steps": [
+          "Berdiri berhadapan dengan anak dalam jarak dua langkah.",
+          "Gulingkan bola pelan ke kakinya.",
+          "Minta anak menendang bola kembali ke Bunda.",
+          "Sambut setiap tendangan dengan sorak gembira."
+      ],
+      "parentScript": [
+          "\"Bolanya datang! Tendang ke Bunda!\"",
+          "\"Tendang pakai kakimu: duar!\"",
+          "\"Gol! Tendanganmu hebat!\"",
+          "\"Main bergantian itu seru ya!\""
+      ],
+      "skills": [
+          "motorik-kasar",
+          "sosial-emosional",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Dekatkan jarak menjadi satu langkah",
+          "Biarkan anak menggulingkan dengan tangan",
+          "Tendang bersama dengan kaki Bunda membantu"
+      ],
+      "variation": "Tendang bergantian kaki kanan dan kiri."
+  },
+  {
+      "id": "lempar-bola-dinding-empuk",
+      "title": "Lempar Bola Dinding Empuk",
+      "ageBuckets": [
+          "18-24",
+          "24-36"
+      ],
+      "durationMin": 10,
+      "energy": "active",
+      "location": "indoor",
+      "materials": [
+          "bola"
+      ],
+      "prep": "none",
+      "steps": [
+          "Pilih dinding kosong yang aman tanpa barang pecah belah.",
+          "Contohkan melempar bola empuk ke dinding dan menangkap pantulannya.",
+          "Biarkan anak melempar dengan dua tangannya.",
+          "Tangkap pantulan bersama sebelum jatuh ke lantai."
+      ],
+      "parentScript": [
+          "\"Lempar bolanya ke dinding: wus!\"",
+          "\"Lihat memantul kembali, tangkap!\"",
+          "\"Lempar lagi lebih jauh sedikit.\"",
+          "\"Lemparanmu kuat sekali!\""
+      ],
+      "skills": [
+          "motorik-kasar",
+          "sebab-akibat",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Biarkan anak menggulingkan ke dinding dulu",
+          "Dekatkan jarak ke dinding",
+          "Tangkap pantulan bersama-sama"
+      ],
+      "variation": "Tempel target kertas di dinding untuk dibidik."
+  },
+  {
+      "id": "pindah-beras-dua-titik",
+      "title": "Pindah Beras Dua Titik",
+      "ageBuckets": [
+          "18-24"
+      ],
+      "durationMin": 10,
+      "energy": "chill",
+      "location": "indoor",
+      "materials": [
+          "beras"
+      ],
+      "prep": "none",
+      "steps": [
+          "Buat dua gundukan kecil beras di meja beralas dan awasi setiap saat.",
+          "Contohkan memindah segenggam beras dari kiri ke kanan.",
+          "Biarkan anak memindahkan dengan caranya sendiri.",
+          "Kumpulkan sisa beras bersama setelah selesai."
+      ],
+      "parentScript": [
+          "\"Pindahkan berasnya ke sini.\"",
+          "\"Pakai dua tangan biar banyak.\"",
+          "\"Ingat, berasnya untuk main saja.\"",
+          "\"Pindahanmu cepat sekali!\""
+      ],
+      "skills": [
+          "motorik-halus",
+          "fokus",
+          "kemandirian"
+      ],
+      "ifNotInterested": [
+          "Biarkan anak mengacak gundukan bebas",
+          "Pindahkan bersama dengan tangan Bunda memandu",
+          "Kecilkan gundukannya"
+      ],
+      "variation": "Pindahkan sambil berhitung satu sampai lima."
+  },
+  {
+      "id": "jejak-tangan-di-atas-beras",
+      "title": "Jejak Tangan di Atas Beras",
+      "ageBuckets": [
+          "18-24"
+      ],
+      "durationMin": 10,
+      "energy": "calm",
+      "location": "indoor",
+      "materials": [
+          "beras"
+      ],
+      "prep": "minimal",
+      "steps": [
+          "Ratakan selapis tebal beras di nampan lebar dan awasi setiap saat.",
+          "Tempelkan telapak tangan Bunda hingga tercetak jelas.",
+          "Minta anak menempelkan tangannya di samping jejak Bunda.",
+          "Bandingkan besar tangan Bunda dan tangan mungilnya."
+      ],
+      "parentScript": [
+          "\"Tempel tangan Bunda: tap! Lihat jejaknya.\"",
+          "\"Sekarang tanganmu di sampingnya.\"",
+          "\"Tanganmu mungil sekali di sebelah Bunda!\"",
+          "\"Alhamdulillah, tangan sehat untuk bermain.\""
+      ],
+      "skills": [
+          "sensorik",
+          "bahasa",
+          "fokus"
+      ],
+      "ifNotInterested": [
+          "Tempelkan satu jari saja dulu",
+          "Bunda menempel dan anak menonton",
+          "Biarkan anak mengacak beras bebas"
+      ],
+      "variation": "Cetak telapak tangan kanan dan kiri bergantian."
   }
 ]
 
@@ -19062,7 +20254,39 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "tuang-air-dua-wadah": "💧",
   "hitung-enam-butir-beras": "🔟",
   "jejak-huruf-di-atas-beras": "✏️",
-  "kubur-tangan-dalam-beras": "🙌"
+  "kubur-tangan-dalam-beras": "🙌",
+  "lempar-tangkap-balon-bunda": "🤾",
+  "balon-joget-lagu-berhenti": "💃",
+  "lompat-katak-tiga-bantal": "🐸",
+  "kurir-bantal-antar-rumah": "🛵",
+  "guling-bola-kolong-kaki": "🎳",
+  "hitung-pantulan-tiga-bola": "3️⃣",
+  "dokter-boneka-sakit-perut": "💊",
+  "sekolah-boneka-berbaris": "🏫",
+  "tuang-botol-dua-ukuran": "🚰",
+  "kocok-botol-isi-beda": "🎧",
+  "tebak-gambar-buka-tutup": "📖",
+  "dongeng-gambar-buat-cerita": "📚",
+  "susun-gelas-piramida-tiga": "🏗️",
+  "tuang-gelas-tanpa-tumpah": "🫗",
+  "jas-hujan-plastik-hujan": "🧥",
+  "layang-plastik-tarik-lari": "🪁",
+  "susun-dua-balok-menara": "🏰",
+  "dorong-balok-jadi-kereta": "🚃",
+  "guling-bola-bunda-balik": "🔄",
+  "kejar-bola-guling-pelan": "🏃",
+  "kibas-kain-kupu-kupu": "🦋",
+  "sembunyi-wajah-balik-kain": "🫣",
+  "remas-kertas-jadi-bola": "🧶",
+  "robek-kertas-panjang-pelan": "📃",
+  "buka-tutup-tiga-wadah": "🫙",
+  "raba-air-dalam-wadah": "🛁",
+  "kejar-balon-terbang-rendah": "🤸",
+  "peluk-balon-besar-jalan": "🤗",
+  "tendang-bola-ke-arah-bunda": "👟",
+  "lempar-bola-dinding-empuk": "🎯",
+  "pindah-beras-dua-titik": "✋",
+  "jejak-tangan-di-atas-beras": "🤚"
 }
 
 
