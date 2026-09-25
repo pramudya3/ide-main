@@ -8,7 +8,7 @@ import {
   getIsPro, setProStatus, replaceLocalFromCloud, isoToday,
   getConsent, setConsent,
   acknowledgeSyncOperation, flushStore, getLocalDataAvailable, getOutbox, getOutboxCount,
-  getTombstones, importLocalData, setWorkspace, LOCAL_WORKSPACE
+  getTombstones, getWorkspaceId, importLocalData, setWorkspace, LOCAL_WORKSPACE
 } from './store'
 
 const ISO = (d: Date): string => d.toISOString().slice(0, 10)
@@ -345,6 +345,18 @@ describe('offline queue dan workspace', () => {
     expect(getOutboxCount()).toBeGreaterThan(0)
     await setWorkspace(LOCAL_WORKSPACE)
     expect(getChildren()).toHaveLength(0)
+  })
+
+  it('mengimpor data lokal saat startup masih berada di workspace lokal', async () => {
+    addChild({ name: 'Lokal', bucket: '6-9' })
+    addPlayRecord('main-tepuk')
+    await flushStore()
+
+    expect(await importLocalData('user-a')).toBe(true)
+    expect(getChildren()[0].name).toBe('Lokal')
+    expect(getHistory()).toHaveLength(1)
+    expect(getWorkspaceId()).toBe('user-a')
+    await setWorkspace(LOCAL_WORKSPACE)
   })
 })
 

@@ -231,7 +231,7 @@ export const Profile = () => {
 
   const handleImportLocal = async () => {
     try {
-      const imported = await importLocalData()
+      const imported = await importLocalData(user?.id)
       setLocalImportAvailable(!imported)
       showMsg(imported ? 'Data dari perangkat berhasil dimasukkan ke akun.' : 'Tidak ada data lokal yang perlu diimpor.', imported)
     } catch {

@@ -7,7 +7,7 @@ import {
   supabase,
   withTimeout
 } from '../lib/supabase'
-import { LOCAL_WORKSPACE, setWorkspace, storeReady } from './store'
+import { LOCAL_WORKSPACE, getWorkspaceDataAvailable, setWorkspace, storeReady } from './store'
 import { setSyncUser } from './sync'
 
 export interface CachedAccount {
@@ -83,7 +83,12 @@ const isOffline = (): boolean => typeof navigator !== 'undefined' && navigator.o
 const activateWorkspace = async (userId: string | null): Promise<void> => {
   await storeReady
   try {
-    await setWorkspace(userId ?? LOCAL_WORKSPACE)
+    if (!userId) {
+      await setWorkspace(LOCAL_WORKSPACE)
+      return
+    }
+    const localHasData = await getWorkspaceDataAvailable(LOCAL_WORKSPACE)
+    await setWorkspace(localHasData ? LOCAL_WORKSPACE : userId)
   } catch {
   }
 }
@@ -115,6 +120,14 @@ const handleAuthUser = async (user: User | null, event: string): Promise<void> =
   updateSnapshot({ cachedAccount })
 }
 
+let authQueue: Promise<void> = Promise.resolve()
+
+const enqueueAuth = (user: User | null, event: string): Promise<void> => {
+  const task = authQueue.then(() => handleAuthUser(user, event))
+  authQueue = task.catch(() => {})
+  return task
+}
+
 const startAuth = async (): Promise<void> => {
   if (authStarted) return
   authStarted = true
@@ -124,16 +137,16 @@ const startAuth = async (): Promise<void> => {
   }
 
   supabase.auth.onAuthStateChange((event, session) => {
-    void handleAuthUser(session?.user ?? null, event)
+    void enqueueAuth(session?.user ?? null, event)
   })
 
   try {
     const result = await withTimeout(supabase.auth.getSession(), 4000)
-    await handleAuthUser(result.data.session?.user ?? null, 'INITIAL_SESSION')
+    await enqueueAuth(result.data.session?.user ?? null, 'INITIAL_SESSION')
   } catch {
     if (isOffline()) {
       const cachedAccount = readCachedAccount()
-      await handleAuthUser(null, 'INITIAL_SESSION')
+      await enqueueAuth(null, 'INITIAL_SESSION')
       updateSnapshot({ cachedAccount })
     } else {
       updateSnapshot({ loading: false })

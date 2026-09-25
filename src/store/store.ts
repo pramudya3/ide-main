@@ -313,7 +313,9 @@ export const initStore = async (): Promise<void> => {
   if (loadPromise) return loadPromise
   loadPromise = (async () => {
     requestPersistentStorage()
-    const next = await readState(workspaceId)
+    const loadingWorkspace = workspaceId
+    const next = await readState(loadingWorkspace)
+    if (workspaceId !== loadingWorkspace) return
     state = next
     schedulePersist()
     commit()
@@ -325,10 +327,20 @@ export const initStore = async (): Promise<void> => {
   }
 }
 
-export const storeReady: Promise<void> = initStore().catch(() => {
-  state = { ...emptyState(), storageError: 'Penyimpanan perangkat tidak dapat dibaca.' }
-  commit()
+const initialStoreLoad = initStore().catch(() => {
+  if (!state.storageError) {
+    state = { ...state, storageError: 'Penyimpanan perangkat tidak dapat dibaca.' }
+    commit()
+  }
 })
+
+const storeLoadTimeout = new Promise<void>((resolve) => {
+  const timer = setTimeout(resolve, 3000)
+  const maybeTimer = timer as unknown as { unref?: () => void }
+  maybeTimer.unref?.()
+})
+
+export const storeReady: Promise<void> = Promise.race([initialStoreLoad, storeLoadTimeout])
 
 const clearWorkspaceStorage = async (workspace: string): Promise<void> => {
   if (workspace === LOCAL_WORKSPACE) {
@@ -659,15 +671,22 @@ export const acknowledgeSyncOperation = (id: string): void => {
   commit()
 }
 
-export const getLocalDataAvailable = async (): Promise<boolean> => {
-  const local = await readState(LOCAL_WORKSPACE)
-  return local.children.length > 0 || local.history.length > 0
+export const getWorkspaceDataAvailable = async (workspace: string): Promise<boolean> => {
+  const data = await readState(workspace)
+  return data.children.length > 0 || data.history.length > 0
 }
 
-export const importLocalData = async (): Promise<boolean> => {
-  if (workspaceId === LOCAL_WORKSPACE) return false
+export const getLocalDataAvailable = async (): Promise<boolean> => getWorkspaceDataAvailable(LOCAL_WORKSPACE)
+
+export const importLocalData = async (targetWorkspace?: string): Promise<boolean> => {
   const local = await readState(LOCAL_WORKSPACE)
   if (!local.children.length && !local.history.length) return false
+  if (workspaceId === LOCAL_WORKSPACE) {
+    if (!targetWorkspace) return false
+    await setWorkspace(targetWorkspace)
+  } else if (targetWorkspace && targetWorkspace !== workspaceId) {
+    await setWorkspace(targetWorkspace)
+  }
   const now = nowIso()
   const childMap = new Map(state.children.map((child) => [child.id, child]))
   const outbox = [...state.outbox]
