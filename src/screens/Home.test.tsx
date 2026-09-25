@@ -27,6 +27,18 @@ describe('Home', () => {
     expect(ideLain()).not.toBeUndefined()
   })
 
+  it('tanpa bawaan tidak menampilkan chip saringan', () => {
+    const host = renderScreen(<Home />)
+    expect(host.textContent).not.toContain('Sesuai bawaan si kecil')
+  })
+
+  it('bawaan durasi menampilkan chip saringan di kartu ide', async () => {
+    await resetStore()
+    addChild({ name: 'Sari', bucket: '9-12', defaultDuration: '5' })
+    const host = renderScreen(<Home />)
+    expect(host.textContent).toContain('Sesuai bawaan si kecil')
+  })
+
   it('menampilkan tombol Tambah Anak saat data anak kosong dan membuka modal create saat ditekan', async () => {
     await resetStore()
     const host = renderScreen(<Home />)

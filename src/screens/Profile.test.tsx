@@ -39,6 +39,13 @@ describe('Profile', () => {
     expect(details!.textContent).toContain('Hapus data perangkat')
   })
 
+  it('anak berbawaan menampilkan info saringan ide harian', async () => {
+    await resetStore()
+    addChild({ name: 'Sari', bucket: '9-12', birthDate: '2025-06-01', defaultDuration: '5', items: ['bola', 'kardus'] })
+    const host = renderScreen(<Profile />)
+    expect(host.textContent).toContain('Ide harian disaring sesuai bawaan ini.')
+  })
+
   it('tidak menyediakan penukaran kode voucher', () => {
     const host = renderScreen(<Profile />)
     expect(host.querySelector('input[placeholder="MAIN-XXXX-YYYY"]')).toBeNull()

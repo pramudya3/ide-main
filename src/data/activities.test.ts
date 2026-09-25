@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { ACTIVITIES, eligibleActivities, ACTIVITY_EMOJI } from './activities'
-import type { Bucket } from '../lib/types'
+import { HOME_ITEMS } from '../components/ChildDefaults'
+import { matchMaterial } from '../lib/filter'
+import type { Activity, Bucket } from '../lib/types'
 
 describe('ACTIVITIES', () => {
   it('memiliki minimal 400 aktivitas total', () => {
@@ -33,6 +35,19 @@ describe('ACTIVITIES', () => {
     for (const a of ACTIVITIES) {
       expect(ACTIVITY_EMOJI[a.id]).toBeDefined()
       expect(typeof ACTIVITY_EMOJI[a.id]).toBe('string')
+    }
+  })
+  it('setiap alat punya minimal 8 ide playable di tiap rentang usia', () => {
+    const keys = HOME_ITEMS.map((i) => i.v).filter((v) => v !== 'none')
+    for (const key of keys) {
+      for (const bucket of ['6-9', '9-12', '12-18', '18-24', '24-36', '36-48', '48-60'] as Bucket[]) {
+        const playable = ACTIVITIES.filter(
+          (a) =>
+            a.ageBuckets.includes(bucket) &&
+            (a.materials.length === 0 || a.materials.every((m) => matchMaterial({ materials: [m] } as Activity, key)))
+        )
+        expect(playable.length, `alat ${key} bucket ${bucket}`).toBeGreaterThanOrEqual(8)
+      }
     }
   })
 })

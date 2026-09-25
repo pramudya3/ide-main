@@ -467,6 +467,7 @@ export const Profile = () => {
                           {active.some((a) => a.id === c.id) ? ' · Ikut main' : ''}
                         </p>
                         {line ? <p className="text-xs font-semibold text-ink/50">Bawaan: {line}</p> : null}
+                        {line ? <p className="text-xs font-bold text-ink/50">Ide harian disaring sesuai bawaan ini.</p> : null}
                       </div>
                     </div>
                     <div className="mt-2 flex gap-2">

@@ -26,10 +26,13 @@ const todayPool = (isPro: boolean): { pool: Activity[]; relaxed: boolean; constr
     const freePool = out.filter((a) => isActivityFree(a.id, false))
     if (freePool.length) out = freePool
   }
+  let byDefaults = false
   for (const c of active) {
-    out = applyDefaults(out, { duration: c.defaultDuration, items: c.items }).pool
+    const narrowed = applyDefaults(out, { duration: c.defaultDuration, items: c.items })
+    if (narrowed.constrained) byDefaults = true
+    out = narrowed.pool
   }
-  return { pool: out, relaxed, constrained: out.length < joint.length }
+  return { pool: out, relaxed, constrained: byDefaults }
 }
 
 const pickToday = (isPro: boolean): Activity | null => {
@@ -60,7 +63,7 @@ export const greetingForHour = (h: number): string => {
   return 'Selamat malam'
 }
 
-const IdeaCard = ({ activity, onOther }: { activity: Activity | null; onOther: (() => void) | null }) => {
+const IdeaCard = ({ activity, onOther, byDefaults }: { activity: Activity | null; onOther: (() => void) | null; byDefaults: boolean }) => {
   if (!activity) {
     return (
       <Card className="text-center py-8">
@@ -72,13 +75,18 @@ const IdeaCard = ({ activity, onOther }: { activity: Activity | null; onOther: (
   }
   return (
     <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_6px_24px_rgba(0,0,0,0.05)] card-enter">
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex flex-wrap items-center gap-2 mb-3">
         <span className="text-xs font-black uppercase tracking-wider text-amber-900 bg-candy-yellow/40 px-3.5 py-1.5 rounded-full">
           IDE BERMAIN HARI INI
         </span>
         <span className="text-sm font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
           Rekomendasi utama
         </span>
+        {byDefaults ? (
+          <span className="text-xs font-black uppercase tracking-wider text-ink/70 bg-candy-lime/50 px-3 py-1.5 rounded-full border border-ink/10">
+            Sesuai bawaan si kecil
+          </span>
+        ) : null}
       </div>
 
       <div className="my-3.5 flex items-center justify-center h-36 rounded-2xl bg-amber-50/60 border border-amber-100/60">
@@ -243,7 +251,7 @@ export const Home = () => {
   }
 
   const isoNow = isoToday()
-  const { pool, relaxed } = todayPool(isPro)
+  const { pool, relaxed, constrained: byDefaults } = todayPool(isPro)
   const lastPlayedId = getLastPlayedId()
   const activeOverride = overrideId && overrideId !== lastPlayedId ? overrideId : null
   const rec = activeOverride ? (ACTIVITIES.find((a) => a.id === activeOverride) ?? null) : pickToday(isPro)
@@ -331,7 +339,7 @@ export const Home = () => {
             Usia berjauhan — tidak ada yang pas untuk semuanya, ini gabungan. Dampingi sesuai umur masing-masing ya.
           </p>
         ) : null}
-        <IdeaCard activity={rec} onOther={hasAlt ? changeIdea : null} />
+        <IdeaCard activity={rec} onOther={hasAlt ? changeIdea : null} byDefaults={byDefaults} />
       </div>
       <div className="card mt-4 p-4 bg-white border border-border-subtle rounded-2xl flex items-center justify-between shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
         <div>
