@@ -167,10 +167,14 @@ export const Onboarding = () => {
             <div className="flex flex-1 min-h-0 flex-col items-center justify-center pt-2 pb-1 text-center">
               <div className="relative flex-1 min-h-0 flex items-center justify-center w-full max-h-[46dvh]">
                 <img
-                  src="/img/onboarding-pertama-char.png"
+                  src="/img/onboarding-pertama-char.webp"
                   alt="Ibu bermain susun balok bersama si kecil"
                   className="max-h-full max-w-[85%] object-contain drop-shadow-sm"
                   loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                  width={760}
+                  height={553}
                 />
               </div>
               <div className="mt-2 flex-shrink-0">

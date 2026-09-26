@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ShareIos } from './icons'
+import { useEscapeKey } from './useEscapeKey'
 
 interface PromptEvent extends Event {
   prompt: () => Promise<void>
@@ -34,6 +35,24 @@ export const isAndroidDevice = (): boolean => {
   return /android/.test(window.navigator.userAgent.toLowerCase())
 }
 
+export type BrowserKind = 'inapp' | 'samsung' | 'mi' | 'uc' | 'oldchrome' | 'chrome' | 'other'
+
+export const detectBrowser = (ua?: string): BrowserKind => {
+  const u = (ua ?? (typeof window === 'undefined' ? '' : window.navigator.userAgent)).toLowerCase()
+  if (/whatsapp|fban|fbios|fbav|fb_iab|instagram|line|telegram|twitter|tiktok|musically|pinterest|snapchat|wechat|micromessenger|linkedinapp|quora|fb4a/.test(u)) return 'inapp'
+  if (/samsungbrowser/.test(u)) return 'samsung'
+  if (/miuibrowser/.test(u)) return 'mi'
+  if (/ucbrowser/.test(u)) return 'uc'
+  const m = u.match(/(?:chrome|crios)\/(\d+)/)
+  if (m) return Number(m[1]) < 80 ? 'oldchrome' : 'chrome'
+  return 'other'
+}
+
+export const isServiceWorkerSupported = (): boolean => {
+  if (typeof window === 'undefined' || typeof navigator === 'undefined') return false
+  return 'serviceWorker' in navigator
+}
+
 export const InstallModal = ({ open, onClose }: InstallModalProps) => {
   const [prompt, setPrompt] = useState<PromptEvent | null>(() => {
     if (typeof window !== 'undefined' && (window as unknown as { deferredPrompt?: PromptEvent }).deferredPrompt) {
@@ -43,6 +62,32 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
   })
   const isIos = isIosDevice()
   const isAndroid = isAndroidDevice()
+  const kind = isIos ? 'other' : detectBrowser()
+  const swSupported = isServiceWorkerSupported()
+  const [copied, setCopied] = useState(false)
+  useEscapeKey(open, onClose)
+
+  const copyLink = async () => {
+    const url = typeof window === 'undefined' ? '' : window.location.href
+    try {
+      const clipboard = (navigator as unknown as { clipboard?: { writeText: (t: string) => Promise<void> } }).clipboard
+      if (!clipboard) throw new Error('tanpa-clipboard')
+      await clipboard.writeText(url)
+      setCopied(true)
+    } catch {
+      try {
+        const ta = document.createElement('textarea')
+        ta.value = url
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        ta.remove()
+        setCopied(true)
+      } catch {
+        setCopied(false)
+      }
+    }
+  }
 
   useEffect(() => {
     if (typeof window !== 'undefined' && (window as unknown as { deferredPrompt?: PromptEvent }).deferredPrompt) {
@@ -84,6 +129,7 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
         <button
           type="button"
           onClick={onClose}
+          aria-label="Tutup"
           className="absolute top-4 right-4 w-9 h-9 rounded-full bg-paper flex items-center justify-center font-black text-ink/50 hover:text-ink"
         >
           ✕
@@ -135,12 +181,79 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
           /* PANDUAN UNTUK ANDROID / CHROME */
           <div className="mt-4 text-left space-y-3 bg-paper/70 p-4 rounded-2xl border border-border-subtle text-xs font-extrabold text-ink">
             <p className="font-black text-xs text-amber-950 uppercase tracking-wide">
-              {isAndroid ? 'Langkah di Android / Chrome / Samsung Internet:' : 'Langkah lewat browser:'}
+              {kind === 'inapp'
+                ? 'Buka dulu di Chrome:'
+                : kind === 'samsung'
+                  ? 'Langkah di Samsung Internet:'
+                  : kind === 'mi'
+                    ? 'Langkah di Mi Browser:'
+                    : kind === 'uc'
+                      ? 'Langkah di UC Browser:'
+                      : kind === 'oldchrome'
+                        ? 'Perbarui Chrome dulu:'
+                        : isAndroid
+                          ? 'Langkah di Android / Chrome / Samsung Internet:'
+                          : 'Langkah lewat browser:'}
             </p>
-            {prompt ? (
+            {kind === 'inapp' ? (
+              <div className="space-y-2.5">
+                <p className="text-xs text-ink/80">
+                  Halaman ini terbuka di browser dalam aplikasi (mis. WhatsApp atau Facebook) yang tidak bisa memasang aplikasi.
+                </p>
+                <div className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-candy-yellow text-ink flex items-center justify-center text-xs font-black shrink-0">1</span>
+                  <div className="flex-1">
+                    Salin tautan halaman ini, lalu buka aplikasi Chrome dan tempel di kolom alamat.
+                    <button
+                      type="button"
+                      onClick={copyLink}
+                      className="mt-2 w-full min-h-[44px] rounded-xl border-2 border-ink bg-white px-3 text-xs font-black text-ink"
+                    >
+                      {copied ? 'Tautan disalin ✓' : 'Salin tautan'}
+                    </button>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-candy-yellow text-ink flex items-center justify-center text-xs font-black shrink-0">2</span>
+                  <div>
+                    Di Chrome, ketuk menu titik tiga <span className="font-black bg-white px-1.5 py-0.5 rounded-md border border-border-subtle">⋮</span> lalu pilih <span className="font-black bg-white px-1.5 py-0.5 rounded-md border border-border-subtle">Instal aplikasi</span> atau <span className="font-black bg-white px-1.5 py-0.5 rounded-md border border-border-subtle">Tambahkan ke Layar Utama</span>.
+                  </div>
+                </div>
+              </div>
+            ) : prompt ? (
               <p className="text-xs text-ink/80">
                 Klik tombol di bawah untuk memasang aplikasi langsung ke layar utama ponsel Anda.
               </p>
+            ) : kind === 'samsung' ? (
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-candy-yellow text-ink flex items-center justify-center text-xs font-black shrink-0">1</span>
+                  <div>
+                    Ketuk menu garis tiga <span className="font-black bg-white px-1.5 py-0.5 rounded-md border border-border-subtle">☰</span> di kanan bawah.
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-candy-yellow text-ink flex items-center justify-center text-xs font-black shrink-0">2</span>
+                  <div>
+                    Pilih <span className="font-black bg-white px-1.5 py-0.5 rounded-md border border-border-subtle">Tambahkan halaman ke</span> lalu <span className="font-black bg-white px-1.5 py-0.5 rounded-md border border-border-subtle">Layar utama</span>.
+                  </div>
+                </div>
+              </div>
+            ) : kind === 'oldchrome' ? (
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-candy-yellow text-ink flex items-center justify-center text-xs font-black shrink-0">1</span>
+                  <div>
+                    Buka Play Store, cari Chrome, lalu ketuk <span className="font-black bg-white px-1.5 py-0.5 rounded-md border border-border-subtle">Update</span>.
+                  </div>
+                </div>
+                <div className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 rounded-full bg-candy-yellow text-ink flex items-center justify-center text-xs font-black shrink-0">2</span>
+                  <div>
+                    Kembali ke halaman ini, muat ulang sekali, lalu ketuk menu <span className="font-black bg-white px-1.5 py-0.5 rounded-md border border-border-subtle">⋮</span> dan pilih <span className="font-black bg-white px-1.5 py-0.5 rounded-md border border-border-subtle">Tambahkan ke Layar Utama</span>.
+                  </div>
+                </div>
+              </div>
             ) : (
               <div className="space-y-2.5">
                 <div className="flex items-start gap-2.5">
@@ -157,8 +270,17 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
                 </div>
               </div>
             )}
+            {!swSupported ? (
+              <p className="pt-1 text-ink/60">
+                Peramban ini tidak mendukung mode offline. Ikon layar utama tetap bisa dipasang dan dipakai saat online ya, Bunda.
+              </p>
+            ) : null}
             <p className="pt-1 text-ink/60">
-              {isAndroid ? 'Jika tombol install tidak muncul, buka halaman ini langsung di Chrome atau Samsung Internet, lalu muat ulang sekali saat online.' : 'Jika opsi install tidak muncul, gunakan browser HP seperti Chrome atau Safari dan muat ulang halaman saat online.'}
+              {kind === 'inapp'
+                ? 'Cara manual ini bisa dipakai di semua HP, termasuk HP lama.'
+                : isAndroid
+                  ? 'Jika tombol Pasang tidak muncul, cara manual di atas tetap bisa dipakai di semua HP, termasuk HP lama.'
+                  : 'Jika opsi install tidak muncul, gunakan browser HP seperti Chrome atau Safari dan muat ulang halaman saat online.'}
             </p>
           </div>
         )}

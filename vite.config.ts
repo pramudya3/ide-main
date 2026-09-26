@@ -265,8 +265,18 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,jpg,jpeg,webp,woff2}'],
-        navigateFallback: 'index.html'
+        globPatterns: ['**/*.{js,css,html,woff2}', 'icons/*.png', 'favicon.*'],
+        navigateFallback: 'index.html',
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.destination === 'image',
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'idemain-gambar',
+              expiration: { maxEntries: 40, maxAgeSeconds: 30 * 24 * 3600 }
+            }
+          }
+        ]
       }
     })
   ],

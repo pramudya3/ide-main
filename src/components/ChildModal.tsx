@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Btn, Field, SectionLabel } from './Ui'
 import { DatePicker } from './DatePicker'
+import { useEscapeKey } from './useEscapeKey'
 import { DurationPills, ItemsGrid } from './ChildDefaults'
 import { birthDateRange, bucketForMonths, monthsBetween } from '../lib/child'
 import { isoToday } from '../store/store'
@@ -25,6 +26,7 @@ export const ChildModal = ({ open, child, onClose, onSave }: ChildModalProps) =>
   const [duration, setDuration] = useState(child?.defaultDuration ?? '10')
   const [items, setItems] = useState<string[]>(child?.items ?? [])
   const [error, setError] = useState('')
+  useEscapeKey(open, onClose)
 
   if (!open) return null
 

@@ -290,7 +290,7 @@ export const Profile = () => {
           }`}
         >
           <span>{msg}</span>
-          <button type="button" onClick={() => setMsg('')} className="text-sm font-black px-1">
+          <button type="button" onClick={() => setMsg('')} aria-label="Tutup pesan" className="text-sm font-black px-1">
             ✕
           </button>
         </div>

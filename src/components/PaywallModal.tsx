@@ -7,6 +7,7 @@ import { setProStatus } from '../store/store'
 import { useAuth } from '../store/useAuth'
 import { useIsPro } from '../store/useStore'
 import { Google } from './icons/Google'
+import { useEscapeKey } from './useEscapeKey'
 import { PRO_PRICE, PRO_PRICE_LABEL, formatRupiah } from '../lib/pro'
 
 interface PaywallModalProps {
@@ -41,6 +42,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
   const pollIntervalRef = useRef<any>(null)
 
   // Reset state saat modal dibuka
+  useEscapeKey(open, onClose)
   useEffect(() => {
     if (open) {
       setStep('offer')
@@ -239,6 +241,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
         <button
           type="button"
           onClick={onClose}
+          aria-label="Tutup"
           className="absolute top-4 right-4 w-9 h-9 rounded-full bg-paper flex items-center justify-center font-black text-ink/50 hover:text-ink"
         >
           ✕

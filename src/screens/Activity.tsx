@@ -280,6 +280,7 @@ export const Activity = ({ id }: { id: string }) => {
               <button
                 type="button"
                 onClick={() => { setRunning(false); setMode('detail') }}
+                aria-label="Keluar mode main"
                 className="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center font-black text-xl"
               >
                 ✕

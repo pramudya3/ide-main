@@ -1,4 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { act } from 'react'
 import { SkillInfoModal } from './SkillInfoModal'
 import { clickOn, renderScreen } from '../test/render'
 
@@ -41,5 +42,23 @@ describe('SkillInfoModal', () => {
   it('skillKey null tidak merender apapun', () => {
     const host = renderScreen(<SkillInfoModal skillKey={null} onClose={() => {}} />)
     expect(host.textContent).toBe('')
+  })
+
+  it('tombol Escape memanggil onClose', () => {
+    const onClose = vi.fn()
+    renderScreen(<SkillInfoModal skillKey="fokus" onClose={onClose} />)
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    })
+    expect(onClose).toHaveBeenCalled()
+  })
+
+  it('tombol selain Escape tidak memanggil onClose', () => {
+    const onClose = vi.fn()
+    renderScreen(<SkillInfoModal skillKey="fokus" onClose={onClose} />)
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }))
+    })
+    expect(onClose).not.toHaveBeenCalled()
   })
 })

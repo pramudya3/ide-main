@@ -92,6 +92,8 @@ const cachedFilters: {
   focus: string
 } = { searchQuery: '', showFilters: false, bucket: '', material: '', duration: '', energy: '', focus: '' }
 
+const PAGE_SIZE = 24
+
 export const resetLibraryFilters = (): void => {
   cachedFilters.searchQuery = ''
   cachedFilters.showFilters = false
@@ -112,6 +114,7 @@ export const Library = () => {
   const [duration, setDuration] = useState(cachedFilters.duration)
   const [energy, setEnergy] = useState(cachedFilters.energy)
   const [focus, setFocus] = useState(cachedFilters.focus)
+  const [visible, setVisible] = useState(PAGE_SIZE)
 
   useEffect(() => {
     cachedFilters.searchQuery = searchQuery
@@ -140,6 +143,24 @@ export const Library = () => {
         const freeB = isActivityFree(b.id, false) ? 0 : 1
         return freeA - freeB
       })
+
+  useEffect(() => {
+    setVisible(PAGE_SIZE)
+  }, [searchQuery, bucket, material, duration, energy, focus])
+
+  const baseList = filterActivities(ACTIVITIES, {
+    searchQuery: searchQuery || undefined,
+    bucket: bucket || undefined,
+    material: material || undefined,
+    duration: duration ? Number(duration) : undefined,
+    energy: energy || undefined
+  })
+
+  const focusOptions = [...new Set(baseList.flatMap((a) => a.skills))].sort((a, b) =>
+    (SKILL_META[a]?.label ?? a).localeCompare(SKILL_META[b]?.label ?? b, 'id')
+  )
+
+  const shown = list.slice(0, visible)
 
   const activeFilterCount = [
     bucket !== '',
@@ -181,6 +202,7 @@ export const Library = () => {
           <button
             type="button"
             onClick={() => setSearchQuery('')}
+            aria-label="Hapus pencarian"
             className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-ink/40 hover:text-ink text-sm font-black"
           >
             ✕
@@ -266,10 +288,10 @@ export const Library = () => {
 
           <div>
             <SectionLabel>Fokus</SectionLabel>
-            <div className="flex flex-wrap gap-2 mt-1.5">
+            <div data-focus-options className="flex flex-wrap gap-2 mt-1.5">
               <Pill label="Semua" selected={focus === ''} onClick={() => setFocus('')} />
-              {Object.entries(SKILL_META).map(([v, meta]) => (
-                <Pill key={v} label={meta.label} selected={focus === v} onClick={() => setFocus(v)} />
+              {focusOptions.map((v) => (
+                <Pill key={v} label={SKILL_META[v]?.label ?? v} selected={focus === v} onClick={() => setFocus(v)} />
               ))}
             </div>
           </div>
@@ -284,7 +306,7 @@ export const Library = () => {
 
       <div className="space-y-3">
         {list.length ? (
-          list.map((a) => (
+          shown.map((a) => (
             <ResultCard
               key={a.id}
               a={a}
@@ -307,6 +329,15 @@ export const Library = () => {
           </div>
         )}
       </div>
+      {visible < list.length ? (
+        <button
+          type="button"
+          onClick={() => setVisible((v) => v + PAGE_SIZE)}
+          className="btn btn-white btn-full mt-4 min-h-[48px] text-sm font-black"
+        >
+          Tampilkan {Math.min(PAGE_SIZE, list.length - visible)} lagi ({list.length - visible} tersisa)
+        </button>
+      ) : null}
 
       <PaywallModal
         open={paywallOpen}

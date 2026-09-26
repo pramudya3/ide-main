@@ -300,9 +300,12 @@ export const Home = () => {
           <p className="text-sm font-extrabold text-ink/80 mt-0.5">{namesLine(active)}</p>
         </div>
         <img
-          src="/img/logo.png"
+          src="/img/logo.webp"
           alt="Logo Ide Main"
           className="w-12 h-12 rounded-2xl border-2 border-ink shadow-[2px_2px_0px_rgba(45,42,38,1)] object-cover shrink-0 bg-white"
+          decoding="async"
+          width={192}
+          height={192}
         />
       </header>
 

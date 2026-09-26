@@ -66,10 +66,13 @@ export const OnboardingBg = ({ children }: { children: React.ReactNode }) => (
     className="relative -mx-4 -mt-4 px-4 pt-6 flex-1 flex min-h-0 flex-col overflow-hidden"
   >
     <img
-      src="/img/onboarding-default.jpg"
+      src="/img/onboarding-default.webp"
       alt=""
       aria-hidden="true"
       className="absolute inset-0 h-full w-full object-cover object-center pointer-events-none"
+      decoding="async"
+      width={768}
+      height={1152}
     />
     <div className="relative flex flex-1 min-h-0 flex-col">{children}</div>
   </div>

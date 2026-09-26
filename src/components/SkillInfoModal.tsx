@@ -1,6 +1,7 @@
 import { SKILL_DETAILS } from '../data/skillsGuide'
 import type { SkillDetail } from '../data/skillsGuide'
 import { SKILL_META } from '../data/activities'
+import { useEscapeKey } from './useEscapeKey'
 
 interface SkillInfoModalProps {
   skillKey: string | null
@@ -21,6 +22,7 @@ const fallbackDetail = (skillKey: string): SkillDetail => ({
 })
 
 export const SkillInfoModal = ({ skillKey, onClose }: SkillInfoModalProps) => {
+  useEscapeKey(!!skillKey, onClose)
   if (!skillKey) return null
   const detail = SKILL_DETAILS[skillKey] ?? fallbackDetail(skillKey)
 

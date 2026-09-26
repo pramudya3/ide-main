@@ -57,4 +57,24 @@ describe('Library', () => {
     const badge = second.querySelector('.bg-amber-500')
     expect(badge?.textContent).toBe('1')
   })
+
+  it('awal hanya menampilkan 24 kartu dengan tombol muat lagi', () => {
+    const host = renderScreen(<Library />)
+    const total = Number(host.textContent!.match(/(\d+) aktivitas/)![1])
+    expect(total).toBeGreaterThan(24)
+    expect(host.querySelector('.space-y-3')!.children.length).toBe(24)
+    const more = [...host.querySelectorAll('button')].find((b) => b.textContent?.startsWith('Tampilkan'))
+    expect(more).not.toBeUndefined()
+    clickOn(more!)
+    expect(host.querySelector('.space-y-3')!.children.length).toBe(Math.min(48, total))
+  })
+
+  it('pil fokus menyempit mengikuti hasil tersaring', () => {
+    const host = renderScreen(<Library />)
+    const all = host.querySelector('[data-focus-options]')!.querySelectorAll('button').length
+    clickOn([...host.querySelectorAll('button')].find((b) => b.textContent === '6–9 bulan')!)
+    const narrowed = host.querySelector('[data-focus-options]')!.querySelectorAll('button').length
+    expect(narrowed).toBeLessThan(all)
+    expect(host.querySelector('.space-y-3')!.children.length).toBeLessThanOrEqual(24)
+  })
 })
