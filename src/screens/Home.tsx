@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card } from '../components/Ui'
-import { DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
+import { Durasi } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
-import { dailyRecommendation, applyDefaults, jointPool, nextAlternative } from '../lib/recommend'
+import { dailyList, applyDefaults, jointPool, nextAlternative } from '../lib/recommend'
 import type { Activity, Bucket, Child } from '../lib/types'
-import { getActiveChildren, getDailyOffers, getLastPlayedId, getPlayedIdsLast7Days, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild } from '../store/store'
+import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedIdsLast7Days, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild } from '../store/store'
 import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
 import { useActiveChildren, useChildren, useHistory, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
@@ -35,25 +35,10 @@ const todayPool = (isPro: boolean): { pool: Activity[]; relaxed: boolean; constr
   return { pool: out, relaxed, constrained: byDefaults }
 }
 
-const pickToday = (isPro: boolean): Activity | null => {
+const pickTodayList = (isPro: boolean, activeKey: string, count = 5): Activity[] => {
   const isoNow = isoToday()
   const { pool } = todayPool(isPro)
-  const lastPlayed = getLastPlayedId()
-  const played = getPlayedIdsLast7Days(isoNow)
-  let rec = dailyRecommendation({ pool, playedIds: played, offeredIds: getDailyOffers(isoNow), isoNow })
-  if (rec && lastPlayed && rec.id === lastPlayed && pool.length > 1) {
-    rec =
-      nextAlternative({
-        pool,
-        playedIds: played,
-        offeredIds: getDailyOffers(isoNow),
-        isoNow,
-        currentId: lastPlayed
-      }) ||
-      pool.find((a) => a.id !== lastPlayed) ||
-      rec
-  }
-  return rec
+  return dailyList({ pool, playedIds: getPlayedIdsLast7Days(isoNow), offeredIds: getDailyOffers(isoNow), isoNow, activeKey, count })
 }
 
 export const greetingForHour = (h: number): string => {
@@ -61,80 +46,6 @@ export const greetingForHour = (h: number): string => {
   if (h < 15) return 'Selamat siang'
   if (h < 19) return 'Selamat sore'
   return 'Selamat malam'
-}
-
-const IdeaCard = ({ activity, onOther, byDefaults }: { activity: Activity | null; onOther: (() => void) | null; byDefaults: boolean }) => {
-  if (!activity) {
-    return (
-      <Card className="text-center py-8">
-        <p className="text-3xl">🌙</p>
-        <p className="mt-2 font-bold">Semua aktivitas sudah dimainkan akhir-akhir ini.</p>
-        <p className="mt-1 text-sm text-ink/60">Istirahat sebentar — besok ada ide baru!</p>
-      </Card>
-    )
-  }
-  return (
-    <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_6px_24px_rgba(0,0,0,0.05)] card-enter">
-      <div className="flex flex-wrap items-center gap-2 mb-3">
-        <span className="text-xs font-black uppercase tracking-wider text-amber-900 bg-candy-yellow/40 px-3.5 py-1.5 rounded-full">
-          IDE BERMAIN HARI INI
-        </span>
-        <span className="text-sm font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
-          Rekomendasi utama
-        </span>
-        {byDefaults ? (
-          <span className="text-xs font-black uppercase tracking-wider text-ink/70 bg-candy-lime/50 px-3 py-1.5 rounded-full border border-ink/10">
-            Sesuai bawaan si kecil
-          </span>
-        ) : null}
-      </div>
-
-      <div className="my-3.5 flex items-center justify-center h-36 rounded-2xl bg-amber-50/60 border border-amber-100/60">
-        <span className="emoji-kid text-6xl drop-shadow-sm">{ACTIVITY_EMOJI[activity.id] ?? '🧸'}</span>
-      </div>
-
-      <h2 className="text-xl font-black leading-tight text-ink">{activity.title}</h2>
-
-      <div className="mt-2.5 flex flex-wrap items-center gap-2 text-sm font-extrabold text-ink/80">
-        <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-xl border border-border-subtle">
-          <Durasi className="w-4 h-4" /> {activity.durationMin} menit
-        </span>
-        <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-xl border border-border-subtle">
-          {activity.location === 'outdoor' ? <LuarRumah className="w-4 h-4" /> : <DalamRumah className="w-4 h-4" />}
-          {activity.location === 'outdoor' ? 'Outdoor' : 'Indoor'}
-        </span>
-        <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-xl border border-border-subtle">
-          <MainSekarang className="w-4 h-4" /> {ENERGY_META[activity.energy]?.label ?? activity.energy}
-        </span>
-      </div>
-
-      <div className="mt-3.5 flex flex-wrap gap-1.5">
-        {activity.skills.map((s) => (
-          <span key={s} className="chip bg-paper/60 border-border-subtle text-xs font-bold py-1 px-3">
-            {SKILL_META[s]?.label ?? s}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-5 flex gap-2.5">
-        <a
-          href={`#/activity/${activity.id}`}
-          className="btn btn-yellow flex-1 min-h-[52px] rounded-2xl text-base font-black shadow-[0_3px_0_var(--color-ink)]"
-        >
-          Mulai bermain →
-        </a>
-        {onOther ? (
-          <button
-            type="button"
-            onClick={onOther}
-            className="checkin-option px-4 min-h-[52px] rounded-2xl text-sm font-extrabold"
-          >
-            Ide lain
-          </button>
-        ) : null}
-      </div>
-    </div>
-  )
 }
 
 const namesLine = (active: Child[]): string => {
@@ -254,17 +165,27 @@ export const Home = () => {
   const { pool, relaxed, constrained: byDefaults } = todayPool(isPro)
   const lastPlayedId = getLastPlayedId()
   const activeOverride = overrideId && overrideId !== lastPlayedId ? overrideId : null
-  const rec = activeOverride ? (ACTIVITIES.find((a) => a.id === activeOverride) ?? null) : pickToday(isPro)
-  const hasAlt = rec
+  const activeIds = active.map((c) => c.id)
+  const listKey = [...activeIds].sort().join(',')
+  let daily = pickTodayList(isPro, listKey, 5)
+  if (activeOverride) {
+    const ov = ACTIVITIES.find((a) => a.id === activeOverride)
+    if (ov) daily = [ov, ...daily.filter((a) => a.id !== ov.id)].slice(0, 5)
+  }
+  const rec = daily[0] ?? null
+  const doneIds = new Set(getHistoryFor(activeIds).filter((r) => r.date === isoNow).map((r) => r.activityId))
+  const doneCount = daily.filter((a) => doneIds.has(a.id)).length
+  const ageBuckets = active.map((c) => childBucket(c, isoNow)).filter((b): b is Bucket => !!b)
+  const ageLine = [...new Set(ageBuckets.map((b) => bucketLabel(b)))].join(', ')
+  const hasAlt = daily.length
     ? !!nextAlternative({
         pool,
         playedIds: getPlayedIdsLast7Days(isoNow),
         offeredIds: getDailyOffers(isoNow),
         isoNow,
-        currentId: rec.id
+        currentId: daily[0].id
       })
     : false
-  const activeIds = active.map((c) => c.id)
   const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)
   const weeklyMinutes = weeklyRecords.reduce((total, r) => {
     const act = ACTIVITIES.find((a) => a.id === r.activityId)
@@ -272,16 +193,16 @@ export const Home = () => {
   }, 0)
 
   const changeIdea = () => {
-    if (!rec) return
+    if (!daily.length) return
+    const ids = new Set(daily.map((a) => a.id))
     const next =
       nextAlternative({
         pool,
         playedIds: getPlayedIdsLast7Days(isoNow),
-        offeredIds: getDailyOffers(isoNow),
+        offeredIds: [...getDailyOffers(isoNow), ...daily.map((a) => a.id)],
         isoNow,
-        currentId: rec.id
-      }) ||
-      pool.find((a) => a.id !== rec.id)
+        currentId: daily[0].id
+      }) || pool.find((a) => !ids.has(a.id))
     if (next) {
       pushDailyOffer(isoNow, next.id)
       setOverrideId(next.id)
@@ -342,7 +263,81 @@ export const Home = () => {
             Usia berjauhan — tidak ada yang pas untuk semuanya, ini gabungan. Dampingi sesuai umur masing-masing ya.
           </p>
         ) : null}
-        <IdeaCard activity={rec} onOther={hasAlt ? changeIdea : null} byDefaults={byDefaults} />
+        <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_6px_24px_rgba(0,0,0,0.05)] card-enter">
+          <p className="text-xs font-black uppercase tracking-wider text-amber-900 bg-candy-yellow/40 px-3.5 py-1.5 rounded-full inline-block">
+            Aktivitas Hari Ini
+          </p>
+          {ageLine ? <p className="mt-2 text-sm font-bold text-ink/70">Untuk usia {ageLine}</p> : null}
+          <p className="mt-1 text-sm font-extrabold text-ink">
+            {doneCount} dari {daily.length} aktivitas selesai
+          </p>
+          {byDefaults ? (
+            <span className="mt-2 inline-block text-xs font-black uppercase tracking-wider text-ink/70 bg-candy-lime/50 px-3 py-1.5 rounded-full border border-ink/10">
+              Sesuai bawaan si kecil
+            </span>
+          ) : null}
+          {daily.length ? (
+            <ul className="mt-4 space-y-3">
+              {daily.map((a, i) => {
+                const done = doneIds.has(a.id)
+                return (
+                  <li
+                    key={a.id}
+                    data-testid={`daily-item-${a.id}`}
+                    className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-paper px-3 py-2.5"
+                  >
+                    <span className="w-7 h-7 shrink-0 rounded-full bg-white border-2 border-ink flex items-center justify-center text-sm font-black">
+                      {i + 1}
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-black text-ink leading-tight truncate">{a.title}</p>
+                      <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-bold text-ink/70">
+                        <span className="inline-flex items-center gap-1">
+                          <Durasi className="w-3.5 h-3.5" /> {a.durationMin} menit
+                        </span>
+                        <span>•</span>
+                        <span>{SKILL_META[a.skills[0]]?.label ?? ENERGY_META[a.energy]?.label ?? a.energy}</span>
+                        {done ? <span className="font-black text-emerald-800">• ✓ Selesai</span> : null}
+                      </p>
+                    </div>
+                    <a
+                      href={`#/activity/${a.id}`}
+                      className="btn btn-yellow px-3.5 min-h-[44px] rounded-xl text-sm font-black shrink-0"
+                    >
+                      Mulai bermain →
+                    </a>
+                  </li>
+                )
+              })}
+            </ul>
+          ) : (
+            <div className="mt-4 text-center py-6">
+              <p className="text-3xl">🌙</p>
+              <p className="mt-2 font-bold">Semua aktivitas sudah dimainkan akhir-akhir ini.</p>
+              <p className="mt-1 text-sm text-ink/60">Istirahat sebentar — besok ada ide baru!</p>
+            </div>
+          )}
+          <div className="mt-4 flex gap-2.5">
+            <a
+              href="#/library"
+              className="checkin-option flex-1 text-center px-4 min-h-[48px] rounded-2xl text-sm font-extrabold flex items-center justify-center"
+            >
+              Lihat semua aktivitas hari ini
+            </a>
+            {hasAlt ? (
+              <button
+                type="button"
+                onClick={changeIdea}
+                className="checkin-option px-4 min-h-[48px] rounded-2xl text-sm font-extrabold"
+              >
+                Ide lain
+              </button>
+            ) : null}
+          </div>
+          <div className="my-3.5 flex items-center justify-center h-24 rounded-2xl bg-amber-50/60 border border-amber-100/60">
+            <span className="emoji-kid text-5xl drop-shadow-sm">{ACTIVITY_EMOJI[rec?.id ?? ''] ?? '🧸'}</span>
+          </div>
+        </div>
       </div>
       <div className="card mt-4 p-4 bg-white border border-border-subtle rounded-2xl flex items-center justify-between shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
         <div>

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Home, greetingForHour } from './Home'
-import { addChild, storeReady, resetStore, updateChild, getChildren, isoToday } from '../store/store'
+import { addChild, storeReady, resetStore, updateChild, getChildren, isoToday, setProStatus } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 beforeEach(async () => {
   document.body.innerHTML = ''
@@ -48,6 +48,15 @@ describe('Home', () => {
     clickOn(tambahBtn!)
     expect(host.textContent).toContain('Tambah Profil Anak')
     expect(host.querySelector('#child-modal-name')).not.toBeNull()
+  })
+})
+
+describe('dasbor 5 harian', () => {
+  it('menampilkan judul dan 5 aktivitas hari ini', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    expect(host.textContent).toContain('Aktivitas Hari Ini')
+    expect(host.querySelectorAll('[data-testid^="daily-item-"]')).toHaveLength(5)
   })
 })
 
