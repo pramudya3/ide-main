@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { act } from 'react'
 import { Progress } from './Progress'
 import { addChild, storeReady, resetStore, addPlayRecord } from '../store/store'
-import { renderScreen } from '../test/render'
+import { clickOn, renderScreen } from '../test/render'
 
 beforeEach(async () => {
   document.body.innerHTML = ''
@@ -22,7 +22,7 @@ describe('Progress screen', () => {
     const host = renderScreen(<Progress />)
 
     expect(host.textContent).toContain('1x bermain')
-    expect(host.textContent).toContain('1 aktivitas selesai')
+    expect(host.textContent).toContain('1 dari 5 aktivitas selesai')
 
     const dayCols = [...host.querySelectorAll('.flex.flex-col.items-center.gap-1\\.5')]
     expect(dayCols).toHaveLength(7)
@@ -52,7 +52,7 @@ describe('Progress screen', () => {
     const host = renderScreen(<Progress />)
 
     expect(host.textContent).toContain('2x bermain')
-    expect(host.textContent).toContain('2 aktivitas selesai')
+    expect(host.textContent).toContain('2 dari 5 aktivitas selesai')
 
     const dayCols = [...host.querySelectorAll('.flex.flex-col.items-center.gap-1\\.5')]
     const selCol = dayCols.find((col) => col.textContent?.includes('Sel'))
@@ -67,14 +67,27 @@ describe('Progress screen', () => {
 
     const host = renderScreen(<Progress />)
     expect(host.textContent).toContain('0x bermain')
-    expect(host.textContent).toContain('0 aktivitas selesai')
+    expect(host.textContent).toContain('0 dari 5 aktivitas selesai')
 
     act(() => {
       addPlayRecord('masuk-keluar')
     })
     expect(host.textContent).toContain('1x bermain')
-    expect(host.textContent).toContain('1 aktivitas selesai')
+    expect(host.textContent).toContain('1 dari 5 aktivitas selesai')
 
     vi.useRealTimers()
+  })
+
+  it('memiliki 2 tab aktivitas dan perkembangan dengan strip tanggal', () => {
+    const host = renderScreen(<Progress />)
+    expect(host.querySelector('[data-testid="tab-aktivitas"]')).not.toBeNull()
+    expect(host.querySelector('[data-testid="tab-perkembangan"]')).not.toBeNull()
+    expect(host.querySelector('[data-testid="journal-date-strip"]')).not.toBeNull()
+  })
+
+  it('tab perkembangan menampilkan taman bermain', () => {
+    const host = renderScreen(<Progress />)
+    clickOn(host.querySelector('[data-testid="tab-perkembangan"]')!)
+    expect(host.textContent).toContain('Taman Bermain')
   })
 })
