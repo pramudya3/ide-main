@@ -35,6 +35,47 @@ export const dailyRecommendation = ({ pool, playedIds = new Set(), offeredIds = 
   return sorted[idx]
 }
 
+interface DailyListOpts extends RecommendOpts {
+  activeKey?: string
+  count?: number
+}
+
+export const dailyList = ({ pool, playedIds = new Set(), offeredIds = [], isoNow, activeKey = '', count = 5, preferEasy = true }: DailyListOpts): Activity[] => {
+  if (!pool.length || count <= 0) return []
+  const sorted = preferEasy ? preferEasySort(pool) : [...pool]
+  const offset = hashStr(`${activeKey}|${isoNow}`) % sorted.length
+  const rotated = [...sorted.slice(offset), ...sorted.slice(0, offset)]
+  const fresh = rotated.filter((a) => !playedIds.has(a.id) && !offeredIds.includes(a.id))
+  const seen = new Set<string>()
+  const out: Activity[] = []
+  for (const a of fresh) {
+    if (out.length >= count) break
+    if (!seen.has(a.id)) {
+      seen.add(a.id)
+      out.push(a)
+    }
+  }
+  if (out.length < count) {
+    for (const a of rotated) {
+      if (out.length >= count) break
+      if (!seen.has(a.id) && !offeredIds.includes(a.id)) {
+        seen.add(a.id)
+        out.push(a)
+      }
+    }
+  }
+  if (out.length < count) {
+    for (const a of rotated) {
+      if (out.length >= count) break
+      if (!seen.has(a.id)) {
+        seen.add(a.id)
+        out.push(a)
+      }
+    }
+  }
+  return out
+}
+
 interface NextAlternativeOpts extends RecommendOpts {
   currentId: string | undefined
 }

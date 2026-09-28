@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { dailyRecommendation, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool, applyDefaults } from './recommend'
+import { dailyRecommendation, dailyList, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool, applyDefaults } from './recommend'
 import { ACTIVITIES } from '../data/activities'
 import type { Bucket } from './types'
 
@@ -37,6 +37,27 @@ describe('dailyRecommendation', () => {
       pool, playedIds: new Set<string>(), offeredIds: [selected!.id], isoNow: '2026-01-15'
     })
     expect(res!.id).not.toBe(selected!.id)
+  })
+})
+
+describe('dailyList', () => {
+  it('deterministik dan mengembalikan 5 unik', () => {
+    const tiny = ALL.slice(0, 6)
+    const r1 = dailyList({ pool: tiny, isoNow: '2026-09-28', activeKey: 'c1', count: 5 })
+    const r2 = dailyList({ pool: tiny, isoNow: '2026-09-28', activeKey: 'c1', count: 5 })
+    expect(r1.map((a) => a.id)).toEqual(r2.map((a) => a.id))
+    expect(r1).toHaveLength(5)
+    expect(new Set(r1.map((a) => a.id)).size).toBe(5)
+  })
+  it('mendahulukan yang belum dimainkan lalu melengkapi agar tidak kosong', () => {
+    const tiny = ALL.slice(0, 6)
+    const played = new Set([tiny[0].id, tiny[1].id, tiny[2].id, tiny[3].id])
+    const res = dailyList({ pool: tiny, playedIds: played, isoNow: '2026-09-28', activeKey: 'c1', count: 5 })
+    expect(res).toHaveLength(5)
+    expect(res.slice(0, 2).every((a) => !played.has(a.id))).toBe(true)
+  })
+  it('pool kosong menghasilkan kosong', () => {
+    expect(dailyList({ pool: [], isoNow: '2026-09-28' })).toEqual([])
   })
 })
 
