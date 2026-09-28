@@ -624,6 +624,14 @@ export const getMonthlyPlayRecords = (isoNow: string = isoToday(), ids: string[]
 export const getMonthlyPlayDates = (isoNow: string = isoToday(), ids: string[] = getActiveIds()): Set<string> =>
   new Set(getMonthlyPlayRecords(isoNow, ids).map((record) => record.date))
 
+export const getPlayRecordsByDate = (date: string, ids: string[] = getActiveIds()): PlayRecord[] => {
+  const set = new Set(ids)
+  return state.history.filter((record) => record.date === date && (!record.childId || set.has(record.childId)))
+}
+
+export const getPlayedActivityIdsByDate = (date: string, ids: string[] = getActiveIds()): Set<string> =>
+  new Set(getPlayRecordsByDate(date, ids).map((record) => record.activityId))
+
 export const getDailyOffers = (isoNow: string = isoToday()): string[] => state.dailyOffers[isoNow] ?? []
 
 export const pushDailyOffer = (isoNow: string, activityId: string): void => {

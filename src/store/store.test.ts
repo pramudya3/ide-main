@@ -3,6 +3,7 @@ import {
   getChild, getChildren, getActiveChildren, getActiveIds, setActiveIds, toggleActiveId,
   addChild, removeChild, updateChild, addPlayRecord, getHistory, getLastPlayedId, setLastPlayedId,
   getPlayedIdsLast7Days, getMonthlyPlayRecords, getWeekDays, getWeeklyPlayRecords,
+  getPlayRecordsByDate, getPlayedActivityIdsByDate,
   getDailyOffers, pushDailyOffer,
   getTodayPrefs, setTodayPrefs, initStore, resetStore,
   getIsPro, setProStatus, replaceLocalFromCloud, isoToday,
@@ -157,6 +158,17 @@ describe('play history', () => {
     const iso = ISO(new Date())
     expect(getWeeklyPlayRecords(iso, [a.id])).toHaveLength(1)
     expect(getWeeklyPlayRecords('2025-01-01', [a.id])).toHaveLength(0)
+  })
+
+  it('getPlayRecordsByDate mengembalikan catatan per tanggal', () => {
+    const c = addChild({ name: 'Raka', bucket: '9-12' })
+    addPlayRecord('masuk-keluar')
+    addPlayRecord('masuk-keluar')
+    const today = isoToday()
+    expect(getPlayRecordsByDate(today, [c.id]).map((r) => r.activityId)).toContain('masuk-keluar')
+    expect(getPlayedActivityIdsByDate(today, [c.id]).has('masuk-keluar')).toBe(true)
+    expect(getPlayRecordsByDate('2000-01-01', [c.id])).toHaveLength(0)
+    expect(getPlayedActivityIdsByDate('2000-01-01', [c.id]).size).toBe(0)
   })
 })
 
