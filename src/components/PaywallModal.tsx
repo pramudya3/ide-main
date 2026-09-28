@@ -183,6 +183,10 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
 
   const handleRedeemVoucher = async () => {
     if (redeeming) return
+    if (hasSupabase && !user) {
+      setVoucherError('Masuk dengan Google untuk menukar kode voucher.')
+      return
+    }
     const code = voucherCode.trim()
     if (!code) {
       setVoucherError('Isi kode voucher dulu.')
@@ -234,6 +238,8 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
     const s = (totalSec % 60).toString().padStart(2, '0')
     return `${m}:${s}`
   }
+
+  const showVoucher = !hasSupabase || !!user
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-xs">
@@ -289,36 +295,44 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
               <label htmlFor="kode-voucher" className="text-xs font-extrabold uppercase tracking-wide text-ink/50">
                 Punya kode voucher?
               </label>
-              <div className="mt-1.5 flex gap-2">
-                <input
-                  id="kode-voucher"
-                  type="text"
-                  value={voucherCode}
-                  onChange={(e) => {
-                    setVoucherCode(e.target.value)
-                    if (voucherError) setVoucherError('')
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') void handleRedeemVoucher()
-                  }}
-                  placeholder="Masukkan kode voucher"
-                  autoComplete="off"
-                  autoCapitalize="characters"
-                  spellCheck={false}
-                  className="input flex-1 min-w-0 text-sm font-bold uppercase placeholder:normal-case placeholder:font-semibold"
-                />
-                <button
-                  type="button"
-                  onClick={() => void handleRedeemVoucher()}
-                  disabled={redeeming}
-                  className="btn btn-mint min-h-[44px] px-4 rounded-xl text-sm font-extrabold shrink-0 disabled:opacity-50"
-                >
-                  {redeeming ? 'Menukar...' : 'Tukar'}
-                </button>
-              </div>
-              {voucherError ? (
-                <p className="mt-1.5 text-xs font-bold text-red-600">{voucherError}</p>
-              ) : null}
+              {showVoucher ? (
+                <>
+                  <div className="mt-1.5 flex gap-2">
+                    <input
+                      id="kode-voucher"
+                      type="text"
+                      value={voucherCode}
+                      onChange={(e) => {
+                        setVoucherCode(e.target.value)
+                        if (voucherError) setVoucherError('')
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') void handleRedeemVoucher()
+                      }}
+                      placeholder="Masukkan kode voucher"
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      spellCheck={false}
+                      className="input flex-1 min-w-0 text-sm font-bold uppercase placeholder:normal-case placeholder:font-semibold"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void handleRedeemVoucher()}
+                      disabled={redeeming}
+                      className="btn btn-mint min-h-[44px] px-4 rounded-xl text-sm font-extrabold shrink-0 disabled:opacity-50"
+                    >
+                      {redeeming ? 'Menukar...' : 'Tukar'}
+                    </button>
+                  </div>
+                  {voucherError ? (
+                    <p className="mt-1.5 text-xs font-bold text-red-600">{voucherError}</p>
+                  ) : null}
+                </>
+              ) : (
+                <p className="mt-1.5 text-xs font-bold text-ink/60">
+                  Masuk dengan Google untuk menukar kode voucher.
+                </p>
+              )}
             </div>
 
             {error ? (

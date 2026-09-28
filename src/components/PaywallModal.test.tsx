@@ -4,11 +4,17 @@ import { PaywallModal } from './PaywallModal'
 import { resetStore, setProStatus, storeReady } from '../store/store'
 import { clickOn, renderScreen, typeInto } from '../test/render'
 
+const mockAuth = vi.hoisted(() => ({
+  user: { id: 'user-1', email: 'bunda@example.com' } as { id: string; email: string } | null,
+  isConfigured: false,
+  loginWithGoogle: async () => {}
+}))
+
 vi.mock('../store/useAuth', () => ({
   useAuth: () => ({
-    user: { id: 'user-1', email: 'bunda@example.com' },
-    loginWithGoogle: async () => {},
-    isConfigured: false
+    user: mockAuth.user,
+    loginWithGoogle: mockAuth.loginWithGoogle,
+    isConfigured: mockAuth.isConfigured
   })
 }))
 
@@ -19,6 +25,8 @@ vi.mock('../lib/supabase', async (importOriginal) => {
 
 beforeEach(async () => {
   document.body.innerHTML = ''
+  mockAuth.user = { id: 'user-1', email: 'bunda@example.com' }
+  mockAuth.isConfigured = false
   await storeReady
   await resetStore()
 })
@@ -52,5 +60,29 @@ describe('PaywallModal', () => {
     await act(async () => {})
     expect(host.textContent).toContain('Alhamdulillah, Versi Pro Aktif!')
     expect(onClose).not.toHaveBeenCalled()
+  })
+
+  it('menyembunyikan kolom voucher bila belum masuk saat supabase aktif', () => {
+    mockAuth.user = null
+    mockAuth.isConfigured = true
+    const host = renderScreen(<PaywallModal open={true} onClose={() => {}} />)
+    expect(host.querySelector('#kode-voucher')).toBeNull()
+    expect([...host.querySelectorAll('button')].some((b) => b.textContent === 'Tukar')).toBe(false)
+    expect(host.textContent).toContain('Masuk dengan Google untuk menukar kode voucher')
+  })
+
+  it('menampilkan kolom voucher bila sudah masuk saat supabase aktif', () => {
+    mockAuth.user = { id: 'user-1', email: 'bunda@example.com' }
+    mockAuth.isConfigured = true
+    const host = renderScreen(<PaywallModal open={true} onClose={() => {}} />)
+    expect(host.querySelector('#kode-voucher')).not.toBeNull()
+    expect([...host.querySelectorAll('button')].some((b) => b.textContent === 'Tukar')).toBe(true)
+  })
+
+  it('tetap menampilkan kolom voucher bila supabase tidak dikonfigurasi', () => {
+    mockAuth.user = null
+    mockAuth.isConfigured = false
+    const host = renderScreen(<PaywallModal open={true} onClose={() => {}} />)
+    expect(host.querySelector('#kode-voucher')).not.toBeNull()
   })
 })
