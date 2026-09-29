@@ -57,6 +57,13 @@ describe('Home', () => {
     expect(host.textContent).toContain('Sesuai bawaan si kecil')
   })
 
+  it('hero sapaan memakai ilustrasi ibu dan anak', () => {
+    const host = renderScreen(<Home />)
+    const img = host.querySelector('[data-testid="hero-ilustrasi"]') as HTMLImageElement | null
+    expect(img?.src).toContain('/img/beranda-ibu-anak.webp')
+    expect(img?.alt.length).toBeGreaterThan(0)
+  })
+
   it('menampilkan tombol Tambah Anak saat data anak kosong dan membuka modal create saat ditekan', async () => {
     await resetStore()
     const host = renderScreen(<Home />)

@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card } from '../components/Ui'
-import { Durasi, Kalender, ParentChild } from '../components/icons'
-import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORIES, CATEGORY_META, SKILL_META, eligibleActivities } from '../data/activities'
+import { Buku, Cari, CentangBulatan, Chevron, Durasi, Kalender, Kamera, ParentChild, Tunas, WajahSedih } from '../components/icons'
+import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyTopByCategory, applyDefaults, jointPool, nextAlternative } from '../lib/recommend'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { compressPhoto } from '../lib/photo'
-import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedIdsLast7Days, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, setDayPhoto, deleteDayPhoto } from '../store/store'
+import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, setDayPhoto, deleteDayPhoto } from '../store/store'
 import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
 import { useActiveChildren, useChildren, useDayPhoto, useHistory, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
 import { ManualModal } from '../components/ManualModal'
+import { SosModal } from '../components/SosModal'
 import { bucketForMonths } from '../lib/child'
 
 const todayPool = (isPro: boolean): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
@@ -61,11 +62,20 @@ const dateLine = (iso: string): string =>
     new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)))
   )
 
+const rowTile: Record<string, string> = {
+  bermain: 'bg-candy-peach',
+  belajar: 'bg-candy-sky',
+  mandiri: 'bg-candy-yellow'
+}
+
+const metaLine = (a: Activity): string => `${a.durationMin} menit · ${SKILL_META[a.skills[0]]?.label ?? a.skills[0]}`
+
 export const Home = () => {
   const isPro = useIsPro()
   useHistory()
   const [paywallOpen, setPaywallOpen] = useState(false)
   const [installOpen, setInstallOpen] = useState(false)
+  const [sosOpen, setSosOpen] = useState(false)
   const children = useChildren()
   const active = useActiveChildren()
   const [overrideId, setOverrideId] = useState<string | null>(() => {
@@ -188,8 +198,6 @@ export const Home = () => {
   const doneIds = new Set(todayRecords.map((r) => r.activityId))
   const manualToday = todayRecords.filter((r) => r.source === 'manual')
   const doneCount = (featured && doneIds.has(featured.id) ? 1 : 0) + manualToday.length
-  const catDone = (cat: string): boolean =>
-    cat === 'bermain' ? !!featured && doneIds.has(featured.id) : manualToday.some((r) => r.category === cat)
   const ageBuckets = active.map((c) => childBucket(c, isoNow)).filter((b): b is Bucket => !!b)
   const ageLine = [...new Set(ageBuckets.map((b) => bucketLabel(b)))].join(', ')
   const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)
@@ -197,6 +205,8 @@ export const Home = () => {
     const act = ACTIVITIES.find((a) => a.id === r.activityId)
     return total + (act?.durationMin ?? 5)
   }, 0)
+  const weekDays = getWeekDays(isoNow)
+  const playedDates = getPlayedDatesInRange(weekDays[0].iso, weekDays[6].iso, activeIds)
 
   const checkFeatured = () => {
     if (!featured || doneIds.has(featured.id)) return
@@ -222,16 +232,16 @@ export const Home = () => {
   }
 
   return (
-    <AppShell active="home">
-      <header className="mb-3 flex items-center gap-3">
+    <AppShell active="home" hideSos>
+      <header className="flex items-center gap-3">
         <span
           aria-hidden="true"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-sky text-lg font-black"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-lg font-black"
         >
           {(active[0]?.name ?? 'B').charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-black text-ink">
+          <p className="truncate text-base font-black text-ink">
             {greetingForHour(new Date().getHours())}, Bunda!
           </p>
           <p className="mt-0.5 text-xs font-bold text-ink/50">{dateLine(isoToday())}</p>
@@ -239,19 +249,31 @@ export const Home = () => {
         <img
           src="/img/logo.webp"
           alt="Logo Ide Main"
-          className="w-12 h-12 rounded-2xl border-2 border-ink object-cover shrink-0 bg-white"
+          className="w-11 h-11 rounded-2xl border border-border-subtle object-cover shrink-0 bg-white"
           decoding="async"
           width={192}
           height={192}
         />
       </header>
-      <div className="mb-3">
-        <h1 className="text-2xl font-black text-ink tracking-tight">Main apa hari ini?</h1>
-        <p className="text-sm font-extrabold text-ink/70 mt-0.5 truncate">{namesLine(active)}</p>
+
+      <div className="relative mt-2 min-h-[118px]">
+        <div className="max-w-[58%] pt-2">
+          <h1 className="text-2xl font-black text-ink tracking-tight leading-tight">Main apa hari ini?</h1>
+          <p className="text-xs font-bold text-ink/60 mt-1 leading-relaxed">Aktivitas untuk si kecil · {namesLine(active)}</p>
+        </div>
+        <img
+          data-testid="hero-ilustrasi"
+          src="/img/beranda-ibu-anak.webp"
+          alt="Ibu bermain susun balok bersama si kecil"
+          className="absolute right-0 top-1/2 w-36 -translate-y-1/2 pointer-events-none rounded-2xl object-cover"
+          decoding="async"
+          width={576}
+          height={384}
+        />
       </div>
 
       {children.length > 1 ? (
-        <div className="mb-3">
+        <div className="mt-1 mb-3">
           <p className="text-xs font-black uppercase tracking-wide text-ink/60 mb-2">Siapa yang main?</p>
           <div className="flex flex-wrap gap-2">
             {children.map((c) => {
@@ -272,14 +294,174 @@ export const Home = () => {
         </div>
       ) : null}
 
-      <div data-testid="momen-hari-ini" className="card card-enter border-border-subtle bg-white p-4 mb-4">
-        <p className="text-sm font-black text-ink">Momen Hari Ini</p>
+      <div id="idea-slot">
+        {active.length > 1 ? (
+          <p className="mb-2.5 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black">
+            Main bersama: {active.map((a) => a.name).join(' & ')}
+          </p>
+        ) : null}
+        {relaxed ? (
+          <p className="mb-2.5 text-xs font-bold text-ink/70">
+            Usia berjauhan — tidak ada yang pas untuk semuanya, ini gabungan. Dampingi sesuai umur masing-masing ya.
+          </p>
+        ) : null}
+        <section aria-label="Aktivitas hari ini" className="card card-enter border-border-subtle bg-sage-soft p-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 items-start gap-2.5">
+              <CentangBulatan className="h-7 w-7 shrink-0" />
+              <div className="min-w-0">
+                <h2 className="text-base font-black text-ink leading-snug">Aktivitas Hari Ini</h2>
+                {ageLine ? (
+                  <span className="mt-1 inline-block rounded-full bg-white/80 px-2.5 py-0.5 text-xs font-extrabold text-ink/60">
+                    {ageLine}
+                  </span>
+                ) : null}
+                {byDefaults ? (
+                  <span className="mt-1 ml-1 inline-block rounded-full border border-ink/10 bg-candy-lime/60 px-2.5 py-0.5 text-xs font-black text-ink/70">
+                    Sesuai bawaan si kecil
+                  </span>
+                ) : null}
+              </div>
+            </div>
+            <div
+              data-testid="daily-progress"
+              role="img"
+              aria-label={`${doneCount} dari 3 aktivitas selesai`}
+              className="shrink-0 text-right"
+            >
+              <p className="text-xs font-black text-ink/70">{doneCount} dari 3 aktivitas selesai</p>
+              <div className="mt-1.5 h-2 w-24 overflow-hidden rounded-full bg-white/80" aria-hidden="true">
+                <div className="h-full rounded-full bg-pine transition-all" style={{ width: `${Math.min(100, (doneCount / 3) * 100)}%` }} />
+              </div>
+            </div>
+          </div>
+
+          <ul className="mt-3 space-y-2.5">
+            <li data-testid="daily-cat-bermain" className="rounded-2xl border border-border-subtle bg-white px-3 py-3">
+              {featured ? (
+                <a href={`#/activity/${featured.id}`} className="flex min-h-[44px] items-center gap-3">
+                  <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META.bermain.tile} text-3xl`} aria-hidden="true">
+                    {ACTIVITY_EMOJI[featured.id] ?? '🧸'}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-black text-ink leading-snug">{featured.title}</span>
+                    <span className="mt-0.5 flex items-center gap-1.5 truncate text-xs font-bold text-ink/60">
+                      <Durasi className="w-3.5 h-3.5 shrink-0" />
+                      {metaLine(featured)}
+                    </span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1">
+                    {doneIds.has(featured.id) ? (
+                      <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-emerald-900">Selesai</span>
+                    ) : (
+                      <span className="rounded-full bg-candy-peach px-2.5 py-1 text-xs font-black text-ink">Mulai</span>
+                    )}
+                    <Chevron className="w-4 h-4 text-ink/35" flip />
+                  </span>
+                </a>
+              ) : (
+                <p className="text-xs font-bold text-ink/60">Belum ada saran bermain hari ini.</p>
+              )}
+              {featured && !doneIds.has(featured.id) ? (
+                <button
+                  type="button"
+                  data-check="bermain"
+                  onClick={checkFeatured}
+                  className="checkin-option mt-2.5 w-full min-h-[44px] text-sm font-extrabold"
+                >
+                  Tandai selesai
+                </button>
+              ) : null}
+            </li>
+            {(['belajar', 'mandiri'] as const).map((cat) => {
+              const entries = manualToday.filter((r) => r.category === cat)
+              const suggestion = tops[cat] as Activity | null
+              return (
+                <li key={cat} data-testid={`daily-cat-${cat}`} className="rounded-2xl border border-border-subtle bg-white px-3 py-3">
+                  {entries.length ? (
+                    <ul className="space-y-1.5">
+                      {entries.map((r) => (
+                        <li key={r.id ?? r.activityId} className="flex items-center gap-3">
+                          <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META[cat].tile}`} aria-hidden="true">
+                            {cat === 'belajar' ? <Buku className="h-8 w-8" /> : <ParentChild className="h-8 w-8" />}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-sm font-black text-ink leading-snug">{r.title ?? r.activityId}</span>
+                            {r.note ? <span className="mt-0.5 block truncate text-xs font-bold text-ink/60">{r.note}</span> : null}
+                          </span>
+                          <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-emerald-900 shrink-0">Selesai</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : suggestion ? (
+                    <a href={`#/activity/${suggestion.id}`} className="flex min-h-[44px] items-center gap-3">
+                      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${rowTile[cat]} text-3xl`} aria-hidden="true">
+                        {ACTIVITY_EMOJI[suggestion.id] ?? (cat === 'belajar' ? '📖' : '🧸')}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-black text-ink leading-snug">{suggestion.title}</span>
+                        <span className="mt-0.5 flex items-center gap-1.5 truncate text-xs font-bold text-ink/60">
+                          <Durasi className="w-3.5 h-3.5 shrink-0" />
+                          {metaLine(suggestion)}
+                        </span>
+                      </span>
+                      <span className="flex shrink-0 items-center gap-1">
+                        <span className="rounded-full bg-candy-peach px-2.5 py-1 text-xs font-black text-ink">Mulai</span>
+                        <Chevron className="w-4 h-4 text-ink/35" flip />
+                      </span>
+                    </a>
+                  ) : (
+                    <p className="text-xs font-bold text-ink/60">Belum ada catatan hari ini.</p>
+                  )}
+                  <button
+                    type="button"
+                    data-add={cat}
+                    onClick={() => setManualOpen({ open: true, category: cat })}
+                    className="checkin-option mt-2.5 w-full min-h-[44px] text-sm font-extrabold"
+                  >
+                    Catat {CATEGORY_META[cat].label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+
+          <a
+            href="#/library"
+            className="mt-2.5 flex min-h-[64px] items-center gap-3 rounded-2xl border border-pine/15 bg-candy-mint/40 px-4 py-3"
+          >
+            <Cari className="h-9 w-9 shrink-0" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-base font-black text-ink leading-snug">Cari Ide Main</span>
+              <span className="block text-xs font-bold text-ink/60">Sesuai usia & waktu Bunda</span>
+            </span>
+            <Chevron className="w-5 h-5 text-pine-deep shrink-0" flip />
+          </a>
+          <a
+            href="#/progress"
+            className="mt-2 flex min-h-[44px] items-center justify-center gap-1 text-xs font-black text-ink/50"
+          >
+            Lihat semua aktivitas hari ini
+            <span aria-hidden="true">›</span>
+          </a>
+        </section>
+      </div>
+
+      <section data-testid="momen-hari-ini" aria-label="Momen hari ini" className="card card-enter border-border-subtle bg-white p-4 mt-4">
+        <div className="flex items-center gap-2">
+          <Kamera className="h-7 w-7 shrink-0" />
+          <p className="flex-1 text-base font-black text-ink">Momen Hari Ini</p>
+          <a href="#/progress" className="flex min-h-[44px] items-center gap-0.5 text-xs font-black text-pine-deep">
+            Lihat jurnal
+            <span aria-hidden="true">›</span>
+          </a>
+        </div>
         {photo ? (
           <div className="mt-2.5">
             <img
               src={photo.dataUrl}
               alt={photo.caption ? `Momen hari ini: ${photo.caption}` : 'Momen hari ini'}
-              className="w-full max-h-64 object-cover rounded-2xl border-2 border-ink"
+              className="w-full max-h-64 object-cover rounded-2xl border border-border-subtle"
             />
             {photo.caption ? <p className="mt-2 text-sm font-bold text-ink/80">{photo.caption}</p> : null}
             <div className="mt-2.5 flex gap-2">
@@ -308,175 +490,62 @@ export const Home = () => {
           </div>
         ) : (
           <div className="mt-2.5">
-            <label className="flex min-h-[96px] cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-ink/30 bg-paper px-4 text-ink/60">
-              <span className="text-2xl">+</span>
+            <label className="flex min-h-[88px] cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-ink/25 bg-paper px-4 text-ink/60">
+              <span className="text-xl font-black" aria-hidden="true">+</span>
               <span className="text-sm font-black">Tambah foto</span>
               <input type="file" accept="image/*" data-photo-input hidden onChange={(e) => onPhotoFile(e.target.files?.[0])} />
             </label>
             {photoError ? <p className="mt-2 text-xs font-bold text-red-600">{photoError}</p> : null}
           </div>
         )}
-      </div>
+        <p className="mt-2.5 text-xs font-bold text-ink/50">Abadikan momen kecil hari ini</p>
+      </section>
 
-      <div id="idea-slot">
-        {active.length > 1 ? (
-          <p className="mb-2.5 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black">
-            Main bersama: {active.map((a) => a.name).join(' & ')}
-          </p>
-        ) : null}
-        {relaxed ? (
-          <p className="mb-2.5 text-xs font-bold text-ink/70">
-            Usia berjauhan — tidak ada yang pas untuk semuanya, ini gabungan. Dampingi sesuai umur masing-masing ya.
-          </p>
-        ) : null}
-        <div className="card card-enter border-border-subtle bg-cream-soft p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0 flex-1">
-              <h2 className="text-lg font-black text-ink">Aktivitas Hari Ini</h2>
-              {ageLine ? <p className="mt-0.5 text-sm font-bold text-ink/60">Untuk usia {ageLine}</p> : null}
-              {byDefaults ? (
-                <span className="mt-2 inline-block rounded-full border border-ink/10 bg-candy-lime/50 px-3 py-1.5 text-xs font-black uppercase tracking-wider text-ink/70">
-                  Sesuai bawaan si kecil
-                </span>
-              ) : null}
-            </div>
-          </div>
-          <div
-            data-testid="daily-progress"
-            role="img"
-            aria-label={`${doneCount} dari 3 aktivitas selesai`}
-            className="mt-3 border-t border-border-subtle pt-3"
-          >
-            <div className="flex items-center gap-1.5" aria-hidden="true">
-              {CATEGORIES.map((c) => (
-                <span
-                  key={c}
-                  className={`h-2.5 w-2.5 rounded-full border ${
-                    catDone(c) ? 'border-ink bg-candy-mint' : 'border-ink/20 bg-white'
-                  }`}
-                />
-              ))}
-            </div>
-            <p className="mt-1.5 text-xs font-extrabold text-ink/60">
-              {doneCount} dari 3 aktivitas selesai
-            </p>
-          </div>
-          <ul className="mt-4 space-y-3">
-            <li data-testid="daily-cat-bermain" className="rounded-3xl border-2 border-ink bg-white px-3 py-3">
-              <p className="text-xs font-black text-orange-900">Bermain</p>
-              {featured ? (
-                <div className="mt-1.5 flex items-center gap-3">
-                  <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${CATEGORY_META.bermain.tile} border border-ink/10 text-4xl`}>
-                    {ACTIVITY_EMOJI[featured.id] ?? '🧸'}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="leading-snug text-sm font-black text-ink line-clamp-2">{featured.title}</p>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs font-bold text-ink/60">
-                      <span className="inline-flex items-center gap-1">
-                        <Durasi className="w-3.5 h-3.5" /> {featured.durationMin} menit
-                      </span>
-                      <span aria-hidden="true">•</span>
-                      <span>{SKILL_META[featured.skills[0]]?.label ?? featured.skills[0]}</span>
-                      {doneIds.has(featured.id) ? <span className="font-black text-emerald-800">• ✓ Selesai</span> : null}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <p className="mt-1.5 text-xs font-bold text-ink/60">Belum ada saran bermain hari ini.</p>
-              )}
-              <div className="mt-2.5 flex gap-2">
-                {featured ? (
-                  <>
-                    <a
-                      href={`#/activity/${featured.id}`}
-                      className="btn btn-peach min-h-[44px] flex-1 rounded-full px-5 text-sm text-center flex items-center justify-center"
-                    >
-                      Mulai
-                    </a>
-                    {!doneIds.has(featured.id) ? (
-                      <button
-                        type="button"
-                        data-check="bermain"
-                        onClick={checkFeatured}
-                        className="checkin-option min-h-[44px] px-4 text-sm font-extrabold shrink-0"
-                      >
-                        ✓ Selesai
-                      </button>
-                    ) : null}
-                  </>
-                ) : null}
-              </div>
-            </li>
-            {(['belajar', 'mandiri'] as const).map((cat) => {
-              const entries = manualToday.filter((r) => r.category === cat)
-              return (
-                <li key={cat} data-testid={`daily-cat-${cat}`} className="rounded-3xl border-2 border-ink bg-white px-3 py-3">
-                  <p className={`text-xs font-black ${CATEGORY_META[cat].text}`}>{CATEGORY_META[cat].label}</p>
-                  {entries.length ? (
-                    <ul className="mt-1.5 space-y-1.5">
-                      {entries.map((r) => (
-                        <li key={r.id ?? r.activityId} className="rounded-xl bg-paper px-2.5 py-2">
-                          <p className="text-sm font-black text-ink leading-snug">{r.title ?? r.activityId}</p>
-                          {r.note ? <p className="mt-0.5 text-xs font-bold text-ink/60">📝 {r.note}</p> : null}
-                          <p className="mt-0.5 text-xs font-black text-emerald-800">✓ Selesai</p>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="mt-1.5 text-xs font-bold text-ink/60">Belum ada catatan hari ini.</p>
-                  )}
-                  <button
-                    type="button"
-                    data-add={cat}
-                    onClick={() => setManualOpen({ open: true, category: cat })}
-                    className="checkin-option mt-2.5 w-full min-h-[44px] text-sm font-extrabold"
-                  >
-                    Catat {CATEGORY_META[cat].label}
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-          <button
-            type="button"
-            onClick={() => setManualOpen({ open: true, category: null })}
-            className="checkin-option mt-3 w-full min-h-[48px] text-sm font-extrabold"
-          >
-            + Tambah Aktivitas
-          </button>
-          <a
-            href="#/progress"
-            className="mt-2.5 flex min-h-[48px] items-center justify-center gap-1 rounded-2xl border border-border-subtle bg-white px-4 text-sm font-extrabold text-ink/60"
-          >
-            Lihat semua aktivitas hari ini
-            <span aria-hidden="true">›</span>
-          </a>
-          <a
-            href="#/library"
-            className="btn btn-yellow mt-2.5 w-full min-h-[52px] rounded-2xl text-base flex items-center justify-center"
-          >
-            Cari Ide Main
-          </a>
-          <p className="mt-3 text-center text-xs font-bold text-ink/50">Hari ini bersama si kecil</p>
-        </div>
-      </div>
-      <div className="card mt-4 flex items-center justify-between gap-3 border-border-subtle bg-white p-4">
-        <div className="flex min-w-0 items-center gap-3">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-mint">
-            <Kalender className="h-6 w-6" />
+      <section aria-label="Minggu ini" className="card card-enter border-border-subtle bg-candy-lav/25 p-4 mt-4">
+        <div className="flex items-center gap-2">
+          <Kalender className="h-7 w-7 shrink-0" />
+          <p className="flex-1 text-base font-black text-ink">Minggu Ini</p>
+          <span className="rounded-full border border-border-subtle bg-white px-2.5 py-1 text-[11px] font-black text-ink/60">
+            Konsisten itu hebat!
           </span>
+        </div>
+        <div className="mt-3 flex items-center gap-3">
+          <Tunas className="h-12 w-12 shrink-0" />
           <div className="min-w-0">
-            <p className="text-xs font-black uppercase tracking-wider text-ink/45">Minggu ini</p>
-            <p className="mt-0.5 text-sm font-black text-ink">
-              {weeklyRecords.length}× bermain <span className="font-extrabold text-ink/40">•</span>{' '}
-              <span className="font-extrabold text-ink/70">{weeklyMinutes} menit</span>
-            </p>
+            <p className="text-lg font-black text-ink leading-none">{weeklyRecords.length}×</p>
+            <p className="mt-1 text-xs font-bold text-ink/60">Bermain</p>
+          </div>
+          <span className="h-10 w-px bg-ink/10 shrink-0" aria-hidden="true" />
+          <div className="min-w-0 flex-1">
+            <p className="text-lg font-black text-ink leading-none">{weeklyMinutes} <span className="text-sm">menit</span></p>
+            <p className="mt-1 text-xs font-bold text-ink/55">Bersama</p>
           </div>
         </div>
-        <a href="#/progress" className="shrink-0 rounded-xl bg-candy-yellow/40 px-3 py-2 text-xs font-black text-ink">
-          Lihat ›
-        </a>
-      </div>
+        <div className="mt-3 flex items-center justify-between" role="img" aria-label={`${playedDates.size} dari 7 hari bermain minggu ini`}>
+          {weekDays.map((d) => {
+            const done = playedDates.has(d.iso)
+            return (
+              <span key={d.iso} className="flex flex-col items-center gap-1">
+                <span className={`h-3.5 w-3.5 rounded-full ${done ? 'bg-pine' : 'bg-ink/15'}`} aria-hidden="true" />
+                <span className="text-[10px] font-black text-ink/50">{d.dayName.charAt(0)}</span>
+              </span>
+            )
+          })}
+        </div>
+      </section>
+
+      <button
+        type="button"
+        onClick={() => setSosOpen(true)}
+        className="card card-enter mt-4 flex w-full min-h-[72px] items-center gap-3 border-border-subtle bg-candy-peach/30 p-4 text-left"
+      >
+        <WajahSedih className="h-11 w-11 shrink-0" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-base font-black text-ink leading-snug">Si kecil sedang rewel?</span>
+          <span className="mt-0.5 block text-xs font-bold text-ink/60">Temukan aktivitas yang bisa menenangkannya.</span>
+        </span>
+        <Chevron className="w-5 h-5 text-ink/50 shrink-0" flip />
+      </button>
 
       {!isPro ? (
         <div className="card card-candy-yellow mt-4 flex items-center justify-between gap-3 p-4">
@@ -511,6 +580,7 @@ export const Home = () => {
         category={manualOpen.category}
         onClose={() => setManualOpen({ open: false, category: null })}
       />
+      <SosModal open={sosOpen} onClose={() => setSosOpen(false)} />
     </AppShell>
   )
 }
