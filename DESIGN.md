@@ -1,0 +1,220 @@
+---
+name: Ide Main
+description: Teman orang tua menemukan ide bermain harian yang langsung bisa dimainkan.
+colors:
+  paper: "#FAF7F2"
+  ink: "#2D2A26"
+  candy-peach: "#FFC7A6"
+  candy-lime: "#D7F5A8"
+  candy-sky: "#A8DFF7"
+  candy-lav: "#E2CCFF"
+  candy-pink: "#FFB3BA"
+  candy-yellow: "#FED166"
+  candy-mint: "#BAF0DD"
+  border-subtle: "#EDE8DF"
+  white: "#FFFFFF"
+typography:
+  display:
+    fontFamily: "Nunito, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 900
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+  headline:
+    fontFamily: "Nunito, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 900
+    lineHeight: 1.3
+  title:
+    fontFamily: "Nunito, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 800
+    lineHeight: 1.4
+  body:
+    fontFamily: "Nunito, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 700
+    lineHeight: 1.5
+  label:
+    fontFamily: "Nunito, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 800
+    lineHeight: 1.4
+    letterSpacing: "0.04em"
+rounded:
+  sm: "16px"
+  md: "20px"
+  lg: "24px"
+  full: "9999px"
+spacing:
+  sm: "8px"
+  md: "16px"
+  lg: "20px"
+components:
+  button-primary:
+    backgroundColor: "{colors.candy-yellow}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "12px 22px"
+    height: "52px"
+  button-peach:
+    backgroundColor: "{colors.candy-peach}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "10px 16px"
+    height: "44px"
+  checkin-option:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "12px 18px"
+    height: "52px"
+  checkin-option-selected:
+    backgroundColor: "{colors.candy-yellow}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "12px 18px"
+    height: "52px"
+  card:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "20px"
+  chip:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    padding: "4px 10px"
+  input:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "10px 14px"
+    height: "48px"
+---
+
+# Design System: Ide Main
+
+## Overview
+
+**Creative North Star: "Ruang Keluarga Hangat"**
+
+Ide Main adalah layar operasi untuk orang tua yang lelah tapi ingin tetap main. Dunianya tenang dan rapi: satu kolom sempit di tengah, kartu putih di atas krem hangat, dan warna permen yang hanya muncul sebagai penanda kecil. Tidak ada yang berteriak minta perhatian; yang penting bisa dipindai dalam belasan detik, dipahami, lalu HP ditaruh.
+
+Menu dasbor (Beranda) adalah intinya: sapaan dan tanggal di atas, kartu Aktivitas Hari Ini berisi 5 baris siap main, lalu ringkasan mingguan. Navigasi bawah mengambang berisi 4 tujuan (Beranda, Koleksi, Jurnal, Profil). Ilustrasi tangkapan rujukan menunjukkan varian lama 5 tab; yang berlaku adalah implementasi 4 tab saat ini. Emoji hanya dipakai untuk isi aktivitas, tidak pernah sebagai ikon antarmuka.
+
+**Key Characteristics:**
+- Tenang dan rapi, bukan taman hiburan
+- Empuk dan menempel: sudut besar, tombol tebal, respons tekan yang jelas
+- Satu kolom mobile-first, selalu terpusat
+- Bahasa Indonesia yang hangat dan tidak menuntut
+
+## Colors
+
+Palet krem hangat dengan aksen permen yang hemat; kuning madu hanya untuk momen keputusan.
+
+### Primary
+- **Kuning Madu** (#FED166): CTA utama, status terpilih, dan sorotan Aktivitas Hari Ini. Dipakai jarang agar tetap berarti.
+
+### Secondary
+- **Persik Lembut** (#FFC7A6): tombol Mulai dan kategori Main.
+- **Biru Langit** (#A8DFF7): kategori Belajar.
+- **Ungu Lavender** (#E2CCFF): kategori Sosial & Emosi.
+- **Pink Susu** (#FFB3BA): tombol SOS Rewel dan kategori Kreativitas.
+- **Hijau Muda** (#D7F5A8): kategori Mandiri dan pil Main Bersama.
+- **Mint Segar** (#BAF0DD): kategori Gerak & Motorik dan status selesai.
+
+### Neutral
+- **Krem Kertas** (#FAF7F2): latar aplikasi.
+- **Putih Kartu** (#FFFFFF): permukaan kartu, tombol, dan navigasi.
+- **Garis Halus** (#EDE8DF): border dan pembatas saat tidak perlu penegasan.
+- **Tinta Hangat** (#2D2A26): teks, border penegas, dan bayangan offset.
+
+### Named Rules (optional, powerful)
+**The Kuning Jarang Rule.** Kuning madu dipakai untuk ≤1 sorotan per layar (CTA utama atau status terpilih). Jangan jadikan latar besar.
+
+## Typography
+
+**Display Font:** Nunito (dengan ui-sans-serif, system-ui)
+**Body Font:** Nunito (dengan ui-sans-serif, system-ui)
+
+**Character:** Bulat, tebal, dan ramah. Hierarki dibawa oleh bobot (700–900), bukan lompatan ukuran.
+
+### Hierarchy
+- **Display** (900, 24px / 1.5rem, line-height 1.2): judul halaman seperti Main apa hari ini.
+- **Headline** (900, 18px / 1.125rem, line-height 1.3): judul kartu dan seksi penting.
+- **Title** (800, 16px / 1rem, line-height 1.4): judul baris aktivitas dan tombol besar.
+- **Body** (700, 14px / 0.875rem, line-height 1.5): penjelasan, meta durasi, dan isi kartu.
+- **Label** (800, 12px / 0.75rem, huruf besar, tracking 0.04em): pil kategori, tanggal, dan label navigasi (navigasi 11px).
+
+### Named Rules (optional)
+**The Bobot-Bukan-Ukuran Rule.** Bedakan peran teks lewat bobot dulu; naikkan ukuran hanya bila bobot 900 belum cukup.
+
+## Layout
+
+Satu kolom terpusat (max-w-md / 448px, margin auto) di atas latar krem. Isi dibungkus px-4 (16px), pt-4 (16px), pb-32 (128px) agar tidak tertutup navigasi mengambang. Irama tumpukan: header rapat, kartu utama, kartu mingguan, kartu Pro. Di dalam kartu: padding 20px (p-5), jarak antar baris 12px (space-y-3), jarak tombol 10px (gap-2.5). Di layar lebar kolom tetap sempit dan terpusat; tidak ada multi-kolom.
+
+## Elevation & Depth
+
+Sistem ini datar secara bawaan; kedalaman hanya muncul sebagai respons status.
+
+### Shadow Vocabulary (if applicable)
+- **Tombol** (`box-shadow: 0 3px 0 0 #2D2A26`): tombol utama yang empuk dan menempel. Saat ditekan menjadi `0 1px 0 0 #2D2A26` dengan geser 2px.
+- **Kartu** (`box-shadow: 0 4px 16px rgba(0,0,0,0.04)`): angkatan lembut di atas kertas.
+- **Pilihan** (`box-shadow: 0 2px 8px rgba(0,0,0,0.03)`): opsi check-in saat diam; saat terpilih menjadi `0 2px 0 0 #2D2A26` dengan border tinta.
+- **Navigasi** (`box-shadow: 0 8px 30px rgb(0,0,0,0.08)`): bar bawah mengambang di atas konten.
+
+### Named Rules (optional)
+**The Flat-By-Default Rule.** Permukaan diam itu datar. Bayangan offset tinta hanya untuk tombol dan status terpilih; jangan tambah bayangan dekoratif.
+
+## Shapes
+
+Bahasa bentuk yang empuk dan membulat: masukan dan logo 16px (rounded-2xl / 1rem), tombol dan opsi 20px (1.25rem), kartu dan navigasi 24px (rounded-3xl / 1.5rem), pil dan chip penuh (9999px). Border 1.5px: tinta (#2D2A26) untuk penegasan (tombol, baris harian, status terpilih), garis halus (#EDE8DF) untuk yang lain. Baris aktivitas harian memakai bingkai tinta 2px dengan lencana nomor bulat dan ubin emoji 48px (rounded-2xl).
+
+## Components
+
+### Buttons
+- **Shape:** membulat lembut (20px / 1.25rem), border tinta 1.5px, tinggi 52px (varian kecil 44px).
+- **Primary:** latar Kuning Madu dengan teks tinta, padding 12px 22px.
+- **Hover / Focus:** tekan menyusut (translate 2px + bayangan menyusut, 120ms ease); fokus keyboard cincin kuning 3px dengan offset 2px.
+- **Secondary / Ghost / Tertiary (if applicable):** varian permen (persik untuk Mulai, pink untuk SOS Rewel, putih untuk netral); opsi check-in putih dengan border halus, terpilih kuning dengan border tinta.
+
+### Chips (if used)
+- **Style:** pil putih penuh dengan border halus, padding 4px 10px, teks 13px bobot 800.
+- **State:** label kategori memakai warna teks tua (mis. oranye-900 di atas persik); pil status seperti Main Bersama memakai latar hijau muda dengan border tinta.
+
+### Cards / Containers
+- **Corner Style:** membulat besar (24px / 1.5rem).
+- **Background:** putih di atas krem; varian solid permen untuk hero dan progres.
+- **Shadow Strategy:** bayangan lembut 0 4px 16px; pita atas 8px untuk varian band.
+- **Border:** garis halus bawaan; tinta hanya untuk baris yang bisa diketuk.
+- **Internal Padding:** 20px untuk kartu utama, 16px untuk kartu ringkas.
+
+### Inputs / Fields
+- **Style:** putih, border halus 1.5px, sudut 16px, tinggi 48px, padding 10px 14px, bobot 700.
+- **Focus:** border kuning dengan cincin 0 0 0 3px rgba(254,209,102,0.35), tanpa outline bawaan.
+- **Error / Disabled:** belum ada pola khusus di dasbor; jangan fabrikasi.
+
+### Navigation
+- Bar bawah mengambang: putih 95% dengan blur, border halus, sudut 24px, inset-x-4 bottom-4, bayangan 0 8px 30px. Empat tab SVG (Beranda, Koleksi, Jurnal, Profil), tiap target ≥48px, label 11px. Aktif tinta bobot 900 dengan ikon membesar 105%; nonaktif tinta 45% bobot 700, hover 70%. Tombol SOS Rewel pink mengambang di kanan atas navigasi.
+
+### Baris Aktivitas Harian (Signature Component)
+Baris daftar dasbor: lencana nomor bulat (28px, warna kategori, border tinta), ubin emoji 48px (warna kategori, border halus), label kategori 12px, judul 14px hitam dengan truncate, meta durasi dan keterampilan 12px, tombol Mulai persik 44px di kanan. Status selesai menambah teks hijau tua ✓ Selesai tanpa mengubah bentuk baris.
+
+## Do's and Don'ts
+
+Concrete visual guardrails grounded in the incumbent implementation or the user's chosen world. Lead each with "Do" or "Don't" and include exact values only when established. Do not turn a task-specific concept or surface strategy into a system-wide prohibition.
+
+### Do:
+- **Do** pakai token (`bg-candy-yellow`, `border-ink`) dan jangan hardcode hex di markup.
+- **Do** jaga target sentuh ≥44px (tombol 52px, Mulai 44px, tab navigasi 48px).
+- **Do** pakai ikon SVG sendiri untuk UI; emoji hanya untuk isi aktivitas.
+- **Do** tulis seluruh UI dalam Bahasa Indonesia yang hangat dan tidak menuntut.
+- **Do** hormati `prefers-reduced-motion` untuk card-in dan goyang emoji.
+
+### Don't:
+- **Don't** pakai teks Inggris di antarmuka.
+- **Don't** pakai lucide atau emoji sebagai ikon UI.
+- **Don't** jadikan kuning madu sebagai latar besar; ia hanya aksen keputusan.
+- **Don't** tambah dependency untuk pola yang bisa ±40 baris stdlib.
+- **Don't** tulis storage langsung di screen; state hanya via `src/store/`.
