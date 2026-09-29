@@ -61,7 +61,7 @@ const OnboardingFooter = ({
   href?: string
 }) => (
   <div className="mt-auto flex-shrink-0 pt-4 pb-6">
-    <Btn color="yellow" full className="min-h-[56px] text-lg" onClick={onClick} type={type} href={href}>
+    <Btn color="yellow" full className="min-h-[52px] text-base" onClick={onClick} type={type} href={href}>
       {label}
     </Btn>
     <StepDots step={step} />
@@ -178,20 +178,20 @@ export const Onboarding = () => {
                 />
               </div>
               <div className="mt-2 flex-shrink-0">
-                <h1 className="text-3xl font-extrabold text-ink">Ide Main 🧸</h1>
-                <p className="mt-1 text-base font-semibold text-ink/75">Yuk cari ide bermain yang cocok untuk si kecil.</p>
+                <h1 className="text-3xl font-black tracking-tight text-ink">Ide Main</h1>
+                <p className="mt-1 text-sm font-bold text-ink/60">Yuk cari ide bermain yang cocok untuk si kecil.</p>
               </div>
             </div>
 
             <div className="mt-auto flex-shrink-0 pt-4 pb-6 space-y-2.5">
-              <Btn color="yellow" full className="min-h-[56px] text-lg font-black" onClick={startOnboarding}>
-                Mulai Sekarang →
+              <Btn color="yellow" full className="min-h-[52px] text-base" onClick={startOnboarding}>
+                Mulai Sekarang
               </Btn>
               <button
                 type="button"
                 onClick={loginFromWelcome}
                 disabled={googleLoading}
-                className="btn btn-white w-full min-h-[54px] rounded-2xl text-base font-black flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] tracking-tight disabled:opacity-75"
+                className="btn btn-white w-full min-h-[52px] text-base tracking-tight disabled:opacity-75"
               >
                 {googleLoading ? (
                   <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
@@ -200,7 +200,7 @@ export const Onboarding = () => {
                 )}
                 <span>{googleLoading ? 'Menghubungkan ke Google...' : 'Masuk dengan Google'}</span>
               </button>
-              {error ? <p className="text-xs font-bold text-red-600 text-center">{error}</p> : null}
+              {error ? <p className="rounded-2xl border border-ink/15 bg-candy-pink/30 px-3 py-2 text-xs font-black text-ink text-center">{error}</p> : null}
               <StepDots step={0} />
               <p className="text-center text-[11px] font-bold text-ink/60 leading-relaxed px-2">
                 Dengan menekan Mulai Sekarang atau Masuk dengan Google, Bunda menyetujui{' '}
@@ -251,11 +251,11 @@ export const Onboarding = () => {
             </div>
 
             <div className="mt-auto flex-shrink-0 pt-3 pb-6 space-y-2.5">
-              <Btn color="yellow" full className="min-h-[56px] text-lg font-black" onClick={finishOnboarding}>
+              <Btn color="yellow" full className="min-h-[52px] text-base" onClick={finishOnboarding}>
                 Selesai
               </Btn>
 
-              {error ? <p className="text-xs font-bold text-red-600 text-center">{error}</p> : null}
+              {error ? <p className="rounded-2xl border border-ink/15 bg-candy-pink/30 px-3 py-2 text-xs font-black text-ink text-center">{error}</p> : null}
 
               <StepDots step={3} />
             </div>
@@ -307,7 +307,7 @@ export const Onboarding = () => {
                 ) : null}
               </div>
             ) : null}
-            {error ? <p className="text-sm font-bold text-red-600">{error}</p> : null}
+            {error ? <p className="rounded-2xl border border-ink/15 bg-candy-pink/30 px-3 py-2 text-xs font-black text-ink text-center">{error}</p> : null}
             <OnboardingFooter label="Lanjut" step={1} type="submit" />
           </form>
         </OnboardingBg>

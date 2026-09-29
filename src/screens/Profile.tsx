@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card, ConfirmModal, PageHeader, SectionLabel } from '../components/Ui'
+import { ParentChild, Pengaturan, Semangat } from '../components/icons'
 import { ACTIVITIES } from '../data/activities'
 import { bucketLabel, bucketForMonths, monthsBetween } from '../lib/child'
 import { DURATIONS, HOME_ITEMS } from '../components/ChildDefaults'
@@ -272,11 +273,11 @@ export const Profile = () => {
               <img
                 src={user.user_metadata.avatar_url || user.user_metadata.picture}
                 alt={user.email || 'Avatar'}
-                className="w-10 h-10 rounded-full border-2 border-ink object-cover shadow-[2px_2px_0px_rgba(45,42,38,1)]"
+                className="w-10 h-10 rounded-full border border-border-subtle object-cover"
               />
             ) : (
-              <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-black bg-candy-peach border-2 border-ink shadow-[2px_2px_0px_rgba(45,42,38,1)]">
-                {user.email?.slice(0, 1).toUpperCase() || '👤'}
+              <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-sm font-black">
+                {user.email?.slice(0, 1).toUpperCase() || 'B'}
               </div>
             )
           ) : null
@@ -285,33 +286,35 @@ export const Profile = () => {
 
       {msg ? (
         <div
-          className={`card mb-4 p-3.5 rounded-2xl text-xs font-black flex items-center justify-between shadow-xs card-enter ${
-            msgOk ? 'bg-emerald-50 text-emerald-900 border-emerald-200' : 'bg-red-50 text-red-900 border-red-200'
+          className={`card mb-4 p-3.5 text-xs font-black card-enter ${
+            msgOk ? 'bg-candy-mint/40 border-pine/15 text-pine-deep' : 'bg-candy-pink/30 text-ink'
           }`}
         >
+          <span className="flex items-center justify-between gap-2">
           <span>{msg}</span>
-          <button type="button" onClick={() => setMsg('')} aria-label="Tutup pesan" className="text-sm font-black px-1">
+          <button type="button" onClick={() => setMsg('')} aria-label="Tutup pesan" className="flex min-h-[44px] min-w-[44px] items-center justify-center text-sm font-black px-1">
             ✕
           </button>
+          </span>
         </div>
       ) : null}
 
       {storageError ? (
-        <div className="card mb-4 p-3.5 rounded-2xl text-xs font-black bg-red-50 text-red-900 border border-red-200">
+        <div className="card mb-4 p-3.5 text-xs font-black bg-candy-pink/30 text-ink">
           {storageError}
         </div>
       ) : null}
 
       {user && outboxCount > 0 ? (
-        <div className="card mb-4 p-3.5 rounded-2xl text-xs font-black bg-candy-yellow/40 text-ink border-2 border-ink">
+        <div className="card mb-4 p-3.5 text-xs font-black bg-candy-yellow/40 text-ink">
           {outboxCount} perubahan menunggu sinkronisasi. Data tetap tersimpan di perangkat.
         </div>
       ) : null}
 
       {user && localImportAvailable ? (
-        <div className="card mb-4 p-4 bg-candy-mint border-2 border-ink">
+        <div className="card mb-4 p-4 bg-candy-mint/40">
           <p className="font-black text-sm text-ink">Ada data anak di perangkat ini</p>
-          <p className="text-xs font-semibold text-ink/70 mt-1">Masukkan data lokal ke akun ini agar bisa dicadangkan di perangkat lain?</p>
+          <p className="text-xs font-bold text-ink/60 mt-1 leading-relaxed">Masukkan data lokal ke akun ini agar bisa dicadangkan di perangkat lain?</p>
           <div className="flex gap-2 mt-3">
             <Btn color="mint" className="flex-1 min-h-[44px] text-xs" onClick={() => void handleImportLocal()}>
               Masukkan
@@ -325,25 +328,25 @@ export const Profile = () => {
 
       {/* Google Account Card - Hanya tampil jika user sudah masuk */}
       {hasSupabase && user ? (
-        <div className="card mb-4 p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
+        <div className="card mb-4 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
               {(user.user_metadata?.avatar_url || user.user_metadata?.picture) ? (
                 <img
                   src={user.user_metadata.avatar_url || user.user_metadata.picture}
                   alt={user.email || 'Avatar'}
-                  className="w-10 h-10 rounded-full border-2 border-ink object-cover"
+                  className="w-10 h-10 rounded-full border border-border-subtle object-cover"
                 />
               ) : (
-                <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-xl bg-paper border border-border-subtle">
-                  👤
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-sm font-black">
+                  {user.email?.slice(0, 1).toUpperCase() || 'B'}
                 </div>
               )}
-              <div>
-                <p className="font-black text-sm text-ink">
+              <div className="min-w-0">
+                <p className="truncate font-black text-sm text-ink">
                   {user.user_metadata?.full_name || 'Akun Google'}
                 </p>
-                <p className="text-xs font-bold text-ink/60">
+                <p className="truncate text-xs font-bold text-ink/60">
                   {user.email}
                 </p>
               </div>
@@ -351,7 +354,7 @@ export const Profile = () => {
             <button
               type="button"
               onClick={onLogout}
-              className="checkin-option px-3 py-1.5 text-xs font-bold rounded-xl"
+              className="checkin-option px-3 min-h-[44px] text-xs font-extrabold rounded-xl shrink-0"
             >
               Keluar
             </button>
@@ -359,15 +362,14 @@ export const Profile = () => {
         </div>
       ) : null}
 
-      {/* Pro Membership Card */}
-      <div className="card mb-4 p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl flex items-center justify-center text-xl bg-candy-yellow/40 border border-amber-200">
-              {isPro ? '✨' : '🧸'}
+      <div className="card mb-4 p-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-yellow/40">
+              <Semangat className="h-7 w-7" />
             </div>
-            <div>
-              <p className="font-black text-base text-ink">
+            <div className="min-w-0">
+              <p className="font-black text-base text-ink leading-snug">
                 {isPro ? 'Versi Pro Aktif' : 'Versi Uji Coba (Gratis)'}
               </p>
               <p className="text-xs font-bold text-ink/60 mt-0.5">
@@ -376,7 +378,7 @@ export const Profile = () => {
             </div>
           </div>
           {isPro ? (
-            <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">
+            <span className="shrink-0 rounded-full border border-pine/15 bg-candy-mint/40 px-3 py-1 text-xs font-black text-pine-deep">
               AKTIF
             </span>
           ) : (
@@ -384,27 +386,24 @@ export const Profile = () => {
               type="button"
               onClick={handleBuyPro}
               disabled={loginLoading}
-              className="btn btn-yellow text-xs font-black px-3.5 py-1.5 rounded-xl shadow-xs shrink-0 flex items-center gap-1.5 disabled:opacity-75"
+              className="btn btn-yellow text-xs px-3.5 min-h-[44px] shrink-0 disabled:opacity-75"
             >
-              {loginLoading ? (
-                <span className="w-3.5 h-3.5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
-              ) : null}
-              <span>{loginLoading ? 'Menghubungkan...' : hasSupabase && !user ? 'Masuk & Beli Pro' : 'Beli Pro'}</span>
+              {loginLoading ? 'Menghubungkan...' : hasSupabase && !user ? 'Masuk & Beli Pro' : 'Beli Pro'}
             </button>
           )}
         </div>
 
         {hasSupabase && !user && cachedAccount ? (
-          <div className="card mt-3 p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
+          <div className="mt-3 rounded-2xl border border-border-subtle bg-paper px-3 py-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full flex items-center justify-center text-sm font-black bg-candy-peach border-2 border-ink">
-                {cachedAccount.email?.slice(0, 1).toUpperCase() || '👤'}
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-sm font-black">
+                {cachedAccount.email?.slice(0, 1).toUpperCase() || 'B'}
               </div>
-              <div>
-                <p className="font-black text-sm text-ink">
+              <div className="min-w-0">
+                <p className="truncate font-black text-sm text-ink">
                   {cachedAccount.fullName || 'Akun Google'}
                 </p>
-                <p className="text-xs font-bold text-ink/60">
+                <p className="truncate text-xs font-bold text-ink/60">
                   {cachedAccount.email || 'Terakhir masuk di perangkat ini'}
                 </p>
                 <p className="text-[11px] font-bold text-ink/50 mt-0.5">
@@ -417,21 +416,21 @@ export const Profile = () => {
 
         {!isPro && hasSupabase && !user ? (
           <div className="mt-2.5 pt-2.5 border-t border-border-subtle">
-            <p className="text-[11px] font-bold text-ink/65 leading-relaxed">
-              💡 Untuk mengaktifkan fitur Pro dan menyimpan riwayat bermain selamanya, silakan masuk terlebih dahulu dengan akun Google Anda.
+            <p className="text-xs font-bold text-ink/60 leading-relaxed">
+              Untuk mengaktifkan fitur Pro dan menyimpan riwayat bermain selamanya, silakan masuk terlebih dahulu dengan akun Google Anda.
             </p>
           </div>
         ) : null}
       </div>
 
       <Card>
-        <div className="flex items-center justify-between mb-2">
+        <div className="flex items-center justify-between mb-2 gap-2">
           <SectionLabel>Anak</SectionLabel>
           {children.length > 0 ? (
             <button
               type="button"
               onClick={openCreateModal}
-              className="text-xs font-black text-amber-900 bg-candy-yellow/40 hover:bg-candy-yellow/60 px-3 py-1 rounded-xl transition-colors"
+              className="rounded-full border border-ink/15 bg-candy-yellow/40 px-3 py-1 text-xs font-black text-ink min-h-[44px]"
             >
               + Tambah
             </button>
@@ -440,9 +439,11 @@ export const Profile = () => {
 
         {children.length === 0 ? (
           <div className="text-center py-6">
-            <span className="text-4xl mb-2 inline-block">👶</span>
+            <span className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-2xl border border-ink/10 bg-candy-sky">
+              <ParentChild className="h-8 w-8" />
+            </span>
             <p className="text-base font-black text-ink">Belum ada profil si kecil</p>
-            <p className="text-xs font-bold text-ink/60 mt-1 mb-4">
+            <p className="text-xs font-bold text-ink/60 mt-1 mb-4 leading-relaxed">
               Tambahkan data anak agar ide bermain bisa disesuaikan dengan usianya.
             </p>
             <Btn color="yellow" full onClick={openCreateModal}>
@@ -451,32 +452,32 @@ export const Profile = () => {
           </div>
         ) : (
           <>
-            <ul className="mt-2 space-y-3">
+            <ul className="mt-2 space-y-2.5">
               {children.map((c) => {
                 const line = defaultsLine(c)
                 return (
-                  <li key={c.id} className="rounded-2xl border-2 border-ink/10 p-3">
+                  <li key={c.id} className="rounded-2xl border border-border-subtle bg-white p-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-xl font-extrabold">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-lg font-black">
                         {c.name[0]?.toUpperCase() ?? '?'}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-lg font-black leading-tight text-ink">{c.name}</p>
-                        <p className="text-sm font-bold text-ink/70 mt-0.5">
+                        <p className="text-base font-black leading-tight text-ink truncate">{c.name}</p>
+                        <p className="text-xs font-bold text-ink/60 mt-0.5">
                           {c.birthDate ? `Umur ${monthsBetween(c.birthDate, isoToday())} bulan` : bucketLabel(c.bucket)}
                           {active.some((a) => a.id === c.id) ? ' · Ikut main' : ''}
                         </p>
-                        {line ? <p className="text-xs font-semibold text-ink/50">Bawaan: {line}</p> : null}
+                        {line ? <p className="mt-0.5 text-xs font-bold text-ink/50">Bawaan: {line}</p> : null}
                         {line ? <p className="text-xs font-bold text-ink/50">Ide harian disaring sesuai bawaan ini.</p> : null}
                       </div>
                     </div>
-                    <div className="mt-2 flex gap-2">
+                    <div className="mt-2.5 flex gap-2">
                       <Btn color="white" className="flex-1 min-h-[44px] text-sm" onClick={() => openEditModal(c)}>
                         Ubah
                       </Btn>
                       <Btn
                         color="white"
-                        className="px-3 min-h-[44px] text-sm text-red-600"
+                        className="px-3 min-h-[44px] text-sm text-ink/70"
                         onClick={() => onRemove(c.id, c.name)}
                       >
                         Hapus
@@ -486,7 +487,7 @@ export const Profile = () => {
                 )
               })}
             </ul>
-            <Btn color="white" full className="mt-4" onClick={openCreateModal}>
+            <Btn color="white" full className="mt-3 min-h-[48px] text-sm" onClick={openCreateModal}>
               Tambah anak
             </Btn>
           </>
@@ -503,14 +504,14 @@ export const Profile = () => {
         }}
       >
         <Card>
-          <p className="flex items-center gap-2 text-base font-black text-ink">
-            <span>📱</span>
+          <p className="flex items-center gap-3 text-base font-black text-ink">
+            <Pengaturan className="h-11 w-11 shrink-0" />
             <span>Pasang Aplikasi di HP</span>
           </p>
-          <p className="mt-1 text-sm font-medium leading-relaxed text-ink/70">
+          <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink/60">
             Buka cepat tanpa browser dan bisa dimainkan offline kapan saja.
           </p>
-          <p className="mt-1.5 text-sm font-extrabold text-ink underline">
+          <p className="mt-1.5 text-xs font-black text-pine-deep">
             Cara pasang aplikasi di HP ›
           </p>
         </Card>
@@ -518,7 +519,7 @@ export const Profile = () => {
 
       <Card className="mt-4">
         <SectionLabel>Data dan Privasi</SectionLabel>
-        <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink/70">
+        <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink/60">
           Data tersimpan di perangkat ini{hasSupabase && user ? ' dan otomatis dicadangkan ke akun Google Bunda saat online' : ''}.
         </p>
         {consent ? (
@@ -526,14 +527,14 @@ export const Profile = () => {
             Persetujuan privasi v{consent.v} · {consent.at.slice(0, 10)}
           </p>
         ) : null}
-        <details className="group mt-3 rounded-2xl border border-border-subtle bg-paper/60 px-3">
+        <details className="group mt-3 rounded-2xl border border-border-subtle bg-paper px-3">
           <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-2 py-2 text-sm font-extrabold text-ink/70 [&::-webkit-details-marker]:hidden">
             <span>Opsi lanjutan: hapus data</span>
             <span aria-hidden="true" className="text-ink/40 transition-transform group-open:rotate-90">›</span>
           </summary>
           <div className="pb-3">
             <div className="flex gap-2">
-              <Btn color="white" className="flex-1 min-h-[44px] text-sm text-red-600" onClick={onDeleteLocal}>
+              <Btn color="white" className="flex-1 min-h-[44px] text-sm text-ink/70" onClick={onDeleteLocal}>
                 Hapus data perangkat
               </Btn>
             </div>
@@ -541,7 +542,7 @@ export const Profile = () => {
               <button
                 type="button"
                 onClick={onDeleteCloud}
-                className="mt-2 w-full min-h-[44px] rounded-xl text-sm font-bold text-red-600 underline"
+                className="mt-2 w-full min-h-[44px] rounded-xl text-sm font-bold text-ink/70 underline"
               >
                 Hapus data cloud permanen
               </button>
@@ -555,7 +556,7 @@ export const Profile = () => {
         </div>
       </Card>
 
-      <p className="mt-6 text-xs font-semibold text-ink/40">
+      <p className="mt-6 text-xs font-bold text-ink/50 leading-relaxed">
         Data tersimpan di perangkat (bisa offline) dan otomatis tersinkronisasi ke akun Google Anda saat terhubung internet.
       </p>
 

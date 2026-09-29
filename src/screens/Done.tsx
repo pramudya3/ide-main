@@ -56,17 +56,17 @@ export const Done = ({ id }: { id: string }) => {
 
   return (
     <AppShell active="home" hideNav={true}>
-      <div className="card text-center mt-2 p-6 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+      <div className="card text-center mt-2 p-6">
         <p className="emoji-kid text-6xl">{ACTIVITY_EMOJI[activity.id] ?? '🎉'}</p>
-        <h1 className="mt-3 text-3xl font-black text-ink">Hebat!</h1>
-        <p className="mt-1.5 text-sm font-semibold text-ink/70">
-          Kalian sudah bermain <span className="font-extrabold text-ink">{activity.title}</span> selama <span className="font-extrabold text-ink">{activity.durationMin} menit</span>.
+        <h1 className="mt-3 text-2xl font-black tracking-tight text-ink">Hebat!</h1>
+        <p className="mt-1 text-sm font-bold text-ink/60 leading-relaxed">
+          Kalian sudah bermain <span className="font-black text-ink">{activity.title}</span> selama <span className="font-black text-ink">{activity.durationMin} menit</span>.
         </p>
       </div>
 
-      <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-        <h2 className="text-lg font-extrabold text-ink">Selesai bermain!</h2>
-        <p className="text-xs font-semibold text-ink/50 mt-0.5">Bagaimana respons si kecil? Catatan ini untukmu, bukan penilaian.</p>
+      <div className="card mt-4 p-4">
+        <h2 className="text-base font-black text-ink">Selesai bermain!</h2>
+        <p className="text-xs font-bold text-ink/50 mt-1 leading-relaxed">Bagaimana respons si kecil? Catatan ini untukmu, bukan penilaian.</p>
 
         <div className="grid grid-cols-4 gap-2 mt-4">
           {MOODS.map((o) => (
@@ -86,7 +86,7 @@ export const Done = ({ id }: { id: string }) => {
         </div>
 
         <div className="mt-5">
-          <p className="text-xs font-extrabold uppercase tracking-wider text-ink/40 mb-2">Apa yang dilakukan si kecil?</p>
+          <p className="text-xs font-black uppercase tracking-wide text-ink/50 mb-2">Apa yang dilakukan si kecil?</p>
           <div className="flex flex-wrap gap-2">
             {BEHAVIORS.map((o) => (
               <button
@@ -105,14 +105,14 @@ export const Done = ({ id }: { id: string }) => {
         <div className="mt-6 flex flex-col gap-2">
           <button
             type="button"
-            className="btn btn-yellow w-full min-h-[50px] rounded-2xl text-base font-extrabold shadow-[0_2px_0_var(--color-ink)]"
+            className="btn btn-yellow w-full min-h-[52px] text-base"
             onClick={() => finish(mood ? { mood, behaviors } : { behaviors })}
           >
             Simpan catatan
           </button>
           <button
             type="button"
-            className="checkin-option w-full min-h-[44px] rounded-2xl text-xs font-bold text-ink/60"
+            className="checkin-option w-full min-h-[48px] text-xs text-ink/60"
             onClick={() => finish()}
           >
             Lewati catatan
