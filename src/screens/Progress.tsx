@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Chevron } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, categoryFor } from '../data/activities'
+import { milestonesForBucket } from '../data/milestones'
+import { bucketLabel, childBucket } from '../lib/child'
 import { countSkillPlays } from '../lib/skillStats'
-import { getMonthlyPlayRecords, getPlayRecordsByDate, getPlayedDatesInRange, getWeekDays, getWeeklyPlayRecords, isoToday } from '../store/store'
-import { useActiveChildren, useChild, useDayPhoto, useHistory, useLastPlayedId } from '../store/useStore'
+import { getMonthlyPlayRecords, getPlayRecordsByDate, getPlayedDatesInRange, getWeekDays, getWeeklyPlayRecords, isoToday, setMilestoneCheck } from '../store/store'
+import { useActiveChildren, useChild, useDayPhoto, useHistory, useLastPlayedId, useMilestoneChecks } from '../store/useStore'
 import { shareActivity } from './share'
 import { SkillInfoModal } from '../components/SkillInfoModal'
 
@@ -121,6 +123,8 @@ export const Progress = () => {
   const pct = Math.min(100, Math.round((count / 30) * 100))
   const lastPlayed = ACTIVITIES.find((a) => a.id === lastPlayedId) ?? null
   const focus = countSkillPlays(monthlyRecords)
+  const milestoneBucket = childBucket(activeChildren[0], isoNow) ?? activeChildren[0]?.bucket ?? '12-18'
+  const milestoneChecks = useMilestoneChecks()
 
   const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)
   const [weekOffset, setWeekOffset] = useState(0)
@@ -301,6 +305,31 @@ export const Progress = () => {
             <p className="text-xs font-semibold text-ink/60 mt-2">
               {pct >= 100 ? 'Bulan ini luar biasa subur!' : 'Semangat terus menemani si kecil tumbuh mekar!'}
             </p>
+          </div>
+
+          <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] mb-4">
+            <h2 className="text-sm font-extrabold text-ink">Tonggak {bucketLabel(milestoneBucket)}</h2>
+            <p className="mt-1 text-xs font-semibold text-ink/50">Setiap anak berbeda kecepatannya. Centang yang sudah terlihat, ini stimulasi bukan target wajib.</p>
+            <ul data-testid="milestone-list" className="mt-3 space-y-2">
+              {milestonesForBucket(milestoneBucket).map((m) => {
+                const done = milestoneChecks[m.id] !== undefined
+                return (
+                  <li key={m.id}>
+                    <button
+                      type="button"
+                      onClick={() => setMilestoneCheck(m.id, !done)}
+                      className={`checkin-option w-full min-h-[48px] rounded-2xl px-3.5 py-2 text-left text-sm font-extrabold flex items-center gap-2.5${done ? ' is-selected' : ''}`}
+                    >
+                      <span className={`w-6 h-6 shrink-0 rounded-full border-2 border-ink flex items-center justify-center text-xs font-black ${done ? 'bg-candy-mint' : 'bg-white'}`}>
+                        {done ? '✓' : ''}
+                      </span>
+                      <span className="flex-1">{m.text}</span>
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+            <p className="mt-3 text-xs font-semibold text-ink/50">Bukan penilaian dokter. Bila ada yang dikhawatirkan, konsultasikan ke dokter anak ya, Bunda.</p>
           </div>
 
           <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">

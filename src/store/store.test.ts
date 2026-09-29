@@ -5,6 +5,7 @@ import {
   getPlayedIdsLast7Days, getMonthlyPlayRecords, getWeekDays, getWeeklyPlayRecords,
   getPlayRecordsByDate, getPlayedActivityIdsByDate, getPlayedDatesInRange,
   getDayPhoto, setDayPhoto, deleteDayPhoto,
+  getMilestoneChecks, setMilestoneCheck,
   getDailyOffers, pushDailyOffer,
   getTodayPrefs, setTodayPrefs, initStore, resetStore,
   getIsPro, setProStatus, replaceLocalFromCloud, isoToday,
@@ -412,6 +413,16 @@ describe('consent', () => {
     setConsent()
     await resetStore()
     expect(getConsent()).toBeNull()
+  })
+})
+
+describe('tonggak perkembangan', () => {
+  it('mencentang dan menghapus centang tonggak', () => {
+    expect(getMilestoneChecks()).toEqual({})
+    setMilestoneCheck('m69-duduk', true)
+    expect(getMilestoneChecks()['m69-duduk']).toBeDefined()
+    setMilestoneCheck('m69-duduk', false)
+    expect(getMilestoneChecks()['m69-duduk']).toBeUndefined()
   })
 })
 

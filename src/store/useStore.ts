@@ -8,6 +8,7 @@ import {
   getIsPro,
   getLastPlayedId,
   getDayPhoto,
+  getMilestoneChecks,
   getTodayPrefs,
   getOutboxCount,
   getStorageError,
@@ -52,6 +53,11 @@ export const useLastPlayedId = (): string | null => {
 export const useDayPhoto = (date: string): DayPhoto | null => {
   useSyncExternalStore(subscribe, getVersion)
   return getDayPhoto(date)
+}
+
+export const useMilestoneChecks = (): Record<string, string> => {
+  useSyncExternalStore(subscribe, getVersion)
+  return getMilestoneChecks()
 }
 
 export const useIsPro = (): boolean => {

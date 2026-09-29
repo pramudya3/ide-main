@@ -179,4 +179,14 @@ describe('Progress screen', () => {
     clickOn(host.querySelector('[data-testid="tab-perkembangan"]')!)
     expect(host.textContent).toContain('Taman Bermain')
   })
+
+  it('tab perkembangan menampilkan tonggak usia yang bisa dicentang', () => {
+    const host = renderScreen(<Progress />)
+    clickOn(host.querySelector('[data-testid="tab-perkembangan"]')!)
+    expect(host.querySelector('[data-testid="milestone-list"]')).not.toBeNull()
+    expect(host.textContent).toContain('Setiap anak berbeda')
+    const first = host.querySelector('[data-testid="milestone-list"] button')!
+    clickOn(first)
+    expect(first.textContent).toContain('✓')
+  })
 })

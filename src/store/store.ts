@@ -26,6 +26,7 @@ const CONSENT_KEY = 'hima:consent'
 const OUTBOX_KEY = 'hima:outbox'
 const TOMBSTONES_KEY = 'hima:tombstones'
 const PHOTOS_KEY = 'hima:photos'
+const MILESTONES_KEY = 'hima:milestones'
 
 const STATE_KEYS = [
   CHILD_KEY,
@@ -39,7 +40,8 @@ const STATE_KEYS = [
   CONSENT_KEY,
   OUTBOX_KEY,
   TOMBSTONES_KEY,
-  PHOTOS_KEY
+  PHOTOS_KEY,
+  MILESTONES_KEY
 ]
 
 interface State {
@@ -54,6 +56,7 @@ interface State {
   outbox: SyncOperation[]
   tombstones: ChildTombstone[]
   photos: Record<string, DayPhoto>
+  milestones: Record<string, string>
   storageError: string | null
 }
 
@@ -69,6 +72,7 @@ const emptyState = (): State => ({
   outbox: [],
   tombstones: [],
   photos: {},
+  milestones: {},
   storageError: null
 })
 
@@ -195,7 +199,7 @@ const timestamp = (value: string | undefined): number => {
 }
 
 const readState = async (workspace: string): Promise<State> => {
-  const [childrenValue, activeValue, historyValue, dailyValue, prefsValue, lastPlayedValue, proValue, consentValue, outboxValue, tombstonesValue, photosValue] =
+  const [childrenValue, activeValue, historyValue, dailyValue, prefsValue, lastPlayedValue, proValue, consentValue, outboxValue, tombstonesValue, photosValue, milestonesValue] =
     await Promise.all([
       idbGet(storageKey(CHILDREN_KEY, workspace)),
       idbGet(storageKey(ACTIVE_KEY, workspace)),
@@ -207,7 +211,8 @@ const readState = async (workspace: string): Promise<State> => {
       idbGet(storageKey(CONSENT_KEY, workspace)),
       idbGet(storageKey(OUTBOX_KEY, workspace)),
       idbGet(storageKey(TOMBSTONES_KEY, workspace)),
-      idbGet(storageKey(PHOTOS_KEY, workspace))
+      idbGet(storageKey(PHOTOS_KEY, workspace)),
+      idbGet(storageKey(MILESTONES_KEY, workspace))
     ])
 
   let children = Array.isArray(childrenValue) ? childrenValue.filter(isChild) : []
@@ -220,6 +225,12 @@ const readState = async (workspace: string): Promise<State> => {
   const consent = consentValueTyped?.v === PRIVACY_VERSION ? { v: PRIVACY_VERSION, at: String(consentValueTyped.at) } : null
   const outbox = Array.isArray(outboxValue) ? outboxValue.filter(isSyncOperation) : []
   const tombstones = Array.isArray(tombstonesValue) ? tombstonesValue.filter(isTombstone) : []
+  const milestones: Record<string, string> = {}
+  if (milestonesValue && typeof milestonesValue === 'object') {
+    for (const [id, date] of Object.entries(milestonesValue as Record<string, unknown>)) {
+      if (typeof date === 'string') milestones[id] = date
+    }
+  }
   const photos: Record<string, DayPhoto> = {}
   if (photosValue && typeof photosValue === 'object') {
     for (const [date, photo] of Object.entries(photosValue as Record<string, unknown>)) {
@@ -277,6 +288,7 @@ const readState = async (workspace: string): Promise<State> => {
     outbox,
     tombstones,
     photos,
+    milestones,
     storageError: null
   }
 }
@@ -292,7 +304,8 @@ const stateEntries = (snapshot: State, workspace: string): Array<[string, unknow
   [storageKey(CONSENT_KEY, workspace), snapshot.consent],
   [storageKey(OUTBOX_KEY, workspace), snapshot.outbox],
   [storageKey(TOMBSTONES_KEY, workspace), snapshot.tombstones],
-  [storageKey(PHOTOS_KEY, workspace), snapshot.photos]
+  [storageKey(PHOTOS_KEY, workspace), snapshot.photos],
+  [storageKey(MILESTONES_KEY, workspace), snapshot.milestones]
 ]
 
 const commit = (): void => {
@@ -308,7 +321,8 @@ const schedulePersist = (): void => {
     history: [...state.history],
     outbox: [...state.outbox],
     tombstones: [...state.tombstones],
-    photos: { ...state.photos }
+    photos: { ...state.photos },
+    milestones: { ...state.milestones }
   }
   const workspace = workspaceId
   const write = idbSetMany(stateEntries(snapshot, workspace))
@@ -744,6 +758,17 @@ export const deleteDayPhoto = (date: string): void => {
   const photos = { ...state.photos }
   delete photos[date]
   state = { ...state, photos }
+  schedulePersist()
+  commit()
+}
+
+export const getMilestoneChecks = (): Record<string, string> => ({ ...state.milestones })
+
+export const setMilestoneCheck = (id: string, done: boolean): void => {
+  const milestones = { ...state.milestones }
+  if (done) milestones[id] = isoToday()
+  else delete milestones[id]
+  state = { ...state, milestones }
   schedulePersist()
   commit()
 }
