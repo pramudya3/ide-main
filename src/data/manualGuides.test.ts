@@ -3,11 +3,11 @@ import { MANUAL_GUIDES, guideFor } from './manualGuides'
 import { MANUAL_TEMPLATES } from './manualTemplates'
 import type { Bucket } from '../lib/types'
 
-const belajarIds = MANUAL_TEMPLATES.filter((t) => t.category === 'belajar').map((t) => t.id)
+const allTemplateIds = MANUAL_TEMPLATES.map((t) => t.id)
 
 describe('MANUAL_GUIDES', () => {
-  it('setiap template belajar punya 3 kelompok usia', () => {
-    for (const id of belajarIds) {
+  it('setiap template belajar dan mandiri punya 3 kelompok usia', () => {
+    for (const id of allTemplateIds) {
       for (const group of ['6-18', '18-36', '36-60'] as const) {
         const g = MANUAL_GUIDES.find((x) => x.templateId === id && x.ageGroup === group)
         expect(g, `${id} ${group}`).toBeDefined()
