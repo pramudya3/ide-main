@@ -28,6 +28,14 @@ describe('ManualModal', () => {
     expect(onClose).toHaveBeenCalled()
   })
 
+  it('menampilkan panduan sesuai usia dan bisa disalin ke catatan', () => {
+    const host = renderScreen(<ManualModal open category="belajar" onClose={() => {}} />)
+    clickOn(host.querySelector('[data-template="belajar-membaca-buku"]')!)
+    expect(host.querySelector('[data-testid="manual-guide"]')?.textContent).toContain('Pangku si kecil')
+    clickOn(host.querySelector('[data-salin-catatan]')!)
+    expect((host.querySelector('#manual-note') as HTMLTextAreaElement).value).toContain('Berhasil')
+  })
+
   it('wajib memilih template atau menulis sendiri', () => {
     const host = renderScreen(<ManualModal open category="mandiri" onClose={() => {}} />)
     clickOn(host.querySelector('[data-save-manual]')!)

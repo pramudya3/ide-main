@@ -4,7 +4,11 @@ import { useEscapeKey } from './useEscapeKey'
 import { CATEGORIES, CATEGORY_META } from '../data/activities'
 import type { Category } from '../data/activities'
 import { MANUAL_TEMPLATES, manualTemplatesByCategory } from '../data/manualTemplates'
+import { guideFor } from '../data/manualGuides'
 import { addPlayRecord } from '../store/store'
+import { useActiveChildren } from '../store/useStore'
+import { childBucket } from '../lib/child'
+import { isoToday } from '../store/store'
 
 export const ManualModal = ({
   open,
@@ -21,6 +25,15 @@ export const ManualModal = ({
   const titleRef = useRef<HTMLInputElement>(null)
   const noteRef = useRef<HTMLTextAreaElement>(null)
   useEscapeKey(open, onClose)
+  const activeChildren = useActiveChildren()
+  const bucket = activeChildren.length ? childBucket(activeChildren[0], isoToday()) : null
+  const guide = selected && bucket ? guideFor(selected, bucket) : null
+
+  const copyGuide = () => {
+    if (!guide || !noteRef.current) return
+    const last = guide.text.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean).pop() ?? ''
+    noteRef.current.value = last ? `${last}.` : ''
+  }
 
   useEffect(() => {
     if (open) {
@@ -115,6 +128,19 @@ export const ManualModal = ({
           <div>
             <SectionLabel>Catatan</SectionLabel>
             <p className="text-xs font-bold text-ink/60 mt-1">{activePrompt}</p>
+            {guide ? (
+              <div data-testid="manual-guide" className="mt-2 rounded-2xl bg-candy-sky/40 border border-ink/10 px-3.5 py-2.5">
+                <p className="text-sm font-bold text-ink leading-relaxed">{guide.text}</p>
+                <button
+                  type="button"
+                  data-salin-catatan
+                  onClick={copyGuide}
+                  className="mt-2 text-xs font-black text-sky-900 underline"
+                >
+                  Salin ke catatan
+                </button>
+              </div>
+            ) : null}
             <textarea
               ref={noteRef}
               id="manual-note"
