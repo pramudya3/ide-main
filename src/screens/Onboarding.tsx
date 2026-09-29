@@ -221,12 +221,14 @@ export const Onboarding = () => {
       <AppShell active="home" hideNav fullHeight>
         <Swipeable forward={goForward} back={goBack}>
           <OnboardingBg>
-            <div className="text-center">
-              <Durasi className="w-12 h-12 mx-auto" />
-              <h1 className="mt-2 text-2xl font-extrabold leading-tight">Biasanya punya waktu bermain berapa lama?</h1>
-              <p className="mt-1 text-sm font-semibold text-ink/60">Jadi bawaan rekomendasi — bisa diubah di Profil.</p>
+            <div className="text-center pt-2">
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-ink/10 bg-candy-peach/70 text-ink mx-auto" aria-hidden="true">
+                <Durasi className="w-8 h-8" />
+              </span>
+              <h1 className="mt-3 text-2xl font-black text-ink tracking-tight leading-tight">Biasanya punya waktu bermain berapa lama?</h1>
+              <p className="mt-1 text-xs font-bold text-ink/60">Jadi bawaan rekomendasi — bisa diubah di Profil.</p>
             </div>
-            <div className="mt-4">
+            <div className="mt-5">
               <DurationPills value={duration} onChange={setDuration} />
             </div>
             <OnboardingFooter label="Lanjut" step={2} onClick={() => setStep(3)} />
@@ -241,17 +243,19 @@ export const Onboarding = () => {
       <AppShell active="home" hideNav fullHeight>
         <Swipeable forward={goForward} back={goBack}>
           <OnboardingBg>
-            <div className="text-center flex-shrink-0">
-              <DalamRumah className="w-12 h-12 mx-auto" />
-              <h1 className="mt-2 text-2xl font-extrabold leading-tight">Apa yang biasanya ada di rumah?</h1>
-              <p className="mt-1 text-sm font-semibold text-ink/60">Pilih semua yang ada — bisa diubah di Profil.</p>
+            <div className="text-center flex-shrink-0 pt-2">
+              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-ink/10 bg-candy-sky/70 text-ink mx-auto" aria-hidden="true">
+                <DalamRumah className="w-8 h-8" />
+              </span>
+              <h1 className="mt-3 text-2xl font-black text-ink tracking-tight leading-tight">Apa yang biasanya ada di rumah?</h1>
+              <p className="mt-1 text-xs font-bold text-ink/60">Pilih semua yang ada — bisa diubah di Profil.</p>
             </div>
-            <div data-items-scroll className="mt-3 -mx-2 flex-1 min-h-0 overflow-y-auto px-2">
+            <div data-items-scroll className="mt-4 -mx-2 flex-1 min-h-0 overflow-y-auto px-2">
               <ItemsGrid values={items} onToggle={toggleItem} />
             </div>
 
             <div className="mt-auto flex-shrink-0 pt-3 pb-6 space-y-2.5">
-              <Btn color="yellow" full className="min-h-[52px] text-base" onClick={finishOnboarding}>
+              <Btn color="yellow" full className="min-h-[52px] text-base font-black" onClick={finishOnboarding}>
                 Selesai
               </Btn>
 
@@ -271,10 +275,12 @@ export const Onboarding = () => {
     <AppShell active="home" hideNav fullHeight>
       <Swipeable forward={goForward} back={goBack}>
         <OnboardingBg>
-          <div className="text-center">
-            <Profil className="w-12 h-12 mx-auto" />
-            <h1 className="mt-2 text-2xl font-extrabold leading-tight">Kenalan dulu dengan si kecil</h1>
-            <p className="mt-1 text-sm font-semibold text-ink/60">Biar ide bermainnya pas dengan perkembangannya.</p>
+          <div className="text-center pt-2">
+            <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-ink/10 bg-candy-lav/70 text-ink mx-auto" aria-hidden="true">
+              <Profil className="w-8 h-8" />
+            </span>
+            <h1 className="mt-3 text-2xl font-black text-ink tracking-tight leading-tight">Kenalan dulu dengan si kecil</h1>
+            <p className="mt-1 text-xs font-bold text-ink/60">Biar ide bermainnya pas dengan perkembangannya.</p>
           </div>
           <form onSubmit={submitProfile} className="mt-5 flex flex-1 min-h-0 flex-col space-y-4">
             <Field label="Siapa nama si kecil?">
@@ -283,7 +289,7 @@ export const Onboarding = () => {
                 type="text"
                 required
                 placeholder="mis. Raka"
-                className="input min-h-[56px] text-lg"
+                className="input min-h-[52px] text-base rounded-2xl border border-border-subtle focus:border-candy-yellow focus:ring-4 focus:ring-candy-yellow/35 font-bold"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
@@ -298,12 +304,12 @@ export const Onboarding = () => {
               />
             </Field>
             {name.trim() && profileMonths !== null && profileMonths >= 0 ? (
-              <div className="card band-candy-mint p-3 text-center space-y-1">
-                <p className="font-extrabold">{name.trim()} sekarang umur {profileMonths} bulan{birthDate ? ` (${formatBirthDateID(birthDate)})` : ''}</p>
+              <div className="card p-4 rounded-2xl border border-pine/15 bg-candy-mint/40 text-center space-y-1">
+                <p className="text-sm font-black text-pine-deep">{name.trim()} sekarang umur {profileMonths} bulan{birthDate ? ` (${formatBirthDateID(birthDate)})` : ''}</p>
                 {profileMonths > 60 ? (
-                  <p className="text-xs font-semibold text-ink/70">Ide Main dioptimasi untuk fase 6 bulan–5 tahun. Untuk {name.trim()}, kami siapkan materi bermain pra-TK eksplorasi ya, Bunda!</p>
+                  <p className="text-xs font-bold text-ink/70">Ide Main dioptimasi untuk fase 6 bulan–5 tahun. Untuk {name.trim()}, kami siapkan materi bermain pra-TK eksplorasi ya, Bunda!</p>
                 ) : profileMonths < 6 ? (
-                  <p className="text-xs font-semibold text-ink/70">Ide Main dioptimasi untuk fase 6 bulan–5 tahun. Untuk {name.trim()}, kami sesuaikan dengan stimulasi sensorik awal.</p>
+                  <p className="text-xs font-bold text-ink/70">Ide Main dioptimasi untuk fase 6 bulan–5 tahun. Untuk {name.trim()}, kami sesuaikan dengan stimulasi sensorik awal.</p>
                 ) : null}
               </div>
             ) : null}

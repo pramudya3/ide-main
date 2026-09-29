@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
-import { Btn, Field, SectionLabel } from './Ui'
+import { Field, SectionLabel } from './Ui'
 import { DatePicker } from './DatePicker'
 import { useEscapeKey } from './useEscapeKey'
 import { DurationPills, ItemsGrid } from './ChildDefaults'
@@ -82,7 +82,7 @@ export const ChildModal = ({ open, child, onClose, onSave }: ChildModalProps) =>
 
         <form onSubmit={handleSubmit} className="overflow-y-auto py-3 space-y-4 flex-1">
           {error ? (
-            <div className="rounded-xl bg-red-50 border border-red-200 p-2.5 text-xs font-bold text-red-700">
+            <div className="rounded-2xl border border-ink/15 bg-candy-pink/30 p-3 text-xs font-black text-ink">
               {error}
             </div>
           ) : null}
@@ -136,14 +136,17 @@ export const ChildModal = ({ open, child, onClose, onSave }: ChildModalProps) =>
           <div className="pt-2 flex gap-2.5 shrink-0">
             <button
               type="button"
-              className="checkin-option flex-1 min-h-[48px] rounded-xl text-sm font-extrabold"
+              className="checkin-option flex-1 min-h-[48px] rounded-2xl text-sm font-extrabold"
               onClick={onClose}
             >
               Batal
             </button>
-            <Btn color="yellow" className="flex-1 min-h-[48px] rounded-xl text-sm" type="submit">
+            <button
+              type="submit"
+              className="btn btn-yellow flex-1 min-h-[48px] rounded-2xl text-sm font-black"
+            >
               {child ? 'Simpan' : 'Tambah'}
-            </Btn>
+            </button>
           </div>
         </form>
       </div>

@@ -96,14 +96,14 @@ export const ConfirmModal = ({
         <div className="mt-5 flex gap-2.5">
           <button
             type="button"
-            className="checkin-option flex-1 min-h-[48px] rounded-xl text-sm font-extrabold"
+            className="checkin-option flex-1 min-h-[48px] rounded-2xl text-sm font-extrabold"
             onClick={onCancel}
           >
             {cancelText}
           </button>
           <button
             type="button"
-            className={`btn flex-1 min-h-[48px] rounded-xl text-sm font-black ${
+            className={`btn flex-1 min-h-[48px] rounded-2xl text-sm font-black ${
               isDestructive ? 'btn-pink' : 'btn-yellow'
             }`}
             onClick={onConfirm}

@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { AppShell } from '../components/AppShell'
-import { Btn } from '../components/Ui'
 import { BebasLayar, Chevron, DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, ENERGY_META, SKILL_META, categoryFor } from '../data/activities'
 import { findBankActivity } from '../data/bankActivities'
@@ -117,18 +116,22 @@ export const Activity = ({ id }: { id: string }) => {
         <button
           type="button"
           onClick={goBack}
-          className="inline-flex items-center gap-1 text-sm font-extrabold text-ink/60 min-h-[44px]"
+          className="btn btn-white min-h-[40px] px-3.5 text-xs font-extrabold inline-flex items-center gap-1.5"
         >
           <Chevron className="w-4 h-4" /> Kembali
         </button>
         <div className="flex items-center gap-2">
-          <Btn color="white" className="min-h-[44px] text-sm" onClick={() => shareActivity(activity)}>
+          <button
+            type="button"
+            className="btn btn-white min-h-[40px] px-3.5 text-xs font-extrabold inline-flex items-center gap-1.5"
+            onClick={() => shareActivity(activity)}
+          >
             Bagikan
-          </Btn>
+          </button>
         </div>
       </div>
 
-      <div className="card p-4">
+      <div className="card p-5">
         <div className={`flex items-center justify-center h-36 rounded-2xl ${meta.tile} border border-ink/10 mb-4`}>
           <span className="emoji-kid text-6xl">{emoji}</span>
         </div>
@@ -142,19 +145,19 @@ export const Activity = ({ id }: { id: string }) => {
           </div>
         ) : null}
 
-        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-extrabold text-ink/70">
-          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-2 rounded-2xl border border-border-subtle">
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-extrabold text-ink/70">
+          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-2xl border border-border-subtle">
             {activity.ageBuckets.map((b) => bucketLabel(b)).join(', ')}
           </span>
-          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-2 rounded-2xl border border-border-subtle">
-            <Durasi className="w-4 h-4" /> {activity.durationMin} menit
+          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-2xl border border-border-subtle">
+            <Durasi className="w-3.5 h-3.5" /> {activity.durationMin} menit
           </span>
-          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-2 rounded-2xl border border-border-subtle">
-            {activity.location === 'outdoor' ? <LuarRumah className="w-4 h-4" /> : <DalamRumah className="w-4 h-4" />}
+          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-2xl border border-border-subtle">
+            {activity.location === 'outdoor' ? <LuarRumah className="w-3.5 h-3.5" /> : <DalamRumah className="w-3.5 h-3.5" />}
             {activity.location === 'outdoor' ? 'Luar rumah' : 'Dalam rumah'}
           </span>
-          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-2 rounded-2xl border border-border-subtle">
-            <MainSekarang className="w-4 h-4" /> {ENERGY_META[activity.energy]?.label ?? activity.energy}
+          <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-2xl border border-border-subtle">
+            <MainSekarang className="w-3.5 h-3.5" /> {ENERGY_META[activity.energy]?.label ?? activity.energy}
           </span>
         </div>
 
@@ -163,12 +166,12 @@ export const Activity = ({ id }: { id: string }) => {
           <div className="flex flex-wrap gap-2">
             {activity.materials.length ? (
               activity.materials.map((m) => (
-                <span key={m} className="chip py-2 px-3.5 text-sm">
+                <span key={m} className="chip py-1.5 px-3 text-xs font-extrabold">
                   {m}
                 </span>
               ))
             ) : (
-              <span className="chip py-2 px-3.5 text-sm">
+              <span className="chip py-1.5 px-3 text-xs font-extrabold">
                 Tanpa bahan khusus
               </span>
             )}
@@ -186,7 +189,7 @@ export const Activity = ({ id }: { id: string }) => {
                 key={s}
                 type="button"
                 onClick={() => setSelectedSkill(s)}
-                className="chip py-1 px-3 text-xs cursor-pointer"
+                className="chip py-1 px-3 text-xs font-extrabold cursor-pointer hover:border-ink transition-colors"
               >
                 {SKILL_META[s]?.label ?? s}
               </button>
@@ -207,21 +210,23 @@ export const Activity = ({ id }: { id: string }) => {
           <button
             type="button"
             onClick={() => setPaywallOpen(true)}
-            className="btn btn-yellow w-full min-h-[48px] text-sm mt-4"
+            className="btn btn-yellow w-full min-h-[48px] text-sm mt-4 font-black"
           >
             Buka Akses Pro Sekarang
           </button>
         </div>
       ) : (
         <>
-          <div className="card mt-4 p-4">
-            <div className="mb-4 flex items-center gap-2 rounded-2xl border border-pine/15 bg-candy-mint/40 px-3 py-2 text-ink">
+          <div className="card mt-4 p-5">
+            <div className="mb-4 flex items-center gap-2 rounded-2xl border border-pine/15 bg-candy-mint/40 px-3.5 py-2.5 text-ink">
               <BebasLayar className="w-5 h-5 shrink-0" />
               <p className="text-xs font-bold text-pine-deep leading-relaxed">
                 <span className="font-black">Bebas Screen Time:</span> Letakkan HP Bunda setelah membaca instruksi, selamat {bankActivity ? 'beraktivitas' : 'bermain'} penuh kehangatan!
               </p>
             </div>
-            <h2 className="text-base font-black text-ink">{bankActivity ? 'Cara melakukan' : 'Cara bermain'}</h2>
+            <div className="pb-3 mb-3 border-b-2 border-border-subtle">
+              <h2 className="text-base font-black text-ink">{bankActivity ? 'Cara melakukan' : 'Cara bermain'}</h2>
+            </div>
             {bankActivity?.guide ? (
               <p className="mt-1 text-sm font-bold text-ink/70 leading-relaxed">
                 {cleanQuote(bankActivity.guide)}
@@ -233,18 +238,20 @@ export const Activity = ({ id }: { id: string }) => {
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-candy-yellow border border-ink/15 text-sm font-black text-ink">
                     {i + 1}
                   </span>
-                  <span className="text-sm font-bold text-ink leading-relaxed pt-1">{s}</span>
+                  <span className="text-sm font-bold text-ink leading-relaxed pt-0.5">{s}</span>
                 </li>
               ))}
             </ol>
           </div>
 
           {activity.parentScript.length ? (
-            <div className="card mt-4 p-4">
-              <h2 className="text-base font-black text-ink">Yang bisa dikatakan</h2>
-              <ul className="mt-3 space-y-2">
+            <div className="card mt-4 p-5">
+              <div className="pb-3 mb-3 border-b-2 border-border-subtle">
+                <h2 className="text-base font-black text-ink">Yang bisa dikatakan</h2>
+              </div>
+              <ul className="space-y-2.5">
                 {activity.parentScript.map((p, i) => (
-                  <li key={i} className="rounded-2xl bg-paper border border-border-subtle px-3 py-2.5 text-sm font-bold text-ink leading-relaxed">
+                  <li key={i} className="rounded-2xl bg-paper border border-border-subtle p-3 text-sm font-bold text-ink leading-relaxed">
                     “{cleanQuote(p)}”
                   </li>
                 ))}
@@ -255,9 +262,11 @@ export const Activity = ({ id }: { id: string }) => {
       )}
 
       {activity.ifNotInterested.length ? (
-        <div className="card mt-4 p-4">
-          <h2 className="text-base font-black text-ink">Kalau si kecil tidak mau</h2>
-          <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm font-bold text-ink/70 leading-relaxed">
+        <div className="card mt-4 p-5">
+          <div className="pb-3 mb-3 border-b-2 border-border-subtle">
+            <h2 className="text-base font-black text-ink">Kalau si kecil tidak mau</h2>
+          </div>
+          <ul className="list-disc space-y-1.5 pl-5 text-sm font-bold text-ink/70 leading-relaxed">
             {activity.ifNotInterested.map((x, i) => (
               <li key={i}>{x}</li>
             ))}

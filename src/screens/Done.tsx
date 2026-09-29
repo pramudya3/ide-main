@@ -88,11 +88,13 @@ export const Done = ({ id }: { id: string }) => {
         </p>
       </div>
 
-      <div className="card mt-4 p-4">
-        <h2 className="text-base font-black text-ink">
-          {bank?.category === 'belajar' ? 'Selesai belajar!' : bank?.category === 'mandiri' ? 'Selesai melatih kemandirian!' : 'Selesai bermain!'}
-        </h2>
-        <p className="text-xs font-bold text-ink/50 mt-1 leading-relaxed">Bagaimana respons si kecil? Catatan ini untukmu, bukan penilaian.</p>
+      <div className="card mt-4 p-5">
+        <div className="pb-3 mb-3 border-b-2 border-border-subtle">
+          <h2 className="text-base font-black text-ink">
+            {bank?.category === 'belajar' ? 'Selesai belajar!' : bank?.category === 'mandiri' ? 'Selesai melatih kemandirian!' : 'Selesai bermain!'}
+          </h2>
+          <p className="text-xs font-bold text-ink/50 mt-1 leading-relaxed">Bagaimana respons si kecil? Catatan ini untukmu, bukan penilaian.</p>
+        </div>
 
         <div className="grid grid-cols-4 gap-2 mt-4">
           {MOODS.map((o) => (
@@ -101,12 +103,12 @@ export const Done = ({ id }: { id: string }) => {
               type="button"
               data-mood={o.v}
               onClick={() => setMood(o.v)}
-              className={`checkin-option flex flex-col items-center justify-center gap-1 p-2 rounded-2xl min-h-[72px] text-center ${
+              className={`checkin-option flex flex-col items-center justify-center gap-1 p-2 rounded-2xl min-h-[76px] text-center ${
                 mood === o.v ? ' is-selected' : ''
               }`}
             >
               <span className="text-2xl">{o.emoji}</span>
-              <span className="text-[11px] font-bold leading-tight">{o.label}</span>
+              <span className="text-[11px] font-extrabold leading-tight">{o.label}</span>
             </button>
           ))}
         </div>
@@ -120,7 +122,7 @@ export const Done = ({ id }: { id: string }) => {
                 type="button"
                 data-behavior={o.v}
                 onClick={() => toggleBehavior(o.v)}
-                className={`checkin-option rounded-xl py-2 px-3 text-xs font-bold${behaviors.includes(o.v) ? ' is-selected' : ''}`}
+                className={`checkin-option rounded-xl py-2 px-3 text-xs font-extrabold${behaviors.includes(o.v) ? ' is-selected' : ''}`}
               >
                 {o.label}
               </button>
@@ -128,17 +130,17 @@ export const Done = ({ id }: { id: string }) => {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2">
+        <div className="mt-6 flex flex-col gap-2.5">
           <button
             type="button"
-            className="btn btn-yellow w-full min-h-[52px] text-base"
+            className="btn btn-yellow w-full min-h-[52px] text-base font-black"
             onClick={() => finish(mood ? { mood, behaviors } : { behaviors })}
           >
             Simpan catatan
           </button>
           <button
             type="button"
-            className="checkin-option w-full min-h-[48px] text-xs text-ink/60"
+            className="checkin-option w-full min-h-[48px] text-xs font-extrabold text-ink/60"
             onClick={() => finish()}
           >
             Lewati catatan

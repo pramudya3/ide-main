@@ -346,7 +346,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
                     type="button"
                     onClick={() => void loginAndGoProfile()}
                     disabled={loginLoading}
-                    className="btn btn-white w-full min-h-[52px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_3px_0px_rgba(45,42,38,1)] disabled:opacity-75"
+                    className="btn btn-white w-full min-h-[52px] rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2.5 disabled:opacity-75"
                   >
                     {loginLoading ? (
                       <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />
@@ -370,7 +370,7 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
                     type="button"
                     onClick={handleGenerateQris}
                     disabled={loading || loginLoading}
-                    className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-base font-black shadow-[0_4px_16px_rgba(0,0,0,0.08)] flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-base font-black flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     {loading || loginLoading ? (
                       <span className="w-5 h-5 rounded-full border-2 border-ink/20 border-t-ink animate-spin shrink-0" />

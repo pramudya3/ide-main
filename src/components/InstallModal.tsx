@@ -289,12 +289,12 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
           Sudah terpasang? Buka Ide Main dari ikon di Layar Utama, bukan dari browser.
         </p>
 
-        <div className="mt-5 space-y-2">
+        <div className="mt-5 space-y-2.5">
           {!isIos && prompt ? (
             <button
               type="button"
               onClick={handleInstallClick}
-              className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-base font-black shadow-[0_4px_16px_rgba(0,0,0,0.08)] flex items-center justify-center gap-2"
+              className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-base font-black flex items-center justify-center gap-2"
             >
               Pasang Sekarang
             </button>
@@ -302,7 +302,7 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
             <button
               type="button"
               onClick={onClose}
-              className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-base font-black shadow-[0_4px_16px_rgba(0,0,0,0.08)] flex items-center justify-center gap-2"
+              className="btn btn-yellow w-full min-h-[52px] rounded-2xl text-base font-black flex items-center justify-center gap-2"
             >
               Saya Mengerti / Mulai Bermain →
             </button>
@@ -311,7 +311,7 @@ export const InstallModal = ({ open, onClose }: InstallModalProps) => {
           <button
             type="button"
             onClick={onClose}
-            className="w-full py-1.5 text-xs font-bold text-ink/50 hover:text-ink"
+            className="checkin-option w-full min-h-[44px] text-xs font-extrabold text-ink/60"
           >
             Nanti saja, langsung ke Beranda
           </button>
