@@ -96,8 +96,21 @@ describe('dasbor 3 kategori', () => {
   it('baris belajar menampilkan saran bank harian', () => {
     const host = renderScreen(<Home />)
     const row = host.querySelector('[data-testid="daily-cat-belajar"]')!
-    expect(row.querySelector('[data-bank-suggestion]')).not.toBeNull()
+    expect(row.querySelector('[data-bank-open="belajar"]')).not.toBeNull()
   })
+  it('ketuk saran bank membuka detail dan menyimpan dengan catatan', () => {
+    const host = renderScreen(<Home />)
+    clickOn(host.querySelector('[data-bank-open="belajar"]')!)
+    expect(host.querySelector('[data-testid="bank-modal"]')).not.toBeNull()
+    const note = host.querySelector('#bank-note') as HTMLTextAreaElement
+    note.value = 'Huruf A lancar'
+    note.dispatchEvent(new Event('input', { bubbles: true }))
+    clickOn(host.querySelector('[data-save-bank]')!)
+    const saved = getHistory().find((r) => r.source === 'bank')
+    expect(saved?.category).toBe('belajar')
+    expect(saved?.note).toBe('Huruf A lancar')
+  })
+
   it('menyelesaikan saran bank tercatat bersumber bank', () => {
     const host = renderScreen(<Home />)
     clickOn(host.querySelector('[data-check-bank="belajar"]')!)

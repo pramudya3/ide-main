@@ -5,8 +5,7 @@ import { BebasLayar, Buku, Cari, CentangBulatan, Chevron, Durasi, Kalender, Kame
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyTopByCategory, dailyBankTop, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
-import { bankForBucket } from '../data/bankActivities'
-import type { BankActivity } from '../data/bankActivities'
+import { bankForBucket, type BankActivity } from '../data/bankActivities'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { compressPhoto } from '../lib/photo'
 import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, setDayPhoto, deleteDayPhoto } from '../store/store'
@@ -15,6 +14,7 @@ import { useActiveChildren, useChildren, useDayPhoto, useHistory, useIsPro } fro
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
+import { BankModal } from '../components/BankModal'
 import { SosModal } from '../components/SosModal'
 import { bucketForMonths } from '../lib/child'
 
@@ -141,6 +141,7 @@ export const Home = () => {
   }, [isPro])
 
   const [childModalOpen, setChildModalOpen] = useState(false)
+  const [bankOpen, setBankOpen] = useState<BankActivity | null>(null)
   const homeIso = isoToday()
   const photo = useDayPhoto(homeIso)
   const [captionDraft, setCaptionDraft] = useState(photo?.caption ?? '')
@@ -463,7 +464,12 @@ export const Home = () => {
                     </ul>
                   ) : null}
                   {bank ? (
-                    <div data-bank-suggestion className="flex min-h-[44px] items-center gap-3 mt-1.5">
+                    <button
+                      type="button"
+                      data-bank-open={cat}
+                      onClick={() => setBankOpen(bank)}
+                      className="flex min-h-[44px] items-center gap-3 mt-1.5 w-full text-left rounded-2xl"
+                    >
                       <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META[cat].tile}`} aria-hidden="true">
                         {cat === 'belajar' ? <Buku className="h-8 w-8" /> : <ParentChild className="h-8 w-8" />}
                       </span>
@@ -473,8 +479,10 @@ export const Home = () => {
                       </span>
                       {doneIds.has(bank.id) ? (
                         <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-emerald-900 shrink-0">Selesai</span>
-                      ) : null}
-                    </div>
+                      ) : (
+                        <span className="text-ink/40 shrink-0 font-black text-xl" aria-hidden="true">›</span>
+                      )}
+                    </button>
                   ) : (
                     <p className="text-xs font-bold text-ink/60">Belum ada saran hari ini.</p>
                   )}
@@ -643,6 +651,7 @@ export const Home = () => {
         onClose={() => setInstallOpen(false)}
       />
       <SosModal open={sosOpen} onClose={() => setSosOpen(false)} />
+      <BankModal open={bankOpen !== null} bank={bankOpen} onClose={() => setBankOpen(null)} />
     </AppShell>
   )
 }
