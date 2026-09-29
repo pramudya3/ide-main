@@ -7,6 +7,7 @@ import {
   getHistory,
   getIsPro,
   getLastPlayedId,
+  getDayPhoto,
   getTodayPrefs,
   getOutboxCount,
   getStorageError,
@@ -14,7 +15,7 @@ import {
   storeReady,
   subscribe
 } from './store'
-import type { Child, PlayRecord, TodayPrefs } from '../lib/types'
+import type { Child, DayPhoto, PlayRecord, TodayPrefs } from '../lib/types'
 
 export { storeReady }
 
@@ -46,6 +47,11 @@ export const useTodayPrefs = (isoNow: string): TodayPrefs | null => {
 export const useLastPlayedId = (): string | null => {
   useSyncExternalStore(subscribe, getVersion)
   return getLastPlayedId()
+}
+
+export const useDayPhoto = (date: string): DayPhoto | null => {
+  useSyncExternalStore(subscribe, getVersion)
+  return getDayPhoto(date)
 }
 
 export const useIsPro = (): boolean => {

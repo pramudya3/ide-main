@@ -1,4 +1,6 @@
 import type { Activity, PlayDefaults, TodayPrefs } from './types'
+import { CATEGORIES, categoryFor } from '../data/activities'
+import type { Category } from '../data/activities'
 import { matchMaterial } from './filter'
 
 export const hashStr = (input: string): number => {
@@ -72,6 +74,19 @@ export const dailyList = ({ pool, playedIds = new Set(), offeredIds = [], isoNow
         out.push(a)
       }
     }
+  }
+  return out
+}
+
+interface DailyTopOpts extends RecommendOpts {
+  activeKey?: string
+}
+
+export const dailyTopByCategory = ({ pool, playedIds = new Set(), offeredIds = [], isoNow, activeKey = '', preferEasy = true }: DailyTopOpts): Record<Category, Activity | null> => {
+  const out = {} as Record<Category, Activity | null>
+  for (const category of CATEGORIES) {
+    const sub = pool.filter((a) => categoryFor(a) === category)
+    out[category] = dailyList({ pool: sub, playedIds, offeredIds, isoNow, activeKey: `${activeKey}|${category}`, count: 1, preferEasy })[0] ?? null
   }
   return out
 }

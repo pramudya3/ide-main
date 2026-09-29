@@ -5,6 +5,7 @@ import type {
   Child,
   ChildTombstone,
   CloudData,
+  DayPhoto,
   PlayRecord,
   SyncOperation,
   TodayPrefs
@@ -24,6 +25,7 @@ const PRO_KEY = 'hima:proStatus'
 const CONSENT_KEY = 'hima:consent'
 const OUTBOX_KEY = 'hima:outbox'
 const TOMBSTONES_KEY = 'hima:tombstones'
+const PHOTOS_KEY = 'hima:photos'
 
 const STATE_KEYS = [
   CHILD_KEY,
@@ -36,7 +38,8 @@ const STATE_KEYS = [
   PRO_KEY,
   CONSENT_KEY,
   OUTBOX_KEY,
-  TOMBSTONES_KEY
+  TOMBSTONES_KEY,
+  PHOTOS_KEY
 ]
 
 interface State {
@@ -50,6 +53,7 @@ interface State {
   consent: { v: number; at: string } | null
   outbox: SyncOperation[]
   tombstones: ChildTombstone[]
+  photos: Record<string, DayPhoto>
   storageError: string | null
 }
 
@@ -64,6 +68,7 @@ const emptyState = (): State => ({
   consent: null,
   outbox: [],
   tombstones: [],
+  photos: {},
   storageError: null
 })
 
@@ -122,12 +127,16 @@ const isLegacyChild = (value: unknown): value is { name: string; bucket: Bucket;
 
 const isPlayRecord = (value: unknown): value is PlayRecord => {
   if (!value || typeof value !== 'object') return false
-  const record = value as { date?: unknown; activityId?: unknown; childId?: unknown; behaviors?: unknown }
+  const record = value as { date?: unknown; activityId?: unknown; childId?: unknown; behaviors?: unknown; source?: unknown; category?: unknown; title?: unknown; note?: unknown }
   return (
     typeof record.date === 'string' &&
     typeof record.activityId === 'string' &&
     (record.childId === undefined || typeof record.childId === 'string') &&
-    (record.behaviors === undefined || Array.isArray(record.behaviors))
+    (record.behaviors === undefined || Array.isArray(record.behaviors)) &&
+    (record.source === undefined || record.source === 'ide' || record.source === 'manual') &&
+    (record.category === undefined || record.category === 'bermain' || record.category === 'belajar' || record.category === 'mandiri') &&
+    (record.title === undefined || typeof record.title === 'string') &&
+    (record.note === undefined || typeof record.note === 'string')
   )
 }
 
@@ -135,6 +144,17 @@ const isTombstone = (value: unknown): value is ChildTombstone => {
   if (!value || typeof value !== 'object') return false
   const tombstone = value as { id?: unknown; deletedAt?: unknown }
   return typeof tombstone.id === 'string' && typeof tombstone.deletedAt === 'string'
+}
+
+const isDayPhoto = (value: unknown): value is DayPhoto => {
+  if (!value || typeof value !== 'object') return false
+  const photo = value as { dataUrl?: unknown; caption?: unknown; updatedAt?: unknown }
+  return (
+    typeof photo.dataUrl === 'string' &&
+    photo.dataUrl.startsWith('data:image/') &&
+    (photo.caption === undefined || typeof photo.caption === 'string') &&
+    (photo.updatedAt === undefined || typeof photo.updatedAt === 'string')
+  )
 }
 
 const isSyncOperation = (value: unknown): value is SyncOperation => {
@@ -175,7 +195,7 @@ const timestamp = (value: string | undefined): number => {
 }
 
 const readState = async (workspace: string): Promise<State> => {
-  const [childrenValue, activeValue, historyValue, dailyValue, prefsValue, lastPlayedValue, proValue, consentValue, outboxValue, tombstonesValue] =
+  const [childrenValue, activeValue, historyValue, dailyValue, prefsValue, lastPlayedValue, proValue, consentValue, outboxValue, tombstonesValue, photosValue] =
     await Promise.all([
       idbGet(storageKey(CHILDREN_KEY, workspace)),
       idbGet(storageKey(ACTIVE_KEY, workspace)),
@@ -186,7 +206,8 @@ const readState = async (workspace: string): Promise<State> => {
       idbGet(storageKey(PRO_KEY, workspace)),
       idbGet(storageKey(CONSENT_KEY, workspace)),
       idbGet(storageKey(OUTBOX_KEY, workspace)),
-      idbGet(storageKey(TOMBSTONES_KEY, workspace))
+      idbGet(storageKey(TOMBSTONES_KEY, workspace)),
+      idbGet(storageKey(PHOTOS_KEY, workspace))
     ])
 
   let children = Array.isArray(childrenValue) ? childrenValue.filter(isChild) : []
@@ -199,6 +220,12 @@ const readState = async (workspace: string): Promise<State> => {
   const consent = consentValueTyped?.v === PRIVACY_VERSION ? { v: PRIVACY_VERSION, at: String(consentValueTyped.at) } : null
   const outbox = Array.isArray(outboxValue) ? outboxValue.filter(isSyncOperation) : []
   const tombstones = Array.isArray(tombstonesValue) ? tombstonesValue.filter(isTombstone) : []
+  const photos: Record<string, DayPhoto> = {}
+  if (photosValue && typeof photosValue === 'object') {
+    for (const [date, photo] of Object.entries(photosValue as Record<string, unknown>)) {
+      if (isDayPhoto(photo)) photos[date] = { ...photo, updatedAt: photo.updatedAt ?? `${date}T12:00:00.000Z` }
+    }
+  }
 
   if (workspace === LOCAL_WORKSPACE) {
     if (children.length === 0) {
@@ -249,6 +276,7 @@ const readState = async (workspace: string): Promise<State> => {
     consent,
     outbox,
     tombstones,
+    photos,
     storageError: null
   }
 }
@@ -263,7 +291,8 @@ const stateEntries = (snapshot: State, workspace: string): Array<[string, unknow
   [storageKey(PRO_KEY, workspace), { isPro: snapshot.isPro }],
   [storageKey(CONSENT_KEY, workspace), snapshot.consent],
   [storageKey(OUTBOX_KEY, workspace), snapshot.outbox],
-  [storageKey(TOMBSTONES_KEY, workspace), snapshot.tombstones]
+  [storageKey(TOMBSTONES_KEY, workspace), snapshot.tombstones],
+  [storageKey(PHOTOS_KEY, workspace), snapshot.photos]
 ]
 
 const commit = (): void => {
@@ -278,7 +307,8 @@ const schedulePersist = (): void => {
     activeIds: [...state.activeIds],
     history: [...state.history],
     outbox: [...state.outbox],
-    tombstones: [...state.tombstones]
+    tombstones: [...state.tombstones],
+    photos: { ...state.photos }
   }
   const workspace = workspaceId
   const write = idbSetMany(stateEntries(snapshot, workspace))
@@ -530,7 +560,7 @@ export const getHistoryFor = (ids: string[]): PlayRecord[] => {
 
 export const addPlayRecord = (
   activityId: string,
-  extras: { mood?: string; behaviors?: string[] } = {},
+  extras: { mood?: string; behaviors?: string[]; source?: 'ide' | 'manual'; category?: 'bermain' | 'belajar' | 'mandiri'; title?: string; note?: string } = {},
   childIds: string[] = getActiveIds()
 ): void => {
   const targets = [...new Set(childIds.length ? childIds : getActiveIds())]
@@ -546,6 +576,10 @@ export const addPlayRecord = (
     }
     if (typeof extras.mood === 'string') record.mood = extras.mood
     if (Array.isArray(extras.behaviors)) record.behaviors = extras.behaviors
+    record.source = extras.source ?? 'ide'
+    if (extras.category) record.category = extras.category
+    if (typeof extras.title === 'string' && extras.title.trim()) record.title = extras.title.trim()
+    if (typeof extras.note === 'string' && extras.note.trim()) record.note = extras.note.trim()
     history.push(record)
     enqueue({ id: newChildId(), type: 'append-history', record: { ...record } })
   }
@@ -556,7 +590,7 @@ export const addPlayRecord = (
 
 export const updatePlayRecordFeedback = (
   activityId: string,
-  extras: { mood?: string; behaviors?: string[] },
+  extras: { mood?: string; behaviors?: string[]; note?: string },
   childIds: string[] = getActiveIds()
 ): void => {
   const targets = new Set(childIds)
@@ -573,7 +607,12 @@ export const updatePlayRecordFeedback = (
     const next: PlayRecord = { ...record }
     if (typeof extras.mood === 'string') next.mood = extras.mood
     if (Array.isArray(extras.behaviors) && extras.behaviors.length) next.behaviors = extras.behaviors
-    if (next.mood !== record.mood || JSON.stringify(next.behaviors) !== JSON.stringify(record.behaviors)) {
+    if (typeof extras.note === 'string') {
+      const trimmed = extras.note.trim()
+      if (trimmed) next.note = trimmed
+      else delete next.note
+    }
+    if (next.mood !== record.mood || JSON.stringify(next.behaviors) !== JSON.stringify(record.behaviors) || next.note !== record.note) {
       changed = true
       enqueue({ id: newChildId(), type: 'append-history', record: { ...next } })
     }
@@ -632,6 +671,15 @@ export const getPlayRecordsByDate = (date: string, ids: string[] = getActiveIds(
 export const getPlayedActivityIdsByDate = (date: string, ids: string[] = getActiveIds()): Set<string> =>
   new Set(getPlayRecordsByDate(date, ids).map((record) => record.activityId))
 
+export const getPlayedDatesInRange = (startIso: string, endIso: string, ids: string[] = getActiveIds()): Set<string> => {
+  const set = new Set(ids)
+  return new Set(
+    state.history
+      .filter((record) => record.date >= startIso && record.date <= endIso && (!record.childId || set.has(record.childId)))
+      .map((record) => record.date)
+  )
+}
+
 export const getDailyOffers = (isoNow: string = isoToday()): string[] => state.dailyOffers[isoNow] ?? []
 
 export const pushDailyOffer = (isoNow: string, activityId: string): void => {
@@ -659,6 +707,43 @@ export const getLastPlayedId = (): string | null => state.lastPlayedId
 
 export const setLastPlayedId = (id: string): void => {
   state = { ...state, lastPlayedId: id }
+  schedulePersist()
+  commit()
+}
+
+export const getDayPhoto = (date: string): DayPhoto | null => state.photos[date] ?? null
+
+const PHOTO_RETENTION_DAYS = 90
+
+const prunePhotos = (photos: Record<string, DayPhoto>, isoNow: string): Record<string, DayPhoto> => {
+  const cutoff = new Date(new Date(isoNow).getTime() - PHOTO_RETENTION_DAYS * 86400000).toISOString().slice(0, 10)
+  const out: Record<string, DayPhoto> = {}
+  for (const [date, photo] of Object.entries(photos)) {
+    if (date >= cutoff) out[date] = photo
+  }
+  return out
+}
+
+export const setDayPhoto = (date: string, patch: { dataUrl?: string; caption?: string }): void => {
+  if (patch.dataUrl !== undefined && !patch.dataUrl.startsWith('data:image/')) {
+    throw new Error('Format foto tidak didukung.')
+  }
+  const prev = state.photos[date]
+  const dataUrl = patch.dataUrl ?? prev?.dataUrl
+  if (!dataUrl) throw new Error('Foto belum ada.')
+  const caption = (patch.caption !== undefined ? patch.caption : prev?.caption ?? '').trim().slice(0, 140)
+  const next: DayPhoto = { dataUrl, updatedAt: nowIso() }
+  if (caption) next.caption = caption
+  state = { ...state, photos: prunePhotos({ ...state.photos, [date]: next }, isoToday()) }
+  schedulePersist()
+  commit()
+}
+
+export const deleteDayPhoto = (date: string): void => {
+  if (!state.photos[date]) return
+  const photos = { ...state.photos }
+  delete photos[date]
+  state = { ...state, photos }
   schedulePersist()
   commit()
 }

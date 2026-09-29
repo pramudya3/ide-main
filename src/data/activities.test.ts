@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ACTIVITIES, eligibleActivities, ACTIVITY_EMOJI } from './activities'
+import { ACTIVITIES, categoryFor, eligibleActivities, ACTIVITY_EMOJI } from './activities'
 import { HOME_ITEMS } from '../components/ChildDefaults'
 import { matchMaterial } from '../lib/filter'
 import type { Activity, Bucket } from '../lib/types'
@@ -48,6 +48,22 @@ describe('ACTIVITIES', () => {
         )
         expect(playable.length, `alat ${key} bucket ${bucket}`).toBeGreaterThanOrEqual(8)
       }
+    }
+  })
+})
+
+describe('categoryFor', () => {
+  it('memetakan skill ke 3 kategori dasbor', () => {
+    expect(categoryFor({ skills: ['motorik-kasar'] } as Activity)).toBe('bermain')
+    expect(categoryFor({ skills: ['bahasa'] } as Activity)).toBe('belajar')
+    expect(categoryFor({ skills: ['kemandirian'] } as Activity)).toBe('mandiri')
+    expect(categoryFor({ skills: ['kreativitas'] } as Activity)).toBe('bermain')
+    expect(categoryFor({ skills: ['sosial-emosional'] } as Activity)).toBe('belajar')
+    expect(categoryFor({ skills: ['keingintahuan'] } as Activity)).toBe('bermain')
+  })
+  it('semua aktivitas punya kategori', () => {
+    for (const a of ACTIVITIES) {
+      expect(['bermain', 'belajar', 'mandiri']).toContain(categoryFor(a))
     }
   })
 })

@@ -43,6 +43,16 @@ export interface PlayRecord {
   childId?: string
   mood?: string
   behaviors?: string[]
+  source?: 'ide' | 'manual'
+  category?: 'bermain' | 'belajar' | 'mandiri'
+  title?: string
+  note?: string
+}
+
+export interface DayPhoto {
+  dataUrl: string
+  caption?: string
+  updatedAt: string
 }
 
 export interface ChildTombstone {

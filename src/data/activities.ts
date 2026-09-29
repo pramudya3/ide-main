@@ -19728,6 +19728,36 @@ export const ACTIVITIES: Activity[] = [
 
 export const eligibleActivities = (bucket: Bucket): Activity[] => ACTIVITIES.filter((a) => a.ageBuckets.includes(bucket))
 
+export const CATEGORIES = ['bermain', 'belajar', 'mandiri'] as const
+
+export type Category = (typeof CATEGORIES)[number]
+
+export const CATEGORY_META: Record<Category, { label: string; tile: string; text: string }> = {
+  bermain: { label: 'Bermain', tile: 'bg-candy-peach', text: 'text-orange-900' },
+  belajar: { label: 'Belajar', tile: 'bg-candy-sky', text: 'text-sky-900' },
+  mandiri: { label: 'Kemandirian', tile: 'bg-candy-lime', text: 'text-lime-900' }
+}
+
+const CATEGORY_KEYWORDS: Array<{ category: Category; keys: string[] }> = [
+  { category: 'mandiri', keys: ['mandiri', 'tanggung'] },
+  {
+    category: 'bermain',
+    keys: ['motorik', 'keseimbangan', 'koordinasi', 'kekuatan', 'kelincahan', 'kesadaran', 'proprioseptif', 'gravitasi', 'gerak', 'pincer', 'kreativitas', 'imajinasi', 'pretend', 'sensorik', 'taktil', 'pengecap', 'penciuman']
+  },
+  {
+    category: 'belajar',
+    keys: ['bahasa', 'kognitif', 'angka', 'baca', 'logika', 'klasifikasi', 'konsep', 'ingat', 'memori', 'pemecahan', 'sains', 'sebab', 'spasial', 'visual', 'auditori', 'fokus', 'konsentrasi', 'teliti', 'ritme', 'minat', 'diskriminasi', 'perbandingan', 'peniruan', 'pemahaman', 'kontrol', 'irama', 'sosial', 'empati', 'emosi', 'regulasi', 'bonding', 'percaya', 'berani', 'sabar', 'humor', 'syukur']
+  }
+]
+
+export const categoryFor = (activity: Pick<Activity, 'skills'>): Category => {
+  const hay = activity.skills.join(' ').toLowerCase()
+  for (const { category, keys } of CATEGORY_KEYWORDS) {
+    if (keys.some((k) => hay.includes(k))) return category
+  }
+  return 'bermain'
+}
+
 export const ENERGY_META: Record<Energy, { label: string }> = {
   "calm": {
     "label": "Tenang"

@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { dailyRecommendation, dailyList, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool, applyDefaults } from './recommend'
-import { ACTIVITIES } from '../data/activities'
+import { dailyRecommendation, dailyList, dailyTopByCategory, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool, applyDefaults } from './recommend'
+import { ACTIVITIES, CATEGORIES, categoryFor } from '../data/activities'
 import type { Bucket } from './types'
 
 
@@ -58,6 +58,24 @@ describe('dailyList', () => {
   })
   it('pool kosong menghasilkan kosong', () => {
     expect(dailyList({ pool: [], isoNow: '2026-09-28' })).toEqual([])
+  })
+})
+
+describe('dailyTopByCategory', () => {
+  it('satu unggulan per kategori dan deterministik', () => {
+    const r1 = dailyTopByCategory({ pool: ALL, isoNow: '2026-09-28', activeKey: 'c1' })
+    const r2 = dailyTopByCategory({ pool: ALL, isoNow: '2026-09-28', activeKey: 'c1' })
+    expect(r1).toEqual(r2)
+    for (const c of CATEGORIES) {
+      if (r1[c]) expect(categoryFor(r1[c]!)).toBe(c)
+    }
+  })
+  it('null bila kategori kosong di pool', () => {
+    const tiny = ALL.filter((a) => categoryFor(a) === 'bermain').slice(0, 3)
+    const r = dailyTopByCategory({ pool: tiny, isoNow: '2026-09-28' })
+    expect(r.bermain).not.toBeNull()
+    expect(r.belajar).toBeNull()
+    expect(r.mandiri).toBeNull()
   })
 })
 

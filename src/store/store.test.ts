@@ -1,9 +1,10 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import {
   getChild, getChildren, getActiveChildren, getActiveIds, setActiveIds, toggleActiveId,
-  addChild, removeChild, updateChild, addPlayRecord, getHistory, getLastPlayedId, setLastPlayedId,
+  addChild, removeChild, updateChild, addPlayRecord, updatePlayRecordFeedback, getHistory, getLastPlayedId, setLastPlayedId,
   getPlayedIdsLast7Days, getMonthlyPlayRecords, getWeekDays, getWeeklyPlayRecords,
-  getPlayRecordsByDate, getPlayedActivityIdsByDate,
+  getPlayRecordsByDate, getPlayedActivityIdsByDate, getPlayedDatesInRange,
+  getDayPhoto, setDayPhoto, deleteDayPhoto,
   getDailyOffers, pushDailyOffer,
   getTodayPrefs, setTodayPrefs, initStore, resetStore,
   getIsPro, setProStatus, replaceLocalFromCloud, isoToday,
@@ -169,6 +170,33 @@ describe('play history', () => {
     expect(getPlayedActivityIdsByDate(today, [c.id]).has('masuk-keluar')).toBe(true)
     expect(getPlayRecordsByDate('2000-01-01', [c.id])).toHaveLength(0)
     expect(getPlayedActivityIdsByDate('2000-01-01', [c.id]).size).toBe(0)
+  })
+
+  it('addPlayRecord menyimpan catatan dan sumber manual', () => {
+    const c = addChild({ name: 'Raka', bucket: '9-12' })
+    addPlayRecord('masuk-keluar', { note: 'Berhasil 3 kali' })
+    addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku', note: 'Buku: Aku Sayang Allah' }, [c.id])
+    const h = getHistory()
+    expect(h.find((r) => r.activityId === 'masuk-keluar')?.note).toBe('Berhasil 3 kali')
+    const manual = h.find((r) => r.activityId === 'manual:belajar-membaca-buku')
+    expect(manual?.source).toBe('manual')
+    expect(manual?.category).toBe('belajar')
+    expect(manual?.title).toBe('Membaca buku')
+  })
+
+  it('updatePlayRecordFeedback menyimpan catatan', () => {
+    addChild({ name: 'Raka', bucket: '9-12' })
+    addPlayRecord('masuk-keluar')
+    updatePlayRecordFeedback('masuk-keluar', { note: '  Berhasil 3 kali  ' })
+    expect(getHistory()[0].note).toBe('Berhasil 3 kali')
+  })
+
+  it('getPlayedDatesInRange mengembalikan tanggal main dalam rentang', () => {
+    const c = addChild({ name: 'Raka', bucket: '9-12' })
+    addPlayRecord('masuk-keluar')
+    const today = isoToday()
+    expect(getPlayedDatesInRange('2000-01-01', today, [c.id]).has(today)).toBe(true)
+    expect(getPlayedDatesInRange('2000-01-01', '2000-01-02', [c.id]).size).toBe(0)
   })
 })
 
@@ -384,5 +412,23 @@ describe('consent', () => {
     setConsent()
     await resetStore()
     expect(getConsent()).toBeNull()
+  })
+})
+
+describe('foto harian', () => {
+  it('simpan, baca, ubah caption, dan hapus foto per tanggal', () => {
+    expect(getDayPhoto('2026-09-28')).toBeNull()
+    setDayPhoto('2026-09-28', { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
+    expect(getDayPhoto('2026-09-28')).toMatchObject({ caption: 'Main pagi ini' })
+    setDayPhoto('2026-09-28', { caption: 'Main bersama adik' })
+    const kept = getDayPhoto('2026-09-28')
+    expect(kept?.caption).toBe('Main bersama adik')
+    expect(kept?.dataUrl).toBe('data:image/jpeg;base64,AAA')
+    deleteDayPhoto('2026-09-28')
+    expect(getDayPhoto('2026-09-28')).toBeNull()
+  })
+  it('menolak dataUrl bukan gambar', () => {
+    expect(() => setDayPhoto('2026-09-28', { dataUrl: 'bukan-gambar' })).toThrow()
+    expect(getDayPhoto('2026-09-28')).toBeNull()
   })
 })
