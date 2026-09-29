@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { AppShell } from '../components/AppShell'
-import { Chevron } from '../components/icons'
+import { Cari, Chevron, Tunas } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, categoryFor } from '../data/activities'
 import { milestonesForBucket } from '../data/milestones'
 import { bucketLabel, childBucket } from '../lib/child'
 import { countSkillPlays } from '../lib/skillStats'
 import { getMonthlyPlayRecords, getPlayRecordsByDate, getPlayedDatesInRange, getWeekDays, getWeeklyPlayRecords, isoToday, setMilestoneCheck } from '../store/store'
+import { moodDisplay } from '../lib/mood'
 import { useActiveChildren, useChild, useDayPhoto, useHistory, useLastPlayedId, useMilestoneChecks } from '../store/useStore'
 import { shareActivity } from './share'
 import { SkillInfoModal } from '../components/SkillInfoModal'
@@ -57,7 +58,7 @@ const WeekStrip = ({
   onNext: () => void
   nextDisabled: boolean
 }) => (
-  <div className="card p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)] mb-4">
+  <div className="card p-4 mb-4">
     <div className="flex items-center gap-1">
       <button
         type="button"
@@ -150,8 +151,10 @@ export const Progress = () => {
   const dailyRecords = getPlayRecordsByDate(selectedDate, activeIds)
   const dailyIds = [...new Set(dailyRecords.map((r) => r.activityId))]
   const dailyNotes = new Map<string, string>()
+  const dailyMoods = new Map<string, string>()
   for (const r of dailyRecords) {
     if (r.note && !dailyNotes.has(r.activityId)) dailyNotes.set(r.activityId, r.note)
+    if (r.mood && !dailyMoods.has(r.activityId)) dailyMoods.set(r.activityId, moodDisplay(r.mood))
   }
   const dailyItems = dailyIds
     .map((id) => {
@@ -159,7 +162,7 @@ export const Progress = () => {
       if (found) return { key: id, title: found.title, sub: `${found.durationMin} menit`, emoji: ACTIVITY_EMOJI[id] ?? '🧸', meta: CATEGORY_META[categoryFor(found)], href: `#/activity/${id}` }
       const rec = dailyRecords.find((r) => r.activityId === id)
       const cat = rec?.category ?? 'bermain'
-      return { key: id, title: rec?.title ?? id, sub: CATEGORY_META[cat].label, emoji: '📝', meta: CATEGORY_META[cat], href: null as string | null }
+      return { key: id, title: rec?.title ?? id, sub: CATEGORY_META[cat].label, emoji: '🧸', meta: CATEGORY_META[cat], href: null as string | null }
     })
   const selectedPhoto = useDayPhoto(selectedDate)
   const isToday = selectedDate === isoNow
@@ -167,10 +170,8 @@ export const Progress = () => {
   return (
     <AppShell active="progress">
       <header className="mb-4">
-        <h1 className="text-2xl font-black text-ink flex items-center gap-2">
-          Jurnal & Progres <span>🌱</span>
-        </h1>
-        <p className="text-xs font-bold text-ink/50 mt-0.5">Bersama {child?.name ?? 'si kecil'}</p>
+        <h1 className="text-2xl font-black text-ink tracking-tight leading-tight">Jurnal & Progres</h1>
+        <p className="text-xs font-bold text-ink/50 mt-1 leading-relaxed">Bersama {child?.name ?? 'si kecil'}</p>
       </header>
 
       <WeekStrip
@@ -205,9 +206,9 @@ export const Progress = () => {
 
       {tab === 'aktivitas' ? (
         <div>
-          <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] mb-4">
-            <h2 className="text-sm font-extrabold text-ink">{isToday ? 'Hari Ini' : `Tanggal ${selectedDate}`}</h2>
-            <p className="mt-1 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black">
+          <div className="card p-4 mb-4">
+            <h2 className="text-base font-black text-ink">{isToday ? 'Hari Ini' : `Tanggal ${selectedDate}`}</h2>
+            <p className="mt-1.5 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black">
               {dailyIds.length} aktivitas selesai
             </p>
             {selectedPhoto ? (
@@ -215,7 +216,7 @@ export const Progress = () => {
                 <img
                   src={selectedPhoto.dataUrl}
                   alt={selectedPhoto.caption ? `Momen: ${selectedPhoto.caption}` : 'Momen hari ini'}
-                  className="w-full max-h-56 object-cover rounded-2xl border-2 border-ink"
+                  className="w-full max-h-56 object-cover rounded-2xl border border-border-subtle"
                 />
                 {selectedPhoto.caption ? <p className="mt-1.5 text-xs font-bold text-ink/70">{selectedPhoto.caption}</p> : null}
               </div>
@@ -223,59 +224,64 @@ export const Progress = () => {
             {dailyItems.length ? (
               <ul className="mt-3 space-y-2.5">
                 {dailyItems.map((a) => (
-                  <li key={a.key} className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-paper px-3 py-2">
+                  <li key={a.key} className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white px-3 py-2.5">
                     <span className={`flex items-center justify-center w-11 h-11 rounded-2xl ${a.meta.tile} border border-ink/10 shrink-0 text-2xl`}>
                       {a.emoji}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className={`text-xs font-black ${a.meta.text}`}>{a.meta.label}</p>
+                      <p className={`text-[11px] font-black ${a.meta.text}`}>{a.meta.label}</p>
                       <p className="text-sm font-black text-ink leading-tight truncate">{a.title}</p>
-                      <p className="text-xs font-bold text-ink/60">{a.sub} • ✓ Selesai</p>
-                      {dailyNotes.get(a.key) ? <p className="mt-0.5 text-xs font-bold text-ink/60">📝 {dailyNotes.get(a.key)}</p> : null}
+                      <p className="text-xs font-bold text-ink/60">{a.sub} · Selesai{dailyMoods.get(a.key) ? ` · ${dailyMoods.get(a.key)}` : ''}</p>
+                      {dailyNotes.get(a.key) ? <p className="mt-0.5 truncate text-xs font-bold text-ink/60">{dailyNotes.get(a.key)}</p> : null}
                     </div>
                     {a.href ? (
-                      <a href={a.href} className="text-xs font-black text-amber-900 bg-candy-yellow/40 px-3 py-1.5 rounded-xl">
-                        Lihat →
+                      <a href={a.href} className="rounded-full bg-candy-peach px-2.5 py-1 text-xs font-black text-ink shrink-0">
+                        Lihat
                       </a>
                     ) : null}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-xs font-semibold text-ink/50">Belum ada aktivitas tercatat hari ini.</p>
+              <div className="mt-3 flex items-center gap-3 rounded-2xl border border-border-subtle bg-paper px-3 py-3">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-sky">
+                  <Cari className="h-7 w-7" />
+                </span>
+                <p className="text-xs font-bold text-ink/60 leading-relaxed">Belum ada aktivitas tercatat hari ini.</p>
+              </div>
             )}
           </div>
 
-          <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-            <h2 className="text-sm font-extrabold text-ink">Ringkasan Minggu Ini</h2>
+          <div className="card p-4">
+            <h2 className="text-base font-black text-ink">Ringkasan Minggu Ini</h2>
             <p className="mt-1 text-sm font-black text-ink">
-              🌱 {weeklyRecords.length}x bermain • ⏱️ {weeklyMinutes} menit
+              {weeklyRecords.length}x bermain · {weeklyMinutes} menit
             </p>
             {weeklyFocus.length ? (
               <ul className="mt-2 space-y-1.5">
                 {weeklyFocus.map((s) => (
                   <li key={s.key} className="flex items-center justify-between text-xs font-bold text-ink/80">
                     <span>{s.label}</span>
-                    <span className="font-extrabold text-ink bg-paper px-2 py-0.5 rounded-lg border border-border-subtle/40">{s.count}x</span>
+                    <span className="chip">{s.count}x</span>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-1 text-xs font-semibold text-ink/50">Mainkan aktivitas pertama minggu ini yuk.</p>
+              <p className="mt-1 text-xs font-bold text-ink/60">Mainkan aktivitas pertama minggu ini yuk.</p>
             )}
           </div>
         </div>
       ) : (
         <div>
           {lastPlayed ? (
-            <div className="card mb-4 p-4 bg-white border border-border-subtle rounded-2xl flex items-center justify-between shadow-[0_4px_16px_rgba(0,0,0,0.03)] card-enter">
-              <div>
+            <div className="card mb-4 p-4 flex items-center justify-between gap-3 card-enter">
+              <div className="min-w-0">
                 <p className="text-xs font-bold text-ink/50">Baru selesai dimainkan:</p>
-                <p className="text-sm font-extrabold text-ink leading-snug mt-0.5">{lastPlayed.title}</p>
+                <p className="text-sm font-black text-ink leading-snug mt-0.5 truncate">{lastPlayed.title}</p>
               </div>
               <button
                 type="button"
-                className="checkin-option px-3 py-1.5 min-h-[36px] text-xs font-extrabold rounded-xl"
+                className="checkin-option px-3 py-1.5 min-h-[44px] text-xs font-extrabold rounded-xl shrink-0"
                 onClick={() => shareActivity(lastPlayed)}
               >
                 Bagikan
@@ -283,33 +289,30 @@ export const Progress = () => {
             </div>
           ) : null}
 
-          <div className="card mb-4 px-4 py-3 bg-white border border-border-subtle rounded-2xl flex items-center justify-between shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
-            <span className="text-xs font-extrabold text-ink">Minggu ini</span>
-            <span className="text-xs font-bold text-ink/60 flex items-center gap-2">
-              <span>🌱 {weeklyRecords.length}x bermain</span>
-              <span>•</span>
-              <span>⏱️ {weeklyMinutes} menit</span>
+          <div className="card mb-4 p-4 flex items-center justify-between gap-3">
+            <span className="text-xs font-black text-ink">Minggu ini</span>
+            <span className="text-xs font-bold text-ink/60">
+              {weeklyRecords.length}x bermain · {weeklyMinutes} menit
             </span>
           </div>
 
-          <div className="card p-5 bg-white border border-border-subtle rounded-3xl text-center shadow-[0_4px_20px_rgba(0,0,0,0.04)] mb-4">
-            <p className="text-xs font-extrabold uppercase tracking-wider text-ink/40 mb-2">Taman Bermain</p>
+          <div className="card mb-4 p-4 text-center">
+            <p className="text-xs font-black uppercase tracking-wide text-ink/50 mb-2">Taman Bermain</p>
             <div className="my-2 flex justify-center items-center gap-2 h-20">
-              <span className="text-4xl filter drop-shadow">🌱</span>
-              <span className="text-5xl filter drop-shadow">{stage.emoji}</span>
-              <span className="text-4xl filter drop-shadow">🌿</span>
+              <Tunas className="h-12 w-12" />
+              <span className="text-5xl filter drop-shadow" aria-hidden="true">{stage.emoji}</span>
             </div>
-            <p className="text-base font-extrabold text-emerald-800 bg-emerald-50 inline-block px-3 py-1 rounded-full border border-emerald-100 mt-1">
+            <p className="rounded-full border border-pine/15 bg-candy-mint/40 inline-block px-3 py-1 text-sm font-black text-pine-deep mt-1">
               {count} aktivitas selesai
             </p>
-            <p className="text-xs font-semibold text-ink/60 mt-2">
+            <p className="text-xs font-bold text-ink/60 mt-2 leading-relaxed">
               {pct >= 100 ? 'Bulan ini luar biasa subur!' : 'Semangat terus menemani si kecil tumbuh mekar!'}
             </p>
           </div>
 
-          <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] mb-4">
-            <h2 className="text-sm font-extrabold text-ink">Tonggak {bucketLabel(milestoneBucket)}</h2>
-            <p className="mt-1 text-xs font-semibold text-ink/50">Setiap anak berbeda kecepatannya. Centang yang sudah terlihat, ini stimulasi bukan target wajib.</p>
+          <div className="card mb-4 p-4">
+            <h2 className="text-base font-black text-ink">Tonggak {bucketLabel(milestoneBucket)}</h2>
+            <p className="mt-1 text-xs font-bold text-ink/60 leading-relaxed">Setiap anak berbeda kecepatannya. Centang yang sudah terlihat, ini stimulasi bukan target wajib.</p>
             <ul data-testid="milestone-list" className="mt-3 space-y-2">
               {milestonesForBucket(milestoneBucket).map((m) => {
                 const done = milestoneChecks[m.id] !== undefined
@@ -329,29 +332,28 @@ export const Progress = () => {
                 )
               })}
             </ul>
-            <p className="mt-3 text-xs font-semibold text-ink/50">Bukan penilaian dokter. Bila ada yang dikhawatirkan, konsultasikan ke dokter anak ya, Bunda.</p>
+            <p className="mt-3 text-xs font-bold text-ink/60 leading-relaxed">Bukan penilaian dokter. Bila ada yang dikhawatirkan, konsultasikan ke dokter anak ya, Bunda.</p>
           </div>
 
-          <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-            <div className="flex items-center justify-between mb-3">
-              <h2 className="text-sm font-extrabold text-ink">Yang sudah dieksplorasi</h2>
-              <span className="text-[11px] font-bold text-ink/40">Ketuk untuk detail 💡</span>
+          <div className="card p-4">
+            <div className="flex items-center justify-between mb-3 gap-2">
+              <h2 className="text-base font-black text-ink">Yang sudah dieksplorasi</h2>
+              <span className="text-[11px] font-bold text-ink/50">Ketuk untuk detail</span>
             </div>
             {focus.length ? (
-              <ul className="space-y-2">
+              <ul className="space-y-1">
                 {focus.map((s) => (
                   <li key={s.key}>
                     <button
                       type="button"
                       onClick={() => setSelectedSkill(s.key)}
-                      className="w-full flex items-center justify-between text-xs font-bold p-2 -mx-2 rounded-xl hover:bg-paper/80 transition-colors text-left cursor-pointer"
+                      className="w-full flex items-center justify-between gap-2 text-xs font-bold p-2 rounded-2xl text-left cursor-pointer"
                     >
                       <span className="flex items-center gap-2 text-ink/80">
-                        <span className="w-2 h-2 rounded-full bg-candy-yellow shrink-0"></span>
+                        <span className="w-2 h-2 rounded-full bg-candy-yellow border border-ink/15 shrink-0"></span>
                         <span>{s.label}</span>
-                        <span className="text-[10px] text-ink/35">ℹ️</span>
                       </span>
-                      <span className="font-extrabold text-ink bg-paper px-2 py-0.5 rounded-lg border border-border-subtle/40">
+                      <span className="chip">
                         {s.count}x
                       </span>
                     </button>
@@ -359,7 +361,7 @@ export const Progress = () => {
                 ))}
               </ul>
             ) : (
-              <p className="text-xs font-semibold text-ink/50">Belum ada aktivitas tercatat bulan ini.</p>
+              <p className="text-xs font-bold text-ink/60">Belum ada aktivitas tercatat bulan ini.</p>
             )}
           </div>
 

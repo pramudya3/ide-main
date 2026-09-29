@@ -1,9 +1,12 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Btn, SectionLabel } from './Ui'
 import { useEscapeKey } from './useEscapeKey'
 import { Buku, ParentChild } from './icons'
 import { CATEGORY_META } from '../data/activities'
 import type { BankActivity } from '../data/bankActivities'
+import { MOODS } from '../lib/mood'
+import type { MoodKey } from '../lib/mood'
+import { ObservasiPicker } from './ObservasiPicker'
 import { addPlayRecord } from '../store/store'
 
 export interface BankDetail {
@@ -22,28 +25,40 @@ export const BankModal = ({
   open: boolean
   bank: BankDetail | null
   onClose: () => void
-  onSaveNote?: (note: string) => void
+  onSaveNote?: (note: string, mood: MoodKey | null) => void
 }) => {
   const noteRef = useRef<HTMLTextAreaElement>(null)
+  const [mood, setMood] = useState<MoodKey | null>(null)
+  const [error, setError] = useState('')
   useEscapeKey(open, onClose)
 
   useEffect(() => {
-    if (open && noteRef.current) noteRef.current.value = ''
+    if (open) {
+      if (noteRef.current) noteRef.current.value = ''
+      setMood(null)
+      setError('')
+    }
   }, [open, bank])
 
   if (!open || !bank) return null
   const meta = CATEGORY_META[bank.category]
+  const validMood = mood && (MOODS as readonly string[]).includes(mood) ? mood : null
 
   const save = () => {
+    if (!validMood) {
+      setError('Pilih respons si kecil dulu ya, Bunda.')
+      return
+    }
     const note = noteRef.current?.value ?? ''
     if (onSaveNote) {
-      onSaveNote(note)
+      onSaveNote(note, validMood)
     } else {
       addPlayRecord(bank.id, {
         source: 'bank',
         category: bank.category,
         title: bank.title,
-        note
+        note,
+        mood: validMood
       })
     }
     onClose()
@@ -81,8 +96,9 @@ export const BankModal = ({
         <div className="pt-4 space-y-3 overflow-y-auto">
           <h3 id="bank-modal-title" className="text-lg font-black text-ink leading-snug">{bank.title}</h3>
           <p className="text-sm font-bold text-ink/80 leading-relaxed">{bank.guide}</p>
+          <ObservasiPicker value={mood} onChange={setMood} />
           <div>
-            <SectionLabel>Catatan (opsional)</SectionLabel>
+            <SectionLabel>Catatan tambahan · opsional</SectionLabel>
             <textarea
               ref={noteRef}
               id="bank-note"
@@ -92,8 +108,9 @@ export const BankModal = ({
               maxLength={280}
             />
           </div>
+          {error ? <p className="text-sm font-bold text-red-600">{error}</p> : null}
           <Btn color="yellow" full className="min-h-[52px]" onClick={save}>
-            <span data-save-bank>Simpan</span>
+            <span data-save-bank>✓ Selesai & Simpan</span>
           </Btn>
         </div>
       </div>

@@ -128,6 +128,7 @@ describe('dasbor 3 kategori', () => {
     const host = renderScreen(<Home />)
     clickOn(host.querySelector('[data-bank-open="belajar"]')!)
     expect(host.querySelector('[data-testid="bank-modal"]')).not.toBeNull()
+    clickOn(host.querySelector('[data-obs="antusias"]')!)
     const note = host.querySelector('#bank-note') as HTMLTextAreaElement
     note.value = 'Huruf A lancar'
     note.dispatchEvent(new Event('input', { bubbles: true }))
@@ -135,6 +136,7 @@ describe('dasbor 3 kategori', () => {
     const saved = getHistory().find((r) => r.source === 'bank')
     expect(saved?.category).toBe('belajar')
     expect(saved?.note).toBe('Huruf A lancar')
+    expect(saved?.mood).toBe('antusias')
   })
 
   it('menyelesaikan saran bank tercatat bersumber bank', () => {
@@ -160,12 +162,11 @@ describe('dasbor 3 kategori', () => {
     expect(row.textContent).toContain('Membaca buku')
     expect(row.textContent).toContain('Huruf A dan B')
   })
-  it('menampilkan banner bebas screen time dan micro-copy anti-mom guilt', () => {
+  it('tidak menampilkan banner dan selebrasi berlebihan di beranda', () => {
     setProStatus(true)
     const host = renderScreen(<Home />)
-    expect(host.textContent).toContain('Bebas Screen Time')
-    expect(host.textContent).toContain('Letakkan HP Bunda')
-    expect(host.textContent).toContain('Bermain 5–10 menit sehari sudah cukup menstimulasi')
+    expect(host.textContent).not.toContain('Bebas Screen Time')
+    expect(host.textContent).not.toContain('Hebat sekali, Bunda! Seluruh aktivitas')
   })
   it('menampilkan tag sirkadian pada setiap kartu kategori', () => {
     setProStatus(true)

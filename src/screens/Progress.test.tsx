@@ -99,6 +99,19 @@ describe('Progress screen', () => {
     vi.useRealTimers()
   })
 
+  it('respons observasi tampil di daftar tanggal', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-09-22T10:00:00.000Z'))
+
+    addPlayRecord('masuk-keluar', { mood: 'antusias', note: 'Ikut sampai selesai' })
+
+    const host = renderScreen(<Progress />)
+    expect(host.textContent).toContain('😊 Antusias')
+    expect(host.textContent).toContain('Ikut sampai selesai')
+
+    vi.useRealTimers()
+  })
+
   it('entri manual dan catatan tampil di daftar tanggal', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-09-22T10:00:00.000Z'))

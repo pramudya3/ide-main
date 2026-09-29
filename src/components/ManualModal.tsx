@@ -5,6 +5,9 @@ import { CATEGORIES, CATEGORY_META } from '../data/activities'
 import type { Category } from '../data/activities'
 import { MANUAL_TEMPLATES, manualTemplatesByCategory } from '../data/manualTemplates'
 import { guideFor } from '../data/manualGuides'
+import { MOODS } from '../lib/mood'
+import type { MoodKey } from '../lib/mood'
+import { ObservasiPicker } from './ObservasiPicker'
 import { addPlayRecord } from '../store/store'
 import { useActiveChildren } from '../store/useStore'
 import { childBucket } from '../lib/child'
@@ -21,6 +24,7 @@ export const ManualModal = ({
 }) => {
   const [cat, setCat] = useState<Category | null>(category)
   const [selected, setSelected] = useState<string | null>(null)
+  const [mood, setMood] = useState<MoodKey | null>(null)
   const [error, setError] = useState('')
   const titleRef = useRef<HTMLInputElement>(null)
   const noteRef = useRef<HTMLTextAreaElement>(null)
@@ -39,6 +43,7 @@ export const ManualModal = ({
     if (open) {
       setCat(category)
       setSelected(null)
+      setMood(null)
       setError('')
     }
   }, [category, open])
@@ -51,15 +56,21 @@ export const ManualModal = ({
     const template = templates.find((t) => t.id === selected) ?? null
     const freeTitle = titleRef.current?.value.trim() ?? ''
     const title = template?.title ?? freeTitle
+    const validMood = mood && (MOODS as readonly string[]).includes(mood) ? mood : null
     if (!cat || !title) {
       setError('Pilih salah satu template atau tulis sendiri ya, Bunda.')
+      return
+    }
+    if (!validMood) {
+      setError('Pilih respons si kecil dulu ya, Bunda.')
       return
     }
     addPlayRecord(template ? `manual:${template.id}` : 'manual:bebas', {
       source: 'manual',
       category: cat === 'bermain' ? 'bermain' : cat,
       title,
-      note: noteRef.current?.value ?? ''
+      note: noteRef.current?.value ?? '',
+      mood: validMood
     })
     onClose()
   }
@@ -125,8 +136,9 @@ export const ManualModal = ({
               maxLength={80}
             />
           </div>
+          <ObservasiPicker value={mood} onChange={setMood} />
           <div>
-            <SectionLabel>Catatan</SectionLabel>
+            <SectionLabel>Catatan tambahan · opsional</SectionLabel>
             <p className="text-xs font-bold text-ink/60 mt-1">{activePrompt}</p>
             {guide ? (
               <div data-testid="manual-guide" className="mt-2 rounded-2xl bg-candy-sky/40 border border-ink/10 px-3.5 py-2.5">
@@ -152,7 +164,7 @@ export const ManualModal = ({
           </div>
           {error ? <p className="text-sm font-bold text-red-600">{error}</p> : null}
           <Btn color="yellow" full className="min-h-[52px]" onClick={save}>
-            <span data-save-manual>Simpan aktivitas</span>
+            <span data-save-manual>✓ Selesai & Simpan</span>
           </Btn>
         </div>
       </div>
