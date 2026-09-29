@@ -195,7 +195,8 @@ describe('dasbor 3 kategori', () => {
       expect(lain.idea).toBe(bermain.idea)
       expect(lain.slot.endsWith(' · KAT')).toBe(true)
       expect(lain.labels).toEqual(['done', 'browse', 'manual'])
-      expect(lain.controls).toEqual(bermain.controls)    }
+      expect(lain.controls).toEqual(bermain.controls)
+    }
     expect(bermain.controls[0]).toContain('Tandai selesai')
     expect(bermain.controls[1]).toContain('Cari ide lain')
     expect(bermain.controls[2]).toContain('Catat aktivitas lain')
