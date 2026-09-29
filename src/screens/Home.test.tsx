@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Home, greetingForHour } from './Home'
-import { addChild, storeReady, resetStore, updateChild, getChildren, isoToday, setProStatus } from '../store/store'
+import { addChild, storeReady, resetStore, updateChild, getChildren, getHistory, isoToday, setDayPhoto, setProStatus } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 beforeEach(async () => {
   document.body.innerHTML = ''
@@ -16,15 +16,33 @@ describe('Home', () => {
     expect(host.textContent).toContain(', Bunda!')
     expect(host.textContent).not.toContain('Hai, Raka!')
     expect(host.textContent).toContain('Raka')
-    expect(host.textContent).toContain('Mulai bermain')
+    expect(host.textContent).toContain('Mulai')
   })
 
-  it('tombol Ide lain tetap ada setelah ditekan', () => {
+  it('tidak ada tombol Ide lain pada dasbor', () => {
     const host = renderScreen(<Home />)
-    const ideLain = () => [...host.querySelectorAll('button')].find((b) => b.textContent === 'Ide lain')
-    expect(ideLain()).not.toBeUndefined()
-    clickOn(ideLain()!)
-    expect(ideLain()).not.toBeUndefined()
+    const ideLain = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Ide lain')
+    expect(ideLain).toBeUndefined()
+  })
+
+  it('tautan lihat semua aktivitas hari ini mengarah ke menu jurnal', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    const tautan = [...host.querySelectorAll('a')].find((a) => a.textContent?.includes('Lihat semua aktivitas hari ini'))
+    expect(tautan).not.toBeUndefined()
+    expect(tautan!.getAttribute('href')).toBe('#/progress')
+  })
+
+  it('blok progres (titik dan hitungan) berada di poin kedua kartu', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    const kartu = host.querySelector('#idea-slot')!
+    const judul = kartu.querySelector('h2')!
+    const progres = kartu.querySelector('[data-testid="daily-progress"]')!
+    expect(judul.textContent).toContain('Aktivitas Hari Ini')
+    expect(progres.textContent).toContain('aktivitas selesai')
+    expect(progres.getAttribute('aria-label')).toContain('aktivitas selesai')
+    expect(kartu.innerHTML.indexOf('Aktivitas Hari Ini') < kartu.innerHTML.indexOf('data-testid="daily-progress"')).toBe(true)
   })
 
   it('tanpa bawaan tidak menampilkan chip saringan', () => {
@@ -51,12 +69,37 @@ describe('Home', () => {
   })
 })
 
-describe('dasbor 5 harian', () => {
-  it('menampilkan judul dan 5 aktivitas hari ini', () => {
+describe('dasbor 3 kategori', () => {
+  it('menampilkan momen foto dan 3 baris kategori', () => {
     setProStatus(true)
     const host = renderScreen(<Home />)
-    expect(host.textContent).toContain('Aktivitas Hari Ini')
-    expect(host.querySelectorAll('[data-testid^="daily-item-"]')).toHaveLength(5)
+    expect(host.querySelector('[data-testid="momen-hari-ini"]')).not.toBeNull()
+    expect(host.querySelector('[data-testid="daily-cat-bermain"]')).not.toBeNull()
+    expect(host.querySelector('[data-testid="daily-cat-belajar"]')).not.toBeNull()
+    expect(host.querySelector('[data-testid="daily-cat-mandiri"]')).not.toBeNull()
+  })
+  it('centang cepat mencatat aktivitas bermain', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    clickOn(host.querySelector('[data-check="bermain"]')!)
+    expect(getHistory()).toHaveLength(1)
+    expect(getHistory()[0].source).toBe('ide')
+    expect(getHistory()[0].category).toBe('bermain')
+  })
+  it('foto tersimpan tampil sebagai thumbnail', () => {
+    setDayPhoto(isoToday(), { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
+    const host = renderScreen(<Home />)
+    const img = host.querySelector('[data-testid="momen-hari-ini"] img') as HTMLImageElement | null
+    expect(img?.src).toContain('data:image/jpeg;base64,AAA')
+    expect(host.textContent).toContain('Main pagi ini')
+  })
+  it('entri manual tampil di baris belajar beserta catatan', async () => {
+    const { addPlayRecord } = await import('../store/store')
+    addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku', note: 'Huruf A dan B' })
+    const host = renderScreen(<Home />)
+    const row = host.querySelector('[data-testid="daily-cat-belajar"]')!
+    expect(row.textContent).toContain('Membaca buku')
+    expect(row.textContent).toContain('Huruf A dan B')
   })
 })
 

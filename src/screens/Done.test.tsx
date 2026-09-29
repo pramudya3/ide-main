@@ -76,7 +76,7 @@ describe('Done', () => {
     clickOn(saveBtn!);
     expect(getHistory()).toHaveLength(1);
     const home = renderScreen(<Home />);
-    const mulai = [...home.querySelectorAll('a')].find((a) => a.textContent?.includes('Mulai bermain'));
+    const mulai = [...home.querySelectorAll('a')].find((a) => a.textContent?.includes('Mulai'));
     expect(mulai).not.toBeUndefined();
     expect(mulai!.getAttribute('href')).not.toBe('#/activity/masuk-keluar');
   });
@@ -91,13 +91,13 @@ describe('Done', () => {
     expect(getHistory()).toHaveLength(1);
 
     let home = renderScreen(<Home />);
-    let mulai = [...home.querySelectorAll('a')].find((a) => a.textContent?.includes('Mulai bermain'));
+    let mulai = [...home.querySelectorAll('a')].find((a) => a.textContent?.includes('Mulai'));
     expect(mulai).not.toBeUndefined();
     expect(mulai!.getAttribute('href')).not.toBe('#/activity/masuk-keluar');
     const newIdea = mulai!.getAttribute('href');
 
     home = renderScreen(<Home />);
-    mulai = [...home.querySelectorAll('a')].find((a) => a.textContent?.includes('Mulai bermain'));
+    mulai = [...home.querySelectorAll('a')].find((a) => a.textContent?.includes('Mulai'));
     expect(mulai!.getAttribute('href')).toBe(newIdea);
   });
 });

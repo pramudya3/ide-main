@@ -1,0 +1,135 @@
+import { useEffect, useRef, useState } from 'react'
+import { Btn, SectionLabel } from './Ui'
+import { useEscapeKey } from './useEscapeKey'
+import { CATEGORIES, CATEGORY_META } from '../data/activities'
+import type { Category } from '../data/activities'
+import { MANUAL_TEMPLATES, manualTemplatesByCategory } from '../data/manualTemplates'
+import { addPlayRecord } from '../store/store'
+
+export const ManualModal = ({
+  open,
+  category,
+  onClose
+}: {
+  open: boolean
+  category: 'belajar' | 'mandiri' | null
+  onClose: () => void
+}) => {
+  const [cat, setCat] = useState<Category | null>(category)
+  const [selected, setSelected] = useState<string | null>(null)
+  const [error, setError] = useState('')
+  const titleRef = useRef<HTMLInputElement>(null)
+  const noteRef = useRef<HTMLTextAreaElement>(null)
+  useEscapeKey(open, onClose)
+
+  useEffect(() => {
+    if (open) {
+      setCat(category)
+      setSelected(null)
+      setError('')
+    }
+  }, [category, open])
+
+  if (!open) return null
+
+  const templates = cat ? manualTemplatesByCategory(cat) : MANUAL_TEMPLATES
+
+  const save = () => {
+    const template = templates.find((t) => t.id === selected) ?? null
+    const freeTitle = titleRef.current?.value.trim() ?? ''
+    const title = template?.title ?? freeTitle
+    if (!cat || !title) {
+      setError('Pilih salah satu template atau tulis sendiri ya, Bunda.')
+      return
+    }
+    addPlayRecord(template ? `manual:${template.id}` : 'manual:bebas', {
+      source: 'manual',
+      category: cat === 'bermain' ? 'bermain' : cat,
+      title,
+      note: noteRef.current?.value ?? ''
+    })
+    onClose()
+  }
+
+  const activePrompt = templates.find((t) => t.id === selected)?.prompt ?? 'Ada momen apa hari ini?'
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs overflow-y-auto">
+      <div className="card p-5 bg-white border border-border-subtle rounded-3xl max-w-md w-full my-auto shadow-2xl card-enter max-h-[90vh] flex flex-col">
+        <div className="flex items-center justify-between pb-3 border-b border-border-subtle shrink-0">
+          <h3 className="text-lg font-black text-ink">Tambah Aktivitas</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Tutup"
+            className="checkin-option w-11 min-h-[44px] rounded-xl p-0 text-lg font-black"
+          >
+            ✕
+          </button>
+        </div>
+        <div className="pt-4 space-y-4 overflow-y-auto">
+          <div>
+            <SectionLabel>Kategori</SectionLabel>
+            <div className="flex flex-wrap gap-2 mt-1.5">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => {
+                    setCat(c)
+                    setSelected(null)
+                  }}
+                  className={`checkin-option px-3.5 min-h-[46px] text-sm font-extrabold${cat === c ? ' is-selected' : ''}`}
+                >
+                  {CATEGORY_META[c].label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <SectionLabel>Template</SectionLabel>
+            <div className="flex flex-wrap gap-2 mt-1.5">
+              {templates.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  data-template={t.id}
+                  onClick={() => setSelected(t.id)}
+                  className={`checkin-option px-3.5 min-h-[46px] text-sm font-extrabold${selected === t.id ? ' is-selected' : ''}`}
+                >
+                  {t.title}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <SectionLabel>Atau tulis sendiri</SectionLabel>
+            <input
+              ref={titleRef}
+              type="text"
+              placeholder="mis. Menyiram tanaman"
+              className="input mt-1.5"
+              maxLength={80}
+            />
+          </div>
+          <div>
+            <SectionLabel>Catatan</SectionLabel>
+            <p className="text-xs font-bold text-ink/60 mt-1">{activePrompt}</p>
+            <textarea
+              ref={noteRef}
+              id="manual-note"
+              rows={2}
+              placeholder="Tulis catatan singkat..."
+              className="input mt-1.5"
+              maxLength={280}
+            />
+          </div>
+          {error ? <p className="text-sm font-bold text-red-600">{error}</p> : null}
+          <Btn color="yellow" full className="min-h-[52px]" onClick={save}>
+            <span data-save-manual>Simpan aktivitas</span>
+          </Btn>
+        </div>
+      </div>
+    </div>
+  )
+}

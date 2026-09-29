@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { act } from 'react'
 import { Progress } from './Progress'
-import { addChild, storeReady, resetStore, addPlayRecord } from '../store/store'
+import { addChild, storeReady, resetStore, addPlayRecord, setDayPhoto } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 
 beforeEach(async () => {
@@ -22,22 +22,18 @@ describe('Progress screen', () => {
     const host = renderScreen(<Progress />)
 
     expect(host.textContent).toContain('1x bermain')
-    expect(host.textContent).toContain('1 dari 5 aktivitas selesai')
+    expect(host.textContent).toContain('1 aktivitas selesai')
 
-    const dayCols = [...host.querySelectorAll('.flex.flex-col.items-center.gap-1\\.5')]
-    expect(dayCols).toHaveLength(7)
+    const senBtn = host.querySelector('[data-date="2026-09-21"]')
+    const selBtn = host.querySelector('[data-date="2026-09-22"]')
+    const kamBtn = host.querySelector('[data-date="2026-09-24"]')
 
-    const senCol = dayCols.find((col) => col.textContent?.includes('Sen'))
-    const selCol = dayCols.find((col) => col.textContent?.includes('Sel'))
-    const rabCol = dayCols.find((col) => col.textContent?.includes('Rab'))
+    expect(senBtn?.textContent).not.toContain('✓')
+    expect(kamBtn?.textContent).not.toContain('✓')
+    expect(selBtn?.getAttribute('aria-current')).toBe('date')
 
-    expect(senCol?.textContent).toContain('•')
-    expect(senCol?.textContent).not.toContain('✓')
-
-    expect(selCol?.textContent).toContain('✓')
-
-    expect(rabCol?.textContent).toContain('•')
-    expect(rabCol?.textContent).not.toContain('✓')
+    clickOn(senBtn!)
+    expect(selBtn?.textContent).toContain('✓')
 
     vi.useRealTimers()
   })
@@ -52,11 +48,12 @@ describe('Progress screen', () => {
     const host = renderScreen(<Progress />)
 
     expect(host.textContent).toContain('2x bermain')
-    expect(host.textContent).toContain('2 dari 5 aktivitas selesai')
+    expect(host.textContent).toContain('2 aktivitas selesai')
 
-    const dayCols = [...host.querySelectorAll('.flex.flex-col.items-center.gap-1\\.5')]
-    const selCol = dayCols.find((col) => col.textContent?.includes('Sel'))
-    expect(selCol?.textContent).toContain('✓')
+    const selBtn = host.querySelector('[data-date="2026-09-22"]')
+    expect(selBtn?.getAttribute('aria-current')).toBe('date')
+    clickOn(host.querySelector('[data-date="2026-09-21"]')!)
+    expect(selBtn?.textContent).toContain('✓')
 
     vi.useRealTimers()
   })
@@ -67,13 +64,105 @@ describe('Progress screen', () => {
 
     const host = renderScreen(<Progress />)
     expect(host.textContent).toContain('0x bermain')
-    expect(host.textContent).toContain('0 dari 5 aktivitas selesai')
+    expect(host.textContent).toContain('0 aktivitas selesai')
 
     act(() => {
       addPlayRecord('masuk-keluar')
     })
     expect(host.textContent).toContain('1x bermain')
-    expect(host.textContent).toContain('1 dari 5 aktivitas selesai')
+    expect(host.textContent).toContain('1 aktivitas selesai')
+
+    vi.useRealTimers()
+  })
+
+  it('penanggal ala gambar: navigasi minggu menyeberang bulan', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-09-28T10:00:00.000Z'))
+
+    const host = renderScreen(<Progress />)
+    expect(host.textContent).toContain('September 2026')
+    const strip = host.querySelector('[data-testid="journal-date-strip"]')!
+    const dates = [...strip.querySelectorAll('[data-date]')].map((b) => b.getAttribute('data-date'))
+    expect(dates).toEqual(['2026-09-28', '2026-09-29', '2026-09-30', '2026-10-01', '2026-10-02', '2026-10-03', '2026-10-04'])
+    expect(host.querySelector('[data-date="2026-09-28"]')?.getAttribute('aria-current')).toBe('date')
+    expect(host.querySelector('[data-date="2026-09-29"]')?.hasAttribute('disabled')).toBe(true)
+
+    clickOn(host.querySelector('[aria-label="Minggu sebelumnya"]')!)
+    const prev = [...host.querySelectorAll('[data-testid="journal-date-strip"] [data-date]')].map((b) => b.getAttribute('data-date'))
+    expect(prev[0]).toBe('2026-09-21')
+    expect(prev[6]).toBe('2026-09-27')
+
+    clickOn(host.querySelector('[aria-label="Minggu berikutnya"]')!)
+    const back = [...host.querySelectorAll('[data-testid="journal-date-strip"] [data-date]')].map((b) => b.getAttribute('data-date'))
+    expect(back[0]).toBe('2026-09-28')
+
+    vi.useRealTimers()
+  })
+
+  it('entri manual dan catatan tampil di daftar tanggal', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-09-22T10:00:00.000Z'))
+
+    addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku', note: 'Huruf A dan B' })
+
+    const host = renderScreen(<Progress />)
+    expect(host.textContent).toContain('Membaca buku')
+    expect(host.textContent).toContain('Huruf A dan B')
+
+    vi.useRealTimers()
+  })
+
+  it('foto hari yang dipilih tampil beserta caption', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-09-22T10:00:00.000Z'))
+
+    setDayPhoto('2026-09-22', { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
+
+    const host = renderScreen(<Progress />)
+    const img = host.querySelector('[data-testid="journal-photo"] img') as HTMLImageElement | null
+    expect(img?.src).toContain('data:image/jpeg;base64,AAA')
+    expect(host.textContent).toContain('Main pagi ini')
+
+    vi.useRealTimers()
+  })
+
+  it('satu penanggal di atas tab dipakai bersama kedua tab', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-09-30T10:00:00.000Z'))
+
+    const host = renderScreen(<Progress />)
+    const strip = host.querySelector('[data-testid="journal-date-strip"]')!
+    const tabs = host.querySelector('[data-testid="tab-aktivitas"]')!
+    expect(strip.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+
+    clickOn(host.querySelector('[data-date="2026-09-29"]')!)
+    clickOn(host.querySelector('[data-testid="tab-perkembangan"]')!)
+    expect(host.querySelectorAll('[data-testid="journal-date-strip"]').length).toBe(1)
+    clickOn(host.querySelector('[data-testid="tab-aktivitas"]')!)
+    expect(host.querySelector('[data-date="2026-09-29"]')?.getAttribute('aria-current')).toBe('date')
+
+    vi.useRealTimers()
+  })
+
+  it('tombol panah minggu tanpa padding jepit agar ikon penuh', () => {
+    const host = renderScreen(<Progress />)
+    for (const label of ['Minggu sebelumnya', 'Minggu berikutnya']) {
+      const btn = host.querySelector(`[aria-label="${label}"]`)!
+      expect(btn.className).toContain('p-0')
+      expect(btn.querySelector('svg')).not.toBeNull()
+    }
+  })
+
+  it('tab perkembangan memakai penanggal yang sama dan bisa pindah minggu', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-09-28T10:00:00.000Z'))
+
+    const host = renderScreen(<Progress />)
+    clickOn(host.querySelector('[data-testid="tab-perkembangan"]')!)
+    const strip = host.querySelector('[data-testid="journal-date-strip"]')!
+    expect(strip.querySelectorAll('[data-date]').length).toBe(7)
+    clickOn(host.querySelector('[aria-label="Minggu sebelumnya"]')!)
+    expect(host.querySelector('[data-date="2026-09-21"]')).not.toBeNull()
 
     vi.useRealTimers()
   })

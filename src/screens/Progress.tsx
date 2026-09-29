@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { AppShell } from '../components/AppShell'
-import { ACTIVITIES, ACTIVITY_EMOJI } from '../data/activities'
+import { Chevron } from '../components/icons'
+import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, categoryFor } from '../data/activities'
 import { countSkillPlays } from '../lib/skillStats'
-import { getMonthlyPlayRecords, getPlayRecordsByDate, getWeekDays, getWeeklyPlayRecords, isoToday } from '../store/store'
-import { useActiveChildren, useChild, useHistory, useLastPlayedId } from '../store/useStore'
+import { getMonthlyPlayRecords, getPlayRecordsByDate, getPlayedDatesInRange, getWeekDays, getWeeklyPlayRecords, isoToday } from '../store/store'
+import { useActiveChildren, useChild, useDayPhoto, useHistory, useLastPlayedId } from '../store/useStore'
 import { shareActivity } from './share'
 import { SkillInfoModal } from '../components/SkillInfoModal'
 
@@ -18,6 +19,91 @@ const monthLabel = (iso: string): string => {
   const [y, m] = iso.split('-').map(Number)
   return new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(new Date(y, m - 1, 1))
 }
+
+const dateAria = (iso: string): string => {
+  const d = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)))
+  return `Pilih tanggal ${new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(d)}`
+}
+
+const addDaysIso = (iso: string, delta: number): string => {
+  const d = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)))
+  d.setDate(d.getDate() + delta)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+}
+
+interface WeekDay {
+  dayName: string
+  iso: string
+}
+
+const WeekStrip = ({
+  week,
+  selectedDate,
+  playedDates,
+  isoNow,
+  onSelect,
+  onPrev,
+  onNext,
+  nextDisabled
+}: {
+  week: WeekDay[]
+  selectedDate: string
+  playedDates: Set<string>
+  isoNow: string
+  onSelect: (iso: string) => void
+  onPrev: () => void
+  onNext: () => void
+  nextDisabled: boolean
+}) => (
+  <div className="card p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)] mb-4">
+    <div className="flex items-center gap-1">
+      <button
+        type="button"
+        aria-label="Minggu sebelumnya"
+        onClick={onPrev}
+        className="checkin-option w-11 min-h-[44px] rounded-xl p-0 shrink-0 flex items-center justify-center"
+      >
+        <Chevron className="w-[22px] h-[22px]" />
+      </button>
+      <p className="flex-1 text-center text-sm font-black text-ink">{monthLabel(week[0].iso)}</p>
+      <button
+        type="button"
+        aria-label="Minggu berikutnya"
+        onClick={onNext}
+        disabled={nextDisabled}
+        className="checkin-option w-11 min-h-[44px] rounded-xl p-0 shrink-0 disabled:opacity-40 flex items-center justify-center"
+      >
+        <Chevron className="w-[22px] h-[22px]" flip />
+      </button>
+    </div>
+    <div data-testid="journal-date-strip" className="flex flex-1 items-center justify-between pt-2 tabular-nums">
+      {week.map((d) => {
+        const isDone = playedDates.has(d.iso)
+        const selected = d.iso === selectedDate
+        const future = d.iso > isoNow
+        return (
+          <button
+            key={d.iso}
+            type="button"
+            data-date={d.iso}
+            disabled={future}
+            aria-current={selected ? 'date' : undefined}
+            aria-label={dateAria(d.iso)}
+            onClick={() => onSelect(d.iso)}
+            className="rounded-2xl px-1 py-1 min-h-[44px] shrink-0 min-w-[44px] disabled:opacity-40"
+          >
+            <span className="flex flex-col items-center gap-1.5">
+              <span className="text-[10px] font-bold text-ink/70">{d.dayName}</span>
+              <span className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-black ${selected ? 'bg-pine text-white' : isDone ? 'bg-candy-mint text-ink' : 'text-ink/70'}`}>
+                {selected || !isDone ? d.iso.slice(8, 10).replace(/^0/, '') : '✓'}
+              </span>
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  </div>
+)
 
 export const Progress = () => {
   const [tab, setTab] = useState<'aktivitas' | 'perkembangan'>('aktivitas')
@@ -36,20 +122,42 @@ export const Progress = () => {
   const lastPlayed = ACTIVITIES.find((a) => a.id === lastPlayedId) ?? null
   const focus = countSkillPlays(monthlyRecords)
 
-  const weekDays = getWeekDays(selectedDate)
   const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)
-  const playedDatesThisWeek = new Set(weeklyRecords.map((r) => r.date))
+  const [weekOffset, setWeekOffset] = useState(0)
+  const stripWeek = getWeekDays(addDaysIso(isoNow, weekOffset * 7))
+  const playedStripDates = getPlayedDatesInRange(stripWeek[0].iso, stripWeek[stripWeek.length - 1].iso, activeIds)
   const weeklyMinutes = weeklyRecords.reduce((total, r) => {
     const act = ACTIVITIES.find((a) => a.id === r.activityId)
     return total + (act?.durationMin ?? 5)
   }, 0)
-  const weeklyFocus = countSkillPlays(weeklyRecords).slice(0, 3)
+  const weeklyFocus = (() => {
+    const counts = new Map<string, number>()
+    for (const r of weeklyRecords) {
+      const c = r.category ?? (ACTIVITIES.find((x) => x.id === r.activityId) ? categoryFor(ACTIVITIES.find((x) => x.id === r.activityId)!) : null)
+      if (!c) continue
+      counts.set(c, (counts.get(c) ?? 0) + 1)
+    }
+    return [...counts.entries()]
+      .map(([key, count]) => ({ key, label: CATEGORY_META[key as keyof typeof CATEGORY_META].label, count }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 3)
+  })()
 
   const dailyRecords = getPlayRecordsByDate(selectedDate, activeIds)
   const dailyIds = [...new Set(dailyRecords.map((r) => r.activityId))]
+  const dailyNotes = new Map<string, string>()
+  for (const r of dailyRecords) {
+    if (r.note && !dailyNotes.has(r.activityId)) dailyNotes.set(r.activityId, r.note)
+  }
   const dailyItems = dailyIds
-    .map((id) => ACTIVITIES.find((a) => a.id === id))
-    .filter((a): a is NonNullable<typeof a> => !!a)
+    .map((id) => {
+      const found = ACTIVITIES.find((a) => a.id === id)
+      if (found) return { key: id, title: found.title, sub: `${found.durationMin} menit`, emoji: ACTIVITY_EMOJI[id] ?? '🧸', meta: CATEGORY_META[categoryFor(found)], href: `#/activity/${id}` }
+      const rec = dailyRecords.find((r) => r.activityId === id)
+      const cat = rec?.category ?? 'bermain'
+      return { key: id, title: rec?.title ?? id, sub: CATEGORY_META[cat].label, emoji: '📝', meta: CATEGORY_META[cat], href: null as string | null }
+    })
+  const selectedPhoto = useDayPhoto(selectedDate)
   const isToday = selectedDate === isoNow
 
   return (
@@ -60,6 +168,17 @@ export const Progress = () => {
         </h1>
         <p className="text-xs font-bold text-ink/50 mt-0.5">Bersama {child?.name ?? 'si kecil'}</p>
       </header>
+
+      <WeekStrip
+        week={stripWeek}
+        selectedDate={selectedDate}
+        playedDates={playedStripDates}
+        isoNow={isoNow}
+        onSelect={setSelectedDate}
+        onPrev={() => setWeekOffset((o) => o - 1)}
+        onNext={() => setWeekOffset((o) => Math.min(0, o + 1))}
+        nextDisabled={weekOffset >= 0}
+      />
 
       <div className="mb-4 grid grid-cols-2 gap-2">
         <button
@@ -82,50 +201,39 @@ export const Progress = () => {
 
       {tab === 'aktivitas' ? (
         <div>
-          <div className="card p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)] mb-4">
-            <p className="text-center text-sm font-black text-ink">{monthLabel(selectedDate)}</p>
-            <div data-testid="journal-date-strip" className="flex justify-between items-center pt-2">
-              {weekDays.map((d) => {
-                const isDone = playedDatesThisWeek.has(d.iso)
-                const selected = d.iso === selectedDate
-                return (
-                  <button
-                    key={d.iso}
-                    type="button"
-                    data-date={d.iso}
-                    onClick={() => setSelectedDate(d.iso)}
-                    className={`rounded-2xl px-1 py-1 min-h-[44px]${selected ? ' bg-candy-yellow/40' : ''}`}
-                  >
-                    <div className="flex flex-col items-center gap-1.5">
-                      <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${isDone ? 'bg-emerald-600 text-white font-extrabold' : 'bg-paper text-ink/40'}`}>
-                        {isDone ? '✓' : '•'}
-                      </span>
-                      <span className="text-[10px] font-bold text-ink/50">{d.dayName}</span>
-                      <span className="text-[10px] font-black text-ink/70">{d.iso.slice(8, 10)}</span>
-                    </div>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
           <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)] mb-4">
             <h2 className="text-sm font-extrabold text-ink">{isToday ? 'Hari Ini' : `Tanggal ${selectedDate}`}</h2>
             <p className="mt-1 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black">
-              {dailyIds.length} dari 5 aktivitas selesai
+              {dailyIds.length} aktivitas selesai
             </p>
+            {selectedPhoto ? (
+              <div data-testid="journal-photo" className="mt-3">
+                <img
+                  src={selectedPhoto.dataUrl}
+                  alt={selectedPhoto.caption ? `Momen: ${selectedPhoto.caption}` : 'Momen hari ini'}
+                  className="w-full max-h-56 object-cover rounded-2xl border-2 border-ink"
+                />
+                {selectedPhoto.caption ? <p className="mt-1.5 text-xs font-bold text-ink/70">{selectedPhoto.caption}</p> : null}
+              </div>
+            ) : null}
             {dailyItems.length ? (
               <ul className="mt-3 space-y-2.5">
                 {dailyItems.map((a) => (
-                  <li key={a.id} className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-paper px-3 py-2">
-                    <span className="text-2xl">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
+                  <li key={a.key} className="flex items-center gap-3 rounded-2xl border-2 border-ink bg-paper px-3 py-2">
+                    <span className={`flex items-center justify-center w-11 h-11 rounded-2xl ${a.meta.tile} border border-ink/10 shrink-0 text-2xl`}>
+                      {a.emoji}
+                    </span>
                     <div className="flex-1 min-w-0">
+                      <p className={`text-xs font-black ${a.meta.text}`}>{a.meta.label}</p>
                       <p className="text-sm font-black text-ink leading-tight truncate">{a.title}</p>
-                      <p className="text-xs font-bold text-ink/60">{a.durationMin} menit • ✓ Selesai</p>
+                      <p className="text-xs font-bold text-ink/60">{a.sub} • ✓ Selesai</p>
+                      {dailyNotes.get(a.key) ? <p className="mt-0.5 text-xs font-bold text-ink/60">📝 {dailyNotes.get(a.key)}</p> : null}
                     </div>
-                    <a href={`#/activity/${a.id}`} className="text-xs font-black text-amber-900 bg-candy-yellow/40 px-3 py-1.5 rounded-xl">
-                      Lihat →
-                    </a>
+                    {a.href ? (
+                      <a href={a.href} className="text-xs font-black text-amber-900 bg-candy-yellow/40 px-3 py-1.5 rounded-xl">
+                        Lihat →
+                      </a>
+                    ) : null}
                   </li>
                 ))}
               </ul>
@@ -171,28 +279,13 @@ export const Progress = () => {
             </div>
           ) : null}
 
-          <div className="card p-4 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_16px_rgba(0,0,0,0.03)] mb-4">
-            <div className="flex items-center justify-between text-xs font-bold text-ink/60 mb-3">
-              <span className="font-extrabold text-ink">Minggu ini</span>
-              <span className="flex items-center gap-2">
-                <span>🌱 {weeklyRecords.length}x bermain</span>
-                <span>•</span>
-                <span>⏱️ {weeklyMinutes} menit</span>
-              </span>
-            </div>
-            <div className="flex justify-between items-center pt-1">
-              {weekDays.map((d) => {
-                const isDone = playedDatesThisWeek.has(d.iso)
-                return (
-                  <div key={d.dayName} className="flex flex-col items-center gap-1.5">
-                    <span className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${isDone ? 'bg-emerald-600 text-white font-extrabold' : 'bg-paper text-ink/40'}`}>
-                      {isDone ? '✓' : '•'}
-                    </span>
-                    <span className="text-[10px] font-bold text-ink/50">{d.dayName}</span>
-                  </div>
-                )
-              })}
-            </div>
+          <div className="card mb-4 px-4 py-3 bg-white border border-border-subtle rounded-2xl flex items-center justify-between shadow-[0_4px_16px_rgba(0,0,0,0.03)]">
+            <span className="text-xs font-extrabold text-ink">Minggu ini</span>
+            <span className="text-xs font-bold text-ink/60 flex items-center gap-2">
+              <span>🌱 {weeklyRecords.length}x bermain</span>
+              <span>•</span>
+              <span>⏱️ {weeklyMinutes} menit</span>
+            </span>
           </div>
 
           <div className="card p-5 bg-white border border-border-subtle rounded-3xl text-center shadow-[0_4px_20px_rgba(0,0,0,0.04)] mb-4">

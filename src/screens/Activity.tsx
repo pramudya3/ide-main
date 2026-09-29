@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn } from '../components/Ui'
 import { DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
-import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META } from '../data/activities'
+import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, ENERGY_META, SKILL_META, categoryFor } from '../data/activities'
 import { bucketLabel, childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
 import { addPlayRecord, isoToday, setLastPlayedId } from '../store/store'
@@ -73,6 +73,8 @@ export const Activity = ({ id }: { id: string }) => {
 
   if (!activity) return null
 
+  const meta = CATEGORY_META[categoryFor(activity)]
+
   const goDone = () => {
     setRunning(false)
     navigate(`#/selesai/${activity.id}`)
@@ -104,11 +106,12 @@ export const Activity = ({ id }: { id: string }) => {
       </div>
 
       <div className="card p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
-        <div className="flex items-center justify-center h-36 rounded-2xl bg-amber-50/70 border border-amber-100/60 mb-4">
+        <div className={`flex items-center justify-center h-36 rounded-2xl ${meta.tile} border border-ink/10 mb-4`}>
           <span className="emoji-kid text-6xl">{ACTIVITY_EMOJI[activity.id] ?? '🧸'}</span>
         </div>
 
-        <h1 className="text-2xl font-black leading-tight text-ink">{activity.title}</h1>
+        <p className={`text-xs font-black ${meta.text}`}>{meta.label}</p>
+        <h1 className="mt-0.5 text-2xl font-black leading-tight text-ink">{activity.title}</h1>
 
         {!isAgeMatched ? (
           <div className="mt-2.5 rounded-2xl bg-amber-50 border border-amber-200/80 px-3.5 py-2 text-sm font-black text-amber-900 flex items-center gap-2">
@@ -128,7 +131,7 @@ export const Activity = ({ id }: { id: string }) => {
           </span>
           <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-xl border border-border-subtle">
             {activity.location === 'outdoor' ? <LuarRumah className="w-4 h-4" /> : <DalamRumah className="w-4 h-4" />}
-            {activity.location === 'outdoor' ? 'Outdoor' : 'Indoor'}
+            {activity.location === 'outdoor' ? 'Luar rumah' : 'Dalam rumah'}
           </span>
           <span className="inline-flex items-center gap-1.5 bg-paper px-3 py-1.5 rounded-xl border border-border-subtle">
             <MainSekarang className="w-4 h-4" /> {ENERGY_META[activity.energy]?.label ?? activity.energy}

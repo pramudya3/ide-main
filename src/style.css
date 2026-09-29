@@ -21,6 +21,8 @@
   --color-candy-mint: #BAF0DD;
   --color-sage: #7BA883;
   --color-sage-soft: #E8F3EA;
+  --color-pine: #0F766E;
+  --color-pine-deep: #115E59;
   --color-cream-soft: #FFF9F0;
   --color-border-subtle: #EDE8DF;
 }
@@ -29,6 +31,17 @@
   body {
     background: var(--color-paper);
     color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-candy-yellow);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-candy-yellow);
+    color: var(--color-ink);
+  }
+  [data-testid='journal-date-strip'] {
+    font-variant-numeric: tabular-nums;
   }
 }
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { SectionLabel } from '../components/Ui'
-import { ACTIVITIES, ACTIVITY_EMOJI, ENERGY_META, SKILL_META } from '../data/activities'
+import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, ENERGY_META, SKILL_META, categoryFor } from '../data/activities'
 import { filterActivities } from '../lib/filter'
 import { bucketLabel, BUCKETS } from '../lib/child'
 import type { Activity, Bucket } from '../lib/types'
@@ -25,6 +25,7 @@ const Pill = ({ selected, onClick, label }: { selected: boolean; onClick: () => 
 
 const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; onLockedClick: () => void }) => {
   const free = isActivityFree(a.id, isPro)
+  const meta = CATEGORY_META[categoryFor(a)]
 
   if (!free) {
     return (
@@ -32,7 +33,7 @@ const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; 
         onClick={onLockedClick}
         className="card p-3.5 bg-white/85 border border-border-subtle rounded-2xl flex items-center gap-3.5 card-enter cursor-pointer hover:bg-amber-50/40 transition-colors"
       >
-        <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50/50 border border-amber-100/60 shrink-0 relative">
+        <div className={`flex items-center justify-center w-14 h-14 rounded-2xl ${meta.tile} border border-ink/10 shrink-0 relative`}>
           <span className="emoji-kid text-3xl opacity-40 blur-[0.5px]">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
           <div className="absolute inset-0 flex items-center justify-center">
             <Gembok className="w-5 h-5 text-amber-900 drop-shadow-sm" />
@@ -61,10 +62,11 @@ const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; 
       href={`#/activity/${a.id}`}
       className="card p-3.5 bg-white border border-border-subtle rounded-2xl flex items-center gap-3.5 card-enter hover:shadow-md transition-shadow"
     >
-      <div className="flex items-center justify-center w-14 h-14 rounded-2xl bg-amber-50/80 border border-amber-100/60 shrink-0">
+      <div className={`flex items-center justify-center w-14 h-14 rounded-2xl ${meta.tile} border border-ink/10 shrink-0`}>
         <span className="emoji-kid text-3xl drop-shadow-sm">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
       </div>
       <div className="flex-1 min-w-0">
+        <p className={`text-xs font-black ${meta.text}`}>{meta.label}</p>
         <p className="font-black text-base leading-snug text-ink">{a.title}</p>
         <p className="text-xs font-extrabold text-ink/65 mt-1">
           {a.durationMin} mnt · {ENERGY_META[a.energy]?.label ?? a.energy}

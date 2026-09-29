@@ -1,11 +1,12 @@
-import type { ReactNode } from 'react'
-import { Home, Jelajah, Profil, Progress } from './icons'
+import { useState, type ReactNode } from 'react'
+import { Home, Jelajah, Profil, Progress, Sos } from './icons'
 import type { RouteName } from '../lib/types'
+import { SosModal } from './SosModal'
 
 const tabs: Array<{ name: RouteName; label: string; Icon: typeof Home }> = [
-  { name: 'home', label: 'Home', Icon: Home },
+  { name: 'home', label: 'Beranda', Icon: Home },
   { name: 'library', label: 'Koleksi', Icon: Jelajah },
-  { name: 'progress', label: 'Progress', Icon: Progress },
+  { name: 'progress', label: 'Jurnal', Icon: Progress },
   { name: 'profil', label: 'Profil', Icon: Profil }
 ]
 
@@ -29,18 +30,40 @@ export const BottomNav = ({ active }: { active: RouteName }) => (
 export const AppShell = ({
   active,
   hideNav = false,
+  hideSos = false,
   fullHeight = false,
   children
 }: {
   active: RouteName
   hideNav?: boolean
+  hideSos?: boolean
   fullHeight?: boolean
   children: ReactNode
-}) => (
-  <div className={`${fullHeight ? 'h-dvh max-h-dvh overflow-hidden' : 'min-h-dvh'} bg-paper text-ink max-w-md mx-auto flex flex-col`}>
-    <main className={`flex-1 flex min-h-0 flex-col px-4 pt-4 ${hideNav ? (fullHeight ? 'pb-0' : 'pb-6') : 'pb-32'}`}>
-      {children}
-    </main>
-    {hideNav ? null : <BottomNav active={active} />}
-  </div>
-)
+}) => {
+  const [sosOpen, setSosOpen] = useState(false)
+
+  return (
+    <div className={`${fullHeight ? 'h-dvh max-h-dvh overflow-hidden' : 'min-h-dvh'} bg-paper text-ink max-w-md mx-auto flex flex-col`}>
+      <main className={`flex-1 flex min-h-0 flex-col px-4 pt-4 ${hideNav ? (fullHeight ? 'pb-0' : 'pb-6') : 'pb-32'}`}>
+        {children}
+      </main>
+
+      {!hideNav && !hideSos ? (
+        <div className="fixed bottom-24 inset-x-4 z-30 max-w-md mx-auto pointer-events-none flex justify-end">
+          <button
+            type="button"
+            onClick={() => setSosOpen(true)}
+            aria-label="Tombol Bantuan SOS Anak Tantrum"
+            className="pointer-events-auto btn btn-pink flex items-center gap-2 px-3.5 py-2.5 rounded-full shadow-[3px_3px_0px_rgba(45,42,38,1)] text-ink transition-transform active:translate-x-[2px] active:translate-y-[2px] active:shadow-none min-h-[44px]"
+          >
+            <Sos className="w-5 h-5 shrink-0" />
+            <span className="text-xs font-black uppercase tracking-wider">SOS Rewel</span>
+          </button>
+        </div>
+      ) : null}
+
+      {hideNav ? null : <BottomNav active={active} />}
+      <SosModal open={sosOpen} onClose={() => setSosOpen(false)} />
+    </div>
+  )
+}
