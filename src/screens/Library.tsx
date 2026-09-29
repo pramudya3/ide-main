@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { SectionLabel } from '../components/Ui'
-import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, ENERGY_META, SKILL_META, categoryFor } from '../data/activities'
+import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORIES, CATEGORY_META, ENERGY_META, SKILL_META, categoryFor } from '../data/activities'
+import type { Category } from '../data/activities'
 import { filterActivities } from '../lib/filter'
 import { bucketLabel, BUCKETS } from '../lib/child'
 import type { Activity, Bucket } from '../lib/types'
@@ -93,7 +94,8 @@ const cachedFilters: {
   duration: string
   energy: string
   focus: string
-} = { searchQuery: '', showFilters: false, bucket: '', material: '', duration: '', energy: '', focus: '' }
+  category: Category | ''
+} = { searchQuery: '', showFilters: false, bucket: '', material: '', duration: '', energy: '', focus: '', category: '' }
 
 const PAGE_SIZE = 24
 
@@ -105,6 +107,7 @@ export const resetLibraryFilters = (): void => {
   cachedFilters.duration = ''
   cachedFilters.energy = ''
   cachedFilters.focus = ''
+  cachedFilters.category = ''
 }
 
 export const Library = () => {
@@ -117,6 +120,7 @@ export const Library = () => {
   const [duration, setDuration] = useState(cachedFilters.duration)
   const [energy, setEnergy] = useState(cachedFilters.energy)
   const [focus, setFocus] = useState(cachedFilters.focus)
+  const [category, setCategory] = useState<Category | ''>(cachedFilters.category)
   const [visible, setVisible] = useState(PAGE_SIZE)
 
   useEffect(() => {
@@ -125,6 +129,12 @@ export const Library = () => {
       sessionStorage.removeItem('library_bucket_preset')
       if (preset && (BUCKETS as string[]).includes(preset) && !cachedFilters.bucket) {
         setBucket(preset as Bucket)
+      }
+      const catPreset = sessionStorage.getItem('library_category_preset')
+      sessionStorage.removeItem('library_category_preset')
+      if (catPreset && (CATEGORIES as readonly string[]).includes(catPreset)) {
+        if (!cachedFilters.category) setCategory(catPreset as Category)
+        setShowFilters(true)
       }
     } catch {}
   }, [])
@@ -137,7 +147,8 @@ export const Library = () => {
     cachedFilters.duration = duration
     cachedFilters.energy = energy
     cachedFilters.focus = focus
-  }, [searchQuery, showFilters, bucket, material, duration, energy, focus])
+    cachedFilters.category = category
+  }, [searchQuery, showFilters, bucket, material, duration, energy, focus, category])
 
   const rawList = filterActivities(ACTIVITIES, {
     searchQuery: searchQuery || undefined,
@@ -145,7 +156,8 @@ export const Library = () => {
     skill: focus || undefined,
     material: material || undefined,
     duration: duration ? Number(duration) : undefined,
-    energy: energy || undefined
+    energy: energy || undefined,
+    category: category || undefined
   })
 
   // Urutkan aktivitas: yang gratis (tersedia) di awal, disusul yang terkunci (PRO)
@@ -159,7 +171,7 @@ export const Library = () => {
 
   useEffect(() => {
     setVisible(PAGE_SIZE)
-  }, [searchQuery, bucket, material, duration, energy, focus])
+  }, [searchQuery, bucket, material, duration, energy, focus, category])
 
   const baseList = filterActivities(ACTIVITIES, {
     searchQuery: searchQuery || undefined,
@@ -176,6 +188,7 @@ export const Library = () => {
   const shown = list.slice(0, visible)
 
   const activeFilterCount = [
+    category !== '',
     bucket !== '',
     material !== '',
     duration !== '',
@@ -185,6 +198,7 @@ export const Library = () => {
 
   const reset = () => {
     setSearchQuery('')
+    setCategory('')
     setBucket('')
     setMaterial('')
     setDuration('')
@@ -270,6 +284,16 @@ export const Library = () => {
                 Reset
               </button>
             ) : null}
+          </div>
+
+          <div data-category-options>
+            <SectionLabel>Kategori</SectionLabel>
+            <div className="flex flex-wrap gap-2 mt-1.5">
+              <Pill label="Semua" selected={category === ''} onClick={() => setCategory('')} />
+              {CATEGORIES.map((c) => (
+                <Pill key={c} label={CATEGORY_META[c].label} selected={category === c} onClick={() => setCategory(c)} />
+              ))}
+            </div>
           </div>
 
           <div>

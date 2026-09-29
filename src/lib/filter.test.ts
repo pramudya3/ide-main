@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ACTIVITIES } from '../data/activities'
+import { ACTIVITIES, CATEGORIES, categoryFor } from '../data/activities'
 import { filterActivities } from './filter'
 
 describe('filterActivities', () => {
@@ -61,6 +61,20 @@ describe('filterActivities', () => {
 
   it('mengembalikan array kosong jika tidak ada yang cocok', () => {
     expect(filterActivities(ACTIVITIES, { maxDuration: 1 })).toEqual([])
+  })
+
+  it('filter category hanya mengembalikan aktivitas sesuai kategorinya', () => {
+    for (const category of CATEGORIES) {
+      const res = filterActivities(ACTIVITIES, { category })
+      expect(res.length).toBeGreaterThan(0)
+      expect(res.every((a) => categoryFor(a) === category)).toBe(true)
+    }
+  })
+
+  it('filter category digabung dengan bucket', () => {
+    const res = filterActivities(ACTIVITIES, { category: 'belajar', bucket: '18-24' })
+    expect(res.length).toBeGreaterThan(0)
+    expect(res.every((a) => categoryFor(a) === 'belajar' && a.ageBuckets.includes('18-24'))).toBe(true)
   })
 
   it('filter searchQuery mencari kecocokan pada judul atau bahan', () => {

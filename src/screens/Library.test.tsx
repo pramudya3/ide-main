@@ -1,6 +1,8 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Library, resetLibraryFilters } from './Library'
 import { addChild, storeReady, resetStore } from '../store/store'
+import { ACTIVITIES } from '../data/activities'
+import { filterActivities } from '../lib/filter'
 import { clickOn, renderScreen, typeInto } from '../test/render'
 
 beforeEach(async () => {
@@ -18,6 +20,35 @@ describe('Library', () => {
     const pill = [...host.querySelectorAll('button')].find((b) => b.textContent === '9–12 bulan')!
     expect(pill.className).toContain('is-selected')
     expect(sessionStorage.getItem('library_bucket_preset')).toBeNull()
+  })
+
+  it('preset kategori dari beranda memfilter dan membuka panel filter', () => {
+    sessionStorage.setItem('library_category_preset', 'belajar')
+    const host = renderScreen(<Library />)
+    const pill = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Belajar')!
+    expect(pill.className).toContain('is-selected')
+    expect(sessionStorage.getItem('library_category_preset')).toBeNull()
+    const total = Number(host.textContent!.match(/(\d+) aktivitas/)![1])
+    expect(total).toBeLessThan(ACTIVITIES.length)
+  })
+
+  it('preset kategori dan usia tersalin berdua dari beranda', () => {
+    sessionStorage.setItem('library_bucket_preset', '9-12')
+    sessionStorage.setItem('library_category_preset', 'mandiri')
+    const host = renderScreen(<Library />)
+    const total = Number(host.textContent!.match(/(\d+) aktivitas/)![1])
+    const all = filterActivities(ACTIVITIES, { bucket: '9-12', category: 'mandiri' })
+    expect(total).toBe(all.length)
+    expect(host.querySelector('.bg-ink')?.textContent).toBe('2')
+  })
+
+  it('reset mengembalikan kategori ke semua', () => {
+    sessionStorage.setItem('library_category_preset', 'belajar')
+    const host = renderScreen(<Library />)
+    clickOn([...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Reset Semua'))!)
+    const semua = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Semua')!
+    expect(semua.className).toContain('is-selected')
+    expect(host.textContent).toMatch(/\d+ aktivitas/)
   })
 
   it('menampilkan filter dan jumlah hasil bawaan', () => {

@@ -15,6 +15,7 @@ import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
 import { BankModal, type BankDetail } from '../components/BankModal'
+import { ManualModal } from '../components/ManualModal'
 import { SosModal } from '../components/SosModal'
 import { bucketForMonths } from '../lib/child'
 
@@ -142,6 +143,7 @@ export const Home = () => {
 
   const [childModalOpen, setChildModalOpen] = useState(false)
   const [bankOpen, setBankOpen] = useState<(BankDetail & { manualId?: string }) | null>(null)
+  const [manualOpen, setManualOpen] = useState<{ open: boolean; category: 'belajar' | 'mandiri' | null }>({ open: false, category: null })
   const homeIso = isoToday()
   const photo = useDayPhoto(homeIso)
   const [captionDraft, setCaptionDraft] = useState(photo?.caption ?? '')
@@ -249,6 +251,13 @@ export const Home = () => {
   const presetLibraryBucket = () => {
     try {
       sessionStorage.setItem('library_bucket_preset', bankBucket)
+    } catch {}
+  }
+
+  const presetLibraryCategory = (cat: 'belajar' | 'mandiri') => {
+    presetLibraryBucket()
+    try {
+      sessionStorage.setItem('library_category_preset', cat)
     } catch {}
   }
 
@@ -468,11 +477,11 @@ export const Home = () => {
                             className="flex items-center gap-3 w-full text-left rounded-2xl"
                           >
                             <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META[cat].tile}`} aria-hidden="true">
-                              {cat === 'belajar' ? <Buku className="h-8 w-8" /> : <ParentChild className="h-8 w-8" />}
+                              <CentangBulatan className="h-8 w-8" />
                             </span>
                             <span className="min-w-0 flex-1">
                               <span className="block truncate text-sm font-black text-ink leading-snug">{r.title ?? r.activityId}</span>
-                              {r.note ? <span className="mt-0.5 block truncate text-xs font-bold text-ink/60">{r.note}</span> : null}
+                              <span className="mt-0.5 block truncate text-xs font-bold text-ink/60">Catatanmu · {r.note || 'sudah selesai'}</span>
                             </span>
                             <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-pine-deep shrink-0">Selesai</span>
                           </button>
@@ -511,6 +520,33 @@ export const Home = () => {
                       Tandai selesai
                     </button>
                   ) : null}
+                  {bank ? (
+                    <a
+                      href="#/library"
+                      data-cari-ide={cat}
+                      onClick={() => presetLibraryCategory(cat)}
+                      className="mt-2 flex min-h-[44px] items-center gap-2 rounded-2xl border border-border-subtle bg-candy-mint/40 px-3.5 py-2.5"
+                    >
+                      <Cari className="h-6 w-6 shrink-0" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-black text-ink leading-snug">
+                          {cat === 'belajar' ? 'Cari ide belajar lain' : 'Cari ide kemandirian lain'}
+                        </span>
+                        <span className="mt-0.5 block truncate text-xs font-bold text-ink/60">
+                          {bucketLabel(bankBucket)} · {CATEGORY_META[cat].label}
+                        </span>
+                      </span>
+                      <Chevron className="w-4 h-4 text-pine-deep shrink-0" flip />
+                    </a>
+                  ) : null}
+                  <button
+                    type="button"
+                    data-catat-lain={cat}
+                    onClick={() => setManualOpen({ open: true, category: cat })}
+                    className="checkin-option mt-2 w-full min-h-[44px] text-sm font-extrabold"
+                  >
+                    Catat aktivitas lain
+                  </button>
                 </li>
               )
             })}
@@ -655,6 +691,11 @@ export const Home = () => {
         onClose={() => setInstallOpen(false)}
       />
       <SosModal open={sosOpen} onClose={() => setSosOpen(false)} />
+      <ManualModal
+        open={manualOpen.open}
+        category={manualOpen.category}
+        onClose={() => setManualOpen({ open: false, category: null })}
+      />
       <BankModal
         open={bankOpen !== null}
         bank={bankOpen}

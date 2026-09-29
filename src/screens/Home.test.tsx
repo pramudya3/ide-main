@@ -19,6 +19,30 @@ describe('Home', () => {
     expect(host.textContent).toContain('Mulai')
   })
 
+  it('baris belajar dan mandiri punya tautan cari ide lain ke koleksi terfilter', () => {
+    const host = renderScreen(<Home />)
+    for (const cat of ['belajar', 'mandiri']) {
+      const link = host.querySelector(`[data-cari-ide="${cat}"]`)!
+      expect(link.getAttribute('href')).toBe('#/library')
+    }
+    clickOn(host.querySelector('[data-cari-ide="belajar"]')!)
+    expect(sessionStorage.getItem('library_category_preset')).toBe('belajar')
+    expect(sessionStorage.getItem('library_bucket_preset')).not.toBeNull()
+
+    sessionStorage.clear()
+    clickOn(host.querySelector('[data-cari-ide="mandiri"]')!)
+    expect(sessionStorage.getItem('library_category_preset')).toBe('mandiri')
+  })
+
+  it('tombol catat aktivitas lain membuka modal manual sesuai kategori', () => {
+    const host = renderScreen(<Home />)
+    expect(host.textContent).toContain('Catat aktivitas lain')
+    clickOn(host.querySelector('[data-catat-lain="belajar"]')!)
+    expect(host.textContent).toContain('Tambah Aktivitas')
+    expect(host.textContent).toContain('Membaca buku')
+    expect(host.textContent).not.toContain('Merapikan mainan')
+  })
+
   it('tidak ada tombol Ide lain pada dasbor', () => {
     const host = renderScreen(<Home />)
     const ideLain = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Ide lain')

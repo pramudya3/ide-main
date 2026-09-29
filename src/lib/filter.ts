@@ -1,4 +1,5 @@
 import type { Activity, Bucket } from './types'
+import { categoryFor, type Category } from '../data/activities'
 
 export const matchMaterial = (activity: Activity, material: string): boolean => {
   if (!material) return true
@@ -15,11 +16,13 @@ interface FilterOpts {
   energy?: string
   skill?: string
   material?: string
+  category?: Category
 }
 
-export const filterActivities = (activities: Activity[], { searchQuery, bucket, duration, maxDuration, energy, skill, material }: FilterOpts = {}): Activity[] => {
+export const filterActivities = (activities: Activity[], { searchQuery, bucket, duration, maxDuration, energy, skill, material, category }: FilterOpts = {}): Activity[] => {
   const query = searchQuery?.trim().toLowerCase()
   return activities.filter((a) => {
+    if (category && categoryFor(a) !== category) return false
     if (bucket && !a.ageBuckets.includes(bucket)) return false
     if (duration && a.durationMin !== duration) return false
     if (maxDuration && a.durationMin > maxDuration) return false
