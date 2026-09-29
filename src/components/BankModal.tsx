@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Btn, SectionLabel } from './Ui'
 import { useEscapeKey } from './useEscapeKey'
+import { Buku, ParentChild } from './icons'
 import { CATEGORY_META } from '../data/activities'
 import type { BankActivity } from '../data/bankActivities'
 import { addPlayRecord } from '../store/store'
@@ -35,10 +36,25 @@ export const BankModal = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/40 backdrop-blur-xs overflow-y-auto">
-      <div data-testid="bank-modal" className="card p-5 bg-white border border-border-subtle rounded-3xl max-w-md w-full my-auto shadow-2xl card-enter max-h-[90vh] flex flex-col">
-        <div className="flex items-center justify-between pb-3 border-b border-border-subtle shrink-0">
-          <p className={`text-xs font-black ${meta.text}`}>{meta.label}</p>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/50 backdrop-blur-xs overflow-y-auto"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bank-modal-title"
+    >
+      <div
+        data-testid="bank-modal"
+        onClick={(e) => e.stopPropagation()}
+        className="card p-5 max-w-md w-full my-auto card-enter max-h-[90vh] flex flex-col"
+      >
+        <div className="flex items-center justify-between pb-3 border-b-2 border-border-subtle shrink-0">
+          <div className="flex items-center gap-2.5">
+            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${meta.tile}`} aria-hidden="true">
+              {bank.category === 'belajar' ? <Buku className="h-6 w-6" /> : <ParentChild className="h-6 w-6" />}
+            </span>
+            <p className={`text-xs font-black ${meta.text}`}>{meta.label}</p>
+          </div>
           <button
             type="button"
             onClick={onClose}
@@ -49,7 +65,7 @@ export const BankModal = ({
           </button>
         </div>
         <div className="pt-4 space-y-3 overflow-y-auto">
-          <h3 className="text-lg font-black text-ink leading-snug">{bank.title}</h3>
+          <h3 id="bank-modal-title" className="text-lg font-black text-ink leading-snug">{bank.title}</h3>
           <p className="text-sm font-bold text-ink/80 leading-relaxed">{bank.guide}</p>
           <div>
             <SectionLabel>Catatan (opsional)</SectionLabel>
