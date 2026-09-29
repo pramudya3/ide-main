@@ -45,7 +45,7 @@ Fokus: suara, wajah, nama benda, buku gambar.
 37. Suara hujan — saat hujan: "Dengar, itu hujan, tik-tik".
 38. Kenalkan panas-dingin — pegang air hangat: "hangat", es dibungkus: "dingin".
 39. Sebut kata pergi-datang — saat ayah pergi: "Ayah pergi, dadah".
-40. Tepuk hitungan — tepuk "satu-dua" berirama hitungan (tanpa lagu).
+40. Tepuk hitungan — tepuk "satu-dua" berirama hitungan sederhana.
 41. Tunjuk bintang — malam hari tunjuk langit: "Itu bintang, ciptaan Allah".
 42. Kata terima kasih — beri mainan: "Terima kasih ya", dengarkan ocehannya.
 43. Sebut tekstur — "Ini halus (kain), ini kasar (keset)".

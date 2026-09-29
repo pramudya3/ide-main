@@ -1,6 +1,7 @@
 import type { Activity, PlayDefaults, TodayPrefs } from './types'
 import { CATEGORIES, categoryFor, timeOfDayFor } from '../data/activities'
 import type { Category } from '../data/activities'
+import type { BankActivity } from '../data/bankActivities'
 import { matchMaterial } from './filter'
 
 export const hashStr = (input: string): number => {
@@ -131,6 +132,23 @@ export const CIRCADIAN_SLOT_META = {
 
 interface NextAlternativeOpts extends RecommendOpts {
   currentId: string | undefined
+}
+
+export const dailyBankTop = ({
+  pool,
+  playedIds = new Set(),
+  isoNow,
+  activeKey = ''
+}: {
+  pool: BankActivity[]
+  playedIds?: Set<string>
+  isoNow: string
+  activeKey?: string
+}): BankActivity | null => {
+  if (!pool.length) return null
+  const offset = hashStr(`${activeKey}|${isoNow}`) % pool.length
+  const rotated = [...pool.slice(offset), ...pool.slice(0, offset)]
+  return rotated.find((a) => !playedIds.has(a.id)) ?? rotated[0] ?? null
 }
 
 export const nextAlternative = ({ pool, playedIds = new Set(), offeredIds = [], isoNow, currentId }: NextAlternativeOpts): Activity | null => {

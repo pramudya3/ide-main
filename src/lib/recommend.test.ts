@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { dailyRecommendation, dailyList, dailyTopByCategory, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool, applyDefaults, circadianSlotForHour } from './recommend'
+import { dailyRecommendation, dailyList, dailyTopByCategory, dailyBankTop, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool, applyDefaults, circadianSlotForHour } from './recommend'
 import { ACTIVITIES, CATEGORIES, categoryFor } from '../data/activities'
+import { bankForBucket } from '../data/bankActivities'
 import type { Bucket } from './types'
 
 
@@ -83,6 +84,21 @@ describe('dailyTopByCategory', () => {
     expect(rPagi.bermain).not.toBeNull()
     expect(rSiang.bermain).not.toBeNull()
     expect(rPagi.bermain!.id).not.toBe(rSiang.bermain!.id)
+  })
+})
+
+describe('dailyBankTop', () => {
+  it('deterministik dan menghindari yang sudah dimainkan', () => {
+    const pool = bankForBucket('9-12', 'belajar')
+    const r1 = dailyBankTop({ pool, isoNow: '2026-09-28', activeKey: 'c1' })
+    const r2 = dailyBankTop({ pool, isoNow: '2026-09-28', activeKey: 'c1' })
+    expect(r1?.id).toBe(r2?.id)
+    const played = new Set([r1!.id])
+    const r3 = dailyBankTop({ pool, playedIds: played, isoNow: '2026-09-28', activeKey: 'c1' })
+    expect(r3?.id).not.toBe(r1!.id)
+  })
+  it('null bila pool kosong', () => {
+    expect(dailyBankTop({ pool: [], isoNow: '2026-09-28' })).toBeNull()
   })
 })
 

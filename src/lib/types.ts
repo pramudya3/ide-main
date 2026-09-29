@@ -46,7 +46,7 @@ export interface PlayRecord {
   childId?: string
   mood?: string
   behaviors?: string[]
-  source?: 'ide' | 'manual'
+  source?: 'ide' | 'manual' | 'bank'
   category?: 'bermain' | 'belajar' | 'mandiri'
   title?: string
   note?: string

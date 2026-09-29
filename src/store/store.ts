@@ -138,7 +138,7 @@ const isPlayRecord = (value: unknown): value is PlayRecord => {
     typeof record.activityId === 'string' &&
     (record.childId === undefined || typeof record.childId === 'string') &&
     (record.behaviors === undefined || Array.isArray(record.behaviors)) &&
-    (record.source === undefined || record.source === 'ide' || record.source === 'manual') &&
+    (record.source === undefined || record.source === 'ide' || record.source === 'manual' || record.source === 'bank') &&
     (record.category === undefined || record.category === 'bermain' || record.category === 'belajar' || record.category === 'mandiri') &&
     (record.title === undefined || typeof record.title === 'string') &&
     (record.note === undefined || typeof record.note === 'string')
@@ -575,7 +575,7 @@ export const getHistoryFor = (ids: string[]): PlayRecord[] => {
 
 export const addPlayRecord = (
   activityId: string,
-  extras: { mood?: string; behaviors?: string[]; source?: 'ide' | 'manual'; category?: 'bermain' | 'belajar' | 'mandiri'; title?: string; note?: string } = {},
+  extras: { mood?: string; behaviors?: string[]; source?: 'ide' | 'manual' | 'bank'; category?: 'bermain' | 'belajar' | 'mandiri'; title?: string; note?: string } = {},
   childIds: string[] = getActiveIds()
 ): void => {
   const targets = [...new Set(childIds.length ? childIds : getActiveIds())]

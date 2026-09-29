@@ -93,6 +93,19 @@ describe('dasbor 3 kategori', () => {
     expect(getHistory()[0].source).toBe('ide')
     expect(getHistory()[0].category).toBe('bermain')
   })
+  it('baris belajar menampilkan saran bank harian', () => {
+    const host = renderScreen(<Home />)
+    const row = host.querySelector('[data-testid="daily-cat-belajar"]')!
+    expect(row.querySelector('[data-bank-suggestion]')).not.toBeNull()
+  })
+  it('menyelesaikan saran bank tercatat bersumber bank', () => {
+    const host = renderScreen(<Home />)
+    clickOn(host.querySelector('[data-check-bank="belajar"]')!)
+    const saved = getHistory().find((r) => r.source === 'bank')
+    expect(saved?.category).toBe('belajar')
+    expect(saved?.title?.length).toBeGreaterThan(0)
+  })
+
   it('foto tersimpan tampil sebagai thumbnail', () => {
     setDayPhoto(isoToday(), { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
     const host = renderScreen(<Home />)

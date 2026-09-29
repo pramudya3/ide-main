@@ -4,7 +4,9 @@ import { Btn, Card } from '../components/Ui'
 import { BebasLayar, Buku, Cari, CentangBulatan, Chevron, Durasi, Kalender, Kamera, ParentChild, Tunas, WajahSedih } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
-import { dailyTopByCategory, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
+import { dailyTopByCategory, dailyBankTop, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
+import { bankForBucket } from '../data/bankActivities'
+import type { BankActivity } from '../data/bankActivities'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { compressPhoto } from '../lib/photo'
 import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, setDayPhoto, deleteDayPhoto } from '../store/store'
@@ -60,12 +62,6 @@ const dateLine = (iso: string): string =>
   new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(
     new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)))
   )
-
-const rowTile: Record<string, string> = {
-  bermain: 'bg-candy-peach',
-  belajar: 'bg-candy-sky',
-  mandiri: 'bg-candy-yellow'
-}
 
 const metaLine = (a: Activity): string => `${a.durationMin} menit · ${SKILL_META[a.skills[0]]?.label ?? a.skills[0]}`
 
@@ -227,6 +223,18 @@ export const Home = () => {
   const checkActivity = (cat: 'bermain' | 'belajar' | 'mandiri', actId: string) => {
     if (doneIds.has(actId)) return
     addPlayRecord(actId, { source: 'ide', category: cat })
+  }
+
+  const bankBucket = childBucket(active[0], isoNow) ?? active[0].bucket
+  const bankPlayed = getPlayedIdsLast7Days(isoNow)
+  const bankTops: Record<'belajar' | 'mandiri', BankActivity | null> = {
+    belajar: dailyBankTop({ pool: bankForBucket(bankBucket, 'belajar'), playedIds: bankPlayed, isoNow, activeKey: listKey }),
+    mandiri: dailyBankTop({ pool: bankForBucket(bankBucket, 'mandiri'), playedIds: bankPlayed, isoNow, activeKey: listKey })
+  }
+
+  const checkBank = (cat: 'belajar' | 'mandiri', bank: BankActivity) => {
+    if (doneIds.has(bank.id)) return
+    addPlayRecord(bank.id, { source: 'bank', category: cat, title: bank.title })
   }
 
   const checkFeatured = () => {
@@ -423,7 +431,7 @@ export const Home = () => {
             </li>
             {(['belajar', 'mandiri'] as const).map((cat) => {
               const entries = manualToday.filter((r) => r.category === cat)
-              const suggestion = tops[cat] as Activity | null
+              const bank = bankTops[cat]
               const isDone = isCategoryDone(cat)
               const isNow = (cat === 'belajar' && currentSlot === 'pagi') || (cat === 'mandiri' && currentSlot === 'malam')
               const badgeText = cat === 'belajar' ? 'Pagi · Belajar' : 'Malam · Kemandirian'
@@ -453,35 +461,28 @@ export const Home = () => {
                         </li>
                       ))}
                     </ul>
-                  ) : suggestion ? (
-                    <a href={`#/activity/${suggestion.id}`} className="flex min-h-[44px] items-center gap-3">
-                      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${rowTile[cat]} text-3xl`} aria-hidden="true">
-                        {ACTIVITY_EMOJI[suggestion.id] ?? (cat === 'belajar' ? '📖' : '🧸')}
+                  ) : null}
+                  {bank ? (
+                    <div data-bank-suggestion className="flex min-h-[44px] items-center gap-3 mt-1.5">
+                      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META[cat].tile}`} aria-hidden="true">
+                        {cat === 'belajar' ? <Buku className="h-8 w-8" /> : <ParentChild className="h-8 w-8" />}
                       </span>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-black text-ink leading-snug">{suggestion.title}</span>
-                        <span className="mt-0.5 flex items-center gap-1.5 truncate text-xs font-bold text-ink/60">
-                          <Durasi className="w-3.5 h-3.5 shrink-0" />
-                          {metaLine(suggestion)}
-                        </span>
+                        <span className="block truncate text-sm font-black text-ink leading-snug">{bank.title}</span>
+                        <span className="mt-0.5 block truncate text-xs font-bold text-ink/60">{bank.guide}</span>
                       </span>
-                      <span className="flex shrink-0 items-center gap-1">
-                        {doneIds.has(suggestion.id) ? (
-                          <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-emerald-900">Selesai</span>
-                        ) : (
-                          <span className="rounded-full bg-candy-peach px-2.5 py-1 text-xs font-black text-ink">Mulai</span>
-                        )}
-                        <Chevron className="w-4 h-4 text-ink/35" flip />
-                      </span>
-                    </a>
+                      {doneIds.has(bank.id) ? (
+                        <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-emerald-900 shrink-0">Selesai</span>
+                      ) : null}
+                    </div>
                   ) : (
-                    <p className="text-xs font-bold text-ink/60">Belum ada saran bermain hari ini.</p>
+                    <p className="text-xs font-bold text-ink/60">Belum ada saran hari ini.</p>
                   )}
-                  {suggestion && !isDone ? (
+                  {bank && !isDone ? (
                     <button
                       type="button"
-                      data-check={cat}
-                      onClick={() => checkActivity(cat, suggestion.id)}
+                      data-check-bank={cat}
+                      onClick={() => checkBank(cat, bank)}
                       className="checkin-option mt-2.5 w-full min-h-[44px] text-sm font-extrabold"
                     >
                       Tandai selesai
