@@ -24,10 +24,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mencoba sendiri."
       ],
       "parentScript": [
-          "\"Ini bola.\"",
-          "\"Bola masuk!\"",
-          "\"Satu lagi! Masuk!\"",
-          "\"Ayo kamu coba.\""
+          "Ini bola.",
+          "Bola masuk!",
+          "Satu lagi! Masuk!",
+          "Ayo kamu coba."
       ],
       "skills": [
           "motorik-halus",
@@ -62,9 +62,9 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mencoba mendorong sendiri."
       ],
       "parentScript": [
-          "\"Kamu dorong!\"",
-          "\"Kardusnya jalan!\"",
-          "\"Ayo, dorong lagi.\""
+          "Kamu dorong!",
+          "Kardusnya jalan!",
+          "Ayo, dorong lagi."
       ],
       "skills": [
           "motorik-kasar",
@@ -97,9 +97,9 @@ export const ACTIVITIES: Activity[] = [
           "Ajak mencari pasangannya yang sama, bilang \"Mana yang sama?\""
       ],
       "parentScript": [
-          "\"Ini kaus kaki merah.\"",
-          "\"Mana yang sama?\"",
-          "\"Ketemu! Sama!\""
+          "Ini kaus kaki merah.",
+          "Mana yang sama?",
+          "Ketemu! Sama!"
       ],
       "skills": [
           "sebab-akibat",
@@ -135,9 +135,9 @@ export const ACTIVITIES: Activity[] = [
           "Tutup lagi, biarkan menunggu, lalu buka kembali."
       ],
       "parentScript": [
-          "\"Ciluk... baa!\"",
-          "\"Berapa lama wajah Ibu hilang?\"",
-          "\"Ada Ibu! Hehe!\""
+          "Ciluk... baa!",
+          "Berapa lama wajah Ibu hilang?",
+          "Ada Ibu! Hehe!"
       ],
       "skills": [
           "sosial-emosional",
@@ -172,9 +172,9 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil menumpuk ulang atau meruntuhkan sendiri."
       ],
       "parentScript": [
-          "\"Susun ya, satu di atas.\"",
-          "\"Tinggi sekali!\"",
-          "\"Jatuh! Ayo bikin lagi.\""
+          "Susun ya, satu di atas.",
+          "Tinggi sekali!",
+          "Jatuh! Ayo bikin lagi."
       ],
       "skills": [
           "motorik-halus",
@@ -210,9 +210,9 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mencoba melempar atau memasukkan."
       ],
       "parentScript": [
-          "\"Lempar bolanya!\"",
-          "\"Masuk! Hore!\"",
-          "\"Hampir! Coba lagi.\""
+          "Lempar bolanya!",
+          "Masuk! Hore!",
+          "Hampir! Coba lagi."
       ],
       "skills": [
           "motorik-kasar",
@@ -245,9 +245,9 @@ export const ACTIVITIES: Activity[] = [
           "Ulangi dengan ritme yang berbeda."
       ],
       "parentScript": [
-          "\"Plak, plak, plak.\"",
-          "\"Tepuk lagi!\"",
-          "\"Sekarang pelan... ayo, ikut!\""
+          "Plak, plak, plak.",
+          "Tepuk lagi!",
+          "Sekarang pelan... ayo, ikut!"
       ],
       "skills": [
           "sosial-emosional",
@@ -282,9 +282,9 @@ export const ACTIVITIES: Activity[] = [
           "Sentuh hidungnya lalu hidungmu di cermin sambil menyebut nama."
       ],
       "parentScript": [
-          "\"Ini hidung Raka, ini hidung Ibu.\"",
-          "\"Halo, Raka di cermin!\"",
-          "\"Tersenyum dong!\""
+          "Ini hidung Raka, ini hidung Ibu.",
+          "Halo, Raka di cermin!",
+          "Tersenyum dong!"
       ],
       "skills": [
           "sosial-emosional",
@@ -319,9 +319,9 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan ia merobek sendiri, awasi agar tidak dimakan."
       ],
       "parentScript": [
-          "\"Robek!\"",
-          "\"Berbunyi, kan!\"",
-          "\"Sekarang kamu coba.\""
+          "Robek!",
+          "Berbunyi, kan!",
+          "Sekarang kamu coba."
       ],
       "skills": [
           "motorik-halus",
@@ -358,9 +358,9 @@ export const ACTIVITIES: Activity[] = [
           "Amati gelembung dan air yang berpindah."
       ],
       "parentScript": [
-          "\"Plung!\"",
-          "\"Bolanya basah.\"",
-          "\"Coba lebih keras, ya?\""
+          "Plung!",
+          "Bolanya basah.",
+          "Coba lebih keras, ya?"
       ],
       "skills": [
           "sensorik",
@@ -395,9 +395,9 @@ export const ACTIVITIES: Activity[] = [
           "Dorong kembali ke arahmu atau biarkan ia mengejar."
       ],
       "parentScript": [
-          "\"Ini bolanya untuk kamu.\"",
-          "\"Ayo dorong kembali.\"",
-          "\"Bagus, Raka!\""
+          "Ini bolanya untuk kamu.",
+          "Ayo dorong kembali.",
+          "Bagus, Raka!"
       ],
       "skills": [
           "motorik-kasar",
@@ -433,9 +433,9 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil membuka dan menutup sendiri."
       ],
       "parentScript": [
-          "\"Buka!\"",
-          "\"Di dalam ada apa?\"",
-          "\"Tutup lagi, ya.\""
+          "Buka!",
+          "Di dalam ada apa?",
+          "Tutup lagi, ya."
       ],
       "skills": [
           "motorik-halus",
@@ -471,9 +471,9 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan ia membalas atau hanya mendengarkan."
       ],
       "parentScript": [
-          "\"Halo, halo!\"",
-          "\"Kamu dengar suara Ibu?\"",
-          "\"Ayo, bilang halo!\""
+          "Halo, halo!",
+          "Kamu dengar suara Ibu?",
+          "Ayo, bilang halo!"
       ],
       "skills": [
           "bahasa",
@@ -508,9 +508,9 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil melanjutkan sendiri."
       ],
       "parentScript": [
-          "\"Ini bola, taruh di sini.\"",
-          "\"Ini balok, taruh di sini.\"",
-          "\"Mana yang bola?\""
+          "Ini bola, taruh di sini.",
+          "Ini balok, taruh di sini.",
+          "Mana yang bola?"
       ],
       "skills": [
           "sebab-akibat",
@@ -546,9 +546,9 @@ export const ACTIVITIES: Activity[] = [
           "Bantu si kecil saat melewati, lalu ulangi."
       ],
       "parentScript": [
-          "\"Rendah! Merangkak dulu.\"",
-          "\"Lewat! Pintar sekali.\"",
-          "\"Sekali lagi, yuk!\""
+          "Rendah! Merangkak dulu.",
+          "Lewat! Pintar sekali.",
+          "Sekali lagi, yuk!"
       ],
       "skills": [
           "motorik-kasar",
@@ -583,9 +583,9 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil menarik sendiri dan mengikut."
       ],
       "parentScript": [
-          "\"Kereta jalan!\"",
-          "\"Tarik, tarik!\"",
-          "\"Waduh, cepat sekali!\""
+          "Kereta jalan!",
+          "Tarik, tarik!",
+          "Waduh, cepat sekali!"
       ],
       "skills": [
           "motorik-kasar",
@@ -620,9 +620,9 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mengisi dan mengosongkan sendiri."
       ],
       "parentScript": [
-          "\"Masuk!\"",
-          "\"Satu lagi!\"",
-          "\"Kamu bisa, coba sendiri.\""
+          "Masuk!",
+          "Satu lagi!",
+          "Kamu bisa, coba sendiri."
       ],
       "skills": [
           "motorik-halus",
@@ -654,9 +654,9 @@ export const ACTIVITIES: Activity[] = [
           "Ulangi hingga menemukan irama yang nyaman."
       ],
       "parentScript": [
-          "\"Tik-tik-tik, hujan kecil.\"",
-          "\"Coba pelan-pelan dulu.\"",
-          "\"Sekarang cepat! Hore!\""
+          "Tik-tik-tik, hujan kecil.",
+          "Coba pelan-pelan dulu.",
+          "Sekarang cepat! Hore!"
       ],
       "skills": [
           "bahasa",
@@ -693,9 +693,9 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil menggerakkan tubuh untuk berbunyi."
       ],
       "parentScript": [
-          "\"Kreyeng!\"",
-          "\"Bunyi lagi, yuk!\"",
-          "\"Raka bisa sekali!\""
+          "Kreyeng!",
+          "Bunyi lagi, yuk!",
+          "Raka bisa sekali!"
       ],
       "skills": [
           "sensorik",
@@ -730,9 +730,9 @@ export const ACTIVITIES: Activity[] = [
           "Sebutkan nama warnanya satu per satu."
       ],
       "parentScript": [
-          "\"Ini merah.\"",
-          "\"Sekarang biru!\"",
-          "\"Ayo, lihat ke sini.\""
+          "Ini merah.",
+          "Sekarang biru!",
+          "Ayo, lihat ke sini."
       ],
       "skills": [
           "sensorik",
@@ -766,9 +766,9 @@ export const ACTIVITIES: Activity[] = [
           "Puji saat ia berhasil menjangkau."
       ],
       "parentScript": [
-          "\"Ambil mainannya!\"",
-          "\"Hampir! Ayo!\"",
-          "\"Hei, berhasil!\""
+          "Ambil mainannya!",
+          "Hampir! Ayo!",
+          "Hei, berhasil!"
       ],
       "skills": [
           "motorik-kasar",
@@ -803,10 +803,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mengulang menarik selotip lainnya."
       ],
       "parentScript": [
-          "\"Bisa lepas?\"",
-          "\"Tarik kuat-kuat!\"",
-          "\"Kreeek! Lepas deh!\"",
-          "\"Hebat jempolnya!\""
+          "Bisa lepas?",
+          "Tarik kuat-kuat!",
+          "Kreeek! Lepas deh!",
+          "Hebat jempolnya!"
       ],
       "skills": [
           "motorik-halus",
@@ -841,10 +841,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi di samping untuk menjaga keseimbangan."
       ],
       "parentScript": [
-          "\"Naik ke atas bukit!\"",
-          "\"Ayo mendaki bantal!\"",
-          "\"Hati-hati turunnya.\"",
-          "\"Hore, sampai!\""
+          "Naik ke atas bukit!",
+          "Ayo mendaki bantal!",
+          "Hati-hati turunnya.",
+          "Hore, sampai!"
       ],
       "skills": [
           "motorik-kasar",
@@ -879,10 +879,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak memasukkan satu per satu dengan teliti."
       ],
       "parentScript": [
-          "\"Masuk lubang kecil!\"",
-          "\"Pluk! Masuk satu.\"",
-          "\"Coba lagi yuk.\"",
-          "\"Pintar sekali fokusnya.\""
+          "Masuk lubang kecil!",
+          "Pluk! Masuk satu.",
+          "Coba lagi yuk.",
+          "Pintar sekali fokusnya."
       ],
       "skills": [
           "motorik-halus",
@@ -914,10 +914,10 @@ export const ACTIVITIES: Activity[] = [
           "Lanjutkan ke mata, perut, dan jari kaki."
       ],
       "parentScript": [
-          "\"Mana hidung Adik?\"",
-          "\"Ini hidungnya, tut!\"",
-          "\"Mata mana mata?\"",
-          "\"Wah betul sekali!\""
+          "Mana hidung Adik?",
+          "Ini hidungnya, tut!",
+          "Mata mana mata?",
+          "Wah betul sekali!"
       ],
       "skills": [
           "bahasa",
@@ -950,10 +950,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri tepuk tangan di ujung garis."
       ],
       "parentScript": [
-          "\"Ayo jalan di atas garis!\"",
-          "\"Satu, dua, satu, dua.\"",
-          "\"Jaga keseimbangan ya!\"",
-          "\"Sampai di ujung! Hore!\""
+          "Ayo jalan di atas garis!",
+          "Satu, dua, satu, dua.",
+          "Jaga keseimbangan ya!",
+          "Sampai di ujung! Hore!"
       ],
       "skills": [
           "motorik-kasar",
@@ -988,10 +988,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil berlatih memindahkan butiran."
       ],
       "parentScript": [
-          "\"Sendok pelan-pelan.\"",
-          "\"Pindahkan ke mangkuk ini.\"",
-          "\"Tumpah sedikit tidak apa-apa.\"",
-          "\"Kring! Masuk bunyinya.\""
+          "Sendok pelan-pelan.",
+          "Pindahkan ke mangkuk ini.",
+          "Tumpah sedikit tidak apa-apa.",
+          "Kring! Masuk bunyinya."
       ],
       "skills": [
           "motorik-halus",
@@ -1024,10 +1024,10 @@ export const ACTIVITIES: Activity[] = [
           "Tunggu beberapa detik memberi waktu ia merespons."
       ],
       "parentScript": [
-          "\"Kucing bunyinya meong!\"",
-          "\"Meoong... coba kamu?\"",
-          "\"Sapi bilang apa? Mooo!\"",
-          "\"Pintar tiru suara!\""
+          "Kucing bunyinya meong!",
+          "Meoong... coba kamu?",
+          "Sapi bilang apa? Mooo!",
+          "Pintar tiru suara!"
       ],
       "skills": [
           "bahasa",
@@ -1061,10 +1061,10 @@ export const ACTIVITIES: Activity[] = [
           "Perhatikan ekspresinya saat mendengar suara remasan."
       ],
       "parentScript": [
-          "\"Krusuk-krusuk bunyinya!\"",
-          "\"Remas yang kuat ya!\"",
-          "\"Wah, suaranya ramai sekali!\"",
-          "\"Pintar tangan kecilnya.\""
+          "Krusuk-krusuk bunyinya!",
+          "Remas yang kuat ya!",
+          "Wah, suaranya ramai sekali!",
+          "Pintar tangan kecilnya."
       ],
       "skills": [
           "sensorik",
@@ -1099,10 +1099,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak mengeksplorasi tekstur basah dan kenyal."
       ],
       "parentScript": [
-          "\"Tes, tes, airnya menetes!\"",
-          "\"Sponsnya empuk dan basah ya.\"",
-          "\"Peras lagi yuk!\"",
-          "\"Segar rasanya di tangan.\""
+          "Tes, tes, airnya menetes!",
+          "Sponsnya empuk dan basah ya.",
+          "Peras lagi yuk!",
+          "Segar rasanya di tangan."
       ],
       "skills": [
           "sensorik",
@@ -1137,10 +1137,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil meraih dan mengguncang botol."
       ],
       "parentScript": [
-          "\"Lihat gelembungnya bergerak!\"",
-          "\"Goyang-goyang botolnya!\"",
-          "\"Ada kilau di dalam air.\"",
-          "\"Bagus sekali ya botolnya!\""
+          "Lihat gelembungnya bergerak!",
+          "Goyang-goyang botolnya!",
+          "Ada kilau di dalam air.",
+          "Bagus sekali ya botolnya!"
       ],
       "skills": [
           "sensorik",
@@ -1175,10 +1175,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak merasakan pergantian sensasi halus dan dingin."
       ],
       "parentScript": [
-          "\"Ini kain yang licin sekali.\"",
-          "\"Yang ini kapas lembut seperti awan.\"",
-          "\"Sentuh pelan-pelan ya sayang.\"",
-          "\"Nyaman sekali rasanya di kulit.\""
+          "Ini kain yang licin sekali.",
+          "Yang ini kapas lembut seperti awan.",
+          "Sentuh pelan-pelan ya sayang.",
+          "Nyaman sekali rasanya di kulit."
       ],
       "skills": [
           "sensorik",
@@ -1214,10 +1214,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati ekspresi takjubnya saat gel berpindah tempat di balik plastik."
       ],
       "parentScript": [
-          "\"Kenyal sekali di dalam plastik!\"",
-          "\"Tekan pakai jari-jarimu.\"",
-          "\"Lihat warnanya bergeser ke kanan.\"",
-          "\"Geli ya rasanya empuk dan dingin.\""
+          "Kenyal sekali di dalam plastik!",
+          "Tekan pakai jari-jarimu.",
+          "Lihat warnanya bergeser ke kanan.",
+          "Geli ya rasanya empuk dan dingin."
       ],
       "skills": [
           "sensorik",
@@ -1251,10 +1251,10 @@ export const ACTIVITIES: Activity[] = [
           "Pegang tangan si kecil dan ajak menepuk bersama permukaan bantal."
       ],
       "parentScript": [
-          "\"Bum, bum, bum suara gendangnya!\"",
-          "\"Tepuk bantal yang empuk!\"",
-          "\"Ayo tepuk dua tangan bersama!\"",
-          "\"Hebat tenaga tanganmu!\""
+          "Bum, bum, bum suara gendangnya!",
+          "Tepuk bantal yang empuk!",
+          "Ayo tepuk dua tangan bersama!",
+          "Hebat tenaga tanganmu!"
       ],
       "skills": [
           "motorik-kasar",
@@ -1287,10 +1287,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati reaksinya saat merasakan sensasi dingin dan tekstur rumput."
       ],
       "parentScript": [
-          "\"Ini rumput hijau di halaman.\"",
-          "\"Geli-geli sejuk di kaki ya.\"",
-          "\"Sentuh pelan-pelan yuk.\"",
-          "\"Segar udara pagi hari ini.\""
+          "Ini rumput hijau di halaman.",
+          "Geli-geli sejuk di kaki ya.",
+          "Sentuh pelan-pelan yuk.",
+          "Segar udara pagi hari ini."
       ],
       "skills": [
           "sensorik",
@@ -1324,10 +1324,10 @@ export const ACTIVITIES: Activity[] = [
           "Taburkan serpihan daun pelan-pelan ke tanah seperti hujan daun."
       ],
       "parentScript": [
-          "\"Krek krek krek daunnya renyah!\"",
-          "\"Remas daun keringnya pakai dua tangan.\"",
-          "\"Tabur daunnya ke tanah: hujan daun!\"",
-          "\"Harum aroma segar ya.\""
+          "Krek krek krek daunnya renyah!",
+          "Remas daun keringnya pakai dua tangan.",
+          "Tabur daunnya ke tanah: hujan daun!",
+          "Harum aroma segar ya."
       ],
       "skills": [
           "sensorik",
@@ -1363,10 +1363,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak mengulang proses memindahkan air menggunakan spons sendiri."
       ],
       "parentScript": [
-          "\"Celupkan sponsnya biar kenyang air.\"",
-          "\"Angkat ke mangkuk kosong.\"",
-          "\"Peras kuat-kuat pakai dua tangan: kucuuuur!\"",
-          "\"Hebat airnya pindah semua!\""
+          "Celupkan sponsnya biar kenyang air.",
+          "Angkat ke mangkuk kosong.",
+          "Peras kuat-kuat pakai dua tangan: kucuuuur!",
+          "Hebat airnya pindah semua!"
       ],
       "skills": [
           "motorik-halus",
@@ -1401,10 +1401,10 @@ export const ACTIVITIES: Activity[] = [
           "Sebutkan sensasi geli dan lembut yang dirasakan."
       ],
       "parentScript": [
-          "\"Geli-geli sikat lembut.\"",
-          "\"Sret, sret, di tangan Adik.\"",
-          "\"Sekarang ke kaki ya.\"",
-          "\"Enak kan rasanya halus.\""
+          "Geli-geli sikat lembut.",
+          "Sret, sret, di tangan Adik.",
+          "Sekarang ke kaki ya.",
+          "Enak kan rasanya halus."
       ],
       "skills": [
           "sensorik",
@@ -1439,10 +1439,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil memperhatikan jalannya gelembung hingga mendarat."
       ],
       "parentScript": [
-          "\"Lihat gelembung bulat terbang!\"",
-          "\"Pop! Pecah satu!\"",
-          "\"Mau sentuh gelembungnya?\"",
-          "\"Hore, melayang tinggi!\""
+          "Lihat gelembung bulat terbang!",
+          "Pop! Pecah satu!",
+          "Mau sentuh gelembungnya?",
+          "Hore, melayang tinggi!"
       ],
       "skills": [
           "sensorik",
@@ -1478,10 +1478,10 @@ export const ACTIVITIES: Activity[] = [
           "Bantu tangan si kecil memegang sendok untuk mengetuk bersama."
       ],
       "parentScript": [
-          "\"Ting! Dengar suaranya?\"",
-          "\"Suaranya jernih ya.\"",
-          "\"Sekarang giliran kamu ketuk!\"",
-          "\"Ting ting ting, merdu sekali.\""
+          "Ting! Dengar suaranya?",
+          "Suaranya jernih ya.",
+          "Sekarang giliran kamu ketuk!",
+          "Ting ting ting, merdu sekali."
       ],
       "skills": [
           "sensorik",
@@ -1515,10 +1515,10 @@ export const ACTIVITIES: Activity[] = [
           "Tatap mata si kecil dan perhatikan pandangan matanya mengikuti cahaya."
       ],
       "parentScript": [
-          "\"Lihat ada cahaya bergoyang di dinding!\"",
-          "\"Bagus sekali cahayanya berkilau.\"",
-          "\"Ayo tangkap cahayanya!\"",
-          "\"Wah, cahayanya melompat ke atas!\""
+          "Lihat ada cahaya bergoyang di dinding!",
+          "Bagus sekali cahayanya berkilau.",
+          "Ayo tangkap cahayanya!",
+          "Wah, cahayanya melompat ke atas!"
       ],
       "skills": [
           "sensorik",
@@ -1552,10 +1552,10 @@ export const ACTIVITIES: Activity[] = [
           "Lihat percikan air dan dengarkan bunyi tawa riangnya."
       ],
       "parentScript": [
-          "\"Kecipak kecipuk airnya!\"",
-          "\"Tepuk airnya pelan-pelan ya.\"",
-          "\"Segar air hangatnya mandi sore.\"",
-          "\"Byur! Percik airnya lucu sekali.\""
+          "Kecipak kecipuk airnya!",
+          "Tepuk airnya pelan-pelan ya.",
+          "Segar air hangatnya mandi sore.",
+          "Byur! Percik airnya lucu sekali."
       ],
       "skills": [
           "sensorik",
@@ -1590,10 +1590,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak membuka tutup kotak dan menemukan isi di dalamnya."
       ],
       "parentScript": [
-          "\"Dengar! Ada bunyi di dalam kotak.\"",
-          "\"Kocok kotak ke atas dan ke bawah!\"",
-          "\"Coba buka tutupnya sekarang.\"",
-          "\"Hore! Isinya ternyata sendok kecil!\""
+          "Dengar! Ada bunyi di dalam kotak.",
+          "Kocok kotak ke atas dan ke bawah!",
+          "Coba buka tutupnya sekarang.",
+          "Hore! Isinya ternyata sendok kecil!"
       ],
       "skills": [
           "sensorik",
@@ -1628,10 +1628,10 @@ export const ACTIVITIES: Activity[] = [
           "Katakan sensasi hangat dan nyaman yang menyentuh kulitnya."
       ],
       "parentScript": [
-          "\"Hangat dan nyaman di tangan.\"",
-          "\"Usap-usap telapak tangannya.\"",
-          "\"Sekarang ke jari kaki ya.\"",
-          "\"Enak sekali rasanya tenang.\""
+          "Hangat dan nyaman di tangan.",
+          "Usap-usap telapak tangannya.",
+          "Sekarang ke jari kaki ya.",
+          "Enak sekali rasanya tenang."
       ],
       "skills": [
           "sensorik",
@@ -1664,10 +1664,10 @@ export const ACTIVITIES: Activity[] = [
           "Puji dan beri pelukan hangat saat tangan berhasil menyentuh."
       ],
       "parentScript": [
-          "\"Ayo raih mainannya!\"",
-          "\"Sedikit lagi sampai!\"",
-          "\"Hore, kena bolanya!\"",
-          "\"Hebat leher dan dadanya kuat.\""
+          "Ayo raih mainannya!",
+          "Sedikit lagi sampai!",
+          "Hore, kena bolanya!",
+          "Hebat leher dan dadanya kuat."
       ],
       "skills": [
           "motorik-kasar",
@@ -1701,10 +1701,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan kaki dan tangannya aktif bergerak menopang beban."
       ],
       "parentScript": [
-          "\"Maju... mundur... pintar!\"",
-          "\"Tangannya bertumpu kuat ya!\"",
-          "\"Lihat ke depan, ada apa itu?\"",
-          "\"Bagus sekali kakinya mendorong.\""
+          "Maju... mundur... pintar!",
+          "Tangannya bertumpu kuat ya!",
+          "Lihat ke depan, ada apa itu?",
+          "Bagus sekali kakinya mendorong."
       ],
       "skills": [
           "motorik-kasar",
@@ -1738,10 +1738,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menendang bola ketika bola menyentuh telapak kakinya."
       ],
       "parentScript": [
-          "\"Bolanya naik ke lutut!\"",
-          "\"Tendang bolanya, duar!\"",
-          "\"Guling lagi ke bawah.\"",
-          "\"Pintar sekali tendangan kakinya.\""
+          "Bolanya naik ke lutut!",
+          "Tendang bolanya, duar!",
+          "Guling lagi ke bawah.",
+          "Pintar sekali tendangan kakinya."
       ],
       "skills": [
           "motorik-kasar",
@@ -1775,10 +1775,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri sorakan gembira setiap langkah kaki yang ia ambil."
       ],
       "parentScript": [
-          "\"Dorong kursinya maju ke depan!\"",
-          "\"Langkah kaki kiri, kanan, kiri, kanan.\"",
-          "\"Hebat mandiri melangkah!\"",
-          "\"Terus jalan sampai ke karpet ya!\""
+          "Dorong kursinya maju ke depan!",
+          "Langkah kaki kiri, kanan, kiri, kanan.",
+          "Hebat mandiri melangkah!",
+          "Terus jalan sampai ke karpet ya!"
       ],
       "skills": [
           "motorik-kasar",
@@ -1813,10 +1813,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut dengan pelukan hangat saat ia keluar dari ujung terowongan."
       ],
       "parentScript": [
-          "\"Halo, Ibu tunggu di sini!\"",
-          "\"Ayo merangkak lewat terowongan!\"",
-          "\"Maju terus sedikit lagi!\"",
-          "\"Cilukba! Sampai di pelukan Ibu!\""
+          "Halo, Ibu tunggu di sini!",
+          "Ayo merangkak lewat terowongan!",
+          "Maju terus sedikit lagi!",
+          "Cilukba! Sampai di pelukan Ibu!"
       ],
       "skills": [
           "motorik-kasar",
@@ -1850,10 +1850,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi saat ia merangkak cepat menjangkau bola tersebut."
       ],
       "parentScript": [
-          "\"Bolanya menggelinding jauh!\"",
-          "\"Kejar bolanya cepat!\"",
-          "\"Tangkap bolanya pakai tangan.\"",
-          "\"Hore, bolanya berhasil ditangkap!\""
+          "Bolanya menggelinding jauh!",
+          "Kejar bolanya cepat!",
+          "Tangkap bolanya pakai tangan.",
+          "Hore, bolanya berhasil ditangkap!"
       ],
       "skills": [
           "motorik-kasar",
@@ -1887,10 +1887,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi dari belakang menjaga stabilitas pinggulnya saat berdiri tegak."
       ],
       "parentScript": [
-          "\"Ayo berdiri ambil mainannya!\"",
-          "\"Kakinya kuat menopang tubuh.\"",
-          "\"Pegang erat kursinya ya sayang.\"",
-          "\"Hebat sekali sudah bisa berdiri tinggi!\""
+          "Ayo berdiri ambil mainannya!",
+          "Kakinya kuat menopang tubuh.",
+          "Pegang erat kursinya ya sayang.",
+          "Hebat sekali sudah bisa berdiri tinggi!"
       ],
       "skills": [
           "motorik-kasar",
@@ -1922,10 +1922,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil meniru berjinjit dan mengangkat tangannya menggapai ke atas."
       ],
       "parentScript": [
-          "\"Jinjit kakinya tinggi-tinggi!\"",
-          "\"Gapai awan di langit!\"",
-          "\"Satu, dua, tiga, turun lagi.\"",
-          "\"Kuat sekali otot kakinya!\""
+          "Jinjit kakinya tinggi-tinggi!",
+          "Gapai awan di langit!",
+          "Satu, dua, tiga, turun lagi.",
+          "Kuat sekali otot kakinya!"
       ],
       "skills": [
           "motorik-kasar",
@@ -1959,10 +1959,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing ia melangkah turun kembali ke lantai dengan hati-hati."
       ],
       "parentScript": [
-          "\"Naik satu tangga: hap!\"",
-          "\"Berdiri di atas bukit bantal.\"",
-          "\"Sekarang turun pelan-pelan ya.\"",
-          "\"Hore, berhasil menaiki tangga!\""
+          "Naik satu tangga: hap!",
+          "Berdiri di atas bukit bantal.",
+          "Sekarang turun pelan-pelan ya.",
+          "Hore, berhasil menaiki tangga!"
       ],
       "skills": [
           "motorik-kasar",
@@ -1997,10 +1997,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak melempar gumpalan kertas dengan antusias."
       ],
       "parentScript": [
-          "\"Ayunkan tanganmu ke depan!\"",
-          "\"Lempar bolanya: wuuush!\"",
-          "\"Masuk ke dalam ember! Hebat!\"",
-          "\"Satu lagi bolanya, lempar!\""
+          "Ayunkan tanganmu ke depan!",
+          "Lempar bolanya: wuuush!",
+          "Masuk ke dalam ember! Hebat!",
+          "Satu lagi bolanya, lempar!"
       ],
       "skills": [
           "motorik-kasar",
@@ -2034,10 +2034,10 @@ export const ACTIVITIES: Activity[] = [
           "Sorakkan \"Gooool!\" saat bola meluncur melewati kedua kursi."
       ],
       "parentScript": [
-          "\"Tendang bolanya yang kuat: duar!\"",
-          "\"Arahkan ke tengah gawang ya!\"",
-          "\"Gooool! Masuk bolanya hebat!\"",
-          "\"Lari ambil bolanya lagi yuk!\""
+          "Tendang bolanya yang kuat: duar!",
+          "Arahkan ke tengah gawang ya!",
+          "Gooool! Masuk bolanya hebat!",
+          "Lari ambil bolanya lagi yuk!"
       ],
       "skills": [
           "motorik-kasar",
@@ -2068,10 +2068,10 @@ export const ACTIVITIES: Activity[] = [
           "Puji setiap usaha anak saat kedua kakinya berhasil terangkat dari lantai."
       ],
       "parentScript": [
-          "\"Tekuk lututnya seperti kodok!\"",
-          "\"Satu... dua... tiga... lompat! Hap!\"",
-          "\"Mendarat dengan dua kaki ya.\"",
-          "\"Hebat tinggi sekali lompatannya!\""
+          "Tekuk lututnya seperti kodok!",
+          "Satu... dua... tiga... lompat! Hap!",
+          "Mendarat dengan dua kaki ya.",
+          "Hebat tinggi sekali lompatannya!"
       ],
       "skills": [
           "motorik-kasar",
@@ -2105,10 +2105,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri sorak gembira saat kakinya berhasil mendarat di karpet bersih."
       ],
       "parentScript": [
-          "\"Angkat kakinya tinggi: hap!\"",
-          "\"Langkahi bantal yang empuk.\"",
-          "\"Satu kaki lagi melangkah maju.\"",
-          "\"Hebat keseimbangan kakimu kokoh!\""
+          "Angkat kakinya tinggi: hap!",
+          "Langkahi bantal yang empuk.",
+          "Satu kaki lagi melangkah maju.",
+          "Hebat keseimbangan kakimu kokoh!"
       ],
       "skills": [
           "motorik-kasar",
@@ -2142,10 +2142,10 @@ export const ACTIVITIES: Activity[] = [
           "Tersenyum dan tertawa bersama saat cangkangnya meluncur jatuh."
       ],
       "parentScript": [
-          "\"Jalan pelan seperti kura-kura.\"",
-          "\"Jaga cangkang bantal di punggungmu ya.\"",
-          "\"Pelan-pelan... jangan sampai jatuh!\"",
-          "\"Bruuk! Jatuh cangkangnya, pasang lagi yuk!\""
+          "Jalan pelan seperti kura-kura.",
+          "Jaga cangkang bantal di punggungmu ya.",
+          "Pelan-pelan... jangan sampai jatuh!",
+          "Bruuk! Jatuh cangkangnya, pasang lagi yuk!"
       ],
       "skills": [
           "motorik-kasar",
@@ -2178,10 +2178,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri pelukan dan sorakan saat anak tiba di ujung jembatan kardus."
       ],
       "parentScript": [
-          "\"Ayo meniti jembatan kardus!\"",
-          "\"Jangan jatuh ke lantai ya.\"",
-          "\"Langkah hati-hati: satu, dua, sampai!\"",
-          "\"Hebat kakinya seimbang melangkah!\""
+          "Ayo meniti jembatan kardus!",
+          "Jangan jatuh ke lantai ya.",
+          "Langkah hati-hati: satu, dua, sampai!",
+          "Hebat kakinya seimbang melangkah!"
       ],
       "skills": [
           "motorik-kasar",
@@ -2212,10 +2212,10 @@ export const ACTIVITIES: Activity[] = [
           "Lepaskan satu tangan saat anak mulai percaya diri menjaga keseimbangannya."
       ],
       "parentScript": [
-          "\"Kereta apinya mau jalan mundur!\"",
-          "\"Langkah ke belakang: satu, dua, tiga.\"",
-          "\"Hati-hati lihat jalannya ya.\"",
-          "\"Bagus sekali seimbang badannya!\""
+          "Kereta apinya mau jalan mundur!",
+          "Langkah ke belakang: satu, dua, tiga.",
+          "Hati-hati lihat jalannya ya.",
+          "Bagus sekali seimbang badannya!"
       ],
       "skills": [
           "motorik-kasar",
@@ -2249,10 +2249,10 @@ export const ACTIVITIES: Activity[] = [
           "Puji usahanya saat selotip berhasil terlepas."
       ],
       "parentScript": [
-          "\"Eh, ada apa menempel di tangan?\"",
-          "\"Coba kupas pakai jarimu!\"",
-          "\"Kupasss... lepas deh!\"",
-          "\"Hebat jempol dan telunjuknya!\""
+          "Eh, ada apa menempel di tangan?",
+          "Coba kupas pakai jarimu!",
+          "Kupasss... lepas deh!",
+          "Hebat jempol dan telunjuknya!"
       ],
       "skills": [
           "motorik-halus",
@@ -2287,10 +2287,10 @@ export const ACTIVITIES: Activity[] = [
           "Berikan satu gulungan ke tangan si kecil untuk dijatuhkan."
       ],
       "parentScript": [
-          "\"Masukkan bola kaus kaki!\"",
-          "\"Plung! Masuk satu.\"",
-          "\"Ambil yang warna biru yuk.\"",
-          "\"Pintar sekali memasukkannya.\""
+          "Masukkan bola kaus kaki!",
+          "Plung! Masuk satu.",
+          "Ambil yang warna biru yuk.",
+          "Pintar sekali memasukkannya."
       ],
       "skills": [
           "motorik-halus",
@@ -2324,10 +2324,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri pujian setiap kali kedua benda berhasil beradu menimbulkan suara."
       ],
       "parentScript": [
-          "\"Klak, klak, klak bunyinya!\"",
-          "\"Ayo pertemukan dua tangan di tengah.\"",
-          "\"Sekali lagi ketuk yang keras!\"",
-          "\"Hebat koordinasi dua tangannya!\""
+          "Klak, klak, klak bunyinya!",
+          "Ayo pertemukan dua tangan di tengah.",
+          "Sekali lagi ketuk yang keras!",
+          "Hebat koordinasi dua tangannya!"
       ],
       "skills": [
           "motorik-halus",
@@ -2361,10 +2361,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan ia memasukkan makanan ke mulutnya secara mandiri."
       ],
       "parentScript": [
-          "\"Jepit pakai dua jari kecilmu.\"",
-          "\"Jempol dan telunjuk bertemu!\"",
-          "\"Nyam nyam, enak biskuitnya.\"",
-          "\"Hebat bisa makan sendiri!\""
+          "Jepit pakai dua jari kecilmu.",
+          "Jempol dan telunjuk bertemu!",
+          "Nyam nyam, enak biskuitnya.",
+          "Hebat bisa makan sendiri!"
       ],
       "skills": [
           "motorik-halus",
@@ -2398,10 +2398,10 @@ export const ACTIVITIES: Activity[] = [
           "Katakan \"Hore, menaranya tinggi!\" saat balok seimbang berdiri."
       ],
       "parentScript": [
-          "\"Taruh satu di atas.\"",
-          "\"Pelan-pelan jangan sampai jatuh.\"",
-          "\"Tiga balok bersusun rapi!\"",
-          "\"Bisa kamu runtuhkan sekarang?\""
+          "Taruh satu di atas.",
+          "Pelan-pelan jangan sampai jatuh.",
+          "Tiga balok bersusun rapi!",
+          "Bisa kamu runtuhkan sekarang?"
       ],
       "skills": [
           "motorik-halus",
@@ -2436,10 +2436,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menggerakkan tangannya bebas membuat coretan warna."
       ],
       "parentScript": [
-          "\"Lihat ada warna merah di kertas!\"",
-          "\"Goreskan krayonnya: sret sret!\"",
-          "\"Gambar apa ini sayang?\"",
-          "\"Bagus sekali hasil karya pertamamu!\""
+          "Lihat ada warna merah di kertas!",
+          "Goreskan krayonnya: sret sret!",
+          "Gambar apa ini sayang?",
+          "Bagus sekali hasil karya pertamamu!"
       ],
       "skills": [
           "motorik-halus",
@@ -2474,10 +2474,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan ia menurunkan cangkir kembali ke meja dengan seimbang."
       ],
       "parentScript": [
-          "\"Pegang gagangnya pakai dua tangan ya.\"",
-          "\"Angkat pelan ke mulut: glek glek glek.\"",
-          "\"Taruh lagi di meja dengan hati-hati.\"",
-          "\"Hebat sudah pintar minum sendiri!\""
+          "Pegang gagangnya pakai dua tangan ya.",
+          "Angkat pelan ke mulut: glek glek glek.",
+          "Taruh lagi di meja dengan hati-hati.",
+          "Hebat sudah pintar minum sendiri!"
       ],
       "skills": [
           "motorik-halus",
@@ -2511,10 +2511,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil melatih kekuatan jarinya membuka dan menutup resleting."
       ],
       "parentScript": [
-          "\"Tarik resletingnya: sreeet!\"",
-          "\"Buka dompetnya ada apa di dalam?\"",
-          "\"Tutup lagi rapat-rapat ya.\"",
-          "\"Jari-jarinya pintar menarik!\""
+          "Tarik resletingnya: sreeet!",
+          "Buka dompetnya ada apa di dalam?",
+          "Tutup lagi rapat-rapat ya.",
+          "Jari-jarinya pintar menarik!"
       ],
       "skills": [
           "motorik-halus",
@@ -2549,10 +2549,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak berlatih menuang air bolak-balik antar cangkir."
       ],
       "parentScript": [
-          "\"Tuang airnya: currr!\"",
-          "\"Pindah ke cangkir yang ini.\"",
-          "\"Hati-hati jangan sampai tumpah banyak.\"",
-          "\"Bagus sekali kontrol tangannya.\""
+          "Tuang airnya: currr!",
+          "Pindah ke cangkir yang ini.",
+          "Hati-hati jangan sampai tumpah banyak.",
+          "Bagus sekali kontrol tangannya."
       ],
       "skills": [
           "motorik-halus",
@@ -2586,10 +2586,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan ia menikmati gigitan pertama pisang yang ia kupas sendiri."
       ],
       "parentScript": [
-          "\"Tarik kulit pisangnya ke bawah!\"",
-          "\"Sret! Terbuka buah pisangnya.\"",
-          "\"Wanginya manis sekali ya.\"",
-          "\"Makan pisang buatan sendiri nyam nyam!\""
+          "Tarik kulit pisangnya ke bawah!",
+          "Sret! Terbuka buah pisangnya.",
+          "Wanginya manis sekali ya.",
+          "Makan pisang buatan sendiri nyam nyam!"
       ],
       "skills": [
           "motorik-halus",
@@ -2623,10 +2623,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak memasukkan satu per satu cincin hingga tersusun berbaris."
       ],
       "parentScript": [
-          "\"Masukkan cincinnya ke dalam tali.\"",
-          "\"Tusuk dari lubang tengahnya ya.\"",
-          "\"Pluk! Meluncur ke bawah.\"",
-          "\"Hebat sabar dan teliti sekali!\""
+          "Masukkan cincinnya ke dalam tali.",
+          "Tusuk dari lubang tengahnya ya.",
+          "Pluk! Meluncur ke bawah.",
+          "Hebat sabar dan teliti sekali!"
       ],
       "skills": [
           "motorik-halus",
@@ -2660,10 +2660,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak melatih kekuatan otot jemarinya membuka jepit jemuran."
       ],
       "parentScript": [
-          "\"Pencet ujungnya biar mulutnya mangap!\"",
-          "\"Jepit di pinggir mangkuk ya.\"",
-          "\"Klek! Menempel kuat jepitannya.\"",
-          "\"Bagus sekali jempol dan telunjukmu bertenaga!\""
+          "Pencet ujungnya biar mulutnya mangap!",
+          "Jepit di pinggir mangkuk ya.",
+          "Klek! Menempel kuat jepitannya.",
+          "Bagus sekali jempol dan telunjukmu bertenaga!"
       ],
       "skills": [
           "motorik-halus",
@@ -2697,10 +2697,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri tepuk tangan saat menara berhasil berdiri seimbang."
       ],
       "parentScript": [
-          "\"Taruh tutupnya di atas.\"",
-          "\"Seimbangkan pelan-pelan ya.\"",
-          "\"Satu, dua, tiga, tinggi menaranya!\"",
-          "\"Bagus sekali konsentrasi matamu!\""
+          "Taruh tutupnya di atas.",
+          "Seimbangkan pelan-pelan ya.",
+          "Satu, dua, tiga, tinggi menaranya!",
+          "Bagus sekali konsentrasi matamu!"
       ],
       "skills": [
           "motorik-halus",
@@ -2735,10 +2735,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak melatih ketelitian matanya memasukkan sedotan satu per satu."
       ],
       "parentScript": [
-          "\"Bidik lubang kecilnya ya.\"",
-          "\"Dorong sedotannya ke dalam: sret!\"",
-          "\"Pluk! Jatuh ke dasar gelas.\"",
-          "\"Pintar sekali fokus membidik lubang!\""
+          "Bidik lubang kecilnya ya.",
+          "Dorong sedotannya ke dalam: sret!",
+          "Pluk! Jatuh ke dasar gelas.",
+          "Pintar sekali fokus membidik lubang!"
       ],
       "skills": [
           "motorik-halus",
@@ -2772,10 +2772,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil berusaha membuka tutup untuk meraih isinya."
       ],
       "parentScript": [
-          "\"Ada apa di dalam toples?\"",
-          "\"Coba buka tutupnya yuk!\"",
-          "\"Tarik ke atas: pop!\"",
-          "\"Bagus sekali jemarinya kuat!\""
+          "Ada apa di dalam toples?",
+          "Coba buka tutupnya yuk!",
+          "Tarik ke atas: pop!",
+          "Bagus sekali jemarinya kuat!"
       ],
       "skills": [
           "motorik-halus",
@@ -2807,10 +2807,10 @@ export const ACTIVITIES: Activity[] = [
           "Bantu gerakkan tangannya melambai dan beri tepuk tangan."
       ],
       "parentScript": [
-          "\"Dadah boneka kelinci!\"",
-          "\"Dadah Ayah mau kerja.\"",
-          "\"Lambaikan tanganmu: da-dah!\"",
-          "\"Pintar sekali bisa melambai!\""
+          "Dadah boneka kelinci!",
+          "Dadah Ayah mau kerja.",
+          "Lambaikan tanganmu: da-dah!",
+          "Pintar sekali bisa melambai!"
       ],
       "skills": [
           "sosial-emosional",
@@ -2845,10 +2845,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menepuk atau menunjuk gambar yang ia suka."
       ],
       "parentScript": [
-          "\"Buka halamannya, sret!\"",
-          "\"Lihat ada gambar kucing tidur.\"",
-          "\"Mana meongnya? Ini dia!\"",
-          "\"Pintar membalik halaman buku.\""
+          "Buka halamannya, sret!",
+          "Lihat ada gambar kucing tidur.",
+          "Mana meongnya? Ini dia!",
+          "Pintar membalik halaman buku."
       ],
       "skills": [
           "bahasa",
@@ -2883,10 +2883,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak mencoba menarik tali dengan tangannya sendiri."
       ],
       "parentScript": [
-          "\"Tarik talinya pelan-pelan.\"",
-          "\"Mobilnya jalan mendekat, lihat!\"",
-          "\"Hore, mainannya sampai di tangan!\"",
-          "\"Hebat tahu cara mengambilnya.\""
+          "Tarik talinya pelan-pelan.",
+          "Mobilnya jalan mendekat, lihat!",
+          "Hore, mainannya sampai di tangan!",
+          "Hebat tahu cara mengambilnya."
       ],
       "skills": [
           "sebab-akibat",
@@ -2920,10 +2920,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri pujian saat ia berhasil memasukkan salah satu wadah."
       ],
       "parentScript": [
-          "\"Wadah kecil masuk ke wadah besar.\"",
-          "\"Muat di dalam kotak!\"",
-          "\"Bisa keluarkan lagi?\"",
-          "\"Pintar sekali memasukkannya.\""
+          "Wadah kecil masuk ke wadah besar.",
+          "Muat di dalam kotak!",
+          "Bisa keluarkan lagi?",
+          "Pintar sekali memasukkannya."
       ],
       "skills": [
           "sebab-akibat",
@@ -2957,10 +2957,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memegang pegangannya dan mencoba memutarnya sendiri."
       ],
       "parentScript": [
-          "\"Putar tutup pancinya: sreeet!\"",
-          "\"Dengar bunyinya ramai sekali!\"",
-          "\"Goyang-goyang lalu berhenti.\"",
-          "\"Sekarang kamu coba putar ya.\""
+          "Putar tutup pancinya: sreeet!",
+          "Dengar bunyinya ramai sekali!",
+          "Goyang-goyang lalu berhenti.",
+          "Sekarang kamu coba putar ya."
       ],
       "skills": [
           "motorik-halus",
@@ -2992,10 +2992,10 @@ export const ACTIVITIES: Activity[] = [
           "Ulangi dengan jeda beberapa detik membiarkan ia menanti kemunculanmu."
       ],
       "parentScript": [
-          "\"Ibu hilang ke mana ya?\"",
-          "\"Ciluk... baa! Ada Ibu di sini!\"",
-          "\"Tersenyum lebar anak pintar.\"",
-          "\"Coba panggil Ibu: Ibuuu!\""
+          "Ibu hilang ke mana ya?",
+          "Ciluk... baa! Ada Ibu di sini!",
+          "Tersenyum lebar anak pintar.",
+          "Coba panggil Ibu: Ibuuu!"
       ],
       "skills": [
           "sosial-emosional",
@@ -3030,10 +3030,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menyisir rambutnya sendiri atau rambut Ibu secara bergantian."
       ],
       "parentScript": [
-          "\"Sisir rambut boneka biar rapi.\"",
-          "\"Sret sret, cantik sekali bonekanya.\"",
-          "\"Sekarang sisir rambut kamu yuk!\"",
-          "\"Sayang bonekanya ya.\""
+          "Sisir rambut boneka biar rapi.",
+          "Sret sret, cantik sekali bonekanya.",
+          "Sekarang sisir rambut kamu yuk!",
+          "Sayang bonekanya ya."
       ],
       "skills": [
           "sosial-emosional",
@@ -3067,10 +3067,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan ia mencoba dan memutar tutup hingga pas posisinya."
       ],
       "parentScript": [
-          "\"Tutup yang ini pasnya di mana ya?\"",
-          "\"Coba pasang di toples bulat.\"",
-          "\"Klek! Cocok sekali pasangannya.\"",
-          "\"Pintar menyelesaikan teka-teki!\""
+          "Tutup yang ini pasnya di mana ya?",
+          "Coba pasang di toples bulat.",
+          "Klek! Cocok sekali pasangannya.",
+          "Pintar menyelesaikan teka-teki!"
       ],
       "skills": [
           "sebab-akibat",
@@ -3105,10 +3105,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak berjalan mendekati sofa dan mengambil boneka tersebut."
       ],
       "parentScript": [
-          "\"Beruangnya sembunyi di mana ya?\"",
-          "\"Itu ada kakinya menyembul sedikit!\"",
-          "\"Buka bantalnya cepat!\"",
-          "\"Ketemu! Hore, peluk Beruangnya!\""
+          "Beruangnya sembunyi di mana ya?",
+          "Itu ada kakinya menyembul sedikit!",
+          "Buka bantalnya cepat!",
+          "Ketemu! Hore, peluk Beruangnya!"
       ],
       "skills": [
           "sebab-akibat",
@@ -3142,10 +3142,10 @@ export const ACTIVITIES: Activity[] = [
           "Berikan bola berikutnya ke tangan anak dan minta ia mencocokkan mangkuknya."
       ],
       "parentScript": [
-          "\"Ini bola merah, rumahnya di mangkuk merah.\"",
-          "\"Mana mangkuk yang warnanya sama?\"",
-          "\"Betul sekali di situ tempatnya!\"",
-          "\"Pintar membedakan warna!\""
+          "Ini bola merah, rumahnya di mangkuk merah.",
+          "Mana mangkuk yang warnanya sama?",
+          "Betul sekali di situ tempatnya!",
+          "Pintar membedakan warna!"
       ],
       "skills": [
           "sebab-akibat",
@@ -3179,10 +3179,10 @@ export const ACTIVITIES: Activity[] = [
           "Pura-pura mencicipi sup dari sendok: \"Nyam! Enak sekali masakanmu!\"."
       ],
       "parentScript": [
-          "\"Ayo kita masak sup sayur lezat!\"",
-          "\"Aduk-aduk pancinya pelan-pelan.\"",
-          "\"Coba Ibu cicipi ya: slurp... sedap!\"",
-          "\"Bisa suapi Ayah juga?\""
+          "Ayo kita masak sup sayur lezat!",
+          "Aduk-aduk pancinya pelan-pelan.",
+          "Coba Ibu cicipi ya: slurp... sedap!",
+          "Bisa suapi Ayah juga?"
       ],
       "skills": [
           "sosial-emosional",
@@ -3215,10 +3215,10 @@ export const ACTIVITIES: Activity[] = [
           "Puji bantuannya yang membuat meja menjadi bersih dan rapi."
       ],
       "parentScript": [
-          "\"Ayo kita bersihkan meja bersama!\"",
-          "\"Usap memutar: sret, sret, bersih!\"",
-          "\"Wah mejanya jadi mengkilap.\"",
-          "\"Terima kasih sudah membantu Ibu pintar!\""
+          "Ayo kita bersihkan meja bersama!",
+          "Usap memutar: sret, sret, bersih!",
+          "Wah mejanya jadi mengkilap.",
+          "Terima kasih sudah membantu Ibu pintar!"
       ],
       "skills": [
           "sosial-emosional",
@@ -3249,10 +3249,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak ia mendekat ke telingamu untuk membalas membisikkan sesuatu."
       ],
       "parentScript": [
-          "\"Ssst... Ibu punya rahasia kecil.\"",
-          "\"(Bisik) Sayang kamu!\"",
-          "\"Dengar tidak tadi bisikannya?\"",
-          "\"Sekarang giliran kamu bisik ke Ibu.\""
+          "Ssst... Ibu punya rahasia kecil.",
+          "(Bisik) Sayang kamu!",
+          "Dengar tidak tadi bisikannya?",
+          "Sekarang giliran kamu bisik ke Ibu."
       ],
       "skills": [
           "bahasa",
@@ -3285,10 +3285,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mengamati strukturnya lalu mencoba menyusun sendiri."
       ],
       "parentScript": [
-          "\"Tiga gelas di bawah yang kuat.\"",
-          "\"Dua gelas di tengah.\"",
-          "\"Dan satu di paling atas: jadi piramida!\"",
-          "\"Hebat arsitek cilik kita!\""
+          "Tiga gelas di bawah yang kuat.",
+          "Dua gelas di tengah.",
+          "Dan satu di paling atas: jadi piramida!",
+          "Hebat arsitek cilik kita!"
       ],
       "skills": [
           "sebab-akibat",
@@ -3322,10 +3322,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri pujian dan ciuman hangat saat ia berhasil menunjuk gambar yang tepat."
       ],
       "parentScript": [
-          "\"Mana gambar anak kucing yang lucu?\"",
-          "\"Tunjuk pakai jarimu: ini dia!\"",
-          "\"Pintar sekali tahu tempatnya.\"",
-          "\"Sekarang cari gambar mobil ya!\""
+          "Mana gambar anak kucing yang lucu?",
+          "Tunjuk pakai jarimu: ini dia!",
+          "Pintar sekali tahu tempatnya.",
+          "Sekarang cari gambar mobil ya!"
       ],
       "skills": [
           "bahasa",
@@ -3359,10 +3359,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil bersuara ke dalam tabung dan mendengarkan suaranya sendiri."
       ],
       "parentScript": [
-          "\"Halo halo! Suara siapa di dalam pipa?\"",
-          "\"Coba bersuara: aaaa!\"",
-          "\"Suaramu jadi bergema lucu ya.\"",
-          "\"Pintar meniup dan bersuara!\""
+          "Halo halo! Suara siapa di dalam pipa?",
+          "Coba bersuara: aaaa!",
+          "Suaramu jadi bergema lucu ya.",
+          "Pintar meniup dan bersuara!"
       ],
       "skills": [
           "bahasa",
@@ -3396,10 +3396,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menghirup aroma buah dan menyebutkan kata \"Wangi\"."
       ],
       "parentScript": [
-          "\"Cium aromanya: hhhhm, wangi!\"",
-          "\"Ini aroma buah jeruk manis.\"",
-          "\"Segar sekali ya baunya.\"",
-          "\"Mau coba cicip rasanya?\""
+          "Cium aromanya: hhhhm, wangi!",
+          "Ini aroma buah jeruk manis.",
+          "Segar sekali ya baunya.",
+          "Mau coba cicip rasanya?"
       ],
       "skills": [
           "sensorik",
@@ -3431,10 +3431,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri senyum lebar dan katakan \"Keren sekali kerja samanya!\"."
       ],
       "parentScript": [
-          "\"Tos tangan: plak! Hore!\"",
-          "\"Tos tinggi di atas kepala!\"",
-          "\"Satu kali lagi pakai tangan kiri.\"",
-          "\"Kompak sekali kita berdua!\""
+          "Tos tangan: plak! Hore!",
+          "Tos tinggi di atas kepala!",
+          "Satu kali lagi pakai tangan kiri.",
+          "Kompak sekali kita berdua!"
       ],
       "skills": [
           "sosial-emosional",
@@ -3468,10 +3468,10 @@ export const ACTIVITIES: Activity[] = [
           "Sebutkan rasa geli yang dirasakan saat disentuh."
       ],
       "parentScript": [
-          "\"Halus sekali sikatnya ya.\"",
-          "\"Geli ya di telapak kaki?\"",
-          "\"Usap-usap tangan Adik.\"",
-          "\"Pintar sekali menikmatinya.\""
+          "Halus sekali sikatnya ya.",
+          "Geli ya di telapak kaki?",
+          "Usap-usap tangan Adik.",
+          "Pintar sekali menikmatinya."
       ],
       "skills": [
           "sensorik",
@@ -3505,10 +3505,10 @@ export const ACTIVITIES: Activity[] = [
           "Tertawa bersama saat tubuhnya bergoyang mengikuti getaran kasur."
       ],
       "parentScript": [
-          "\"Tepuk kasurnya: plak plak plak!\"",
-          "\"Goyang-goyang badannya seru!\"",
-          "\"Ayo tepuk yang kencang!\"",
-          "\"Kuat sekali tangan kecilmu!\""
+          "Tepuk kasurnya: plak plak plak!",
+          "Goyang-goyang badannya seru!",
+          "Ayo tepuk yang kencang!",
+          "Kuat sekali tangan kecilmu!"
       ],
       "skills": [
           "motorik-kasar",
@@ -3542,10 +3542,10 @@ export const ACTIVITIES: Activity[] = [
           "Perhatikan tawa dan kedipan matanya saat merasakan hembusan angin sejuk."
       ],
       "parentScript": [
-          "\"Wuuush... angin sejuk bertiup!\"",
-          "\"Segar ya kena angin semilir.\"",
-          "\"Kainnya melayang di udara.\"",
-          "\"Tersenyum manis anak pintar.\""
+          "Wuuush... angin sejuk bertiup!",
+          "Segar ya kena angin semilir.",
+          "Kainnya melayang di udara.",
+          "Tersenyum manis anak pintar."
       ],
       "skills": [
           "sensorik",
@@ -3576,10 +3576,10 @@ export const ACTIVITIES: Activity[] = [
           "Usap punggungnya memberikan rasa aman dan hangat."
       ],
       "parentScript": [
-          "\"Halo sayang, lihat Ayah di sini.\"",
-          "\"Angkat kepalanya sedikit, pintar!\"",
-          "\"Sayang sekali sama Ayah ya.\"",
-          "\"Detak jantung Ayah terdengar kan.\""
+          "Halo sayang, lihat Ayah di sini.",
+          "Angkat kepalanya sedikit, pintar!",
+          "Sayang sekali sama Ayah ya.",
+          "Detak jantung Ayah terdengar kan."
       ],
       "skills": [
           "motorik-kasar",
@@ -3614,10 +3614,10 @@ export const ACTIVITIES: Activity[] = [
           "Seka tangannya dengan handuk hangat segera setelah bermain."
       ],
       "parentScript": [
-          "\"Dingin sekali es batunya!\"",
-          "\"Licin meluncur di nampan: sreeet!\"",
-          "\"Basah dan sejuk di ujung jari.\"",
-          "\"Hebat berani menyentuh es batu!\""
+          "Dingin sekali es batunya!",
+          "Licin meluncur di nampan: sreeet!",
+          "Basah dan sejuk di ujung jari.",
+          "Hebat berani menyentuh es batu!"
       ],
       "skills": [
           "sensorik",
@@ -3651,10 +3651,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menggunakan telapak tangannya memutar roda-roda lainnya."
       ],
       "parentScript": [
-          "\"Lihat rodanya berputar kencang: ngeng!\"",
-          "\"Putar rodanya pakai jarimu!\"",
-          "\"Berhenti saat disentuh: stop!\"",
-          "\"Pintar sekali jemari kecilmu!\""
+          "Lihat rodanya berputar kencang: ngeng!",
+          "Putar rodanya pakai jarimu!",
+          "Berhenti saat disentuh: stop!",
+          "Pintar sekali jemari kecilmu!"
       ],
       "skills": [
           "motorik-halus",
@@ -3688,10 +3688,10 @@ export const ACTIVITIES: Activity[] = [
           "Sebutkan warna bunga dengan intonasi ceria."
       ],
       "parentScript": [
-          "\"Lihat bunga merah yang cantik!\"",
-          "\"Kelopaknya halus sekali ya.\"",
-          "\"Cium aromanya: harum semerbak.\"",
-          "\"Ciptaan Tuhan yang indah.\""
+          "Lihat bunga merah yang cantik!",
+          "Kelopaknya halus sekali ya.",
+          "Cium aromanya: harum semerbak.",
+          "Ciptaan Tuhan yang indah."
       ],
       "skills": [
           "sensorik",
@@ -3726,10 +3726,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan ia merasakan kapas yang empuk dan tidak mengeluarkan suara."
       ],
       "parentScript": [
-          "\"Ambil kapas yang empuk seperti awan.\"",
-          "\"Remas di tanganmu: hilang di dalam kepalan!\"",
-          "\"Buka tanganmu: ada lagi kapasnya!\"",
-          "\"Halus sekali ya sayang.\""
+          "Ambil kapas yang empuk seperti awan.",
+          "Remas di tanganmu: hilang di dalam kepalan!",
+          "Buka tanganmu: ada lagi kapasnya!",
+          "Halus sekali ya sayang."
       ],
       "skills": [
           "motorik-halus",
@@ -3764,10 +3764,10 @@ export const ACTIVITIES: Activity[] = [
           "Ucapkan kata berirama bersama mengikuti ketukan bunyi marakas buatan."
       ],
       "parentScript": [
-          "\"Goyang marakasnya: crik crik crik!\"",
-          "\"Bunyi ritmisnya seru sekali!\"",
-          "\"Goyang ke atas, goyang ke bawah!\"",
-          "\"Hebat anak pintar Bunda!\""
+          "Goyang marakasnya: crik crik crik!",
+          "Bunyi ritmisnya seru sekali!",
+          "Goyang ke atas, goyang ke bawah!",
+          "Hebat anak pintar Bunda!"
       ],
       "skills": [
           "motorik-halus",
@@ -3801,10 +3801,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati anak menjaga keseimbangan tubuhnya saat meraih mainan."
       ],
       "parentScript": [
-          "\"Duduk tegak seperti anak pintar!\"",
-          "\"Punggungnya lurus dan kuat.\"",
-          "\"Raih mainan di depanmu ya.\"",
-          "\"Hebat sekali bisa duduk mandiri!\""
+          "Duduk tegak seperti anak pintar!",
+          "Punggungnya lurus dan kuat.",
+          "Raih mainan di depanmu ya.",
+          "Hebat sekali bisa duduk mandiri!"
       ],
       "skills": [
           "motorik-kasar",
@@ -3839,10 +3839,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati saat kedua telapak tangan dan lututnya merasakan pergantian tekstur."
       ],
       "parentScript": [
-          "\"Ayo merayap ke selimut empuk!\"",
-          "\"Kasar di sini, halus di sana.\"",
-          "\"Maju terus sedikit lagi!\"",
-          "\"Sampai di selimut lembut! Hore!\""
+          "Ayo merayap ke selimut empuk!",
+          "Kasar di sini, halus di sana.",
+          "Maju terus sedikit lagi!",
+          "Sampai di selimut lembut! Hore!"
       ],
       "skills": [
           "motorik-kasar",
@@ -3876,10 +3876,10 @@ export const ACTIVITIES: Activity[] = [
           "Puji saat ia melepaskan salah satu balok untuk meraih balok baru."
       ],
       "parentScript": [
-          "\"Dua tangan sudah penuh balok ya.\"",
-          "\"Ini ada balok ketiga yang bagus!\"",
-          "\"Lepas yang satu untuk ambil yang baru.\"",
-          "\"Pintar sekali cara berpikirnya!\""
+          "Dua tangan sudah penuh balok ya.",
+          "Ini ada balok ketiga yang bagus!",
+          "Lepas yang satu untuk ambil yang baru.",
+          "Pintar sekali cara berpikirnya!"
       ],
       "skills": [
           "kognitif",
@@ -3913,10 +3913,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak mengamati hukum gravitasi dan reaksi orang tua."
       ],
       "parentScript": [
-          "\"Jatuh ke lantai: plak!\"",
-          "\"Di mana sendoknya sekarang? Di bawah!\"",
-          "\"Ibu ambilkan lagi ya.\"",
-          "\"Anak pintar sedang belajar gravitasi!\""
+          "Jatuh ke lantai: plak!",
+          "Di mana sendoknya sekarang? Di bawah!",
+          "Ibu ambilkan lagi ya.",
+          "Anak pintar sedang belajar gravitasi!"
       ],
       "skills": [
           "sebab-akibat",
@@ -3948,10 +3948,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menirukan gerakan menepuk perutnya sendiri."
       ],
       "parentScript": [
-          "\"Tepuk perut: puk puk puk!\"",
-          "\"Perut siapa yang kenyang?\"",
-          "\"Coba tepuk perut Adik yuk!\"",
-          "\"Geli ya perutnya ditepuk pelan-pelan!\""
+          "Tepuk perut: puk puk puk!",
+          "Perut siapa yang kenyang?",
+          "Coba tepuk perut Adik yuk!",
+          "Geli ya perutnya ditepuk pelan-pelan!"
       ],
       "skills": [
           "sosial-emosional",
@@ -3986,10 +3986,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mencium pipi boneka menunjukkan rasa afeksi."
       ],
       "parentScript": [
-          "\"Peluk bonekanya erat-erat.\"",
-          "\"Sayang boneka ya.\"",
-          "\"Coba cium pipi boneka: mmuah!\"",
-          "\"Pintar berhati lembut dan penyayang!\""
+          "Peluk bonekanya erat-erat.",
+          "Sayang boneka ya.",
+          "Coba cium pipi boneka: mmuah!",
+          "Pintar berhati lembut dan penyayang!"
       ],
       "skills": [
           "sosial-emosional",
@@ -4025,10 +4025,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak mengaduk air memutar melatih koordinasi pergelangan tangannya."
       ],
       "parentScript": [
-          "\"Aduk airnya berputar-putar!\"",
-          "\"Lihat ada pusaran air di tengah.\"",
-          "\"Putar sendoknya cepat-cepat!\"",
-          "\"Pintar sekali tanganmu mengaduk!\""
+          "Aduk airnya berputar-putar!",
+          "Lihat ada pusaran air di tengah.",
+          "Putar sendoknya cepat-cepat!",
+          "Pintar sekali tanganmu mengaduk!"
       ],
       "skills": [
           "motorik-halus",
@@ -4062,10 +4062,10 @@ export const ACTIVITIES: Activity[] = [
           "Puji setiap upaya vokalisasi suara yang ia hasilkan."
       ],
       "parentScript": [
-          "\"Mobilnya jalan: brum brum brum!\"",
-          "\"Awas ada orang: tin tin!\"",
-          "\"Kereta apinya lewat: tuuut tuuut!\"",
-          "\"Pintar sekali menirukan bunyi kendaraan!\""
+          "Mobilnya jalan: brum brum brum!",
+          "Awas ada orang: tin tin!",
+          "Kereta apinya lewat: tuuut tuuut!",
+          "Pintar sekali menirukan bunyi kendaraan!"
       ],
       "skills": [
           "bahasa",
@@ -4099,10 +4099,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak melatih orientasi spasial dan jari tangan memasukkan koin."
       ],
       "parentScript": [
-          "\"Masukkan koin ke dalam lubang celengan.\"",
-          "\"Posisikan koinnya berdiri tegak.\"",
-          "\"Pluk! Masuk ke dalam kotak.\"",
-          "\"Hebat presisi sekali jemari telunjukmu!\""
+          "Masukkan koin ke dalam lubang celengan.",
+          "Posisikan koinnya berdiri tegak.",
+          "Pluk! Masuk ke dalam kotak.",
+          "Hebat presisi sekali jemari telunjukmu!"
       ],
       "skills": [
           "motorik-halus",
@@ -4136,10 +4136,10 @@ export const ACTIVITIES: Activity[] = [
           "Minta anak mengambil bola berikutnya dan memilih wadah yang tepat."
       ],
       "parentScript": [
-          "\"Mana bola yang besar seperti semangka?\"",
-          "\"Yang ini bola kecil mungil.\"",
-          "\"Taruh bola besar di keranjang besar ya.\"",
-          "\"Pintar sekali membedakan ukuran!\""
+          "Mana bola yang besar seperti semangka?",
+          "Yang ini bola kecil mungil.",
+          "Taruh bola besar di keranjang besar ya.",
+          "Pintar sekali membedakan ukuran!"
       ],
       "skills": [
           "kognitif",
@@ -4172,10 +4172,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menirukan berjalan jinjit meniti garis hingga ke ujung."
       ],
       "parentScript": [
-          "\"Rentangkan tangan seperti sayap burung!\"",
-          "\"Jinjit kakinya di atas garis lurus.\"",
-          "\"Jaga keseimbangan jangan sampai jatuh ke laut!\"",
-          "\"Hore, sampai di garis finish!\""
+          "Rentangkan tangan seperti sayap burung!",
+          "Jinjit kakinya di atas garis lurus.",
+          "Jaga keseimbangan jangan sampai jatuh ke laut!",
+          "Hore, sampai di garis finish!"
       ],
       "skills": [
           "motorik-kasar",
@@ -4210,10 +4210,10 @@ export const ACTIVITIES: Activity[] = [
           "Sorakkan kegembiraan saat mainan di dalam bungkusan berhasil terlihat."
       ],
       "parentScript": [
-          "\"Ada apa di dalam bungkusan kertas?\"",
-          "\"Kupas dan robek kertasnya: sreeet!\"",
-          "\"Tarik kertasnya keluar!\"",
-          "\"Hore, mobil mainan kesayanganmu keluar!\""
+          "Ada apa di dalam bungkusan kertas?",
+          "Kupas dan robek kertasnya: sreeet!",
+          "Tarik kertasnya keluar!",
+          "Hore, mobil mainan kesayanganmu keluar!"
       ],
       "skills": [
           "motorik-halus",
@@ -4247,10 +4247,10 @@ export const ACTIVITIES: Activity[] = [
           "Letakkan mangkuk bersama-sama di atas meja dengan rasa bangga."
       ],
       "parentScript": [
-          "\"Pegang mangkuknya pakai dua tangan ya.\"",
-          "\"Langkah pelan-pelan: satu, dua, tiga.\"",
-          "\"Jangan sampai bolanya tumpah.\"",
-          "\"Hebat pelayan cilik berhasil mengantar mangkuk!\""
+          "Pegang mangkuknya pakai dua tangan ya.",
+          "Langkah pelan-pelan: satu, dua, tiga.",
+          "Jangan sampai bolanya tumpah.",
+          "Hebat pelayan cilik berhasil mengantar mangkuk!"
       ],
       "skills": [
           "motorik-kasar",
@@ -4285,10 +4285,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menepuk cermin menyapa bayangan dirinya sendiri."
       ],
       "parentScript": [
-          "\"Cerminnya sembunyi di balik kain.\"",
-          "\"Tarik kainnya: ciluk... baa!\"",
-          "\"Ada Adik tersenyum di cermin!\"",
-          "\"Halo bayangan lucu!\""
+          "Cerminnya sembunyi di balik kain.",
+          "Tarik kainnya: ciluk... baa!",
+          "Ada Adik tersenyum di cermin!",
+          "Halo bayangan lucu!"
       ],
       "skills": [
           "sosial-emosional",
@@ -4324,10 +4324,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menendang-nendang balon yang membal melayang di udara."
       ],
       "parentScript": [
-          "\"Tendang balonnya pakai kaki: duar!\"",
-          "\"Balonnya bergoyang-goyang ke atas!\"",
-          "\"Tendang lagi pakai kaki kiri!\"",
-          "\"Hebat tendangan kakimu lincah sekali!\""
+          "Tendang balonnya pakai kaki: duar!",
+          "Balonnya bergoyang-goyang ke atas!",
+          "Tendang lagi pakai kaki kiri!",
+          "Hebat tendangan kakimu lincah sekali!"
       ],
       "skills": [
           "motorik-kasar",
@@ -4361,10 +4361,10 @@ export const ACTIVITIES: Activity[] = [
           "Sebutkan rasa kasih sayang dan kelembutan pada boneka."
       ],
       "parentScript": [
-          "\"Elus-elus boneka beruang yang manis.\"",
-          "\"Bulunya lembut sekali seperti kapas.\"",
-          "\"Sayang bonekanya ya Adik.\"",
-          "\"Nyaman sekali dipegang tanganmu.\""
+          "Elus-elus boneka beruang yang manis.",
+          "Bulunya lembut sekali seperti kapas.",
+          "Sayang bonekanya ya Adik.",
+          "Nyaman sekali dipegang tanganmu."
       ],
       "skills": [
           "sensorik",
@@ -4398,10 +4398,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak tersenyum dan rasakan getaran suara saat Bunda berbicara lembut dekat dengannya."
       ],
       "parentScript": [
-          "\"Gerigi silikonnya lembut ya.\"",
-          "\"Sentuh ujungnya pakai jempolmu.\"",
-          "\"Gigi Adik mau tumbuh ya, gatal ya gusi nya?\"",
-          "\"Pintar sekali memegang sendiri.\""
+          "Gerigi silikonnya lembut ya.",
+          "Sentuh ujungnya pakai jempolmu.",
+          "Gigi Adik mau tumbuh ya, gatal ya gusi nya?",
+          "Pintar sekali memegang sendiri."
       ],
       "skills": [
           "sensorik",
@@ -4435,10 +4435,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil menatap dan mencoba menggapai bayangan di dinding."
       ],
       "parentScript": [
-          "\"Lihat, ada burung terbang di dinding!\"",
-          "\"Kepak kepak kepak sayapnya.\"",
-          "\"Bisa tangkap bayangannya Adik?\"",
-          "\"Hap! Wah, bayangannya terbang lagi.\""
+          "Lihat, ada burung terbang di dinding!",
+          "Kepak kepak kepak sayapnya.",
+          "Bisa tangkap bayangannya Adik?",
+          "Hap! Wah, bayangannya terbang lagi."
       ],
       "skills": [
           "sensorik",
@@ -4472,10 +4472,10 @@ export const ACTIVITIES: Activity[] = [
           "Tunjukkan bagaimana daun bisa disobek menghasilkan bunyi berderit khas."
       ],
       "parentScript": [
-          "\"Halus ya daunnya warna hijau.\"",
-          "\"Coba cium aromanya, wangi segar.\"",
-          "\"Krek! Daunnya disobek sedikit.\"",
-          "\"Tangan Adik kuat sekali meremasnya.\""
+          "Halus ya daunnya warna hijau.",
+          "Coba cium aromanya, wangi segar.",
+          "Krek! Daunnya disobek sedikit.",
+          "Tangan Adik kuat sekali meremasnya."
       ],
       "skills": [
           "sensorik",
@@ -4510,10 +4510,10 @@ export const ACTIVITIES: Activity[] = [
           "Topang pinggulnya dengan lembut jika ia membutuhkan sedikit dorongan."
       ],
       "parentScript": [
-          "\"Ayo daki bukit gulingnya, Nak!\"",
-          "\"Satu, dua, angkat lututmu!\"",
-          "\"Sedikit lagi sampai ke bebek kuning!\"",
-          "\"Hore! Hebat sekali anak Ayah dan Bunda.\""
+          "Ayo daki bukit gulingnya, Nak!",
+          "Satu, dua, angkat lututmu!",
+          "Sedikit lagi sampai ke bebek kuning!",
+          "Hore! Hebat sekali anak Ayah dan Bunda."
       ],
       "skills": [
           "motorik-kasar",
@@ -4549,10 +4549,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil menepuk, menekan, dan meremas adonan kenyal dari luar plastik."
       ],
       "parentScript": [
-          "\"Wah kenyal-kenyal empuk sekali!\"",
-          "\"Tekan pakai jemari mungilmu.\"",
-          "\"Lihat jejak jarimu tercetak di sini.\"",
-          "\"Bersih ya, tidak mengotori tangan sama sekali.\""
+          "Wah kenyal-kenyal empuk sekali!",
+          "Tekan pakai jemari mungilmu.",
+          "Lihat jejak jarimu tercetak di sini.",
+          "Bersih ya, tidak mengotori tangan sama sekali."
       ],
       "skills": [
           "sensorik",
@@ -4586,10 +4586,10 @@ export const ACTIVITIES: Activity[] = [
           "Tatap mata si kecil dan tunggu ia merespons dengan ocehan atau senyuman."
       ],
       "parentScript": [
-          "\"Kucingnya bilang meoong!\"",
-          "\"Anjingnya guk guk guk!\"",
-          "\"Bebek berenang kwek kwek kwek!\"",
-          "\"Adik mau tirukan suara burung cuit-cuit?\""
+          "Kucingnya bilang meoong!",
+          "Anjingnya guk guk guk!",
+          "Bebek berenang kwek kwek kwek!",
+          "Adik mau tirukan suara burung cuit-cuit?"
       ],
       "skills": [
           "bahasa",
@@ -4624,10 +4624,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing si kecil memegang ujung pita lalu menariknya hingga keluar seutuhnya."
       ],
       "parentScript": [
-          "\"Tarik pitanya sreeet!\"",
-          "\"Panjang sekali pitanya warna merah!\"",
-          "\"Sekarang giliran yang biru, tarik lagi!\"",
-          "\"Pintar sekali jempol dan telunjukmu.\""
+          "Tarik pitanya sreeet!",
+          "Panjang sekali pitanya warna merah!",
+          "Sekarang giliran yang biru, tarik lagi!",
+          "Pintar sekali jempol dan telunjukmu."
       ],
       "skills": [
           "motorik-halus",
@@ -4662,10 +4662,10 @@ export const ACTIVITIES: Activity[] = [
           "Sekarang tutup sebagian pantulan wajah si kecil di cermin lalu singkapkan."
       ],
       "parentScript": [
-          "\"Mana Bunda di dalam cermin?\"",
-          "\"Ciluuuk... BAA! Ini dia Bunda!\"",
-          "\"Mana bayi pintar yang lucu?\"",
-          "\"Baa! Itu bayangan Adik yang manis!\""
+          "Mana Bunda di dalam cermin?",
+          "Ciluuuk... BAA! Ini dia Bunda!",
+          "Mana bayi pintar yang lucu?",
+          "Baa! Itu bayangan Adik yang manis!"
       ],
       "skills": [
           "sosial-emosional",
@@ -4699,10 +4699,10 @@ export const ACTIVITIES: Activity[] = [
           "Ganti pasangkan ke pergelangan kaki agar si kecil semangat menendang."
       ],
       "parentScript": [
-          "\"Kring kring kring bunyinya!\"",
-          "\"Setiap tanganmu bergerak, dia berbunyi kerincing!\"",
-          "\"Sekarang di kaki ya, tendang yang kuat!\"",
-          "\"Hebat sekali koordinasi tangan dan matamu.\""
+          "Kring kring kring bunyinya!",
+          "Setiap tanganmu bergerak, dia berbunyi kerincing!",
+          "Sekarang di kaki ya, tendang yang kuat!",
+          "Hebat sekali koordinasi tangan dan matamu."
       ],
       "skills": [
           "sebab-akibat",
@@ -4736,10 +4736,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut jatuhnya gelas dengan sorakan riang gembira."
       ],
       "parentScript": [
-          "\"Tinggi sekali menara gelasnya!\"",
-          "\"Satu, dua, tiga... dorong Adik!\"",
-          "\"BRUK! Roboh semua gelasnya!\"",
-          "\"Senangnya! Ayo kita susun lagi bersama.\""
+          "Tinggi sekali menara gelasnya!",
+          "Satu, dua, tiga... dorong Adik!",
+          "BRUK! Roboh semua gelasnya!",
+          "Senangnya! Ayo kita susun lagi bersama."
       ],
       "skills": [
           "sebab-akibat",
@@ -4775,10 +4775,10 @@ export const ACTIVITIES: Activity[] = [
           "Pungut bersama beras yang tumpah dan masukkan kembali ke gelas."
       ],
       "parentScript": [
-          "\"Tuang pelan-pelan ya.\"",
-          "\"Bunyi kresek-kreseknya seru!\"",
-          "\"Tumpah sedikit tidak apa-apa.\"",
-          "\"Jangan masuk mulut, untuk main saja.\""
+          "Tuang pelan-pelan ya.",
+          "Bunyi kresek-kreseknya seru!",
+          "Tumpah sedikit tidak apa-apa.",
+          "Jangan masuk mulut, untuk main saja."
       ],
       "skills": [
           "motorik-halus",
@@ -4814,10 +4814,10 @@ export const ACTIVITIES: Activity[] = [
           "Akhiri dengan menuang beras kembali ke wadahnya bersama-sama."
       ],
       "parentScript": [
-          "\"Pegang berasnya, halus ya.\"",
-          "\"Geser ke kiri, geser ke kanan.\"",
-          "\"Ada apa ya di balik beras ini?\"",
-          "\"Jangan masuk mulut, untuk main saja.\""
+          "Pegang berasnya, halus ya.",
+          "Geser ke kiri, geser ke kanan.",
+          "Ada apa ya di balik beras ini?",
+          "Jangan masuk mulut, untuk main saja."
       ],
       "skills": [
           "sensorik",
@@ -4850,10 +4850,10 @@ export const ACTIVITIES: Activity[] = [
           "Perhatikan ekspresi wajah dan kedipan mata si kecil yang mengenali sensasi aroma baru."
       ],
       "parentScript": [
-          "\"Hmm... wangi sekali daun pandan hijau ini sayang.\"",
-          "\"Cium aromanya pelan-pelan: hirup napas yang segar...\"",
-          "\"Indah sekali anugerah indra penciuman adik.\"",
-          "\"Adik tersenyum mencium wangi daun alami ini!\""
+          "Hmm... wangi sekali daun pandan hijau ini sayang.",
+          "Cium aromanya pelan-pelan: hirup napas yang segar...",
+          "Indah sekali anugerah indra penciuman adik.",
+          "Adik tersenyum mencium wangi daun alami ini!"
       ],
       "skills": [
           "sensorik",
@@ -4888,10 +4888,10 @@ export const ACTIVITIES: Activity[] = [
           "Tersenyumlah lebar saat tatapan mata si kecil menemukan wajah Anda."
       ],
       "parentScript": [
-          "\"Mana Bunda?\"",
-          "\"Ciluk... baa! Ada Bunda di samping kardus!\"",
-          "\"Adik tersenyum manis sekali.\"",
-          "\"Kita main intip lagi ya!\""
+          "Mana Bunda?",
+          "Ciluk... baa! Ada Bunda di samping kardus!",
+          "Adik tersenyum manis sekali.",
+          "Kita main intip lagi ya!"
       ],
       "skills": [
           "sosial-emosional",
@@ -4926,10 +4926,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati usahanya mempertahankan genggaman di kedua tangannya secara bersamaan."
       ],
       "parentScript": [
-          "\"Ini balok warna kuning untuk tangan kanan.\"",
-          "\"Satu lagi balok merah untuk tangan kiri.\"",
-          "\"Pegang erat dengan jari-jarimu ya.\"",
-          "\"Hebat, dua tangan sudah memegang balok!\""
+          "Ini balok warna kuning untuk tangan kanan.",
+          "Satu lagi balok merah untuk tangan kiri.",
+          "Pegang erat dengan jari-jarimu ya.",
+          "Hebat, dua tangan sudah memegang balok!"
       ],
       "skills": [
           "motorik-halus",
@@ -4962,10 +4962,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati respons terkejut dan rasa penasarannya terhadap sensasi dingin."
       ],
       "parentScript": [
-          "\"Wah, sejuk sekali permukaan gelasnya!\"",
-          "\"Sentuh dengan telapak tanganmu sayang.\"",
-          "\"Rasanya adem dan segar ya?\"",
-          "\"Alhamdulillah, nikmat sejuk yang menyegarkan.\""
+          "Wah, sejuk sekali permukaan gelasnya!",
+          "Sentuh dengan telapak tanganmu sayang.",
+          "Rasanya adem dan segar ya?",
+          "Alhamdulillah, nikmat sejuk yang menyegarkan."
       ],
       "skills": [
           "sensorik",
@@ -4998,10 +4998,10 @@ export const ACTIVITIES: Activity[] = [
           "Awasi selalu agar kertas tidak dimasukkan ke dalam mulut."
       ],
       "parentScript": [
-          "\"Kres, kres, kres suara kertasnya!\"",
-          "\"Remas dengan jemari mungilmu.\"",
-          "\"Bunyinya gemerisik lucu ya.\"",
-          "\"Hebat genggaman tangan adik!\""
+          "Kres, kres, kres suara kertasnya!",
+          "Remas dengan jemari mungilmu.",
+          "Bunyinya gemerisik lucu ya.",
+          "Hebat genggaman tangan adik!"
       ],
       "skills": [
           "motorik-halus",
@@ -5035,10 +5035,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil meraih dan memegang ujung kain."
       ],
       "parentScript": [
-          "\"Kainnya halus menyentuh pipi adik.\"",
-          "\"Usap lembut kening anak Bunda yang pintar.\"",
-          "\"Rasanya nyaman dan tenang ya.\"",
-          "\"Senyum adik manis sekali hari ini.\""
+          "Kainnya halus menyentuh pipi adik.",
+          "Usap lembut kening anak Bunda yang pintar.",
+          "Rasanya nyaman dan tenang ya.",
+          "Senyum adik manis sekali hari ini."
       ],
       "skills": [
           "sensorik",
@@ -5072,10 +5072,10 @@ export const ACTIVITIES: Activity[] = [
           "Dengarkan resonansi bunyi tabung plastik yang mengasyikkan."
       ],
       "parentScript": [
-          "\"Tuk, tuk, tuk suara wadahnya!\"",
-          "\"Ayo tepuk dengan telapak tanganmu.\"",
-          "\"Bunyi ketukanmu riang sekali!\"",
-          "\"Pintar, tepuk lagi bersama Bunda!\""
+          "Tuk, tuk, tuk suara wadahnya!",
+          "Ayo tepuk dengan telapak tanganmu.",
+          "Bunyi ketukanmu riang sekali!",
+          "Pintar, tepuk lagi bersama Bunda!"
       ],
       "skills": [
           "motorik-kasar",
@@ -5109,10 +5109,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil melatih kekuatan otot leher dan bahunya sambil tersenyum."
       ],
       "parentScript": [
-          "\"Maju ke depan, mundur ke belakang!\"",
-          "\"Angkat kepalamu tinggi-tinggi sayang!\"",
-          "\"Bantalnya empuk menopang tubuhmu.\"",
-          "\"Kuat sekali leher dan tangan adik!\""
+          "Maju ke depan, mundur ke belakang!",
+          "Angkat kepalamu tinggi-tinggi sayang!",
+          "Bantalnya empuk menopang tubuhmu.",
+          "Kuat sekali leher dan tangan adik!"
       ],
       "skills": [
           "motorik-kasar",
@@ -5145,10 +5145,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi ketat agar kantong tidak dibuka atau dimasukkan ke mulut."
       ],
       "parentScript": [
-          "\"Ini kantong bantal angin empuk.\"",
-          "\"Sentuh dengan jarimu: nyess membal!\"",
-          "\"Ada udara di dalamnya.\"",
-          "\"Pegang yang erat dengan tanganmu!\""
+          "Ini kantong bantal angin empuk.",
+          "Sentuh dengan jarimu: nyess membal!",
+          "Ada udara di dalamnya.",
+          "Pegang yang erat dengan tanganmu!"
       ],
       "skills": [
           "sensorik",
@@ -5181,10 +5181,10 @@ export const ACTIVITIES: Activity[] = [
           "Keringkan dengan handuk lembut sambil memuji ketenangan si kecil."
       ],
       "parentScript": [
-          "\"Airnya hangat dan nyaman di tangan.\"",
-          "\"Kecipak air pelan-pelan: kecipak kecipuk!\"",
-          "\"Segar sekali sentuhan air ini.\"",
-          "\"Alhamdulillah, nikmat air yang bersih.\""
+          "Airnya hangat dan nyaman di tangan.",
+          "Kecipak air pelan-pelan: kecipak kecipuk!",
+          "Segar sekali sentuhan air ini.",
+          "Alhamdulillah, nikmat air yang bersih."
       ],
       "skills": [
           "sensorik",
@@ -5215,10 +5215,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing tangan mungil si kecil ikut bergerak menciptakan bayangannya sendiri."
       ],
       "parentScript": [
-          "\"Lihat di dinding, ada bayangan tangan melambai!\"",
-          "\"Terbang tinggi seperti burung: kepak kepak!\"",
-          "\"Sekarang tangan adik yang bergerak di dinding.\"",
-          "\"Mata adik awas sekali memperhatikan!\""
+          "Lihat di dinding, ada bayangan tangan melambai!",
+          "Terbang tinggi seperti burung: kepak kepak!",
+          "Sekarang tangan adik yang bergerak di dinding.",
+          "Mata adik awas sekali memperhatikan!"
       ],
       "skills": [
           "sensorik",
@@ -5250,10 +5250,10 @@ export const ACTIVITIES: Activity[] = [
           "Lambaikan tangan Anda ke arah pantulan cermin."
       ],
       "parentScript": [
-          "\"Siapa anak pintar di dalam cermin?\"",
-          "\"Ini adik manis bersama Bunda!\"",
-          "\"Lihat senyumnya yang berseri-seri.\"",
-          "\"Halo bayangan di cermin, dadah!\""
+          "Siapa anak pintar di dalam cermin?",
+          "Ini adik manis bersama Bunda!",
+          "Lihat senyumnya yang berseri-seri.",
+          "Halo bayangan di cermin, dadah!"
       ],
       "skills": [
           "sosial-emosional",
@@ -5285,10 +5285,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati bagaimana si kecil menolehkan kepalanya mencari sumber bunyi."
       ],
       "parentScript": [
-          "\"Dengar bunyinya di telinga kanan: tik tik!\"",
-          "\"Sekarang pindah ke telinga kiri: tik tik!\"",
-          "\"Pintar menoleh mencari suara Bunda.\"",
-          "\"Telinga mungil ciptaan Tuhan yang luar biasa!\""
+          "Dengar bunyinya di telinga kanan: tik tik!",
+          "Sekarang pindah ke telinga kiri: tik tik!",
+          "Pintar menoleh mencari suara Bunda.",
+          "Telinga mungil ciptaan Tuhan yang luar biasa!"
       ],
       "skills": [
           "sensorik",
@@ -5322,10 +5322,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil meruntuhkan menara balok dengan sentuhan tangannya: \"Bruuuk!\"."
       ],
       "parentScript": [
-          "\"Satu balok di bawah, satu balok di atas.\"",
-          "\"Ayo sentuh baloknya: bruuuk! Jatuh deh!\"",
-          "\"Hahaha, baloknya roboh ke lantai!\"",
-          "\"Kita susun lagi menaranya yuk!\""
+          "Satu balok di bawah, satu balok di atas.",
+          "Ayo sentuh baloknya: bruuuk! Jatuh deh!",
+          "Hahaha, baloknya roboh ke lantai!",
+          "Kita susun lagi menaranya yuk!"
       ],
       "skills": [
           "sebab-akibat",
@@ -5360,10 +5360,10 @@ export const ACTIVITIES: Activity[] = [
           "Tarik tali pelan-pelan di hadapan si kecil lalu berikan talinya ke tangannya."
       ],
       "parentScript": [
-          "\"Kardusnya jalan seperti kereta tut tut tut!\"",
-          "\"Tarik talinya sayang, bawa boneka jalan-jalan.\"",
-          "\"Ayo maju ke depan!\"",
-          "\"Hebat, mobil kardus adik melaju kencang!\""
+          "Kardusnya jalan seperti kereta tut tut tut!",
+          "Tarik talinya sayang, bawa boneka jalan-jalan.",
+          "Ayo maju ke depan!",
+          "Hebat, mobil kardus adik melaju kencang!"
       ],
       "skills": [
           "motorik-kasar",
@@ -5397,10 +5397,10 @@ export const ACTIVITIES: Activity[] = [
           "Dorong anak untuk mendorong balik bola ke arah Anda."
       ],
       "parentScript": [
-          "\"Bola meluncur ke arah adik: sreeet!\"",
-          "\"Tangkap bolanya: hap!\"",
-          "\"Dorong kembali ke Bunda yuk.\"",
-          "\"Pintar sekali oper-operan bola berdua!\""
+          "Bola meluncur ke arah adik: sreeet!",
+          "Tangkap bolanya: hap!",
+          "Dorong kembali ke Bunda yuk.",
+          "Pintar sekali oper-operan bola berdua!"
       ],
       "skills": [
           "motorik-kasar",
@@ -5435,10 +5435,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak membongkar susunan gelas dan mencoba memasukkannya kembali."
       ],
       "parentScript": [
-          "\"Gelas kecil masuk ke gelas besar: plung!\"",
-          "\"Muat di dalam ya?\"",
-          "\"Sekarang adik coba tumpuk gelasnya.\"",
-          "\"Teliti sekali jemari tangan anak Bunda!\""
+          "Gelas kecil masuk ke gelas besar: plung!",
+          "Muat di dalam ya?",
+          "Sekarang adik coba tumpuk gelasnya.",
+          "Teliti sekali jemari tangan anak Bunda!"
       ],
       "skills": [
           "motorik-halus",
@@ -5473,10 +5473,10 @@ export const ACTIVITIES: Activity[] = [
           "Perhatikan tetesan air yang jatuh dari sendok kembali ke mangkuk."
       ],
       "parentScript": [
-          "\"Celup sendoknya ke air: kecipak!\"",
-          "\"Angkat sendoknya: ada tetesan air jatuh, tik tik tik.\"",
-          "\"Ayo aduk airnya pelan-pelan.\"",
-          "\"Hebat tangan adik memegang sendok tegak!\""
+          "Celup sendoknya ke air: kecipak!",
+          "Angkat sendoknya: ada tetesan air jatuh, tik tik tik.",
+          "Ayo aduk airnya pelan-pelan.",
+          "Hebat tangan adik memegang sendok tegak!"
       ],
       "skills": [
           "motorik-halus",
@@ -5511,10 +5511,10 @@ export const ACTIVITIES: Activity[] = [
           "Dengarkan bunyi kertas terobek dan amati rasa bangganya."
       ],
       "parentScript": [
-          "\"Tarik ke depan dan belakang: sreeet!\"",
-          "\"Kertasnya terbelah dua!\"",
-          "\"Hebat kekuatan jemari tangan adik.\"",
-          "\"Kumpulkan robekan kertasnya jadi satu yuk!\""
+          "Tarik ke depan dan belakang: sreeet!",
+          "Kertasnya terbelah dua!",
+          "Hebat kekuatan jemari tangan adik.",
+          "Kumpulkan robekan kertasnya jadi satu yuk!"
       ],
       "skills": [
           "motorik-halus",
@@ -5548,10 +5548,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil merangkak mengejar botol dan mengamati kancing di dalamnya."
       ],
       "parentScript": [
-          "\"Kancing warna-warni bergoyang di dalam botol!\"",
-          "\"Klotak klotak bunyinya seru.\"",
-          "\"Ayo kejar botolnya yang menggelinding!\"",
-          "\"Pintar sekali merangkak cepat!\""
+          "Kancing warna-warni bergoyang di dalam botol!",
+          "Klotak klotak bunyinya seru.",
+          "Ayo kejar botolnya yang menggelinding!",
+          "Pintar sekali merangkak cepat!"
       ],
       "skills": [
           "motorik-kasar",
@@ -5586,10 +5586,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri semangat saat si kecil mengangkat bantal dan menemukan bonekanya."
       ],
       "parentScript": [
-          "\"Lho, ke mana boneka beruang pergi?\"",
-          "\"Ada kaki kecil mengintip di balik bantal!\"",
-          "\"Angkat bantalnya: ketemu! Yeeay!\"",
-          "\"Pintar sekali menemukan mainan yang sembunyi!\""
+          "Lho, ke mana boneka beruang pergi?",
+          "Ada kaki kecil mengintip di balik bantal!",
+          "Angkat bantalnya: ketemu! Yeeay!",
+          "Pintar sekali menemukan mainan yang sembunyi!"
       ],
       "skills": [
           "kognitif",
@@ -5623,10 +5623,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil menepuk permukaan balon dengan kedua tangannya."
       ],
       "parentScript": [
-          "\"Balonnya bulat dan licin halus.\"",
-          "\"Sentuh pipi adik: kenyal-kenyal empuk!\"",
-          "\"Tepuk pelan balonnya: tuk tuk tuk!\"",
-          "\"Senyum adik ceria sekali bermain balon.\""
+          "Balonnya bulat dan licin halus.",
+          "Sentuh pipi adik: kenyal-kenyal empuk!",
+          "Tepuk pelan balonnya: tuk tuk tuk!",
+          "Senyum adik ceria sekali bermain balon."
       ],
       "skills": [
           "sensorik",
@@ -5659,10 +5659,10 @@ export const ACTIVITIES: Activity[] = [
           "Jaga dan dampingi di sampingnya agar si kecil merasa aman."
       ],
       "parentScript": [
-          "\"Ayo daki bukit bantal yang empuk!\"",
-          "\"Naik ke atas, merangkak perlahan-lahan.\"",
-          "\"Hebat, kaki dan tangan adik kuat melangkah!\"",
-          "\"Hore, berhasil dapat mainannya di seberang!\""
+          "Ayo daki bukit bantal yang empuk!",
+          "Naik ke atas, merangkak perlahan-lahan.",
+          "Hebat, kaki dan tangan adik kuat melangkah!",
+          "Hore, berhasil dapat mainannya di seberang!"
       ],
       "skills": [
           "motorik-kasar",
@@ -5694,10 +5694,10 @@ export const ACTIVITIES: Activity[] = [
           "Lepaskan tangan dan biarkan si kecil bertepuk tangan sendiri."
       ],
       "parentScript": [
-          "\"Tepuk tangan gembira: prok prok prok!\"",
-          "\"Satu dua tiga, tepuk tangan bersama!\"",
-          "\"Hebat, adik sudah bisa tepuk tangan sendiri!\"",
-          "\"Pintar sekali anak Bunda yang ceria!\""
+          "Tepuk tangan gembira: prok prok prok!",
+          "Satu dua tiga, tepuk tangan bersama!",
+          "Hebat, adik sudah bisa tepuk tangan sendiri!",
+          "Pintar sekali anak Bunda yang ceria!"
       ],
       "skills": [
           "motorik-kasar",
@@ -5729,10 +5729,10 @@ export const ACTIVITIES: Activity[] = [
           "Topang pinggulnya dengan tangan Anda untuk menjaga keseimbangan."
       ],
       "parentScript": [
-          "\"Ayo berdiri, topang tanganmu di sofa empuk!\"",
-          "\"Kaki kuat berdiri tegak, hap!\"",
-          "\"Raih mainan kesukaanmu di atas sofa.\"",
-          "\"Masya Allah, anak Bunda sudah pintar berdiri!\""
+          "Ayo berdiri, topang tanganmu di sofa empuk!",
+          "Kaki kuat berdiri tegak, hap!",
+          "Raih mainan kesukaanmu di atas sofa.",
+          "Masya Allah, anak Bunda sudah pintar berdiri!"
       ],
       "skills": [
           "motorik-kasar",
@@ -5763,10 +5763,10 @@ export const ACTIVITIES: Activity[] = [
           "Dekatkan perlahan ke dekat hidung si kecil dan perhatikan reaksinya."
       ],
       "parentScript": [
-          "\"Hirup aromanya sayang: hhhhm, harum sekali!\"",
-          "\"Ini wangi segar daun alami ciptaan Tuhan.\"",
-          "\"Segar ya baunya di hidung adik?\"",
-          "\"Sentuh daun hijaunya yang halus.\""
+          "Hirup aromanya sayang: hhhhm, harum sekali!",
+          "Ini wangi segar daun alami ciptaan Tuhan.",
+          "Segar ya baunya di hidung adik?",
+          "Sentuh daun hijaunya yang halus."
       ],
       "skills": [
           "sensorik",
@@ -5802,10 +5802,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil berlutut atau berdiri dan menggelindingkan bolanya sendiri."
       ],
       "parentScript": [
-          "\"Lihat gawang kardus di depan!\"",
-          "\"Ayo gulingkan bolanya lurus ke depan: sreeet!\"",
-          "\"Masuk ke gawang, goool! Hebat sekali!\"",
-          "\"Ambil bolanya lagi dan coba sekali lagi!\""
+          "Lihat gawang kardus di depan!",
+          "Ayo gulingkan bolanya lurus ke depan: sreeet!",
+          "Masuk ke gawang, goool! Hebat sekali!",
+          "Ambil bolanya lagi dan coba sekali lagi!"
       ],
       "skills": [
           "motorik-kasar",
@@ -5841,10 +5841,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mengamati air yang mengucur deras keluar dari pori-pori spons."
       ],
       "parentScript": [
-          "\"Celupkan spons empuknya ke dalam air... serap airnya!\"",
-          "\"Bawa ke mangkuk sebelah lalu remas kuat-kuat: crooot!\"",
-          "\"Lihat airnya mengucur turun seperti hujan rintik-rintik.\"",
-          "\"Kedua tangan mungilmu sangat kuat meremas spons!\""
+          "Celupkan spons empuknya ke dalam air... serap airnya!",
+          "Bawa ke mangkuk sebelah lalu remas kuat-kuat: crooot!",
+          "Lihat airnya mengucur turun seperti hujan rintik-rintik.",
+          "Kedua tangan mungilmu sangat kuat meremas spons!"
       ],
       "skills": [
           "sensorik",
@@ -5878,10 +5878,10 @@ export const ACTIVITIES: Activity[] = [
           "Ucapkan suara kucing dengan riang bersama-sama: \"Meoong!\"."
       ],
       "parentScript": [
-          "\"Lihat, ada kucing berbulu belang!\"",
-          "\"Tunjuk dengan jarimu: di sini kucingnya!\"",
-          "\"Kucingnya bersuara meoong manis sekali.\"",
-          "\"Pintar anak Bunda mengenali gambar!\""
+          "Lihat, ada kucing berbulu belang!",
+          "Tunjuk dengan jarimu: di sini kucingnya!",
+          "Kucingnya bersuara meoong manis sekali.",
+          "Pintar anak Bunda mengenali gambar!"
       ],
       "skills": [
           "bahasa",
@@ -5917,10 +5917,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri waktu si kecil mencoba berkonsentrasi memindahkan benda tersebut."
       ],
       "parentScript": [
-          "\"Sendok kancingnya perlahan: hap!\"",
-          "\"Bawa terbang ke mangkuk sebelah: cemplung!\"",
-          "\"Ayo jaga jangan sampai jatuh di jalan.\"",
-          "\"Luar biasa fokus dan sabarnya anak Bunda!\""
+          "Sendok kancingnya perlahan: hap!",
+          "Bawa terbang ke mangkuk sebelah: cemplung!",
+          "Ayo jaga jangan sampai jatuh di jalan.",
+          "Luar biasa fokus dan sabarnya anak Bunda!"
       ],
       "skills": [
           "motorik-halus",
@@ -5954,10 +5954,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil mencoba meletakkan gelas puncak sendiri."
       ],
       "parentScript": [
-          "\"Dua gelas di bawah, satu gelas di atas.\"",
-          "\"Bentuk piramida seperti bukit kecil!\"",
-          "\"Ayo adik coba taruh gelasnya di atas.\"",
-          "\"Hore, berhasil seimbang tidak jatuh!\""
+          "Dua gelas di bawah, satu gelas di atas.",
+          "Bentuk piramida seperti bukit kecil!",
+          "Ayo adik coba taruh gelasnya di atas.",
+          "Hore, berhasil seimbang tidak jatuh!"
       ],
       "skills": [
           "kognitif",
@@ -5991,10 +5991,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri bola kaus kaki ke tangan anak dan semangati untuk melemparnya."
       ],
       "parentScript": [
-          "\"Pegang bola kaus kaki yang empuk.\"",
-          "\"Ayunkan tanganmu ke depan: lempar!\"",
-          "\"Pluk! Masuk tepat ke dalam keranjang!\"",
-          "\"Hebat lemparan tangan adik!\""
+          "Pegang bola kaus kaki yang empuk.",
+          "Ayunkan tanganmu ke depan: lempar!",
+          "Pluk! Masuk tepat ke dalam keranjang!",
+          "Hebat lemparan tangan adik!"
       ],
       "skills": [
           "motorik-kasar",
@@ -6028,10 +6028,10 @@ export const ACTIVITIES: Activity[] = [
           "Rasakan perubahan bentuk adonan yang elastis dan kenyal di dalam plastik."
       ],
       "parentScript": [
-          "\"Remas adonan lembut dengan jemarimu!\"",
-          "\"Pipihkan ke lantai: peyeeet!\"",
-          "\"Teksturnya empuk dan kenyal sekali ya.\"",
-          "\"Kuat sekali remasan jemari tangan adik!\""
+          "Remas adonan lembut dengan jemarimu!",
+          "Pipihkan ke lantai: peyeeet!",
+          "Teksturnya empuk dan kenyal sekali ya.",
+          "Kuat sekali remasan jemari tangan adik!"
       ],
       "skills": [
           "sensorik",
@@ -6064,10 +6064,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil tertawa gembira dan merangkak atau melangkah mengambil balon yang mendarat."
       ],
       "parentScript": [
-          "\"Lihat balonnya mengembang besar!\"",
-          "\"Satu, dua, tiga... lepaaas!\"",
-          "\"Wuuush, balonnya terbang melayang tinggi!\"",
-          "\"Ayo ambil balonnya di lantai, kita tiup lagi!\""
+          "Lihat balonnya mengembang besar!",
+          "Satu, dua, tiga... lepaaas!",
+          "Wuuush, balonnya terbang melayang tinggi!",
+          "Ayo ambil balonnya di lantai, kita tiup lagi!"
       ],
       "skills": [
           "visual",
@@ -6099,10 +6099,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut si kecil dengan pelukan hangat saat berhasil keluar dari ujung terowongan."
       ],
       "parentScript": [
-          "\"Lihat ada terowongan gua rahasia di bawah meja!\"",
-          "\"Ayo merangkak masuk ke dalam terowongan: maju pelan-pelan...\"",
-          "\"Bunda menunggu di ujung sini, senyum manismu sudah kelihatan!\"",
-          "\"Hore, penjelajah cilik berhasil keluar terowongan dengan hebat!\""
+          "Lihat ada terowongan gua rahasia di bawah meja!",
+          "Ayo merangkak masuk ke dalam terowongan: maju pelan-pelan...",
+          "Bunda menunggu di ujung sini, senyum manismu sudah kelihatan!",
+          "Hore, penjelajah cilik berhasil keluar terowongan dengan hebat!"
       ],
       "skills": [
           "motorik-kasar",
@@ -6136,10 +6136,10 @@ export const ACTIVITIES: Activity[] = [
           "Latih keseimbangan tubuhnya saat berjalan membawa beban ringan."
       ],
       "parentScript": [
-          "\"Pegang botolnya dengan dua tanganmu erat-erat.\"",
-          "\"Ayo melangkah ke depan: satu, dua, satu, dua!\"",
-          "\"Botol airnya diantar sampai ke pelukan Bunda.\"",
-          "\"Hebat, langkah kaki adik mantap dan seimbang!\""
+          "Pegang botolnya dengan dua tanganmu erat-erat.",
+          "Ayo melangkah ke depan: satu, dua, satu, dua!",
+          "Botol airnya diantar sampai ke pelukan Bunda.",
+          "Hebat, langkah kaki adik mantap dan seimbang!"
       ],
       "skills": [
           "motorik-kasar",
@@ -6171,10 +6171,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil menikmati biskuitnya dan melatih konsep berbagi dengan hangat."
       ],
       "parentScript": [
-          "\"Satu untuk adik, satu untuk Bunda.\"",
-          "\"Kita makan bersama yuk: Bismillah, nyam nyam!\"",
-          "\"Terima kasih sudah berbagi makanan manis ini.\"",
-          "\"Alhamdulillah, nikmat camilan sehat kita!\""
+          "Satu untuk adik, satu untuk Bunda.",
+          "Kita makan bersama yuk: Bismillah, nyam nyam!",
+          "Terima kasih sudah berbagi makanan manis ini.",
+          "Alhamdulillah, nikmat camilan sehat kita!"
       ],
       "skills": [
           "sosial-emosional",
@@ -6208,10 +6208,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menirukan gerakan mengelap meja dengan penuh semangat."
       ],
       "parentScript": [
-          "\"Ayo bantu Bunda lap mejanya bersih-bersih!\"",
-          "\"Gosok ke kiri, gosok ke kanan: sreeet sreeet!\"",
-          "\"Mejanya jadi bersih dan berkilau.\"",
-          "\"Pintar sekali anak Bunda suka membantu!\""
+          "Ayo bantu Bunda lap mejanya bersih-bersih!",
+          "Gosok ke kiri, gosok ke kanan: sreeet sreeet!",
+          "Mejanya jadi bersih dan berkilau.",
+          "Pintar sekali anak Bunda suka membantu!"
       ],
       "skills": [
           "motorik-kasar",
@@ -6246,10 +6246,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri semangat saat si kecil mengangkat satu kaki dan menendang bola dengan mantap."
       ],
       "parentScript": [
-          "\"Ayunkan kakimu ke depan sayang!\"",
-          "\"Tendang bolanya: duar!\"",
-          "\"Bolanya meluncur jauh melewati kardus!\"",
-          "\"Hebat, keseimbangan kaki adik semakin kuat!\""
+          "Ayunkan kakimu ke depan sayang!",
+          "Tendang bolanya: duar!",
+          "Bolanya meluncur jauh melewati kardus!",
+          "Hebat, keseimbangan kaki adik semakin kuat!"
       ],
       "skills": [
           "motorik-kasar",
@@ -6283,10 +6283,10 @@ export const ACTIVITIES: Activity[] = [
           "Rayakan keberhasilan menara tinggi yang berhasil berdiri tegak."
       ],
       "parentScript": [
-          "\"Ayo susun baloknya tinggi ke langit!\"",
-          "\"Satu... dua... tiga... empat... lima... enam!\"",
-          "\"Tinggi sekali menara buatan adik!\"",
-          "\"Hati-hati ya, jangan sampai goyang! Hebat!\""
+          "Ayo susun baloknya tinggi ke langit!",
+          "Satu... dua... tiga... empat... lima... enam!",
+          "Tinggi sekali menara buatan adik!",
+          "Hati-hati ya, jangan sampai goyang! Hebat!"
       ],
       "skills": [
           "motorik-halus",
@@ -6320,10 +6320,10 @@ export const ACTIVITIES: Activity[] = [
           "Ulangi dan perkaya kalimatnya dengan tata bahasa sederhana yang baik."
       ],
       "parentScript": [
-          "\"Lihat, anak di gambar sedang bermain bola!\"",
-          "\"Adik suka main bola juga kan?\"",
-          "\"Apa warna bolanya sayang?\"",
-          "\"Pintar sekali adik bercerita sama Bunda!\""
+          "Lihat, anak di gambar sedang bermain bola!",
+          "Adik suka main bola juga kan?",
+          "Apa warna bolanya sayang?",
+          "Pintar sekali adik bercerita sama Bunda!"
       ],
       "skills": [
           "bahasa",
@@ -6358,10 +6358,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil menuang air bolak-balik antar kedua gelas."
       ],
       "parentScript": [
-          "\"Pegang gelasnya erat dengan kedua tanganmu.\"",
-          "\"Miringkan perlahan: kucur kucur airnya mengalir!\"",
-          "\"Masuk semua ke gelas sebelah, tidak tumpah!\"",
-          "\"Hebat sekali kemandirian tangan adik!\""
+          "Pegang gelasnya erat dengan kedua tanganmu.",
+          "Miringkan perlahan: kucur kucur airnya mengalir!",
+          "Masuk semua ke gelas sebelah, tidak tumpah!",
+          "Hebat sekali kemandirian tangan adik!"
       ],
       "skills": [
           "motorik-halus",
@@ -6396,10 +6396,10 @@ export const ACTIVITIES: Activity[] = [
           "Tirukan mencicipi kuah sup dengan ekspresi lezat."
       ],
       "parentScript": [
-          "\"Koki cilik sedang masak sup sayur enak!\"",
-          "\"Putar sendoknya di dalam panci: aduk aduk aduk!\"",
-          "\"Kita tiup kuahnya sebelum dicicip: hhhhuuuh!\"",
-          "\"Nyam nyam, sedap sekali masakan adik!\""
+          "Koki cilik sedang masak sup sayur enak!",
+          "Putar sendoknya di dalam panci: aduk aduk aduk!",
+          "Kita tiup kuahnya sebelum dicicip: hhhhuuuh!",
+          "Nyam nyam, sedap sekali masakan adik!"
       ],
       "skills": [
           "pretend-play",
@@ -6433,10 +6433,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil menggerakkan seluruh lengan dan bahunya membuat goresan warna-warni."
       ],
       "parentScript": [
-          "\"Pegang krayonnya kuat-kuat sayang!\"",
-          "\"Putar tanganmu di atas kertas: sreeet sreeet lingkaran besar!\"",
-          "\"Bagus sekali warna birunya menyala!\"",
-          "\"Karya gambar adik indah sekali, Masya Allah!\""
+          "Pegang krayonnya kuat-kuat sayang!",
+          "Putar tanganmu di atas kertas: sreeet sreeet lingkaran besar!",
+          "Bagus sekali warna birunya menyala!",
+          "Karya gambar adik indah sekali, Masya Allah!"
       ],
       "skills": [
           "motorik-halus",
@@ -6470,10 +6470,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri kesempatan anak menambahkan tutup botol lain di gerbong paling belakang."
       ],
       "parentScript": [
-          "\"Satu tutup botol, dua, tiga... berjajar rapi!\"",
-          "\"Kereta api tutup botol panjang meluncur: tut tut!\"",
-          "\"Ayo sambung lagi gerbong di belakangnya.\"",
-          "\"Rapi sekali susunan tangan anak Bunda!\""
+          "Satu tutup botol, dua, tiga... berjajar rapi!",
+          "Kereta api tutup botol panjang meluncur: tut tut!",
+          "Ayo sambung lagi gerbong di belakangnya.",
+          "Rapi sekali susunan tangan anak Bunda!"
       ],
       "skills": [
           "motorik-halus",
@@ -6507,10 +6507,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak merasakan daya pantul kasur yang empuk dan aman."
       ],
       "parentScript": [
-          "\"Tekuk lututnya: satu, dua, tiga... looompat!\"",
-          "\"Hooop! Mendarat empuk di atas kasur!\"",
-          "\"Seperti katak melompat riang di daun: teot teblung!\"",
-          "\"Kaki adik kuat sekali melompat tinggi!\""
+          "Tekuk lututnya: satu, dua, tiga... looompat!",
+          "Hooop! Mendarat empuk di atas kasur!",
+          "Seperti katak melompat riang di daun: teot teblung!",
+          "Kaki adik kuat sekali melompat tinggi!"
       ],
       "skills": [
           "motorik-kasar",
@@ -6542,10 +6542,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati tawa gembiranya saat berusaha menjaga keseimbangan tubuhnya."
       ],
       "parentScript": [
-          "\"Angkat tumit kakimu tinggi ke atas!\"",
-          "\"Jalan jinjit seperti jerapah tinggi: tap tap tap!\"",
-          "\"Ikuti garis lurusnya jangan sampai keluar jalur ya.\"",
-          "\"Hebat, seimbang sekali langkah kaki adik!\""
+          "Angkat tumit kakimu tinggi ke atas!",
+          "Jalan jinjit seperti jerapah tinggi: tap tap tap!",
+          "Ikuti garis lurusnya jangan sampai keluar jalur ya.",
+          "Hebat, seimbang sekali langkah kaki adik!"
       ],
       "skills": [
           "motorik-kasar",
@@ -6579,10 +6579,10 @@ export const ACTIVITIES: Activity[] = [
           "Tutup kotaknya bersama-sama dan ucapkan rasa syukur atas waktu bermain yang seru."
       ],
       "parentScript": [
-          "\"Waktunya mainan istirahat di dalam rumahnya!\"",
-          "\"Ambil bolanya, masukkan ke kotak: cemplung!\"",
-          "\"Satu lagi bonekanya: masuk!\"",
-          "\"Alhamdulillah, ruangan kita jadi rapi dan bersih!\""
+          "Waktunya mainan istirahat di dalam rumahnya!",
+          "Ambil bolanya, masukkan ke kotak: cemplung!",
+          "Satu lagi bonekanya: masuk!",
+          "Alhamdulillah, ruangan kita jadi rapi dan bersih!"
       ],
       "skills": [
           "kemandirian",
@@ -6617,10 +6617,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing anak menepuk dada boneka dengan lembut agar bisa tidur nyenyak."
       ],
       "parentScript": [
-          "\"Kasihan bonekanya kedinginan ya.\"",
-          "\"Tolong selimuti dengan kain lembut ini sayang.\"",
-          "\"Usap kepalanya pelan-pelan: cepat sembuh ya boneka manis.\"",
-          "\"Hati adik lembut sekali penuh kasih sayang.\""
+          "Kasihan bonekanya kedinginan ya.",
+          "Tolong selimuti dengan kain lembut ini sayang.",
+          "Usap kepalanya pelan-pelan: cepat sembuh ya boneka manis.",
+          "Hati adik lembut sekali penuh kasih sayang."
       ],
       "skills": [
           "sosial-emosional",
@@ -6652,10 +6652,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil mendekatkan mulutnya ke telinga Anda untuk membalas membisikkan sesuatu."
       ],
       "parentScript": [
-          "\"Ada rahasia di telinga adik... (bisik) Bunda sayang adik!\"",
-          "\"Geli ya dengar bisikan Bunda? Hehe.\"",
-          "\"Sekarang adik mau bisik apa ke telinga Bunda?\"",
-          "\"Bunda dengarkan dengan senang hati sayang.\""
+          "Ada rahasia di telinga adik... (bisik) Bunda sayang adik!",
+          "Geli ya dengar bisikan Bunda? Hehe.",
+          "Sekarang adik mau bisik apa ke telinga Bunda?",
+          "Bunda dengarkan dengan senang hati sayang."
       ],
       "skills": [
           "bahasa",
@@ -6689,10 +6689,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak terbang berputar mengelilingi ruangan dengan gembira."
       ],
       "parentScript": [
-          "\"Rentangkan kedua tanganmu seperti sayap indah!\"",
-          "\"Kepakkan sayapnya: flap flap flap!\"",
-          "\"Kupu-kupu ciptaan Tuhan yang cantik terbang ke sana kemari!\"",
-          "\"Hinggap pelan di atas bunga sofa: hap!\""
+          "Rentangkan kedua tanganmu seperti sayap indah!",
+          "Kepakkan sayapnya: flap flap flap!",
+          "Kupu-kupu ciptaan Tuhan yang cantik terbang ke sana kemari!",
+          "Hinggap pelan di atas bunga sofa: hap!"
       ],
       "skills": [
           "motorik-kasar",
@@ -6726,10 +6726,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri kesempatan si kecil meronce semua cincin kardus hingga menjadi kalung panjang."
       ],
       "parentScript": [
-          "\"Pegang ujung talinya dengan jemarimu.\"",
-          "\"Tembus lubang cincin kardus: sreeet!\"",
-          "\"Tarik ke bawah sampai ujung tali.\"",
-          "\"Hebat sekali ketelitian jemari tangan adik!\""
+          "Pegang ujung talinya dengan jemarimu.",
+          "Tembus lubang cincin kardus: sreeet!",
+          "Tarik ke bawah sampai ujung tali.",
+          "Hebat sekali ketelitian jemari tangan adik!"
       ],
       "skills": [
           "motorik-halus",
@@ -6764,10 +6764,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memilih buah, memasukkannya ke keranjang, dan mengucapkan terima kasih."
       ],
       "parentScript": [
-          "\"Selamat pagi penjual cilik! Ada buah pisang manis?\"",
-          "\"Bunda mau beli dua buah pisang ya.\"",
-          "\"Masukkan ke dalam keranjang: satu, dua!\"",
-          "\"Alhamdulillah, terima kasih sudah melayani dengan senyum ramah!\""
+          "Selamat pagi penjual cilik! Ada buah pisang manis?",
+          "Bunda mau beli dua buah pisang ya.",
+          "Masukkan ke dalam keranjang: satu, dua!",
+          "Alhamdulillah, terima kasih sudah melayani dengan senyum ramah!"
       ],
       "skills": [
           "bahasa",
@@ -6801,10 +6801,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil mencoba memencet jepitan dan memasangnya sendiri di sekeliling baskom."
       ],
       "parentScript": [
-          "\"Tekan capitnya dengan dua jari: bukaaa!\"",
-          "\"Jepitkan ke pinggir baskom: klip!\"",
-          "\"Kuat sekali jari-jari tangan adik memencet jepitan.\"",
-          "\"Ayo pasang semua jepitan sampai baskomnya penuh!\""
+          "Tekan capitnya dengan dua jari: bukaaa!",
+          "Jepitkan ke pinggir baskom: klip!",
+          "Kuat sekali jari-jari tangan adik memencet jepitan.",
+          "Ayo pasang semua jepitan sampai baskomnya penuh!"
       ],
       "skills": [
           "motorik-halus",
@@ -6838,10 +6838,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil menggeser mobil mengikuti liukan garis jalan sambil bersuara: \"Brum brum!\"."
       ],
       "parentScript": [
-          "\"Mobilnya melaju di jalan raya: brum brum!\"",
-          "\"Awas ada tikungan tajam ke kanan: ciiit belok!\"",
-          "\"Jalankan mobilmu tetap di dalam jalurnya ya sayang.\"",
-          "\"Pintar sekali supir cilik Bunda mengemudi dengan hati-hati!\""
+          "Mobilnya melaju di jalan raya: brum brum!",
+          "Awas ada tikungan tajam ke kanan: ciiit belok!",
+          "Jalankan mobilmu tetap di dalam jalurnya ya sayang.",
+          "Pintar sekali supir cilik Bunda mengemudi dengan hati-hati!"
       ],
       "skills": [
           "motorik-halus",
@@ -6875,10 +6875,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak menirukan suara katak riang gembira setiap kali mendarat di atas daun."
       ],
       "parentScript": [
-          "\"Jongkok rendah seperti katak hijau yang lincah.\"",
-          "\"Bersiap... satu, dua, tiga: lompaaat... hap!\"",
-          "\"Kwek-kwek atau ungkkk! Kataknya mendarat di daun teratai.\"",
-          "\"Kedua kakimu melompat dan mendarat dengan sangat seimbang!\""
+          "Jongkok rendah seperti katak hijau yang lincah.",
+          "Bersiap... satu, dua, tiga: lompaaat... hap!",
+          "Kwek-kwek atau ungkkk! Kataknya mendarat di daun teratai.",
+          "Kedua kakimu melompat dan mendarat dengan sangat seimbang!"
       ],
       "skills": [
           "motorik-kasar",
@@ -6913,10 +6913,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak membilas gelas di baskom air bersih kedua dan mengelapnya dengan lap kain."
       ],
       "parentScript": [
-          "\"Ayo bantu Bunda cuci gelas plastik bersih-bersih!\"",
-          "\"Usap busanya dengan spons: busa putih lembut melimpah!\"",
-          "\"Celup ke air bersih: bilas sampai bening!\"",
-          "\"Alhamdulillah, gelasnya jadi wangi dan bersih sekali!\""
+          "Ayo bantu Bunda cuci gelas plastik bersih-bersih!",
+          "Usap busanya dengan spons: busa putih lembut melimpah!",
+          "Celup ke air bersih: bilas sampai bening!",
+          "Alhamdulillah, gelasnya jadi wangi dan bersih sekali!"
       ],
       "skills": [
           "kemandirian",
@@ -6952,10 +6952,10 @@ export const ACTIVITIES: Activity[] = [
           "Tarik benda keluar tas bersama-sama untuk membuktikan tebakannya."
       ],
       "parentScript": [
-          "\"Masukkan tanganmu ke dalam tas rahasia!\"",
-          "\"Raba pelan-pelan: apakah bulat, panjang, atau kotak?\"",
-          "\"Apa tebakan adik? Bola? Coba kita tarik keluar!\"",
-          "\"Betul sekali, hebat tebakan tangan pintarmu!\""
+          "Masukkan tanganmu ke dalam tas rahasia!",
+          "Raba pelan-pelan: apakah bulat, panjang, atau kotak?",
+          "Apa tebakan adik? Bola? Coba kita tarik keluar!",
+          "Betul sekali, hebat tebakan tangan pintarmu!"
       ],
       "skills": [
           "sensorik-taktil",
@@ -6989,10 +6989,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil menggantung semua kaus kaki hingga berjajar rapi."
       ],
       "parentScript": [
-          "\"Kaus kakinya basah, ayo kita jemur di tali!\"",
-          "\"Angkat tanganmu tinggi: gantungkan di tali, sreeet!\"",
-          "\"Rapi sekali kaus kakinya berjejer tertiup angin.\"",
-          "\"Anak pintar Bunda rajin sekali membantu pekerjaan rumah!\""
+          "Kaus kakinya basah, ayo kita jemur di tali!",
+          "Angkat tanganmu tinggi: gantungkan di tali, sreeet!",
+          "Rapi sekali kaus kakinya berjejer tertiup angin.",
+          "Anak pintar Bunda rajin sekali membantu pekerjaan rumah!"
       ],
       "skills": [
           "motorik-kasar",
@@ -7024,10 +7024,10 @@ export const ACTIVITIES: Activity[] = [
           "Kumpulkan suwiran daun pisang hijau menjadi gundukan rapi."
       ],
       "parentScript": [
-          "\"Pegang helai daun hijaunya: tarik ke bawah, sreeet!\"",
-          "\"Daunnya terbelah lurus mengikuti seratnya.\"",
-          "\"Aromanya segar sekali wangi daun pisang alami.\"",
-          "\"Hebat kekuatan dan kelembutan jemari tangan adik!\""
+          "Pegang helai daun hijaunya: tarik ke bawah, sreeet!",
+          "Daunnya terbelah lurus mengikuti seratnya.",
+          "Aromanya segar sekali wangi daun pisang alami.",
+          "Hebat kekuatan dan kelembutan jemari tangan adik!"
       ],
       "skills": [
           "motorik-halus",
@@ -7061,10 +7061,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak bergantian berbicara ke dalam gelasnya."
       ],
       "parentScript": [
-          "\"Kring kring kring, ada telepon masuk!\"",
-          "\"Tempelkan gelas ke telingamu: dengar suara bisikan Bunda?\"",
-          "\"Sekarang adik yang bicara ke dalam gelas: halo halo!\"",
-          "\"Masya Allah, hebat sekali suaranya bisa merambat lewat tali ya!\""
+          "Kring kring kring, ada telepon masuk!",
+          "Tempelkan gelas ke telingamu: dengar suara bisikan Bunda?",
+          "Sekarang adik yang bicara ke dalam gelas: halo halo!",
+          "Masya Allah, hebat sekali suaranya bisa merambat lewat tali ya!"
       ],
       "skills": [
           "bahasa",
@@ -7100,10 +7100,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil memilah dan memasukkan sendok ke mangkuk kiri dan garpu ke mangkuk kanan."
       ],
       "parentScript": [
-          "\"Ini sendok bulat untuk sup, ini garpu untuk menusuk buah.\"",
-          "\"Kumpulkan semua sendok di mangkuk merah.\"",
-          "\"Semua garpu di mangkuk biru.\"",
-          "\"Pintar sekali mata dan tangan adik membedakan bentuknya!\""
+          "Ini sendok bulat untuk sup, ini garpu untuk menusuk buah.",
+          "Kumpulkan semua sendok di mangkuk merah.",
+          "Semua garpu di mangkuk biru.",
+          "Pintar sekali mata dan tangan adik membedakan bentuknya!"
       ],
       "skills": [
           "kognitif",
@@ -7137,10 +7137,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing anak mencungkil ujung selotip dan menariknya hingga mainan terbebas."
       ],
       "parentScript": [
-          "\"Lihat, mobil dan baloknya menempel kuat di selotip!\"",
-          "\"Cubit ujung selotipnya dengan kuku jemarimu.\"",
-          "\"Tarik sekuat tenaga: sreeet! Lepas deh!\"",
-          "\"Hore, mainannya berhasil diselamatkan pahlawan cilik Bunda!\""
+          "Lihat, mobil dan baloknya menempel kuat di selotip!",
+          "Cubit ujung selotipnya dengan kuku jemarimu.",
+          "Tarik sekuat tenaga: sreeet! Lepas deh!",
+          "Hore, mainannya berhasil diselamatkan pahlawan cilik Bunda!"
       ],
       "skills": [
           "motorik-halus",
@@ -7175,10 +7175,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak bergantian memeriksa detak jantung boneka dan menyelimutinya dengan kain."
       ],
       "parentScript": [
-          "\"Halo dokter cilik, boneka beruang mau periksa kesehatan!\"",
-          "\"Tempelkan sendoknya ke dada boneka: dug dug dug!\"",
-          "\"Wah, jantungnya berdetak kuat dan sehat!\"",
-          "\"Beri usapan lembut di kepalanya ya dokter: cepat pulih boneka sayang.\""
+          "Halo dokter cilik, boneka beruang mau periksa kesehatan!",
+          "Tempelkan sendoknya ke dada boneka: dug dug dug!",
+          "Wah, jantungnya berdetak kuat dan sehat!",
+          "Beri usapan lembut di kepalanya ya dokter: cepat pulih boneka sayang."
       ],
       "skills": [
           "pretend-play",
@@ -7214,10 +7214,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil mencicipi bersama boneka sambil bercakap-cakap sopan."
       ],
       "parentScript": [
-          "\"Selamat datang di pesta teh boneka!\"",
-          "\"Tuang teh hangatnya ke cangkir beruang: kucur kucur!\"",
-          "\"Jangan lupa tawarkan biskuitnya: 'Silakan diminum ya boneka manis'.\"",
-          "\"Sopan dan ramah sekali tuan rumah cilik kita!\""
+          "Selamat datang di pesta teh boneka!",
+          "Tuang teh hangatnya ke cangkir beruang: kucur kucur!",
+          "Jangan lupa tawarkan biskuitnya: 'Silakan diminum ya boneka manis'.",
+          "Sopan dan ramah sekali tuan rumah cilik kita!"
       ],
       "skills": [
           "pretend-play",
@@ -7252,10 +7252,10 @@ export const ACTIVITIES: Activity[] = [
           "Sorakkan kegembiraan saat bola berhasil sampai ke garis akhir dengan selamat."
       ],
       "parentScript": [
-          "\"Pegang sendoknya tetap mendatar sayang.\"",
-          "\"Jaga bolanya jangan sampai jatuh menggelinding!\"",
-          "\"Langkah pelan-pelan: satu, dua, satu, dua...\"",
-          "\"Luar biasa fokus dan keseimbangan tubuh adik!\""
+          "Pegang sendoknya tetap mendatar sayang.",
+          "Jaga bolanya jangan sampai jatuh menggelinding!",
+          "Langkah pelan-pelan: satu, dua, satu, dua...",
+          "Luar biasa fokus dan keseimbangan tubuh adik!"
       ],
       "skills": [
           "keseimbangan",
@@ -7289,10 +7289,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri kesempatan anak memutar tutup toples dengan sekuat tenaga hingga terbuka."
       ],
       "parentScript": [
-          "\"Ada hadiah rahasia di dalam toples tertutup!\"",
-          "\"Genggam tutupnya erat: putar ke kiri, krek krek!\"",
-          "\"Putar lagi sampai lepas tutupnya!\"",
-          "\"Berhasil terbuka! Hebat tenaga tangan anak pintar Bunda!\""
+          "Ada hadiah rahasia di dalam toples tertutup!",
+          "Genggam tutupnya erat: putar ke kiri, krek krek!",
+          "Putar lagi sampai lepas tutupnya!",
+          "Berhasil terbuka! Hebat tenaga tangan anak pintar Bunda!"
       ],
       "skills": [
           "motorik-halus",
@@ -7326,10 +7326,10 @@ export const ACTIVITIES: Activity[] = [
           "Pegang topeng di depan wajah Anda lalu di depan wajah si kecil sambil tertawa bersama."
       ],
       "parentScript": [
-          "\"Ayo kita gambar senyum manis di wajah kertas ini!\"",
-          "\"Pegang krayonnya: tarik garis melengkung senyum lebar!\"",
-          "\"Pasang topengnya di wajah adik: cilukba anak ceria!\"",
-          "\"Hahaha, lucu sekali ekspresi gembira adik!\""
+          "Ayo kita gambar senyum manis di wajah kertas ini!",
+          "Pegang krayonnya: tarik garis melengkung senyum lebar!",
+          "Pasang topengnya di wajah adik: cilukba anak ceria!",
+          "Hahaha, lucu sekali ekspresi gembira adik!"
       ],
       "skills": [
           "kreativitas",
@@ -7363,10 +7363,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil melintasi 'sungai' lantai dengan berpijak pada pulau kardus."
       ],
       "parentScript": [
-          "\"Lantai ini sungai yang luas, injak batu kardusnya ya!\"",
-          "\"Langkah ke depan: hop! Seimbang di atas kardus!\"",
-          "\"Satu lagi melangkah maju: hop!\"",
-          "\"Hore, berhasil menyeberang sungai sampai ke daratan!\""
+          "Lantai ini sungai yang luas, injak batu kardusnya ya!",
+          "Langkah ke depan: hop! Seimbang di atas kardus!",
+          "Satu lagi melangkah maju: hop!",
+          "Hore, berhasil menyeberang sungai sampai ke daratan!"
       ],
       "skills": [
           "motorik-kasar",
@@ -7400,10 +7400,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil meniup bola kapas hingga menggelinding melintasi meja ke arah Anda."
       ],
       "parentScript": [
-          "\"Tarik napas lewat hidung... monyongkan bibirmu!\"",
-          "\"Tiup sekuat tenaga: fuuuh!\"",
-          "\"Lihat bola kapasnya meluncur cepat seperti awan!\"",
-          "\"Hebat sekali tiupan angin dari mulut adik!\""
+          "Tarik napas lewat hidung... monyongkan bibirmu!",
+          "Tiup sekuat tenaga: fuuuh!",
+          "Lihat bola kapasnya meluncur cepat seperti awan!",
+          "Hebat sekali tiupan angin dari mulut adik!"
       ],
       "skills": [
           "motorik-oral",
@@ -7438,10 +7438,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri kesempatan si kecil memilah tutup botol satu per satu ke wadah yang sesuai."
       ],
       "parentScript": [
-          "\"Tutup botol warna merah masuk ke piring merah: kluk!\"",
-          "\"Tutup botol warna biru masuk ke piring biru: kluk!\"",
-          "\"Mana lagi yang warna merah sayang?\"",
-          "\"Cermat sekali mata adik mencocokkan warnanya!\""
+          "Tutup botol warna merah masuk ke piring merah: kluk!",
+          "Tutup botol warna biru masuk ke piring biru: kluk!",
+          "Mana lagi yang warna merah sayang?",
+          "Cermat sekali mata adik mencocokkan warnanya!"
       ],
       "skills": [
           "kognitif",
@@ -7475,10 +7475,10 @@ export const ACTIVITIES: Activity[] = [
           "Peluk hangat saat anak berhasil keluar dari ujung tenda."
       ],
       "parentScript": [
-          "\"Ada terowongan rahasia di bawah kursi!\"",
-          "\"Merunduk rendah dan merayap pelan-pelan sayang.\"",
-          "\"Maju terus sedikit lagi, Bunda tunggu di sini!\"",
-          "\"Hore, berhasil keluar dari gua! Peluk erat anak pemberani Bunda!\""
+          "Ada terowongan rahasia di bawah kursi!",
+          "Merunduk rendah dan merayap pelan-pelan sayang.",
+          "Maju terus sedikit lagi, Bunda tunggu di sini!",
+          "Hore, berhasil keluar dari gua! Peluk erat anak pemberani Bunda!"
       ],
       "skills": [
           "motorik-kasar",
@@ -7513,10 +7513,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mengetuk berirama mengikuti hitungan satu-dua-tiga."
       ],
       "parentScript": [
-          "\"Dengar nada panci ini: ting ting nyaring!\"",
-          "\"Sekarang ketuk mangkuk ini: tong tong bulat!\"",
-          "\"Ayo kita main ketukan bersama: satu dua tiga, ketuk!\"",
-          "\"Seru sekali ketukan irama perkusi dapur adik!\""
+          "Dengar nada panci ini: ting ting nyaring!",
+          "Sekarang ketuk mangkuk ini: tong tong bulat!",
+          "Ayo kita main ketukan bersama: satu dua tiga, ketuk!",
+          "Seru sekali ketukan irama perkusi dapur adik!"
       ],
       "skills": [
           "auditori",
@@ -7550,10 +7550,10 @@ export const ACTIVITIES: Activity[] = [
           "Keringkan kakinya dengan handuk lembut setelah selesai."
       ],
       "parentScript": [
-          "\"Langkahkan kakimu ke handuk ini: empuk dan kering.\"",
-          "\"Sekarang melangkah ke sebelah: wah, ada rasa sejuk lembap!\"",
-          "\"Geli-geli segar di telapak kaki ya?\"",
-          "\"Alhamdulillah, nikmat indra peraba kaki yang peka!\""
+          "Langkahkan kakimu ke handuk ini: empuk dan kering.",
+          "Sekarang melangkah ke sebelah: wah, ada rasa sejuk lembap!",
+          "Geli-geli segar di telapak kaki ya?",
+          "Alhamdulillah, nikmat indra peraba kaki yang peka!"
       ],
       "skills": [
           "sensorik-taktil",
@@ -7585,10 +7585,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mencoba menggerakkan kedua tangannya di depan sorotan cahaya senter."
       ],
       "parentScript": [
-          "\"Lihat di dinding, ada bayangan telinga panjang kelinci!\"",
-          "\"Hop hop hop, kelincinya melompat di dinding!\"",
-          "\"Sekarang adik coba rentangkan jarimu di depan cahaya senter.\"",
-          "\"Wah, bayangan tangan adik membesar tinggi sekali!\""
+          "Lihat di dinding, ada bayangan telinga panjang kelinci!",
+          "Hop hop hop, kelincinya melompat di dinding!",
+          "Sekarang adik coba rentangkan jarimu di depan cahaya senter.",
+          "Wah, bayangan tangan adik membesar tinggi sekali!"
       ],
       "skills": [
           "visual",
@@ -7622,10 +7622,10 @@ export const ACTIVITIES: Activity[] = [
           "Perhatikan mobil yang meluncur kencang menuruni papan kardus ke lantai."
       ],
       "parentScript": [
-          "\"Mobil merah dan mobil biru siap di garis start!\"",
-          "\"Satu... dua... tiga... meluncur kencaaang!\"",
-          "\"Wuuush! Mobilnya melaju kencang sekali di seluncuran!\"",
-          "\"Mobil siapa yang meluncur paling jauh ya?\""
+          "Mobil merah dan mobil biru siap di garis start!",
+          "Satu... dua... tiga... meluncur kencaaang!",
+          "Wuuush! Mobilnya melaju kencang sekali di seluncuran!",
+          "Mobil siapa yang meluncur paling jauh ya?"
       ],
       "skills": [
           "sebab-akibat",
@@ -7659,10 +7659,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing anak meronce hingga terbentuk rantai gelang atau kalung warna-warni."
       ],
       "parentScript": [
-          "\"Pegang potongan sedotan dengan tangan kiri, tali dengan tangan kanan.\"",
-          "\"Tusukkan talinya menembus lubang sedotan: cling!\"",
-          "\"Tarik dari ujung satunya: masuk satu gelang cantik!\"",
-          "\"Tekun sekali tangan adik merangkai sedotannya!\""
+          "Pegang potongan sedotan dengan tangan kiri, tali dengan tangan kanan.",
+          "Tusukkan talinya menembus lubang sedotan: cling!",
+          "Tarik dari ujung satunya: masuk satu gelang cantik!",
+          "Tekun sekali tangan adik merangkai sedotannya!"
       ],
       "skills": [
           "motorik-halus",
@@ -7696,10 +7696,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak duduk di atas tumpukan bantal seperti di kursi singgasana raja kecil."
       ],
       "parentScript": [
-          "\"Ayo kita tumpuk bantalnya: satu bantal merah...\"",
-          "\"Dua bantal biru... tiga bantal hijau!\"",
-          "\"Ada tiga bantal empuk tersusun tinggi!\"",
-          "\"Duduk di atas bantal seperti pangeran kecil Bunda!\""
+          "Ayo kita tumpuk bantalnya: satu bantal merah...",
+          "Dua bantal biru... tiga bantal hijau!",
+          "Ada tiga bantal empuk tersusun tinggi!",
+          "Duduk di atas bantal seperti pangeran kecil Bunda!"
       ],
       "skills": [
           "konsep-angka",
@@ -7734,10 +7734,10 @@ export const ACTIVITIES: Activity[] = [
           "Rayakan kebahagiaan saat mainan di dalamnya berhasil terlihat."
       ],
       "parentScript": [
-          "\"Wah, ada kado istimewa untuk adik!\"",
-          "\"Buka lipatan kainnya perlahan: apa ya isinya?\"",
-          "\"Tadaaa! Mobil kesayangan adik ada di dalam!\"",
-          "\"Senang sekali melihat senyum bahagia anak Bunda!\""
+          "Wah, ada kado istimewa untuk adik!",
+          "Buka lipatan kainnya perlahan: apa ya isinya?",
+          "Tadaaa! Mobil kesayangan adik ada di dalam!",
+          "Senang sekali melihat senyum bahagia anak Bunda!"
       ],
       "skills": [
           "motorik-halus",
@@ -7771,10 +7771,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri kesempatan si kecil mencoba melipat saputangannya sendiri."
       ],
       "parentScript": [
-          "\"Pegang dua sudut di bawah: angkat ke atas, lipat dua!\"",
-          "\"Usap permukaannya dengan telapak tanganmu: sreeet rapi!\"",
-          "\"Hebat, saputangannya jadi kecil dan rapi tersimpan.\"",
-          "\"Pintar sekali anak Bunda belajar mandiri melipat kain!\""
+          "Pegang dua sudut di bawah: angkat ke atas, lipat dua!",
+          "Usap permukaannya dengan telapak tanganmu: sreeet rapi!",
+          "Hebat, saputangannya jadi kecil dan rapi tersimpan.",
+          "Pintar sekali anak Bunda belajar mandiri melipat kain!"
       ],
       "skills": [
           "motorik-halus",
@@ -7806,10 +7806,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil meniti garis tali dari ujung ke ujung tanpa keluar jalur."
       ],
       "parentScript": [
-          "\"Rentangkan kedua tanganmu ke samping: seimbang seperti pesawat!\"",
-          "\"Injak garis talinya pelan-pelan: satu langkah, dua langkah...\"",
-          "\"Jaga badanmu tetap tegak di atas garis ya sayang.\"",
-          "\"Hore, berhasil meniti jembatan tali sampai ke ujung!\""
+          "Rentangkan kedua tanganmu ke samping: seimbang seperti pesawat!",
+          "Injak garis talinya pelan-pelan: satu langkah, dua langkah...",
+          "Jaga badanmu tetap tegak di atas garis ya sayang.",
+          "Hore, berhasil meniti jembatan tali sampai ke ujung!"
       ],
       "skills": [
           "motorik-kasar",
@@ -7844,10 +7844,10 @@ export const ACTIVITIES: Activity[] = [
           "Pura-pura memanggang kue pancake dan menyajikannya di piring plastik."
       ],
       "parentScript": [
-          "\"Ayo koki cilik kita buat pancake lezat!\"",
-          "\"Tepuk adonannya sampai pipih bulat: pluk pluk pluk!\"",
-          "\"Wah, kuenya mengembang bulat sempurna!\"",
-          "\"Pancake hangat siap disajikan untuk sarapan bersama Bunda!\""
+          "Ayo koki cilik kita buat pancake lezat!",
+          "Tepuk adonannya sampai pipih bulat: pluk pluk pluk!",
+          "Wah, kuenya mengembang bulat sempurna!",
+          "Pancake hangat siap disajikan untuk sarapan bersama Bunda!"
       ],
       "skills": [
           "pretend-play",
@@ -7879,10 +7879,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri waktu si kecil mencari dan menyatukan kedua kaus kaki yang sama pasangannya."
       ],
       "parentScript": [
-          "\"Ini kaus kaki bergaris biru.\"",
-          "\"Cari pasangannya yang sama persis: mana ya temannya?\"",
-          "\"Ketemu! Ini dia pasangan yang cocok!\"",
-          "\"Teliti sekali mata anak Bunda menemukan pasangannya!\""
+          "Ini kaus kaki bergaris biru.",
+          "Cari pasangannya yang sama persis: mana ya temannya?",
+          "Ketemu! Ini dia pasangan yang cocok!",
+          "Teliti sekali mata anak Bunda menemukan pasangannya!"
       ],
       "skills": [
           "kognitif",
@@ -7916,10 +7916,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati tanah yang basah dan daun hijau yang segar tersiram air."
       ],
       "parentScript": [
-          "\"Tanamannya haus, ayo kita beri minum air segar!\"",
-          "\"Tuang airnya perlahan ke tanah: kucur kucur!\"",
-          "\"Tanaman ciptaan Tuhan jadi hijau segar dan senang tersiram air.\"",
-          "\"Pintar dan penyayang sekali anak Bunda merawat tanaman di rumah!\""
+          "Tanamannya haus, ayo kita beri minum air segar!",
+          "Tuang airnya perlahan ke tanah: kucur kucur!",
+          "Tanaman ciptaan Tuhan jadi hijau segar dan senang tersiram air.",
+          "Pintar dan penyayang sekali anak Bunda merawat tanaman di rumah!"
       ],
       "skills": [
           "kemandirian",
@@ -7954,10 +7954,10 @@ export const ACTIVITIES: Activity[] = [
           "Perhatikan bola meluncur deras keluar dari bawah dan mendarat di mangkuk: \"Cemplung!\"."
       ],
       "parentScript": [
-          "\"Masukkan bolanya ke lubang atas tabung: satu, dua, tiga!\"",
-          "\"Sreeet! Bolanya meluncur cepat di dalam pipa!\"",
-          "\"Plung! Mendarat tepat di mangkuk bawah!\"",
-          "\"Hore, kita luncurkan lagi bolanya yuk!\""
+          "Masukkan bolanya ke lubang atas tabung: satu, dua, tiga!",
+          "Sreeet! Bolanya meluncur cepat di dalam pipa!",
+          "Plung! Mendarat tepat di mangkuk bawah!",
+          "Hore, kita luncurkan lagi bolanya yuk!"
       ],
       "skills": [
           "sebab-akibat",
@@ -7993,10 +7993,10 @@ export const ACTIVITIES: Activity[] = [
           "Bercakap-cakap bersama anak mengenai aktivitas boneka di dalam rumahnya."
       ],
       "parentScript": [
-          "\"Ini rumah baru yang nyaman untuk boneka beruang!\"",
-          "\"Gelar karpet kainnya di lantai kardus sayang.\"",
-          "\"Tidurkan boneka di kasur empuknya: selamat istirahat boneka manis.\"",
-          "\"Kreatif sekali tangan arsitek cilik Bunda!\""
+          "Ini rumah baru yang nyaman untuk boneka beruang!",
+          "Gelar karpet kainnya di lantai kardus sayang.",
+          "Tidurkan boneka di kasur empuknya: selamat istirahat boneka manis.",
+          "Kreatif sekali tangan arsitek cilik Bunda!"
       ],
       "skills": [
           "pretend-play",
@@ -8028,10 +8028,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak bersuara \"Mbeee...\" sambil bergoyang riang bersama."
       ],
       "parentScript": [
-          "\"Kambing makannya rumput hijau: mbee mbee!\"",
-          "\"Kalau bebek jalannya bergoyang-goyang: kwek kwek kwek!\"",
-          "\"Adik bisa tirukan cara melompat katak?\"",
-          "\"Lincah dan lucu sekali gerakan anak Bunda!\""
+          "Kambing makannya rumput hijau: mbee mbee!",
+          "Kalau bebek jalannya bergoyang-goyang: kwek kwek kwek!",
+          "Adik bisa tirukan cara melompat katak?",
+          "Lincah dan lucu sekali gerakan anak Bunda!"
       ],
       "skills": [
           "bahasa",
@@ -8066,10 +8066,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing anak mempertemukan kedua tepi potongan hingga gambarnya utuh kembali."
       ],
       "parentScript": [
-          "\"Ini gambar kepala kucing belang yang manis.\"",
-          "\"Mana potongan badan dan ekornya ya?\"",
-          "\"Satukan kedua sisinya: klik! Gambarnya jadi utuh!\"",
-          "\"Pintar sekali daya analisis mata anak Bunda!\""
+          "Ini gambar kepala kucing belang yang manis.",
+          "Mana potongan badan dan ekornya ya?",
+          "Satukan kedua sisinya: klik! Gambarnya jadi utuh!",
+          "Pintar sekali daya analisis mata anak Bunda!"
       ],
       "skills": [
           "kognitif",
@@ -8101,10 +8101,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri semangat saat si kecil berlari kecil dan menepuk gelembung dengan kedua tangannya: \"Plop!\"."
       ],
       "parentScript": [
-          "\"Lihat gelembung bulat melayang tinggi ditiup angin!\"",
-          "\"Ada warna pelangi berkilau di gelembungnya!\"",
-          "\"Kejar gelembungnya sayang: tepuk dengan tanganmu, plop!\"",
-          "\"Tertawa riang sekali anak Bunda mengejar gelembung!\""
+          "Lihat gelembung bulat melayang tinggi ditiup angin!",
+          "Ada warna pelangi berkilau di gelembungnya!",
+          "Kejar gelembungnya sayang: tepuk dengan tanganmu, plop!",
+          "Tertawa riang sekali anak Bunda mengejar gelembung!"
       ],
       "skills": [
           "motorik-kasar",
@@ -8138,10 +8138,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing anak menata balok sedang di tengah dan balok kecil di sisi paling kanan."
       ],
       "parentScript": [
-          "\"Ini balok paling besar, seperti gajah!\"",
-          "\"Yang ini balok sedang, dan yang ini balok paling kecil mungil.\"",
-          "\"Ayo kita jejerkan dari yang paling besar ke yang paling kecil.\"",
-          "\"Hebat, susunan ukuran balok adik rapi sekali!\""
+          "Ini balok paling besar, seperti gajah!",
+          "Yang ini balok sedang, dan yang ini balok paling kecil mungil.",
+          "Ayo kita jejerkan dari yang paling besar ke yang paling kecil.",
+          "Hebat, susunan ukuran balok adik rapi sekali!"
       ],
       "skills": [
           "konsep-ukuran",
@@ -8173,10 +8173,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menirukan gerakan anggota tubuh tersebut dengan tempo perlahan lalu semakin cepat."
       ],
       "parentScript": [
-          "\"Pegang kepalamu dengan dua tangan!\"",
-          "\"Turun ke pundak... bungkuk sentuh lutut dan kaki!\"",
-          "\"Sekarang kita percepat gerakannya yuk!\"",
-          "\"Lincah dan tepat sekali gerakan tubuh anak pintar Bunda!\""
+          "Pegang kepalamu dengan dua tangan!",
+          "Turun ke pundak... bungkuk sentuh lutut dan kaki!",
+          "Sekarang kita percepat gerakannya yuk!",
+          "Lincah dan tepat sekali gerakan tubuh anak pintar Bunda!"
       ],
       "skills": [
           "kesadaran-tubuh",
@@ -8211,10 +8211,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menempelkan serpihan kertas warna-warni memenuhi permukaan piring."
       ],
       "parentScript": [
-          "\"Robek kertas merahnya jadi kecil-kecil: sret sret!\"",
-          "\"Tempelkan di atas piring: tepuk pelan sampai menempel!\"",
-          "\"Tambah lagi warna kuning di sebelahnya.\"",
-          "\"Masya Allah, lukisan mosaik warna-warni adik cantik sekali!\""
+          "Robek kertas merahnya jadi kecil-kecil: sret sret!",
+          "Tempelkan di atas piring: tepuk pelan sampai menempel!",
+          "Tambah lagi warna kuning di sebelahnya.",
+          "Masya Allah, lukisan mosaik warna-warni adik cantik sekali!"
       ],
       "skills": [
           "motorik-halus",
@@ -8248,10 +8248,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing anak memeras spons ke dalam mangkuk kecil hingga airnya menetes keluar."
       ],
       "parentScript": [
-          "\"Ada tumpahan air di nampan, ayo kita serap pakai spons!\"",
-          "\"Tekan sponsnya ke air: nyesss, airnya terserap semua!\"",
-          "\"Sekarang peras sponsnya di atas mangkuk: kucur kucur airnya keluar!\"",
-          "\"Nampannya jadi kering dan bersih kembali, hebat!\""
+          "Ada tumpahan air di nampan, ayo kita serap pakai spons!",
+          "Tekan sponsnya ke air: nyesss, airnya terserap semua!",
+          "Sekarang peras sponsnya di atas mangkuk: kucur kucur airnya keluar!",
+          "Nampannya jadi kering dan bersih kembali, hebat!"
       ],
       "skills": [
           "kemandirian",
@@ -8283,10 +8283,10 @@ export const ACTIVITIES: Activity[] = [
           "Buka kepalan tangan yang ditunjuk si kecil dengan ekspresi terkejut riang."
       ],
       "parentScript": [
-          "\"Lihat tutup botolnya ada di telapak tangan Bunda.\"",
-          "\"Simpan di balik punggung... tebak di tangan mana sembunyinya?\"",
-          "\"Tunjuk satu tangan adik: buka kepalannya!\"",
-          "\"Ketemu! Yeeay, tepat sekali pilihan tangan adik!\""
+          "Lihat tutup botolnya ada di telapak tangan Bunda.",
+          "Simpan di balik punggung... tebak di tangan mana sembunyinya?",
+          "Tunjuk satu tangan adik: buka kepalannya!",
+          "Ketemu! Yeeay, tepat sekali pilihan tangan adik!"
       ],
       "skills": [
           "kognitif",
@@ -8318,10 +8318,10 @@ export const ACTIVITIES: Activity[] = [
           "Turunkan tumit perlahan dan rilekskan tubuh sambil tersenyum bangga."
       ],
       "parentScript": [
-          "\"Angkat tanganmu tinggi ke atas, jinjitkan kedua kakimu!\"",
-          "\"Tinggi sekali jerapah kecil Bunda melangkah!\"",
-          "\"Tap tap tap, seimbang dan tegak langkah kakimu sayang.\"",
-          "\"Kaki adik semakin kokoh dan lincah melangkah!\""
+          "Angkat tanganmu tinggi ke atas, jinjitkan kedua kakimu!",
+          "Tinggi sekali jerapah kecil Bunda melangkah!",
+          "Tap tap tap, seimbang dan tegak langkah kakimu sayang.",
+          "Kaki adik semakin kokoh dan lincah melangkah!"
       ],
       "skills": [
           "motorik-kasar",
@@ -8355,10 +8355,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil berlari mengejar tempat jatuhnya balon dan membawanya kembali ke Anda."
       ],
       "parentScript": [
-          "\"Balonnya menggelembung besar terisi udara!\"",
-          "\"Tiga, dua, satu... lepas! Wuuush terbang tinggi!\"",
-          "\"Kejar balonnya sayang! Di mana balonnya mendarat?\"",
-          "\"Cepat sekali lari adik menangkap balonnya!\""
+          "Balonnya menggelembung besar terisi udara!",
+          "Tiga, dua, satu... lepas! Wuuush terbang tinggi!",
+          "Kejar balonnya sayang! Di mana balonnya mendarat?",
+          "Cepat sekali lari adik menangkap balonnya!"
       ],
       "skills": [
           "motorik-kasar",
@@ -8393,10 +8393,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak seluruh anggota keluarga yang ada di rumah ikut bertepuk tangan menyemangati pawai."
       ],
       "parentScript": [
-          "\"Pawai boneka dimulai: prok prok dung dung!\"",
-          "\"Angkat kakimu berbaris tegak: satu, dua, satu, dua!\"",
-          "\"Boneka senang sekali ikut pawai keliling rumah bersama adik.\"",
-          "\"Gagah dan riang sekali komandan pawai cilik Bunda!\""
+          "Pawai boneka dimulai: prok prok dung dung!",
+          "Angkat kakimu berbaris tegak: satu, dua, satu, dua!",
+          "Boneka senang sekali ikut pawai keliling rumah bersama adik.",
+          "Gagah dan riang sekali komandan pawai cilik Bunda!"
       ],
       "skills": [
           "motorik-kasar",
@@ -8430,10 +8430,10 @@ export const ACTIVITIES: Activity[] = [
           "Masukkan kancing ke mangkuk yang warnanya serasi sambil menyebutkan nama warnanya."
       ],
       "parentScript": [
-          "\"Ambil kancing kuning dengan jari mungilmu.\"",
-          "\"Masukkan ke mangkuk kuning: kluk!\"",
-          "\"Sekarang kancing merah masuk ke mangkuk merah.\"",
-          "\"Rapi sekali pengelompokan warna buatan adik!\""
+          "Ambil kancing kuning dengan jari mungilmu.",
+          "Masukkan ke mangkuk kuning: kluk!",
+          "Sekarang kancing merah masuk ke mangkuk merah.",
+          "Rapi sekali pengelompokan warna buatan adik!"
       ],
       "skills": [
           "pincer-grasp",
@@ -8467,10 +8467,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut anak dengan pelukan gembira saat ia berhasil menemukan tempat Anda bersembunyi."
       ],
       "parentScript": [
-          "\"Kling kling kling... di mana ya suara kerincing ini?\"",
-          "\"Pasang telinga adik baik-baik: cari ke arah suara yuk!\"",
-          "\"Mendekat ke balik pintu... ketemu!\"",
-          "\"Pintar sekali telinga anak Bunda melacak sumber bunyi!\""
+          "Kling kling kling... di mana ya suara kerincing ini?",
+          "Pasang telinga adik baik-baik: cari ke arah suara yuk!",
+          "Mendekat ke balik pintu... ketemu!",
+          "Pintar sekali telinga anak Bunda melacak sumber bunyi!"
       ],
       "skills": [
           "auditori-spasial",
@@ -8504,10 +8504,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mencari 3 benda berbeda di dalam rumah menggunakan teropongnya."
       ],
       "parentScript": [
-          "\"Pasang teropong di matamu: intip dunia lewat lubang kecil!\"",
-          "\"Coba cari jam dinding di atas sana: ketemu?\"",
-          "\"Sekarang teropong boneka beruang di sudut sofa.\"",
-          "\"Fokus sekali mata kapten cilik Bunda mengamati sekeliling!\""
+          "Pasang teropong di matamu: intip dunia lewat lubang kecil!",
+          "Coba cari jam dinding di atas sana: ketemu?",
+          "Sekarang teropong boneka beruang di sudut sofa.",
+          "Fokus sekali mata kapten cilik Bunda mengamati sekeliling!"
       ],
       "skills": [
           "visual-fokus",
@@ -8541,10 +8541,10 @@ export const ACTIVITIES: Activity[] = [
           "Pura-pura memotong bolu gulung kain dan menyajikannya kepada anggota keluarga."
       ],
       "parentScript": [
-          "\"Ayo koki cilik kita gulung bolu manis yang lezat!\"",
-          "\"Pegang ujung kainnya: putar ke depan, gulung gulung gulung!\"",
-          "\"Gulungannya padat dan rapi sekali!\"",
-          "\"Nyam nyam, sedap sekali kue buatan anak pintar Bunda!\""
+          "Ayo koki cilik kita gulung bolu manis yang lezat!",
+          "Pegang ujung kainnya: putar ke depan, gulung gulung gulung!",
+          "Gulungannya padat dan rapi sekali!",
+          "Nyam nyam, sedap sekali kue buatan anak pintar Bunda!"
       ],
       "skills": [
           "motorik-halus",
@@ -8578,10 +8578,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri apresiasi ceria saat anak mendarat dengan kedua kaki tanpa menginjak sungai kertas."
       ],
       "parentScript": [
-          "\"Ada sungai mengalir di depan kita!\"",
-          "\"Tekuk lututmu kuat-kuat: satu, dua, tiga... lompaaat!\"",
-          "\"Hooop! Mendarat mulus di daratan seberang!\"",
-          "\"Luar biasa kekuatan tolakan kaki anak hebat Bunda!\""
+          "Ada sungai mengalir di depan kita!",
+          "Tekuk lututmu kuat-kuat: satu, dua, tiga... lompaaat!",
+          "Hooop! Mendarat mulus di daratan seberang!",
+          "Luar biasa kekuatan tolakan kaki anak hebat Bunda!"
       ],
       "skills": [
           "motorik-kasar",
@@ -8615,10 +8615,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak mengupas cangkang telur dengan sabar dan meletakkannya di mangkuk sampah."
       ],
       "parentScript": [
-          "\"Cubit cangkang telurnya yang retak: kelupas pelan-pelan sreeet!\"",
-          "\"Lihat, putih telurnya yang mulus mulai terlihat!\"",
-          "\"Kumpulkan cangkangnya di mangkuk sampah ya sayang.\"",
-          "\"Alhamdulillah, telurnya bersih siap dimakan untuk lauk sehat adik!\""
+          "Cubit cangkang telurnya yang retak: kelupas pelan-pelan sreeet!",
+          "Lihat, putih telurnya yang mulus mulai terlihat!",
+          "Kumpulkan cangkangnya di mangkuk sampah ya sayang.",
+          "Alhamdulillah, telurnya bersih siap dimakan untuk lauk sehat adik!"
       ],
       "skills": [
           "kemandirian",
@@ -8653,10 +8653,10 @@ export const ACTIVITIES: Activity[] = [
           "Turunkan semua boneka di stasiun akhir sofa."
       ],
       "parentScript": [
-          "\"Kereta api tut tut berangkat menjemput penumpang!\"",
-          "\"Stasiun pertama: halo boneka beruang, silakan naik ke kereta!\"",
-          "\"Tarik keretanya maju ke stasiun berikutnya: jalan terus masinis cilik!\"",
-          "\"Semua penumpang sudah sampai di tujuan dengan selamat! Hebat!\""
+          "Kereta api tut tut berangkat menjemput penumpang!",
+          "Stasiun pertama: halo boneka beruang, silakan naik ke kereta!",
+          "Tarik keretanya maju ke stasiun berikutnya: jalan terus masinis cilik!",
+          "Semua penumpang sudah sampai di tujuan dengan selamat! Hebat!"
       ],
       "skills": [
           "motorik-kasar",
@@ -8690,10 +8690,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak berlari ke depan agar kincir berputar tertiup angin ruangan."
       ],
       "parentScript": [
-          "\"Tarik napas panjang... tiup kincirnya: fuuuh!\"",
-          "\"Lihat baling-baling warnanya berputar cepat sekali!\"",
-          "\"Sekarang bawa lari ke depan: wuuush makin kencang putarannya!\"",
-          "\"Hebat sekali tiupan tenaga angin dari napas adik!\""
+          "Tarik napas panjang... tiup kincirnya: fuuuh!",
+          "Lihat baling-baling warnanya berputar cepat sekali!",
+          "Sekarang bawa lari ke depan: wuuush makin kencang putarannya!",
+          "Hebat sekali tiupan tenaga angin dari napas adik!"
       ],
       "skills": [
           "motorik-oral",
@@ -8728,10 +8728,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak mengerahkan tenaga kedua tangannya memeras kain hingga airnya tuntas."
       ],
       "parentScript": [
-          "\"Celup kainnya ke air hangat: basah kuyup!\"",
-          "\"Pegang dua ujungnya: putar dan peras sekuat tenagamu!\"",
-          "\"Kucur kucur, airnya menetes kembali ke baskom!\"",
-          "\"Hebat sekali kekuatan otot telapak tangan dan jemari adik!\""
+          "Celup kainnya ke air hangat: basah kuyup!",
+          "Pegang dua ujungnya: putar dan peras sekuat tenagamu!",
+          "Kucur kucur, airnya menetes kembali ke baskom!",
+          "Hebat sekali kekuatan otot telapak tangan dan jemari adik!"
       ],
       "skills": [
           "kekuatan-tangan",
@@ -8765,10 +8765,10 @@ export const ACTIVITIES: Activity[] = [
           "Tepuk tangan saat anak berhasil mengantarkan mangkuk air sampai ke meja dengan tenang."
       ],
       "parentScript": [
-          "\"Pegang mangkuknya dengan dua tangan yang mantap.\"",
-          "\"Langkahkan kakimu pelan dan tenang: jaga airnya tetap diam ya.\"",
-          "\"Fokus matamu ke depan sayang, sedikit lagi sampai ke meja.\"",
-          "\"Luar biasa konsentrasi dan ketenangan langkah kaki adik!\""
+          "Pegang mangkuknya dengan dua tangan yang mantap.",
+          "Langkahkan kakimu pelan dan tenang: jaga airnya tetap diam ya.",
+          "Fokus matamu ke depan sayang, sedikit lagi sampai ke meja.",
+          "Luar biasa konsentrasi dan ketenangan langkah kaki adik!"
       ],
       "skills": [
           "konsentrasi",
@@ -8803,10 +8803,10 @@ export const ACTIVITIES: Activity[] = [
           "Tunggu anak memilih dan menyerahkan bola yang tepat sesuai ukuran yang diminta."
       ],
       "parentScript": [
-          "\"Lihat ada dua bola di lantai.\"",
-          "\"Mana bola yang paling besar sayang? Angkat tinggi-tinggi!\"",
-          "\"Betul sekali! Sekarang mana bola yang mungil kecil?\"",
-          "\"Tepat sekali pilihan mata pintar anak Bunda!\""
+          "Lihat ada dua bola di lantai.",
+          "Mana bola yang paling besar sayang? Angkat tinggi-tinggi!",
+          "Betul sekali! Sekarang mana bola yang mungil kecil?",
+          "Tepat sekali pilihan mata pintar anak Bunda!"
       ],
       "skills": [
           "konsep-ukuran",
@@ -8841,10 +8841,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memeluk boneka dan memberinya minum air suam kuku dari sendok."
       ],
       "parentScript": [
-          "\"Dudukkan bonekanya di atas timbangan: satu dua tiga!\"",
-          "\"Wah, berat badannya naik dan tambah sehat!\"",
-          "\"Beri usapan hangat di punggungnya ya dokter kecil Bunda.\"",
-          "\"Penuh kasih sayang sekali perhatian adik pada boneka!\""
+          "Dudukkan bonekanya di atas timbangan: satu dua tiga!",
+          "Wah, berat badannya naik dan tambah sehat!",
+          "Beri usapan hangat di punggungnya ya dokter kecil Bunda.",
+          "Penuh kasih sayang sekali perhatian adik pada boneka!"
       ],
       "skills": [
           "pretend-play",
@@ -8878,10 +8878,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut anak di garis akhir dengan tepukan tangan riang."
       ],
       "parentScript": [
-          "\"Ada rintangan botol di depan, ayo lari berkelok!\"",
-          "\"Belok ke kiri... sekarang belok ke kanan: ciiit meliuk!\"",
-          "\"Hati-hati botolnya jangan sampai tersenggol ya sayang.\"",
-          "\"Lincah sekali manuver langkah kaki adik, hebat!\""
+          "Ada rintangan botol di depan, ayo lari berkelok!",
+          "Belok ke kiri... sekarang belok ke kanan: ciiit meliuk!",
+          "Hati-hati botolnya jangan sampai tersenggol ya sayang.",
+          "Lincah sekali manuver langkah kaki adik, hebat!"
       ],
       "skills": [
           "kelincahan",
@@ -8914,10 +8914,10 @@ export const ACTIVITIES: Activity[] = [
           "Ucapkan rasa syukur atas nikmat aneka rasa makanan yang lezat."
       ],
       "parentScript": [
-          "\"Bismillah, cicipi buah pisangnya: manis dan legit sekali ya!\"",
-          "\"Sekarang cicipi biskuitnya: gurih dan renyah lembut.\"",
-          "\"Lidah mungil ciptaan Tuhan bisa membedakan aneka rasa lezat!\"",
-          "\"Alhamdulillah, nikmat makanan bergizi untuk kesehatan tubuh adik!\""
+          "Bismillah, cicipi buah pisangnya: manis dan legit sekali ya!",
+          "Sekarang cicipi biskuitnya: gurih dan renyah lembut.",
+          "Lidah mungil ciptaan Tuhan bisa membedakan aneka rasa lezat!",
+          "Alhamdulillah, nikmat makanan bergizi untuk kesehatan tubuh adik!"
       ],
       "skills": [
           "sensorik-pengecap",
@@ -8949,10 +8949,10 @@ export const ACTIVITIES: Activity[] = [
           "Letakkan sandal yang rapi di atas rak atau keset pintu."
       ],
       "parentScript": [
-          "\"Sandal adik sedang mencari pasangannya!\"",
-          "\"Ambil sandal kanan dan sandal kiri: satukan berdampingan, klik!\"",
-          "\"Taruh rapi di rak sepatu menghadap ke depan ya sayang.\"",
-          "\"Alhamdulillah, pintu rumah kita jadi rapi berkat bantuan anak pintar Bunda!\""
+          "Sandal adik sedang mencari pasangannya!",
+          "Ambil sandal kanan dan sandal kiri: satukan berdampingan, klik!",
+          "Taruh rapi di rak sepatu menghadap ke depan ya sayang.",
+          "Alhamdulillah, pintu rumah kita jadi rapi berkat bantuan anak pintar Bunda!"
       ],
       "skills": [
           "kemandirian",
@@ -8988,10 +8988,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menyendok tutup botol keluar dari air dan memindahkannya ke mangkuk kering."
       ],
       "parentScript": [
-          "\"Lihat ikan tutup botolnya berenang terapung di air!\"",
-          "\"Arahkan centongmu pelan-pelan: serok ikannya, hap!\"",
-          "\"Angkat ke mangkuk kering: dapat satu ikan merah gemuk!\"",
-          "\"Cekatan sekali tangan nelayan cilik Bunda menangkap ikan!\""
+          "Lihat ikan tutup botolnya berenang terapung di air!",
+          "Arahkan centongmu pelan-pelan: serok ikannya, hap!",
+          "Angkat ke mangkuk kering: dapat satu ikan merah gemuk!",
+          "Cekatan sekali tangan nelayan cilik Bunda menangkap ikan!"
       ],
       "skills": [
           "motorik-halus",
@@ -9023,10 +9023,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menirukan kontrol suara: kapan berbicara pelan berbisik dan kapan bersorak riang."
       ],
       "parentScript": [
-          "\"Sekarang kita pakai suara semut kecil berbisik: ssst halo Bunda...\"",
-          "\"Sekarang ganti suara singa riang gembira: HALO BUNDA! HORE!\"",
-          "\"Pintar sekali adik mengatur suara pelan dan keras.\"",
-          "\"Tawa anak Bunda manis dan menyejukkan hati sekali!\""
+          "Sekarang kita pakai suara semut kecil berbisik: ssst halo Bunda...",
+          "Sekarang ganti suara singa riang gembira: HALO BUNDA! HORE!",
+          "Pintar sekali adik mengatur suara pelan dan keras.",
+          "Tawa anak Bunda manis dan menyejukkan hati sekali!"
       ],
       "skills": [
           "regulasi-emosi",
@@ -9062,10 +9062,10 @@ export const ACTIVITIES: Activity[] = [
           "Nyalakan lampu redup atau senter kecil, bacakan cerita bersama di dalam tenda."
       ],
       "parentScript": [
-          "\"Tenda kemah petualang cilik sudah siap!\"",
-          "\"Merangkak masuk ke dalam tenda yang hangat sayang.\"",
-          "\"Duduk bersandar di bantal empuk, kita baca buku bersama.\"",
-          "\"Nyaman dan damai sekali waktu kebersamaan kita di dalam tenda!\""
+          "Tenda kemah petualang cilik sudah siap!",
+          "Merangkak masuk ke dalam tenda yang hangat sayang.",
+          "Duduk bersandar di bantal empuk, kita baca buku bersama.",
+          "Nyaman dan damai sekali waktu kebersamaan kita di dalam tenda!"
       ],
       "skills": [
           "bonding-keluarga",
@@ -9100,10 +9100,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak meniup perahu kertas melintasi baskom hingga mencapai tepian seberang."
       ],
       "parentScript": [
-          "\"Kapal laut siap berlayar di samudra baskom!\"",
-          "\"Tarik napas dan tiup layarnya: fuuuh!\"",
-          "\"Lihat kapalnya melaju kencang membelah ombak air!\"",
-          "\"Hebat sekali tiupan angin kapten cilik Bunda!\""
+          "Kapal laut siap berlayar di samudra baskom!",
+          "Tarik napas dan tiup layarnya: fuuuh!",
+          "Lihat kapalnya melaju kencang membelah ombak air!",
+          "Hebat sekali tiupan angin kapten cilik Bunda!"
       ],
       "skills": [
           "motorik-oral",
@@ -9138,10 +9138,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri kesempatan anak menyortir sisa bola secara mandiri ke mangkuk yang sesuai."
       ],
       "parentScript": [
-          "\"Bola merah masuk ke mangkuk merah: cemplung!\"",
-          "\"Sekarang mana bola yang warnanya kuning cerah?\"",
-          "\"Tepat sekali! Dan yang terakhir bola hijau segar masuk mangkuk hijau.\"",
-          "\"Pintar sekali mata anak Bunda membedakan aneka warna pelangi!\""
+          "Bola merah masuk ke mangkuk merah: cemplung!",
+          "Sekarang mana bola yang warnanya kuning cerah?",
+          "Tepat sekali! Dan yang terakhir bola hijau segar masuk mangkuk hijau.",
+          "Pintar sekali mata anak Bunda membedakan aneka warna pelangi!"
       ],
       "skills": [
           "klasifikasi-warna",
@@ -9173,10 +9173,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri apresiasi ceria saat anak mendarat dengan mantap di seberang rintangan."
       ],
       "parentScript": [
-          "\"Ada rintangan di depan, ayo kita lompati bersama!\"",
-          "\"Angkat lututmu tinggi ke atas: satu, dua, tiga... hop!\"",
-          "\"Mendarat dengan dua kaki seimbang: berhasil!\"",
-          "\"Kaki adik kuat dan tangkas sekali melompati rintangan!\""
+          "Ada rintangan di depan, ayo kita lompati bersama!",
+          "Angkat lututmu tinggi ke atas: satu, dua, tiga... hop!",
+          "Mendarat dengan dua kaki seimbang: berhasil!",
+          "Kaki adik kuat dan tangkas sekali melompati rintangan!"
       ],
       "skills": [
           "motorik-kasar",
@@ -9210,10 +9210,10 @@ export const ACTIVITIES: Activity[] = [
           "Angkat tangan dan amati gambar cetakan telapak tangan yang terbentuk di kertas."
       ],
       "parentScript": [
-          "\"Tempelkan kelima jarimu terbuka lebar di atas kertas!\"",
-          "\"Kita jiplak bentuk tangan mungil adik dengan krayon: sreeet!\"",
-          "\"Angkat tanganmu: wah, ada gambar cetakan tangan adik!\"",
-          "\"Masya Allah, bentuk tangan ciptaan Tuhan yang sempurna!\""
+          "Tempelkan kelima jarimu terbuka lebar di atas kertas!",
+          "Kita jiplak bentuk tangan mungil adik dengan krayon: sreeet!",
+          "Angkat tanganmu: wah, ada gambar cetakan tangan adik!",
+          "Masya Allah, bentuk tangan ciptaan Tuhan yang sempurna!"
       ],
       "skills": [
           "kesadaran-tubuh",
@@ -9247,10 +9247,10 @@ export const ACTIVITIES: Activity[] = [
           "Terima benda tersebut ke dalam keranjang dengan ucapan terima kasih penuh apresiasi."
       ],
       "parentScript": [
-          "\"Detektif cilik Bunda punya misi rahasia penting!\"",
-          "\"Tolong carikan satu buah bantal empuk dan bawa ke sini ya.\"",
-          "\"Wah, cepat sekali adik menemukan bantalnya!\"",
-          "\"Terima kasih banyak detektif pintar, misi terselesaikan dengan hebat!\""
+          "Detektif cilik Bunda punya misi rahasia penting!",
+          "Tolong carikan satu buah bantal empuk dan bawa ke sini ya.",
+          "Wah, cepat sekali adik menemukan bantalnya!",
+          "Terima kasih banyak detektif pintar, misi terselesaikan dengan hebat!"
       ],
       "skills": [
           "pemahaman-bahasa",
@@ -9284,10 +9284,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri tepuk tangan saat si kecil berhasil mencapai ujung garis."
       ],
       "parentScript": [
-          "\"Ayo kita rentangkan tangan seperti burung terbang!\"",
-          "\"Jalan pelan-pelan di atas garis ya, satu dua satu dua.\"",
-          "\"Hebat sekali langkah kakimu begitu mantap!\"",
-          "\"Alhamdulillah, sampai ke garis akhir!\""
+          "Ayo kita rentangkan tangan seperti burung terbang!",
+          "Jalan pelan-pelan di atas garis ya, satu dua satu dua.",
+          "Hebat sekali langkah kakimu begitu mantap!",
+          "Alhamdulillah, sampai ke garis akhir!"
       ],
       "skills": [
           "motorik-kasar",
@@ -9322,10 +9322,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi saat anak menekan ujung jepitan dengan ibu jari dan telunjuk."
       ],
       "parentScript": [
-          "\"Tekan ujungnya kuat-kuat dengan jempol dan telunjuk ya.\"",
-          "\"Jepit warna merah ke tanda merah, klik!\"",
-          "\"Wah, jari-jarimu semakin kuat dan lincah.\"",
-          "\"Lihat kardusnya sekarang punya hiasan warna-warni!\""
+          "Tekan ujungnya kuat-kuat dengan jempol dan telunjuk ya.",
+          "Jepit warna merah ke tanda merah, klik!",
+          "Wah, jari-jarimu semakin kuat dan lincah.",
+          "Lihat kardusnya sekarang punya hiasan warna-warni!"
       ],
       "skills": [
           "motorik-halus",
@@ -9360,10 +9360,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil mencoba menggambar pola wajah tersenyum atau bentuk kesukaannya."
       ],
       "parentScript": [
-          "\"Rasakan tepungnya lembut sekali ya di jari tanganmu.\"",
-          "\"Yuk kita buat garis lengkung seperti senyuman manis.\"",
-          "\"Goyang nampannya sedikit, wah gambarnya hilang lagi!\"",
-          "\"Sekarang giliranmu menggambar apa saja yang kamu suka.\""
+          "Rasakan tepungnya lembut sekali ya di jari tanganmu.",
+          "Yuk kita buat garis lengkung seperti senyuman manis.",
+          "Goyang nampannya sedikit, wah gambarnya hilang lagi!",
+          "Sekarang giliranmu menggambar apa saja yang kamu suka."
       ],
       "skills": [
           "sensorik",
@@ -9398,10 +9398,10 @@ export const ACTIVITIES: Activity[] = [
           "Mundurkan posisi lempar satu langkah bila si kecil sudah berhasil memasukkannya."
       ],
       "parentScript": [
-          "\"Pegang bola kaus kaki yang empuk ini dengan mantap.\"",
-          "\"Ayunkan tangan ke depan, lempar!\"",
-          "\"Masuk ke dalam keranjang, tepat sasaran!\"",
-          "\"Ayo ambil bolanya lagi dan kita coba dari jarak yang lebih jauh.\""
+          "Pegang bola kaus kaki yang empuk ini dengan mantap.",
+          "Ayunkan tangan ke depan, lempar!",
+          "Masuk ke dalam keranjang, tepat sasaran!",
+          "Ayo ambil bolanya lagi dan kita coba dari jarak yang lebih jauh."
       ],
       "skills": [
           "motorik-kasar",
@@ -9438,10 +9438,10 @@ export const ACTIVITIES: Activity[] = [
           "Keluarkan benda bersama-sama untuk membuktikan tebakannya dengan gembira."
       ],
       "parentScript": [
-          "\"Coba raba dengan kedua tanganmu, bentuknya panjang atau bulat?\"",
-          "\"Rasanya keras atau empuk ya di dalam sini?\"",
-          "\"Apakah ini sendok makan? Ayo kita buka bersama!\"",
-          "\"Hore, tebakanmu tepat sekali!\""
+          "Coba raba dengan kedua tanganmu, bentuknya panjang atau bulat?",
+          "Rasanya keras atau empuk ya di dalam sini?",
+          "Apakah ini sendok makan? Ayo kita buka bersama!",
+          "Hore, tebakanmu tepat sekali!"
       ],
       "skills": [
           "sensorik-taktil",
@@ -9475,10 +9475,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi si kecil melompat dari satu kertas ke kertas berikutnya secara perlahan."
       ],
       "parentScript": [
-          "\"Lihat ada batu pijakan di seberang sungai!\"",
-          "\"Tekuk lututmu sedikit, lalu lompat hap!\"",
-          "\"Mendarat dengan dua kaki ya, seperti katak kecil yang lincah.\"",
-          "\"Alhamdulillah, berhasil menyeberangi sungai dengan selamat!\""
+          "Lihat ada batu pijakan di seberang sungai!",
+          "Tekuk lututmu sedikit, lalu lompat hap!",
+          "Mendarat dengan dua kaki ya, seperti katak kecil yang lincah.",
+          "Alhamdulillah, berhasil menyeberangi sungai dengan selamat!"
       ],
       "skills": [
           "motorik-kasar",
@@ -9512,10 +9512,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mencoba menyusun sendiri dengan tenang dan penuh konsentrasi."
       ],
       "parentScript": [
-          "\"Kita buat fondasi yang kuat di bawah ya, satu, dua, tiga.\"",
-          "\"Letakkan gelas di atasnya dengan hati-hati dan perlahan.\"",
-          "\"Tahan napas sejenak, simpan gelas terakhir di pucuk menara.\"",
-          "\"Wah, menara tinggimu berdiri tegak dan kokoh!\""
+          "Kita buat fondasi yang kuat di bawah ya, satu, dua, tiga.",
+          "Letakkan gelas di atasnya dengan hati-hati dan perlahan.",
+          "Tahan napas sejenak, simpan gelas terakhir di pucuk menara.",
+          "Wah, menara tinggimu berdiri tegak dan kokoh!"
       ],
       "skills": [
           "motorik-halus",
@@ -9550,10 +9550,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memilah sisa tutup botol sesuai ukurannya masing-masing."
       ],
       "parentScript": [
-          "\"Lihat, yang ini tutup botol besar, dan yang ini tutup botol kecil.\"",
-          "\"Bandingkan dengan kedua tanganmu, mana yang lebih lebar?\"",
-          "\"Masukkan yang besar ke mangkuk biru, yang kecil ke mangkuk hijau.\"",
-          "\"Pintar sekali, semua tutup botol sudah menemukan rumahnya!\""
+          "Lihat, yang ini tutup botol besar, dan yang ini tutup botol kecil.",
+          "Bandingkan dengan kedua tanganmu, mana yang lebih lebar?",
+          "Masukkan yang besar ke mangkuk biru, yang kecil ke mangkuk hijau.",
+          "Pintar sekali, semua tutup botol sudah menemukan rumahnya!"
       ],
       "skills": [
           "kognitif",
@@ -9588,10 +9588,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak memiringkan kardus perlahan agar bola menggelinding tanpa jatuh keluar."
       ],
       "parentScript": [
-          "\"Pegang tepian kardus dengan kedua tanganmu secara mantap.\"",
-          "\"Miringkan ke kanan sedikit, lihat bolanya menggelinding!\"",
-          "\"Sekarang miringkan ke kiri, jaga jangan sampai bolanya terlempar ya.\"",
-          "\"Gerakan tanganmu sangat halus dan seimbang!\""
+          "Pegang tepian kardus dengan kedua tanganmu secara mantap.",
+          "Miringkan ke kanan sedikit, lihat bolanya menggelinding!",
+          "Sekarang miringkan ke kiri, jaga jangan sampai bolanya terlempar ya.",
+          "Gerakan tanganmu sangat halus dan seimbang!"
       ],
       "skills": [
           "motorik-halus",
@@ -9627,10 +9627,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil meniup bagian belakang perahu dengan mulut agar berlayar maju."
       ],
       "parentScript": [
-          "\"Tarik napas panjang lewat hidung, lalu tiup perlahan: wuuush!\"",
-          "\"Lihat perahunya meluncur di atas air yang tenang!\"",
-          "\"Alhamdulillah, ciptaan Tuhan sungguh menakjubkan, perahunya bisa terapung.\"",
-          "\"Ayo tiup sekali lagi agar perahunya sampai ke dermaga seberang!\""
+          "Tarik napas panjang lewat hidung, lalu tiup perlahan: wuuush!",
+          "Lihat perahunya meluncur di atas air yang tenang!",
+          "Alhamdulillah, ciptaan Tuhan sungguh menakjubkan, perahunya bisa terapung.",
+          "Ayo tiup sekali lagi agar perahunya sampai ke dermaga seberang!"
       ],
       "skills": [
           "motorik-oral",
@@ -9665,10 +9665,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil menirukan pola ketukan suara secara bergiliran."
       ],
       "parentScript": [
-          "\"Dengarkan ketukan Bunda ya: tuk... tuk... tuk!\"",
-          "\"Sekarang giliranmu, ketuk lembut sekali.\"",
-          "\"Bagus, ketukanmu kompak dan riang seperti drum mainan!\"",
-          "\"Yuk kita mengetuk pelan-pelan bergantian.\""
+          "Dengarkan ketukan Bunda ya: tuk... tuk... tuk!",
+          "Sekarang giliranmu, ketuk lembut sekali.",
+          "Bagus, ketukanmu kompak dan riang seperti drum mainan!",
+          "Yuk kita mengetuk pelan-pelan bergantian."
       ],
       "skills": [
           "auditori",
@@ -9702,10 +9702,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil mencoba membuat bentuk bayangan tangan ciptaannya sendiri."
       ],
       "parentScript": [
-          "\"Lihat di dinding, ada bayangan burung terbang tinggi!\"",
-          "\"Kaitkan kedua jempol tanganmu seperti ini, lalu goyangkan jari-jarimu.\"",
-          "\"Wah indahnya bayangan buatanmu, seperti kupu-kupu yang terbang!\"",
-          "\"Tuhan menciptakan cahaya sehingga kita bisa melihat bayangan unik ini.\""
+          "Lihat di dinding, ada bayangan burung terbang tinggi!",
+          "Kaitkan kedua jempol tanganmu seperti ini, lalu goyangkan jari-jarimu.",
+          "Wah indahnya bayangan buatanmu, seperti kupu-kupu yang terbang!",
+          "Tuhan menciptakan cahaya sehingga kita bisa melihat bayangan unik ini."
       ],
       "skills": [
           "visual",
@@ -9742,10 +9742,10 @@ export const ACTIVITIES: Activity[] = [
           "Bilas mainan di mangkuk air bersih lalu lap menggunakan kain kering."
       ],
       "parentScript": [
-          "\"Remas sponsnya sampai keluar busa putih yang lembut.\"",
-          "\"Usap rodanya yang berputar, gosok bagian atasnya pelan-pelan.\"",
-          "\"Celupkan ke air bilasan, lihat mobilnya kembali berkilau bersih!\"",
-          "\"Terima kasih sudah merawat mainanmu dengan penuh kasih sayang.\""
+          "Remas sponsnya sampai keluar busa putih yang lembut.",
+          "Usap rodanya yang berputar, gosok bagian atasnya pelan-pelan.",
+          "Celupkan ke air bilasan, lihat mobilnya kembali berkilau bersih!",
+          "Terima kasih sudah merawat mainanmu dengan penuh kasih sayang."
       ],
       "skills": [
           "sosial-emosional",
@@ -9780,10 +9780,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mengelus kepala boneka sambil berbicara dengan nada menenangkan."
       ],
       "parentScript": [
-          "\"Dokter cilik, tolong periksa lengan boneka beruang yang sedang istirahat ya.\"",
-          "\"Lilitkan kain lembut ini pelan-pelan agar terasa hangat dan nyaman.\"",
-          "\"Elus kepalanya dengan penuh sayang sambil bilang: lekas ceria ya beruang!\"",
-          "\"Wah, kamu dokter yang sangat lembut dan berhati penyayang.\""
+          "Dokter cilik, tolong periksa lengan boneka beruang yang sedang istirahat ya.",
+          "Lilitkan kain lembut ini pelan-pelan agar terasa hangat dan nyaman.",
+          "Elus kepalanya dengan penuh sayang sambil bilang: lekas ceria ya beruang!",
+          "Wah, kamu dokter yang sangat lembut dan berhati penyayang."
       ],
       "skills": [
           "sosial-emosional",
@@ -9818,10 +9818,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri semangat jika bola terjatuh untuk mengambilnya kembali dan mencoba lagi."
       ],
       "parentScript": [
-          "\"Pegang gagang sendok dengan tenang, fokuskan pandangan ke depan.\"",
-          "\"Langkahkan kakimu perlahan, jaga bolanya tetap diam di atas sendok.\"",
-          "\"Bila goyang sedikit tidak apa-apa, kamu pasti bisa menyeimbangkannya.\"",
-          "\"Hebat sekali, bolanya sampai ke meja dengan aman!\""
+          "Pegang gagang sendok dengan tenang, fokuskan pandangan ke depan.",
+          "Langkahkan kakimu perlahan, jaga bolanya tetap diam di atas sendok.",
+          "Bila goyang sedikit tidak apa-apa, kamu pasti bisa menyeimbangkannya.",
+          "Hebat sekali, bolanya sampai ke meja dengan aman!"
       ],
       "skills": [
           "keseimbangan",
@@ -9858,10 +9858,10 @@ export const ACTIVITIES: Activity[] = [
           "Bentuk adonan menjadi bulatan-bulatan kecil seperti bakso atau donat mainan."
       ],
       "parentScript": [
-          "\"Aduk adonannya berputar-putar, rasakan semakin lama semakin berat.\"",
-          "\"Sekarang gunakan kedua tanganmu untuk meremasnya: remas... remas!\"",
-          "\"Teksturnya kenyal dan hangat sekali ya.\"",
-          "\"Bunda pesan satu donat buatanmu yang paling bulat ya!\""
+          "Aduk adonannya berputar-putar, rasakan semakin lama semakin berat.",
+          "Sekarang gunakan kedua tanganmu untuk meremasnya: remas... remas!",
+          "Teksturnya kenyal dan hangat sekali ya.",
+          "Bunda pesan satu donat buatanmu yang paling bulat ya!"
       ],
       "skills": [
           "motorik-halus",
@@ -9897,10 +9897,10 @@ export const ACTIVITIES: Activity[] = [
           "Puji ketelitian si kecil saat berhasil meratakan kain di jemuran."
       ],
       "parentScript": [
-          "\"Gantung kainnya di atas tali seperti Bunda menjemur baju di pagi hari.\"",
-          "\"Buka jepitannya, pasang di tepi kain agar tidak terbang ditiup angin.\"",
-          "\"Wah, rapi sekali jejeran kain di jemuranmu!\"",
-          "\"Matahari dan angin sejuk adalah rezeki Tuhan yang mengeringkan pakaian.\""
+          "Gantung kainnya di atas tali seperti Bunda menjemur baju di pagi hari.",
+          "Buka jepitannya, pasang di tepi kain agar tidak terbang ditiup angin.",
+          "Wah, rapi sekali jejeran kain di jemuranmu!",
+          "Matahari dan angin sejuk adalah rezeki Tuhan yang mengeringkan pakaian."
       ],
       "skills": [
           "kemandirian",
@@ -9932,10 +9932,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri hitungan riang 1 sampai 10 selama anak melangkah jinjit."
       ],
       "parentScript": [
-          "\"Angkat tumitmu tinggi-tinggi, regangkan tubuhmu ke langit!\"",
-          "\"Kita berjalan jinjit tanpa alas kaki, rasakan ubin lantai yang sejuk.\"",
-          "\"Satu, dua, tiga, langkah kakimu ringan sekali seperti melayang.\"",
-          "\"Hebat, tubuhmu seimbang dan otot kakimu makin kuat!\""
+          "Angkat tumitmu tinggi-tinggi, regangkan tubuhmu ke langit!",
+          "Kita berjalan jinjit tanpa alas kaki, rasakan ubin lantai yang sejuk.",
+          "Satu, dua, tiga, langkah kakimu ringan sekali seperti melayang.",
+          "Hebat, tubuhmu seimbang dan otot kakimu makin kuat!"
       ],
       "skills": [
           "motorik-kasar",
@@ -9970,10 +9970,10 @@ export const ACTIVITIES: Activity[] = [
           "Kagumi bersama bentuk awan putih yang terbentuk indah."
       ],
       "parentScript": [
-          "\"Pegang ujung kapasnya, lalu tarik perlahan dengan jemarimu.\"",
-          "\"Lihat kapasnya merekah empuk sekali seperti awan di langit yang cerah.\"",
-          "\"Tuhan menciptakan awan putih yang membawa kesejukan bagi bumi.\"",
-          "\"Awan buatanmu sangat halus dan mengembang indah!\""
+          "Pegang ujung kapasnya, lalu tarik perlahan dengan jemarimu.",
+          "Lihat kapasnya merekah empuk sekali seperti awan di langit yang cerah.",
+          "Tuhan menciptakan awan putih yang membawa kesejukan bagi bumi.",
+          "Awan buatanmu sangat halus dan mengembang indah!"
       ],
       "skills": [
           "motorik-halus",
@@ -10008,10 +10008,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menebak atau menceritakan sensasi aroma yang dirasakannya."
       ],
       "parentScript": [
-          "\"Tutup matamu sejenak, hirup udara lewat hidung pelan-pelan ya.\"",
-          "\"Hmm, wanginya segar sekali! Apakah ini daun pandan wangi?\"",
-          "\"Sekarang coba cium yang kedua, ada aroma asam jeruk yang segar.\"",
-          "\"Segala puji bagi Tuhan yang menciptakan tanaman dengan aroma menyejukkan.\""
+          "Tutup matamu sejenak, hirup udara lewat hidung pelan-pelan ya.",
+          "Hmm, wanginya segar sekali! Apakah ini daun pandan wangi?",
+          "Sekarang coba cium yang kedua, ada aroma asam jeruk yang segar.",
+          "Segala puji bagi Tuhan yang menciptakan tanaman dengan aroma menyejukkan."
       ],
       "skills": [
           "sensorik",
@@ -10045,10 +10045,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut anak di ujung rintangan dengan pelukan hangat dan riang."
       ],
       "parentScript": [
-          "\"Ayo kita daki bukit bantal yang empuk ini bersama-sama!\"",
-          "\"Pijak dengan mantap, rasakan bantalnya menyesuaikan kaki mungilmu.\"",
-          "\"Terus mendaki sampai puncak tertinggi bukit bantal!\"",
-          "\"Alhamdulillah, pendaki cilik kita berhasil sampai di tujuan!\""
+          "Ayo kita daki bukit bantal yang empuk ini bersama-sama!",
+          "Pijak dengan mantap, rasakan bantalnya menyesuaikan kaki mungilmu.",
+          "Terus mendaki sampai puncak tertinggi bukit bantal!",
+          "Alhamdulillah, pendaki cilik kita berhasil sampai di tujuan!"
       ],
       "skills": [
           "motorik-kasar",
@@ -10082,10 +10082,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing jemari anak memasukkan jempol di lubang atas dan dua jari di bawah untuk memotong satu kali potongan."
       ],
       "parentScript": [
-          "\"Buka mulut guntingnya lebar: hap! Lalu tutup memotong kertas: krek!\"",
-          "\"Arahkan gunting tepat di garis hitam yang lurus ya.\"",
-          "\"Potongan kertas kecilnya berjatuhan seperti kepingan salju!\"",
-          "\"Jari-jarimu semakin pintar dan mandiri mengendalikan gunting tumpul.\""
+          "Buka mulut guntingnya lebar: hap! Lalu tutup memotong kertas: krek!",
+          "Arahkan gunting tepat di garis hitam yang lurus ya.",
+          "Potongan kertas kecilnya berjatuhan seperti kepingan salju!",
+          "Jari-jarimu semakin pintar dan mandiri mengendalikan gunting tumpul."
       ],
       "skills": [
           "motorik-halus",
@@ -10119,10 +10119,10 @@ export const ACTIVITIES: Activity[] = [
           "Kumpulkan semua benda di karpet dan periksa bersama hasil buruan warnanya."
       ],
       "parentScript": [
-          "\"Detektif cilik, misi kita hari ini mencari benda berwarna merah terang!\"",
-          "\"Apakah bantal kecil itu warnanya merah? Ya, betul sekali!\"",
-          "\"Sekarang kita cari yang berwarna biru seperti langit cerah.\"",
-          "\"Alhamdulillah, keranjang kita sudah penuh dengan benda warna-warni yang indah.\""
+          "Detektif cilik, misi kita hari ini mencari benda berwarna merah terang!",
+          "Apakah bantal kecil itu warnanya merah? Ya, betul sekali!",
+          "Sekarang kita cari yang berwarna biru seperti langit cerah.",
+          "Alhamdulillah, keranjang kita sudah penuh dengan benda warna-warni yang indah."
       ],
       "skills": [
           "kognitif",
@@ -10157,10 +10157,10 @@ export const ACTIVITIES: Activity[] = [
           "Minta si kecil menyambut bola dan menggelindingkannya kembali tepat melewati kolong kursi."
       ],
       "parentScript": [
-          "\"Awas, kereta bola akan meluncur menembus terowongan kursi: tuuut!\"",
-          "\"Dorong bolanya lurus dengan telapak tanganmu ya.\"",
-          "\"Tepat sasaran, bolanya meluncur mulus tanpa menyenggol kaki kursi!\"",
-          "\"Tangkap bolanya lagi, ayo kita kirim kembali!\""
+          "Awas, kereta bola akan meluncur menembus terowongan kursi: tuuut!",
+          "Dorong bolanya lurus dengan telapak tanganmu ya.",
+          "Tepat sasaran, bolanya meluncur mulus tanpa menyenggol kaki kursi!",
+          "Tangkap bolanya lagi, ayo kita kirim kembali!"
       ],
       "skills": [
           "motorik-kasar",
@@ -10196,10 +10196,10 @@ export const ACTIVITIES: Activity[] = [
           "Tuangkan air hangat pura-pura dan latih ucapan santun saat menyajikan minum."
       ],
       "parentScript": [
-          "\"Yuk kita siapkan meja minum teh yang rapi untuk teman-teman boneka.\"",
-          "\"Satu piring di depan beruang, satu cangkir di samping kanan.\"",
-          "\"Tuang teh hangatnya pelan-pelan: guluuk... guluuk.\"",
-          "\"Ucapkan dengan santun: Silakan dinikmati ya, terima kasih sudah berkunjung!\""
+          "Yuk kita siapkan meja minum teh yang rapi untuk teman-teman boneka.",
+          "Satu piring di depan beruang, satu cangkir di samping kanan.",
+          "Tuang teh hangatnya pelan-pelan: guluuk... guluuk.",
+          "Ucapkan dengan santun: Silakan dinikmati ya, terima kasih sudah berkunjung!"
       ],
       "skills": [
           "sosial-emosional",
@@ -10234,10 +10234,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menggeser es batu di atas nampan hingga meluncur licin."
       ],
       "parentScript": [
-          "\"Dingin sekali ya! Kulit kita bisa merasakan suhu sejuk ciptaan Tuhan ini.\"",
-          "\"Lihat, tangan kita hangat sehingga es batunya mulai mencair jadi air.\"",
-          "\"Geser es batunya, wah meluncur kencang seperti mobil di jalan licin!\"",
-          "\"Sekarang airnya semakin banyak dan es batunya makin mengecil.\""
+          "Dingin sekali ya! Kulit kita bisa merasakan suhu sejuk ciptaan Tuhan ini.",
+          "Lihat, tangan kita hangat sehingga es batunya mulai mencair jadi air.",
+          "Geser es batunya, wah meluncur kencang seperti mobil di jalan licin!",
+          "Sekarang airnya semakin banyak dan es batunya makin mengecil."
       ],
       "skills": [
           "sensorik",
@@ -10269,10 +10269,10 @@ export const ACTIVITIES: Activity[] = [
           "Berjalan lambat dan tegap seperti gajah besar sambil mengayunkan lengan belalai."
       ],
       "parentScript": [
-          "\"Lihat burung terbang di angkasa, kepakkan sayapmu ke atas dan ke bawah!\"",
-          "\"Sekarang ada kelinci lucu melompat di taman: hop, hop, hop!\"",
-          "\"Lalu datang gajah besar dengan langkah yang mantap dan belalai panjang.\"",
-          "\"Masya Allah, sungguh beraneka ragam dan mengagumkan ciptaan Tuhan di bumi ini!\""
+          "Lihat burung terbang di angkasa, kepakkan sayapmu ke atas dan ke bawah!",
+          "Sekarang ada kelinci lucu melompat di taman: hop, hop, hop!",
+          "Lalu datang gajah besar dengan langkah yang mantap dan belalai panjang.",
+          "Masya Allah, sungguh beraneka ragam dan mengagumkan ciptaan Tuhan di bumi ini!"
       ],
       "skills": [
           "motorik-kasar",
@@ -10308,10 +10308,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati bersama saat pola tulang-tulang daun muncul di permukaan kertas seperti keajaiban gambar."
       ],
       "parentScript": [
-          "\"Raba tulang daun ini di bawah kertas, terasa menonjol ya.\"",
-          "\"Pegang krayonnya rebah dan usap perlahan: sreeek... sreeek!\"",
-          "\"Wah, garis-garis tulang daunnya mulai muncul di kertas putih!\"",
-          "\"Karya cetak alam buatan jemari terampilmu sangat indah dan rapi!\""
+          "Raba tulang daun ini di bawah kertas, terasa menonjol ya.",
+          "Pegang krayonnya rebah dan usap perlahan: sreeek... sreeek!",
+          "Wah, garis-garis tulang daunnya mulai muncul di kertas putih!",
+          "Karya cetak alam buatan jemari terampilmu sangat indah dan rapi!"
       ],
       "skills": [
           "motorik-halus",
@@ -10346,10 +10346,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil mengintip ke arah jendela melihat pepohonan atau awan di langit."
       ],
       "parentScript": [
-          "\"Ayo hias teropong penjelajahmu dengan warna-warna yang cerah.\"",
-          "\"Dekatkan ke matamu, tutup mata yang satunya sedikit jika bisa.\"",
-          "\"Lihat ke luar jendela, awan dan pohon ciptaan Tuhan tampak begitu jelas!\"",
-          "\"Apa lagi benda indah yang bisa kamu temukan lewat teropongmu?\""
+          "Ayo hias teropong penjelajahmu dengan warna-warna yang cerah.",
+          "Dekatkan ke matamu, tutup mata yang satunya sedikit jika bisa.",
+          "Lihat ke luar jendela, awan dan pohon ciptaan Tuhan tampak begitu jelas!",
+          "Apa lagi benda indah yang bisa kamu temukan lewat teropongmu?"
       ],
       "skills": [
           "imajinasi",
@@ -10381,10 +10381,10 @@ export const ACTIVITIES: Activity[] = [
           "Lanjutkan dengan nama Bunda, Ayah, atau adik untuk variasi panjang suku kata."
       ],
       "parentScript": [
-          "\"Yuk kita bunyikan namamu dengan tepuk tangan riang: Ra... ka!\"",
-          "\"Berapa kali kita menepuk tangan tadi? Satu... dua! Dua tepukan hangat.\"",
-          "\"Sekarang nama Bunda: Bun... da! Sama-sama dua tepukan!\"",
-          "\"Bagus sekali, pendengaranmu sangat tajam menangkap bunyi kata.\""
+          "Yuk kita bunyikan namamu dengan tepuk tangan riang: Ra... ka!",
+          "Berapa kali kita menepuk tangan tadi? Satu... dua! Dua tepukan hangat.",
+          "Sekarang nama Bunda: Bun... da! Sama-sama dua tepukan!",
+          "Bagus sekali, pendengaranmu sangat tajam menangkap bunyi kata."
       ],
       "skills": [
           "bahasa",
@@ -10422,10 +10422,10 @@ export const ACTIVITIES: Activity[] = [
           "Celupkan benda satu per satu dan amati hasilnya bersama-sama dengan penuh rasa ingin tahu."
       ],
       "parentScript": [
-          "\"Pegang daun kering ini, terasa ringan ya. Coba taruh di atas air.\"",
-          "\"Wah terapung! Daunnya berlayar tenang di permukaan air.\"",
-          "\"Sekarang kita coba sendok logam yang berat, satu dua tiga celup!\"",
-          "\"Lihat dia langsung meluncur ke dasar baskom. Masya Allah, sifat benda sungguh berbeda-beda!\""
+          "Pegang daun kering ini, terasa ringan ya. Coba taruh di atas air.",
+          "Wah terapung! Daunnya berlayar tenang di permukaan air.",
+          "Sekarang kita coba sendok logam yang berat, satu dua tiga celup!",
+          "Lihat dia langsung meluncur ke dasar baskom. Masya Allah, sifat benda sungguh berbeda-beda!"
       ],
       "skills": [
           "kognitif",
@@ -10460,10 +10460,10 @@ export const ACTIVITIES: Activity[] = [
           "Lakukan secara bergantian dengan tawa riang dan saling menyemangati."
       ],
       "parentScript": [
-          "\"Lompat ke kotak satu: hap! Sekarang buka kakimu ke kotak dua dan tiga: buka!\"",
-          "\"Jaga keseimbangan badanmu, rentangkan tanganmu seperti pesawat terbang.\"",
-          "\"Kaki kirimu menopang dengan kuat sekali!\"",
-          "\"Alhamdulillah, mendarat dengan aman dan seimbang di garis finis.\""
+          "Lompat ke kotak satu: hap! Sekarang buka kakimu ke kotak dua dan tiga: buka!",
+          "Jaga keseimbangan badanmu, rentangkan tanganmu seperti pesawat terbang.",
+          "Kaki kirimu menopang dengan kuat sekali!",
+          "Alhamdulillah, mendarat dengan aman dan seimbang di garis finis."
       ],
       "skills": [
           "motorik-kasar",
@@ -10499,10 +10499,10 @@ export const ACTIVITIES: Activity[] = [
           "Rekatkan bagian bawah daun dengan sedikit selotip kertas agar menempel rapi."
       ],
       "parentScript": [
-          "\"Sentuh daun-daun kering ini, ada yang halus dan ada yang berkerut renyah.\"",
-          "\"Tuhan menciptakan daun-daun ini dengan warna hijau, kuning, hingga cokelat yang indah.\"",
-          "\"Yuk kita susun daun lonjong ini jadi sayap burung, dan ranting ini jadi kakinya.\"",
-          "\"Masya Allah, lukisan alam buatanmu sungguh mempesona!\""
+          "Sentuh daun-daun kering ini, ada yang halus dan ada yang berkerut renyah.",
+          "Tuhan menciptakan daun-daun ini dengan warna hijau, kuning, hingga cokelat yang indah.",
+          "Yuk kita susun daun lonjong ini jadi sayap burung, dan ranting ini jadi kakinya.",
+          "Masya Allah, lukisan alam buatanmu sungguh mempesona!"
       ],
       "skills": [
           "sensorik",
@@ -10539,10 +10539,10 @@ export const ACTIVITIES: Activity[] = [
           "Bunda memesan satu tomat, dan anak menyerahkan tomat sambil menerima koin kardus dan berhitung."
       ],
       "parentScript": [
-          "\"Selamat pagi penjual cilik, apakah ada tomat merah yang segar hari ini?\"",
-          "\"Berapa harga satu buah wortel yang manis ini? Satu koin ya? Ini koinnya.\"",
-          "\"Mari kita hitung koin hasil jualanmu: satu, dua, tiga koin!\"",
-          "\"Senang sekali berbelanja di tokomu, pelayanannya sangat ramah dan jujur!\""
+          "Selamat pagi penjual cilik, apakah ada tomat merah yang segar hari ini?",
+          "Berapa harga satu buah wortel yang manis ini? Satu koin ya? Ini koinnya.",
+          "Mari kita hitung koin hasil jualanmu: satu, dua, tiga koin!",
+          "Senang sekali berbelanja di tokomu, pelayanannya sangat ramah dan jujur!"
       ],
       "skills": [
           "kognitif",
@@ -10578,10 +10578,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak melanjutkan pola berikutnya atau membuat replika yang persis di sampingnya."
       ],
       "parentScript": [
-          "\"Lihat pola balok Bunda: merah, kuning, merah, kuning.\"",
-          "\"Setelah warna kuning, balok warna apa yang harus kita pasang?\"",
-          "\"Betul sekali, warna merah! Lalu setelah itu warna apa lagi ya?\"",
-          "\"Matamu sangat cermat memperhatikan urutan pola yang rapi ini.\""
+          "Lihat pola balok Bunda: merah, kuning, merah, kuning.",
+          "Setelah warna kuning, balok warna apa yang harus kita pasang?",
+          "Betul sekali, warna merah! Lalu setelah itu warna apa lagi ya?",
+          "Matamu sangat cermat memperhatikan urutan pola yang rapi ini."
       ],
       "skills": [
           "kognitif",
@@ -10617,10 +10617,10 @@ export const ACTIVITIES: Activity[] = [
           "Ikat atau jepit bagian atasnya, lalu persembahkan kado ini untuk Ayah atau anggota keluarga."
       ],
       "parentScript": [
-          "\"Yuk kita bungkus kado kejutan penuh kasih sayang untuk Ayah.\"",
-          "\"Lipat sudut kanan ke tengah, lalu lipat sudut kiri menutupinya.\"",
-          "\"Ratakan lipatannya dengan kedua telapak tanganmu ya.\"",
-          "\"Masya Allah, kado buatanmu sangat rapi dan dibuat dengan hati yang tulus!\""
+          "Yuk kita bungkus kado kejutan penuh kasih sayang untuk Ayah.",
+          "Lipat sudut kanan ke tengah, lalu lipat sudut kiri menutupinya.",
+          "Ratakan lipatannya dengan kedua telapak tanganmu ya.",
+          "Masya Allah, kado buatanmu sangat rapi dan dibuat dengan hati yang tulus!"
       ],
       "skills": [
           "kemandirian",
@@ -10653,10 +10653,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mengangkat sepatu bersama-sama dan meletakkannya dengan teratur di rak sepatu."
       ],
       "parentScript": [
-          "\"Bantu Bunda mencari pasangan untuk sepatu biru kecil ini yuk.\"",
-          "\"Cocokkan bentuknya, keduanya kembar dan saling berdampingan.\"",
-          "\"Ayo kita susun rapi di rak sepatu, hadapkan ke depan seperti mobil siap jalan.\"",
-          "\"Alhamdulillah, rumah kita jadi rapi dan nyaman berkat bantuan hebatmu!\""
+          "Bantu Bunda mencari pasangan untuk sepatu biru kecil ini yuk.",
+          "Cocokkan bentuknya, keduanya kembar dan saling berdampingan.",
+          "Ayo kita susun rapi di rak sepatu, hadapkan ke depan seperti mobil siap jalan.",
+          "Alhamdulillah, rumah kita jadi rapi dan nyaman berkat bantuan hebatmu!"
       ],
       "skills": [
           "kemandirian",
@@ -10692,10 +10692,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak meniup secara berirama dan mengendalikan arah luncuran bola kapas."
       ],
       "parentScript": [
-          "\"Siap di posisi start, tarik napas yang dalam... tiup! Fuuuh!\"",
-          "\"Lihat bola kapasmu melayang ringan di atas meja!\"",
-          "\"Arahkan tiupanmu ke tengah agar tidak jatuh ke tepi meja ya.\"",
-          "\"Hore, bola kapasmu menyentuh garis finis lebih dulu! Luar biasa napasmu!\""
+          "Siap di posisi start, tarik napas yang dalam... tiup! Fuuuh!",
+          "Lihat bola kapasmu melayang ringan di atas meja!",
+          "Arahkan tiupanmu ke tengah agar tidak jatuh ke tepi meja ya.",
+          "Hore, bola kapasmu menyentuh garis finis lebih dulu! Luar biasa napasmu!"
       ],
       "skills": [
           "motorik-oral",
@@ -10733,10 +10733,10 @@ export const ACTIVITIES: Activity[] = [
           "Buka penutup mata dan perlihatkan benda yang menghasilkan bunyi tersebut untuk konfirmasi tebakan."
       ],
       "parentScript": [
-          "\"Pasang telingamu baik-baik ya detektif, dengarkan dengan seksama.\"",
-          "\"Kreeek... kreeek... suara apakah yang sedang berbisik ini?\"",
-          "\"Hebat, itu suara kertas yang sedang diremas!\"",
-          "\"Tuhan menganugerahkan telinga yang luar biasa untuk mendengar aneka suara merdu.\""
+          "Pasang telingamu baik-baik ya detektif, dengarkan dengan seksama.",
+          "Kreeek... kreeek... suara apakah yang sedang berbisik ini?",
+          "Hebat, itu suara kertas yang sedang diremas!",
+          "Tuhan menganugerahkan telinga yang luar biasa untuk mendengar aneka suara merdu."
       ],
       "skills": [
           "auditori-spasial",
@@ -10773,10 +10773,10 @@ export const ACTIVITIES: Activity[] = [
           "Dengarkan bersama perbedaan nada: gelas yang berisi sedikit air menghasilkan nada lebih tinggi."
       ],
       "parentScript": [
-          "\"Ketuk gelas yang airnya sedikit: ting! Suaranya tinggi dan nyaring.\"",
-          "\"Sekarang ketuk gelas yang penuh air: tong! Suaranya lebih berat dan rendah.\"",
-          "\"Masya Allah, air sedikit berbunyi tinggi dan air banyak berbunyi rendah!\"",
-          "\"Ayo kamu coba mengetuknya dari yang nadanya rendah ke yang tinggi.\""
+          "Ketuk gelas yang airnya sedikit: ting! Suaranya tinggi dan nyaring.",
+          "Sekarang ketuk gelas yang penuh air: tong! Suaranya lebih berat dan rendah.",
+          "Masya Allah, air sedikit berbunyi tinggi dan air banyak berbunyi rendah!",
+          "Ayo kamu coba mengetuknya dari yang nadanya rendah ke yang tinggi."
       ],
       "skills": [
           "auditori",
@@ -10812,10 +10812,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi anak melangkah mencari benda tersembunyi berdasarkan petunjuk peta rahasia."
       ],
       "parentScript": [
-          "\"Ini peta ruang keluarga kita! Kotak ini sofa, lingkaran ini meja.\"",
-          "\"Lihat tanda silang merah ada di dekat sofa. Ayo kita selidiki ke sana!\"",
-          "\"Cari di bawah bantal... apakah ada harta karunnya?\"",
-          "\"Hore, boneka beruang berhasil ditemukan! Kamu penjelajah yang sangat cerdas!\""
+          "Ini peta ruang keluarga kita! Kotak ini sofa, lingkaran ini meja.",
+          "Lihat tanda silang merah ada di dekat sofa. Ayo kita selidiki ke sana!",
+          "Cari di bawah bantal... apakah ada harta karunnya?",
+          "Hore, boneka beruang berhasil ditemukan! Kamu penjelajah yang sangat cerdas!"
       ],
       "skills": [
           "spasial",
@@ -10851,10 +10851,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak boneka kaus kaki anak mengobrol dan menyapa boneka kaus kaki buatan Bunda."
       ],
       "parentScript": [
-          "\"Halo teman baik, namaku Kaus Kaki Ceria! Siapa namamu?\"",
-          "\"Buka mulut bonekamu: haaap! Lalu tutup kembali sambil tersenyum.\"",
-          "\"Wah, bonekamu pandai bercerita tentang petualangannya hari ini.\"",
-          "\"Senang sekali bisa berkenalan dan tertawa bersama boneka yang lucu ini!\""
+          "Halo teman baik, namaku Kaus Kaki Ceria! Siapa namamu?",
+          "Buka mulut bonekamu: haaap! Lalu tutup kembali sambil tersenyum.",
+          "Wah, bonekamu pandai bercerita tentang petualangannya hari ini.",
+          "Senang sekali bisa berkenalan dan tertawa bersama boneka yang lucu ini!"
       ],
       "skills": [
           "kreativitas",
@@ -10889,10 +10889,10 @@ export const ACTIVITIES: Activity[] = [
           "Sentuh buku paling depan dengan satu jari secara lembut dan saksikan efek beruntun yang menakjubkan."
       ],
       "parentScript": [
-          "\"Berdirikan bukunya pelan-pelan ya, tahan napas sejenak agar seimbang.\"",
-          "\"Jajarkan satu per satu dengan jarak yang pas, jangan terlalu jauh.\"",
-          "\"Sekarang, sentuh buku pertama dengan satu ketukan jari: satu, dua, tiga!\"",
-          "\"Waaah, semua buku berjatuhan beruntun seperti gelombang ombak yang indah!\""
+          "Berdirikan bukunya pelan-pelan ya, tahan napas sejenak agar seimbang.",
+          "Jajarkan satu per satu dengan jarak yang pas, jangan terlalu jauh.",
+          "Sekarang, sentuh buku pertama dengan satu ketukan jari: satu, dua, tiga!",
+          "Waaah, semua buku berjatuhan beruntun seperti gelombang ombak yang indah!"
       ],
       "skills": [
           "sebab-akibat",
@@ -10928,10 +10928,10 @@ export const ACTIVITIES: Activity[] = [
           "Minta anak mengelompokkan benda lain di sekitar rumah ke dalam kategori tekstur yang sesuai."
       ],
       "parentScript": [
-          "\"Usap kain selimut ini ke pipimu, rasanya halus dan lembut sekali ya.\"",
-          "\"Sekarang raba permukaan ini, terasa kasar dan bergerigi di telapak tangan.\"",
-          "\"Pencipta kita memberi kita kulit ajaib yang bisa merasakan aneka ragam tekstur dunia.\"",
-          "\"Benda mana yang paling kamu sukai sensasi sentuhannya?\""
+          "Usap kain selimut ini ke pipimu, rasanya halus dan lembut sekali ya.",
+          "Sekarang raba permukaan ini, terasa kasar dan bergerigi di telapak tangan.",
+          "Pencipta kita memberi kita kulit ajaib yang bisa merasakan aneka ragam tekstur dunia.",
+          "Benda mana yang paling kamu sukai sensasi sentuhannya?"
       ],
       "skills": [
           "sensorik-taktil",
@@ -10966,10 +10966,10 @@ export const ACTIVITIES: Activity[] = [
           "Lipat sekali lagi menjadi segitiga yang lebih kecil dan letakkan rapi di meja makan."
       ],
       "parentScript": [
-          "\"Bentangkan kainnya sampai rata tanpa kerutan di atas meja.\"",
-          "\"Pegang dua sudut bawah, pertemukan dengan dua sudut atas: satukan!\"",
-          "\"Gosok garis lipatannya dengan tanganmu, setrika alami yang rapi.\"",
-          "\"Lihat bentuknya sekarang berubah dari persegi menjadi segitiga yang cantik!\""
+          "Bentangkan kainnya sampai rata tanpa kerutan di atas meja.",
+          "Pegang dua sudut bawah, pertemukan dengan dua sudut atas: satukan!",
+          "Gosok garis lipatannya dengan tanganmu, setrika alami yang rapi.",
+          "Lihat bentuknya sekarang berubah dari persegi menjadi segitiga yang cantik!"
       ],
       "skills": [
           "motorik-halus",
@@ -11006,10 +11006,10 @@ export const ACTIVITIES: Activity[] = [
           "Peras spons kuat-kuat menggunakan kedua tangan di atas baskom B hingga airnya terkumpul."
       ],
       "parentScript": [
-          "\"Celupkan sponsnya sampai gembung penuh air: nyesss!\"",
-          "\"Bawa dengan hati-hati ya, jangan sampai airnya menetes di jalan.\"",
-          "\"Sekarang peras sekuat tenagamu di atas baskom kosong: kencangkan genggamanmu!\"",
-          "\"Lihat airnya mengalir deras! Otot-otot tanganmu bekerja dengan sangat hebat!\""
+          "Celupkan sponsnya sampai gembung penuh air: nyesss!",
+          "Bawa dengan hati-hati ya, jangan sampai airnya menetes di jalan.",
+          "Sekarang peras sekuat tenagamu di atas baskom kosong: kencangkan genggamanmu!",
+          "Lihat airnya mengalir deras! Otot-otot tanganmu bekerja dengan sangat hebat!"
       ],
       "skills": [
           "motorik-halus",
@@ -11045,10 +11045,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi dengan hitungan yang ceria saat anak mendarat sesuai arah panah jejak kaki."
       ],
       "parentScript": [
-          "\"Lihat jejak kaki ini, arahnya berbelok ke samping kanan!\"",
-          "\"Ayo putar badanmu di udara dan mendarat pas di atas jejak kertas: hap!\"",
-          "\"Keren sekali, kakimu mendarat tepat mengarah ke depan lagi.\"",
-          "\"Lompatanmu gesit dan otakmu berpikir cepat menyesuaikan arah!\""
+          "Lihat jejak kaki ini, arahnya berbelok ke samping kanan!",
+          "Ayo putar badanmu di udara dan mendarat pas di atas jejak kertas: hap!",
+          "Keren sekali, kakimu mendarat tepat mengarah ke depan lagi.",
+          "Lompatanmu gesit dan otakmu berpikir cepat menyesuaikan arah!"
       ],
       "skills": [
           "motorik-kasar",
@@ -11085,10 +11085,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati cap lingkaran sempurna yang tercetak rapi di atas permukaan tepung."
       ],
       "parentScript": [
-          "\"Pegang tutup toplesnya dengan kuat, tekan ke bawah: bismillah!\"",
-          "\"Angkat perlahan-lahan... lihat ada bentuk lingkaran sempurna yang indah!\"",
-          "\"Bentuknya bulat seperti bulan purnama di malam hari ya.\"",
-          "\"Coba cetak lagi di sampingnya, kita buat barisan roda berjejer!\""
+          "Pegang tutup toplesnya dengan kuat, tekan ke bawah: bismillah!",
+          "Angkat perlahan-lahan... lihat ada bentuk lingkaran sempurna yang indah!",
+          "Bentuknya bulat seperti bulan purnama di malam hari ya.",
+          "Coba cetak lagi di sampingnya, kita buat barisan roda berjejer!"
       ],
       "skills": [
           "motorik-halus",
@@ -11121,10 +11121,10 @@ export const ACTIVITIES: Activity[] = [
           "Lanjutkan bertepuk kembali dan mulai bergerak bebas dengan penuh semangat."
       ],
       "parentScript": [
-          "\"Yuk kita bergerak gembira, goyangkan tangan dan kakimu ke kanan dan kiri!\"",
-          "\"Membeku...! Ssst, jangan ada yang bergerak sedikit pun ya.\"",
-          "\"Patung kecil ini hebat sekali, bisa menahan gerak dengan tenang dan sabar!\"",
-          "\"Tepuk berbunyi lagi, ayo melompat dan bergerak ceria kembali!\""
+          "Yuk kita bergerak gembira, goyangkan tangan dan kakimu ke kanan dan kiri!",
+          "Membeku...! Ssst, jangan ada yang bergerak sedikit pun ya.",
+          "Patung kecil ini hebat sekali, bisa menahan gerak dengan tenang dan sabar!",
+          "Tepuk berbunyi lagi, ayo melompat dan bergerak ceria kembali!"
       ],
       "skills": [
           "regulasi-emosi",
@@ -11160,10 +11160,10 @@ export const ACTIVITIES: Activity[] = [
           "Masukkan kembali ke lubang berikutnya seperti gerakan menjahit pakaian yang rapi."
       ],
       "parentScript": [
-          "\"Pegang ujung tali yang lancip ini, masukkan ke lubang pertama: cusss!\"",
-          "\"Tarik talinya dari sisi sebaliknya sampai habis memanjang.\"",
-          "\"Lalu masukkan ke lubang sebelahnya, atas... bawah... atas... bawah.\"",
-          "\"Kedua tanganmu bekerja sama dengan sangat teliti dan tekun!\""
+          "Pegang ujung tali yang lancip ini, masukkan ke lubang pertama: cusss!",
+          "Tarik talinya dari sisi sebaliknya sampai habis memanjang.",
+          "Lalu masukkan ke lubang sebelahnya, atas... bawah... atas... bawah.",
+          "Kedua tanganmu bekerja sama dengan sangat teliti dan tekun!"
       ],
       "skills": [
           "motorik-halus",
@@ -11199,10 +11199,10 @@ export const ACTIVITIES: Activity[] = [
           "Raba bentuk angka adonan tersebut sambil menyebutkan namanya bersama-sama."
       ],
       "parentScript": [
-          "\"Gulung adonannya maju mundur dengan kedua telapak tanganmu: srrk... srrk!\"",
-          "\"Lihat sekarang menjadi ular panjang yang lentur.\"",
-          "\"Ayo kita tekuk menjadi angka satu yang tegak berdiri!\"",
-          "\"Hebat, sekarang jarimu meraba garis lurus angka satu dari atas ke bawah.\""
+          "Gulung adonannya maju mundur dengan kedua telapak tanganmu: srrk... srrk!",
+          "Lihat sekarang menjadi ular panjang yang lentur.",
+          "Ayo kita tekuk menjadi angka satu yang tegak berdiri!",
+          "Hebat, sekarang jarimu meraba garis lurus angka satu dari atas ke bawah."
       ],
       "skills": [
           "motorik-halus",
@@ -11235,10 +11235,10 @@ export const ACTIVITIES: Activity[] = [
           "Diskusikan keunikan cara bergerak tiap hewan ciptaan Tuhan yang luar biasa."
       ],
       "parentScript": [
-          "\"Coba tebak Bunda sedang menjadi apa? Tanganku berenang mengepak di dada, bibirku maju mundur.\"",
-          "\"Betul sekali, ikan yang berenang lincah di air jernih!\"",
-          "\"Sekarang giliranmu, peragakan satu hewan rahasia tanpa bicara ya.\"",
-          "\"Masya Allah, gerakanmu ekspresif sekali, Bunda langsung tahu itu kelinci melompat!\""
+          "Coba tebak Bunda sedang menjadi apa? Tanganku berenang mengepak di dada, bibirku maju mundur.",
+          "Betul sekali, ikan yang berenang lincah di air jernih!",
+          "Sekarang giliranmu, peragakan satu hewan rahasia tanpa bicara ya.",
+          "Masya Allah, gerakanmu ekspresif sekali, Bunda langsung tahu itu kelinci melompat!"
       ],
       "skills": [
           "bahasa",
@@ -11274,10 +11274,10 @@ export const ACTIVITIES: Activity[] = [
           "Buat jembatan layang sederhana dengan menumpuk dua balok dan meletakkan satu buku di atasnya."
       ],
       "parentScript": [
-          "\"Kita bangun jalan raya yang lebar untuk mobil-mobilan kesayanganmu.\"",
-          "\"Jalankan mobilnya menyusuri jalan buku: ngenggg... tin tin!\"",
-          "\"Awas ada tikungan tajam, kurangi kecepatan dan belok perlahan.\"",
-          "\"Mobilmu melintas di atas jembatan layang dengan sangat aman dan lancar!\""
+          "Kita bangun jalan raya yang lebar untuk mobil-mobilan kesayanganmu.",
+          "Jalankan mobilnya menyusuri jalan buku: ngenggg... tin tin!",
+          "Awas ada tikungan tajam, kurangi kecepatan dan belok perlahan.",
+          "Mobilmu melintas di atas jembatan layang dengan sangat aman dan lancar!"
       ],
       "skills": [
           "spasial",
@@ -11313,10 +11313,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memilah dan meletakkan sendok sesuai kelompok ukurannya dengan tertib."
       ],
       "parentScript": [
-          "\"Bantu Bunda merapikan perlengkapan makan keluarga kita yuk.\"",
-          "\"Pegang sendok ini, ukurannya besar atau kecil ya?\"",
-          "\"Satukan sendok besar di mangkuk kanan, dan sendok kecil di mangkuk kiri.\"",
-          "\"Alhamdulillah, meja makan kita jadi rapi dan siap dipakai berkat bantuanmu!\""
+          "Bantu Bunda merapikan perlengkapan makan keluarga kita yuk.",
+          "Pegang sendok ini, ukurannya besar atau kecil ya?",
+          "Satukan sendok besar di mangkuk kanan, dan sendok kecil di mangkuk kiri.",
+          "Alhamdulillah, meja makan kita jadi rapi dan siap dipakai berkat bantuanmu!"
       ],
       "skills": [
           "kognitif",
@@ -11349,10 +11349,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil menirukan pola tepukan yang persis sama segera setelah Bunda selesai."
       ],
       "parentScript": [
-          "\"Pasang telingamu, ini kode rahasia tepukan Bunda: satu dua... jeda... tiga!\"",
-          "\"Sekarang giliranmu membalas kodenya dengan tepat ya.\"",
-          "\"Wah tepat sekali, ketukan tanganmu seirama dan kompak!\"",
-          "\"Ayo sekarang kamu yang ciptakan kode tepukan baru untuk Bunda tiru.\""
+          "Pasang telingamu, ini kode rahasia tepukan Bunda: satu dua... jeda... tiga!",
+          "Sekarang giliranmu membalas kodenya dengan tepat ya.",
+          "Wah tepat sekali, ketukan tanganmu seirama dan kompak!",
+          "Ayo sekarang kamu yang ciptakan kode tepukan baru untuk Bunda tiru."
       ],
       "skills": [
           "auditori",
@@ -11388,10 +11388,10 @@ export const ACTIVITIES: Activity[] = [
           "Duduk bersama di dalam tenda sambil bercengkerama atau membaca cerita dengan suara berbisik."
       ],
       "parentScript": [
-          "\"Selamat datang di tenda petualang cilik kita yang sejuk dan nyaman!\"",
-          "\"Masuk lewat pintu kain ini, rasakan suasana tenang di dalam sarang rahasia.\"",
-          "\"Tuhan menciptakan rasa aman dan kehangatan saat kita berkumpul bersama keluarga.\"",
-          "\"Mari kita baca buku cerita di sini bersama boneka kesayanganmu.\""
+          "Selamat datang di tenda petualang cilik kita yang sejuk dan nyaman!",
+          "Masuk lewat pintu kain ini, rasakan suasana tenang di dalam sarang rahasia.",
+          "Tuhan menciptakan rasa aman dan kehangatan saat kita berkumpul bersama keluarga.",
+          "Mari kita baca buku cerita di sini bersama boneka kesayanganmu."
       ],
       "skills": [
           "spasial",
@@ -11426,10 +11426,10 @@ export const ACTIVITIES: Activity[] = [
           "Diskusikan hal-hal menyenangkan yang membuat hati bersyukur hari ini."
       ],
       "parentScript": [
-          "\"Lihat senyuman manis di cermin, matamu berbinar dan bibirmu tersenyum riang!\"",
-          "\"Ayo kita gambar garis lengkung ke atas di wajah ini: senyum bahagia!\"",
-          "\"Apa yang membuat hatimu merasa senang dan bersyukur hari ini?\"",
-          "\"Bunda senang sekali melihat wajahmu yang penuh keceriaan dan kedamaian.\""
+          "Lihat senyuman manis di cermin, matamu berbinar dan bibirmu tersenyum riang!",
+          "Ayo kita gambar garis lengkung ke atas di wajah ini: senyum bahagia!",
+          "Apa yang membuat hatimu merasa senang dan bersyukur hari ini?",
+          "Bunda senang sekali melihat wajahmu yang penuh keceriaan dan kedamaian."
       ],
       "skills": [
           "sosial-emosional",
@@ -11464,10 +11464,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri tos hangat di garis finis dan ulangi dengan arah kembali ke titik start."
       ],
       "parentScript": [
-          "\"Ayo kita meliuk lincah seperti ikan berenang di antara karang!\"",
-          "\"Belok ke kanan botol satu, lalu meliuk ke kiri botol dua: wuuush!\"",
-          "\"Jaga kakimu tetap seimbang dan jangan sampai menyenggol botol ya.\"",
-          "\"Hebat sekali, kelincahan dan koordinasi kakimu semakin luar biasa!\""
+          "Ayo kita meliuk lincah seperti ikan berenang di antara karang!",
+          "Belok ke kanan botol satu, lalu meliuk ke kiri botol dua: wuuush!",
+          "Jaga kakimu tetap seimbang dan jangan sampai menyenggol botol ya.",
+          "Hebat sekali, kelincahan dan koordinasi kakimu semakin luar biasa!"
       ],
       "skills": [
           "motorik-kasar",
@@ -11504,10 +11504,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati bersama dengan takjub bagaimana percampuran merah dan kuning berubah menjadi warna oranye segar."
       ],
       "parentScript": [
-          "\"Lihat tetesan air merah bertemu dengan tetesan air kuning di dalam mangkuk.\"",
-          "\"Aduk perlahan... simsalabim! Berubah menjadi warna apa sekarang?\"",
-          "\"Betul sekali, warna oranye cerah seperti buah jeruk manis!\"",
-          "\"Segala puji bagi Tuhan yang menciptakan warna-warni yang begitu mempesona di dunia kita.\""
+          "Lihat tetesan air merah bertemu dengan tetesan air kuning di dalam mangkuk.",
+          "Aduk perlahan... simsalabim! Berubah menjadi warna apa sekarang?",
+          "Betul sekali, warna oranye cerah seperti buah jeruk manis!",
+          "Segala puji bagi Tuhan yang menciptakan warna-warni yang begitu mempesona di dunia kita."
       ],
       "skills": [
           "sensorik",
@@ -11540,10 +11540,10 @@ export const ACTIVITIES: Activity[] = [
           "Bunda melanjutkan satu kalimat lagi dan biarkan cerita bergulir bergantian dengan riang."
       ],
       "parentScript": [
-          "\"Di kebun bunga, kelinci itu melihat sesuatu yang berkilau. Kira-kira dia melihat apa ya?\"",
-          "\"Lalu apa yang dilakukan kelinci kecil itu selanjutnya? Ceritakan pada Bunda.\"",
-          "\"Wah ceritamu seru sekali, kelincinya menemukan buah apel yang ranum dan manis!\"",
-          "\"Imajinasi dan kosakatamu bertambah kaya setiap hari, Bunda bangga mendengarnya.\""
+          "Di kebun bunga, kelinci itu melihat sesuatu yang berkilau. Kira-kira dia melihat apa ya?",
+          "Lalu apa yang dilakukan kelinci kecil itu selanjutnya? Ceritakan pada Bunda.",
+          "Wah ceritamu seru sekali, kelincinya menemukan buah apel yang ranum dan manis!",
+          "Imajinasi dan kosakatamu bertambah kaya setiap hari, Bunda bangga mendengarnya."
       ],
       "skills": [
           "bahasa",
@@ -11577,10 +11577,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memotong helai rambut kertas menjadi rapi, baik potongan lurus maupun miring."
       ],
       "parentScript": [
-          "\"Selamat datang di salon rambut anak pintar! Pelanggan kita butuh pangkas rambut yang rapi.\"",
-          "\"Pegang helai rambut dengan tangan kiri, dan gunakan gunting dengan tangan kananmu.\"",
-          "\"Potong satu per satu dengan hati-hati: krek... krek!\"",
-          "\"Gaya rambut buatannya sangat keren dan jari-jarimu semakin terampil mengendalikan gunting!\""
+          "Selamat datang di salon rambut anak pintar! Pelanggan kita butuh pangkas rambut yang rapi.",
+          "Pegang helai rambut dengan tangan kiri, dan gunakan gunting dengan tangan kananmu.",
+          "Potong satu per satu dengan hati-hati: krek... krek!",
+          "Gaya rambut buatannya sangat keren dan jari-jarimu semakin terampil mengendalikan gunting!"
       ],
       "skills": [
           "motorik-halus",
@@ -11615,10 +11615,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mengecek kembali urutan ronce apakah polanya sudah teratur konsisten."
       ],
       "parentScript": [
-          "\"Misi kita membuat kalung berpola: satu biru, satu putih, lalu satu biru lagi.\"",
-          "\"Setelah biru ini, warna apa yang harus kita pasang berikutnya?\"",
-          "\"Tepat sekali, warna putih! Susunan warnanya rapi berirama.\"",
-          "\"Ketelitian dan kesabaranmu menyelesaikan pola ini sungguh luar biasa!\""
+          "Misi kita membuat kalung berpola: satu biru, satu putih, lalu satu biru lagi.",
+          "Setelah biru ini, warna apa yang harus kita pasang berikutnya?",
+          "Tepat sekali, warna putih! Susunan warnanya rapi berirama.",
+          "Ketelitian dan kesabaranmu menyelesaikan pola ini sungguh luar biasa!"
       ],
       "skills": [
           "kognitif",
@@ -11653,10 +11653,10 @@ export const ACTIVITIES: Activity[] = [
           "Latih mendarat dengan ujung telapak kaki terlebih dahulu untuk meredam benturan."
       ],
       "parentScript": [
-          "\"Tekuk lututmu sedikit, ayunkan tangan ke depan, lalu tolak lantai: lompat!\"",
-          "\"Mendarat lembut seperti kucing tanpa bersuara keras: hap!\"",
-          "\"Kaki kirimu dan kaki kananmu menolak lantai dengan tenaga yang kuat.\"",
-          "\"Alhamdulillah, tubuhmu begitu lincah dan berani melompati rintangan!\""
+          "Tekuk lututmu sedikit, ayunkan tangan ke depan, lalu tolak lantai: lompat!",
+          "Mendarat lembut seperti kucing tanpa bersuara keras: hap!",
+          "Kaki kirimu dan kaki kananmu menolak lantai dengan tenaga yang kuat.",
+          "Alhamdulillah, tubuhmu begitu lincah dan berani melompati rintangan!"
       ],
       "skills": [
           "motorik-kasar",
@@ -11688,10 +11688,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menebak kata rahasia tersebut, lalu ulangi dengan kata lain secara bergantian."
       ],
       "parentScript": [
-          "\"Fokuskan pandanganmu ke bibir Bunda ya, tidak ada suara yang keluar.\"",
-          "\"Perhatikan bentuknya: membulat, lalu terbuka lebar... kata apakah itu?\"",
-          "\"Betul sekali: BOLA! Pandangan matamu sangat teliti menangkap gerak bibir.\"",
-          "\"Sekarang giliranmu membisikkan kata rahasia lewat bentuk bibirmu untuk Bunda!\""
+          "Fokuskan pandanganmu ke bibir Bunda ya, tidak ada suara yang keluar.",
+          "Perhatikan bentuknya: membulat, lalu terbuka lebar... kata apakah itu?",
+          "Betul sekali: BOLA! Pandangan matamu sangat teliti menangkap gerak bibir.",
+          "Sekarang giliranmu membisikkan kata rahasia lewat bentuk bibirmu untuk Bunda!"
       ],
       "skills": [
           "visual-fokus",
@@ -11727,10 +11727,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak meniup bola atau mendorongnya menggunakan jari telunjuk menyusuri labirin sampai finis."
       ],
       "parentScript": [
-          "\"Ini arsitek cilik kita yang merancang jalur labirin berkelok-kelok!\"",
-          "\"Arahkan bolanya menyusuri lorong, jangan sampai menabrak dinding sedotan ya.\"",
-          "\"Belok ke kiri, lalu lurus menyusuri jalan panjang menuju pintu keluar.\"",
-          "\"Alhamdulillah, bola berhasil keluar dari labirin dengan pemikiran yang cerdas!\""
+          "Ini arsitek cilik kita yang merancang jalur labirin berkelok-kelok!",
+          "Arahkan bolanya menyusuri lorong, jangan sampai menabrak dinding sedotan ya.",
+          "Belok ke kiri, lalu lurus menyusuri jalan panjang menuju pintu keluar.",
+          "Alhamdulillah, bola berhasil keluar dari labirin dengan pemikiran yang cerdas!"
       ],
       "skills": [
           "pemecahan-masalah",
@@ -11764,10 +11764,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memutar jarum jam menunjukkan waktu sarapan pagi atau waktu tidur malam."
       ],
       "parentScript": [
-          "\"Lihat, angka 12 ada di puncak atas, dan angka 6 ada di bagian bawah jam.\"",
-          "\"Jarum pendek menunjukkan jam, dan jarum panjang menunjukkan menit.\"",
-          "\"Putar jarumnya ke angka 7: saatnya bersiap mandi pagi yang segar!\"",
-          "\"Waktu adalah nikmat berharga dari Tuhan yang kita isi dengan kebaikan setiap hari.\""
+          "Lihat, angka 12 ada di puncak atas, dan angka 6 ada di bagian bawah jam.",
+          "Jarum pendek menunjukkan jam, dan jarum panjang menunjukkan menit.",
+          "Putar jarumnya ke angka 7: saatnya bersiap mandi pagi yang segar!",
+          "Waktu adalah nikmat berharga dari Tuhan yang kita isi dengan kebaikan setiap hari."
       ],
       "skills": [
           "kognitif",
@@ -11801,10 +11801,10 @@ export const ACTIVITIES: Activity[] = [
           "Buka lipatan kertas secara perlahan dan saksikan pola simetri sayap kupu-kupu yang memukau."
       ],
       "parentScript": [
-          "\"Teteskan warna merah dan kuning di sebelah garis lipatan ini ya.\"",
-          "\"Tutup kertasnya, lalu usap permukaannya dengan kedua telapak tanganmu: tekan pelan.\"",
-          "\"Buka lipatannya bersama-sama... satu, dua, tiga: Masya Allah indahnya!\"",
-          "\"Kedua sayapnya kembar dan seimbang persis seperti sayap kupu-kupu ciptaan Tuhan!\""
+          "Teteskan warna merah dan kuning di sebelah garis lipatan ini ya.",
+          "Tutup kertasnya, lalu usap permukaannya dengan kedua telapak tanganmu: tekan pelan.",
+          "Buka lipatannya bersama-sama... satu, dua, tiga: Masya Allah indahnya!",
+          "Kedua sayapnya kembar dan seimbang persis seperti sayap kupu-kupu ciptaan Tuhan!"
       ],
       "skills": [
           "kognitif",
@@ -11836,10 +11836,10 @@ export const ACTIVITIES: Activity[] = [
           "Bandingkan hasil hitungan langkah anak dengan langkah kaki Bunda yang lebih panjang."
       ],
       "parentScript": [
-          "\"Coba tebak, butuh berapa langkah kaki mungilmu dari pintu ini sampai ke sofa?\"",
-          "\"Ayo kita buktikan sambil melangkah: satu, dua, tiga, empat, lima... sepuluh!\"",
-          "\"Ternyata tepat 10 langkah kaki! Tebakanmu tadi sangat mendekati.\"",
-          "\"Sekarang lihat langkah Bunda, kakinya lebih panjang jadi hanya butuh 6 langkah.\""
+          "Coba tebak, butuh berapa langkah kaki mungilmu dari pintu ini sampai ke sofa?",
+          "Ayo kita buktikan sambil melangkah: satu, dua, tiga, empat, lima... sepuluh!",
+          "Ternyata tepat 10 langkah kaki! Tebakanmu tadi sangat mendekati.",
+          "Sekarang lihat langkah Bunda, kakinya lebih panjang jadi hanya butuh 6 langkah."
       ],
       "skills": [
           "konsep-angka",
@@ -11873,10 +11873,10 @@ export const ACTIVITIES: Activity[] = [
           "Minta anak melangkah 5 langkah perlahan menjaga buku tetap seimbang di kepalanya tanpa jatuh."
       ],
       "parentScript": [
-          "\"Tegakkan punggungmu, pandang lurus ke depan seperti kapten kapal yang gagah.\"",
-          "\"Letakkan buku ringan ini di atas kepala. Rasakan titik seimbangnya.\"",
-          "\"Langkahkan kakimu satu... dua... perlahan dan anggun sekali.\"",
-          "\"Hebat, bukunya tetap diam tenang di atas kepalamu tanpa terjatuh!\""
+          "Tegakkan punggungmu, pandang lurus ke depan seperti kapten kapal yang gagah.",
+          "Letakkan buku ringan ini di atas kepala. Rasakan titik seimbangnya.",
+          "Langkahkan kakimu satu... dua... perlahan dan anggun sekali.",
+          "Hebat, bukunya tetap diam tenang di atas kepalamu tanpa terjatuh!"
       ],
       "skills": [
           "keseimbangan",
@@ -11910,10 +11910,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing anak menyiapkan kedua tangannya terbuka membentuk mangkuk untuk menyambut dan mendekap bola."
       ],
       "parentScript": [
-          "\"Buka kedua tanganmu di depan dada, siap menyambut bola datang.\"",
-          "\"Fokuskan pandanganmu pada bola yang melambung: tangkap!\"",
-          "\"Bagus sekali dekapannya! Sekarang lempar kembali ke dada Bunda dengan kedua tanganmu.\"",
-          "\"Koordinasi mata dan tanganmu semakin cepat dan tangkas!\""
+          "Buka kedua tanganmu di depan dada, siap menyambut bola datang.",
+          "Fokuskan pandanganmu pada bola yang melambung: tangkap!",
+          "Bagus sekali dekapannya! Sekarang lempar kembali ke dada Bunda dengan kedua tanganmu.",
+          "Koordinasi mata dan tanganmu semakin cepat dan tangkas!"
       ],
       "skills": [
           "motorik-kasar",
@@ -11947,10 +11947,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menghias lambung perahu buatannya dengan gambar bendera atau nama perahu."
       ],
       "parentScript": [
-          "\"Pegang kertasnya dengan kedua tangan, ratakan lipatan pertama: setrika lembut.\"",
-          "\"Lipat sudut kanan dan sudut kiri bertemu di tengah seperti atap rumah.\"",
-          "\"Tekuk bagian bawahnya ke atas... dan buka bagian dalamnya: taraaa!\"",
-          "\"Perahu kertas buatan tanganmu sudah siap berlayar menembus samudra luas!\""
+          "Pegang kertasnya dengan kedua tangan, ratakan lipatan pertama: setrika lembut.",
+          "Lipat sudut kanan dan sudut kiri bertemu di tengah seperti atap rumah.",
+          "Tekuk bagian bawahnya ke atas... dan buka bagian dalamnya: taraaa!",
+          "Perahu kertas buatan tanganmu sudah siap berlayar menembus samudra luas!"
       ],
       "skills": [
           "motorik-halus",
@@ -11984,10 +11984,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mengelompokkan daun berdasarkan pola tulangnya: yang menyirip vs yang lurus sejajar."
       ],
       "parentScript": [
-          "\"Raba garis-garis di belakang daun ini, ada tulang daun yang kuat menopangnya.\"",
-          "\"Lihat daun mangga ini, tulangnya tersusun rapi seperti duri ikan yang menyirip indah.\"",
-          "\"Dan daun pandan ini memiliki garis-garis lurus sejajar dari pangkal sampai ujung.\"",
-          "\"Masya Allah, begitu teliti dan sempurnanya rancangan Tuhan pada sehelai daun kecil ini!\""
+          "Raba garis-garis di belakang daun ini, ada tulang daun yang kuat menopangnya.",
+          "Lihat daun mangga ini, tulangnya tersusun rapi seperti duri ikan yang menyirip indah.",
+          "Dan daun pandan ini memiliki garis-garis lurus sejajar dari pangkal sampai ujung.",
+          "Masya Allah, begitu teliti dan sempurnanya rancangan Tuhan pada sehelai daun kecil ini!"
       ],
       "skills": [
           "kognitif",
@@ -12021,10 +12021,10 @@ export const ACTIVITIES: Activity[] = [
           "Minta reporter cilik merangkum jawaban tersebut dengan bahasanya sendiri yang ceria."
       ],
       "parentScript": [
-          "\"Halo pemirsa di rumah! Bersama reporter cilik kita yang cerdas dan percaya diri.\"",
-          "\"Pegang mikrofonmu dan tanyakan pada Ayah: Apa kegiatan paling menyenangkan hari ini?\"",
-          "\"Dengarkan jawabannya baik-baik ya, lalu sampaikan ke pemirsa: Terima kasih atas ceritanya!\"",
-          "\"Suaramu lantang, tutur katamu santun, dan keberanianmu sungguh membanggakan!\""
+          "Halo pemirsa di rumah! Bersama reporter cilik kita yang cerdas dan percaya diri.",
+          "Pegang mikrofonmu dan tanyakan pada Ayah: Apa kegiatan paling menyenangkan hari ini?",
+          "Dengarkan jawabannya baik-baik ya, lalu sampaikan ke pemirsa: Terima kasih atas ceritanya!",
+          "Suaramu lantang, tutur katamu santun, dan keberanianmu sungguh membanggakan!"
       ],
       "skills": [
           "bahasa",
@@ -12059,10 +12059,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati bersama sisi mana yang turun lebih rendah untuk memahami konsep benda yang lebih berat."
       ],
       "parentScript": [
-          "\"Lihat timbangan gantungan baju kita, awalnya posisinya seimbang lurus ya.\"",
-          "\"Sekarang kita masukkan sendok di kiri dan spons di kanan: wah, sisi kiri turun ke bawah!\"",
-          "\"Mengapa sisi kiri turun? Karena sendok logam lebih berat daripada spons yang ringan.\"",
-          "\"Ayo coba masukkan dua balok kayu di kanan, apakah timbangannya bisa kembali seimbang?\""
+          "Lihat timbangan gantungan baju kita, awalnya posisinya seimbang lurus ya.",
+          "Sekarang kita masukkan sendok di kiri dan spons di kanan: wah, sisi kiri turun ke bawah!",
+          "Mengapa sisi kiri turun? Karena sendok logam lebih berat daripada spons yang ringan.",
+          "Ayo coba masukkan dua balok kayu di kanan, apakah timbangannya bisa kembali seimbang?"
       ],
       "skills": [
           "sains-awal",
@@ -12096,10 +12096,10 @@ export const ACTIVITIES: Activity[] = [
           "Tuliskan kata-kata indah yang didiktekan anak di dalam kartu, lalu minta anak menyerahkannya dengan pelukan."
       ],
       "parentScript": [
-          "\"Yuk kita buat kartu tanda sayang yang indah untuk Ayah tercinta.\"",
-          "\"Warnai gambar bunganya dengan krayon merah dan hijau yang cerah.\"",
-          "\"Apa ucapan syukur dan terima kasih yang ingin kamu sampaikan di dalam kartu ini?\"",
-          "\"Alhamdulillah, hatimu dipenuhi rasa cinta dan rasa syukur yang begitu indah!\""
+          "Yuk kita buat kartu tanda sayang yang indah untuk Ayah tercinta.",
+          "Warnai gambar bunganya dengan krayon merah dan hijau yang cerah.",
+          "Apa ucapan syukur dan terima kasih yang ingin kamu sampaikan di dalam kartu ini?",
+          "Alhamdulillah, hatimu dipenuhi rasa cinta dan rasa syukur yang begitu indah!"
       ],
       "skills": [
           "sosial-emosional",
@@ -12133,10 +12133,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi dari samping untuk memberikan rasa aman dan dorongan rasa percaya diri."
       ],
       "parentScript": [
-          "\"Rasakan talinya dengan telapak kakimu yang peka tanpa alas kaki ya.\"",
-          "\"Mundurkan kaki kanan satu langkah ke belakang, rasakan tepat di atas tali.\"",
-          "\"Lalu susul dengan kaki kiri... perlahan dan rasakan keseimbangan tubuhmu.\"",
-          "\"Luar biasa, kewaspadaan gerak dan kepekaan tubuhmu bekerja dengan sangat sempurna!\""
+          "Rasakan talinya dengan telapak kakimu yang peka tanpa alas kaki ya.",
+          "Mundurkan kaki kanan satu langkah ke belakang, rasakan tepat di atas tali.",
+          "Lalu susul dengan kaki kiri... perlahan dan rasakan keseimbangan tubuhmu.",
+          "Luar biasa, kewaspadaan gerak dan kepekaan tubuhmu bekerja dengan sangat sempurna!"
       ],
       "skills": [
           "keseimbangan",
@@ -12172,10 +12172,10 @@ export const ACTIVITIES: Activity[] = [
           "Puji kemandirian dan rasa tanggung jawab anak yang sudah tumbuh besar dan siap membantu keluarga."
       ],
       "parentScript": [
-          "\"Anak pintar Bunda sekarang sudah siap menjadi tuan rumah cilik penata meja makan!\"",
-          "\"Letakkan piring di tengah serbet, lalu sendok di samping kanan piring.\"",
-          "\"Cangkir minumnya di sebelah atas sendok ya, tertata rapi seperti di restoran.\"",
-          "\"Terima kasih banyak, meja makan kita tampak sangat rapi dan mengundang selera!\""
+          "Anak pintar Bunda sekarang sudah siap menjadi tuan rumah cilik penata meja makan!",
+          "Letakkan piring di tengah serbet, lalu sendok di samping kanan piring.",
+          "Cangkir minumnya di sebelah atas sendok ya, tertata rapi seperti di restoran.",
+          "Terima kasih banyak, meja makan kita tampak sangat rapi dan mengundang selera!"
       ],
       "skills": [
           "kemandirian",
@@ -12209,10 +12209,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menceritakan proses menetasnya anak ayam berdasarkan urutan kartu yang disusunnya."
       ],
       "parentScript": [
-          "\"Lihat tiga kartu ini, ada telur utuh, telur retak, dan anak ayam yang lucu.\"",
-          "\"Mana kejadian yang terjadi paling awal? Betul, telurnya masih utuh dierami induknya.\"",
-          "\"Lalu apa yang terjadi setelah itu? Telurnya mulai retak dan anak ayam keluar!\"",
-          "\"Masya Allah, kamu memahami urutan waktu dan logika cerita dengan sangat runut!\""
+          "Lihat tiga kartu ini, ada telur utuh, telur retak, dan anak ayam yang lucu.",
+          "Mana kejadian yang terjadi paling awal? Betul, telurnya masih utuh dierami induknya.",
+          "Lalu apa yang terjadi setelah itu? Telurnya mulai retak dan anak ayam keluar!",
+          "Masya Allah, kamu memahami urutan waktu dan logika cerita dengan sangat runut!"
       ],
       "skills": [
           "kognitif",
@@ -12246,10 +12246,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati permukaan telur putih yang mulus bersih dan siap dinikmati bersama."
       ],
       "parentScript": [
-          "\"Ketuk pelan-pelan ke piring sampai cangkangnya retak seperti jaring laba-laba.\"",
-          "\"Cungkil selaput putih di bawah cangkangnya, lalu tarik kulitnya mengelupas bersih.\"",
-          "\"Jari-jarimu sangat sabar dan lembut, telurnya tetap utuh mulus tanpa rusak!\"",
-          "\"Alhamdulillah atas rezeki makanan sehat dan bergizi yang lezat ini.\""
+          "Ketuk pelan-pelan ke piring sampai cangkangnya retak seperti jaring laba-laba.",
+          "Cungkil selaput putih di bawah cangkangnya, lalu tarik kulitnya mengelupas bersih.",
+          "Jari-jarimu sangat sabar dan lembut, telurnya tetap utuh mulus tanpa rusak!",
+          "Alhamdulillah atas rezeki makanan sehat dan bergizi yang lezat ini."
       ],
       "skills": [
           "kemandirian",
@@ -12282,10 +12282,10 @@ export const ACTIVITIES: Activity[] = [
           "Tingkatkan kecepatan tempo sedikit demi sedikit sambil menjaga ritme gerakan tetap kompak."
       ],
       "parentScript": [
-          "\"Satu tepuk paha, dua tepuk tangan, tiga angkat ke atas langit!\"",
-          "\"Ulangi lagi dengan irama gembira: paha... tangan... langit!\"",
-          "\"Tubuhmu bergerak berirama dan konsentrasimu sangat tajam mengikuti ketukan.\"",
-          "\"Alhamdulillah, badan kita jadi segar bugar dan pikiran jadi ceria!\""
+          "Satu tepuk paha, dua tepuk tangan, tiga angkat ke atas langit!",
+          "Ulangi lagi dengan irama gembira: paha... tangan... langit!",
+          "Tubuhmu bergerak berirama dan konsentrasimu sangat tajam mengikuti ketukan.",
+          "Alhamdulillah, badan kita jadi segar bugar dan pikiran jadi ceria!"
       ],
       "skills": [
           "motorik-kasar",
@@ -12317,10 +12317,10 @@ export const ACTIVITIES: Activity[] = [
           "Lanjutkan dengan kata-kata lain seperti \"Tinggi - Rendah\", \"Panas - Dingin\", dan \"Terang - Gelap\"."
       ],
       "parentScript": [
-          "\"Siap untuk permainan lawan kata kilat? Tangkap kata dari Bunda ya!\"",
-          "\"Kalau gajah itu BESAR, maka semut itu...? KECIL! Tepat sekali!\"",
-          "\"Kalau api itu PANAS, maka es batu itu...? DINGIN! Pintar sekali jawabannya!\"",
-          "\"Daya tanggap bahasamu luar biasa cepat dan perbendaharaan katamu sungguh kaya!\""
+          "Siap untuk permainan lawan kata kilat? Tangkap kata dari Bunda ya!",
+          "Kalau gajah itu BESAR, maka semut itu...? KECIL! Tepat sekali!",
+          "Kalau api itu PANAS, maka es batu itu...? DINGIN! Pintar sekali jawabannya!",
+          "Daya tanggap bahasamu luar biasa cepat dan perbendaharaan katamu sungguh kaya!"
       ],
       "skills": [
           "bahasa",
@@ -12355,10 +12355,10 @@ export const ACTIVITIES: Activity[] = [
           "Tantang anak menyusun kembali kepingan-kepingan tersebut hingga gambarnya utuh kembali."
       ],
       "parentScript": [
-          "\"Gambar buatanmu sangat indah! Sekarang ayo kita jadikan puzzle misteri rahasia.\"",
-          "\"Potong garisnya dengan hati-hati menjadi empat keping puzzle yang unik.\"",
-          "\"Acak kepingannya... sekarang putar dan cocokkan tepian garis gambarnya.\"",
-          "\"Alhamdulillah, gambarnya kembali utuh sempurna! Logika spasialmu sangat mengagumkan!\""
+          "Gambar buatanmu sangat indah! Sekarang ayo kita jadikan puzzle misteri rahasia.",
+          "Potong garisnya dengan hati-hati menjadi empat keping puzzle yang unik.",
+          "Acak kepingannya... sekarang putar dan cocokkan tepian garis gambarnya.",
+          "Alhamdulillah, gambarnya kembali utuh sempurna! Logika spasialmu sangat mengagumkan!"
       ],
       "skills": [
           "pemecahan-masalah",
@@ -12392,10 +12392,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak meraba jalur huruf tali tersebut menggunakan jari telunjuknya dari titik awal hingga akhir."
       ],
       "parentScript": [
-          "\"Ini tali ajaib yang bisa berubah bentuk menjadi huruf awal namamu!\"",
-          "\"Lihat lekukannya, kita buat garis lurus lalu melingkar di atas seperti huruf namamu.\"",
-          "\"Raba jalurnya dengan jari telunjukmu: sssst, rasakan bentuk huruf yang gagah ini.\"",
-          "\"Hebat, kamu sudah mulai mengenal dan mencintai bentuk aksara membaca!\""
+          "Ini tali ajaib yang bisa berubah bentuk menjadi huruf awal namamu!",
+          "Lihat lekukannya, kita buat garis lurus lalu melingkar di atas seperti huruf namamu.",
+          "Raba jalurnya dengan jari telunjukmu: sssst, rasakan bentuk huruf yang gagah ini.",
+          "Hebat, kamu sudah mulai mengenal dan mencintai bentuk aksara membaca!"
       ],
       "skills": [
           "bahasa",
@@ -12430,10 +12430,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mengusap debu di permukaan atas daun secara perlahan menggunakan kain lap di tangan kanan."
       ],
       "parentScript": [
-          "\"Tanaman adalah makhluk hidup ciptaan Tuhan yang memberi kita udara segar dan bersih.\"",
-          "\"Topang daunnya dengan tangan kirimu yang lembut agar batangnya tidak patah.\"",
-          "\"Usap permukaannya dengan kain lembap: lihat daunnya kembali mengilap hijau segar!\"",
-          "\"Terima kasih sudah menjadi penyayang tanaman dan merawat lingkungan dengan sepenuh hati.\""
+          "Tanaman adalah makhluk hidup ciptaan Tuhan yang memberi kita udara segar dan bersih.",
+          "Topang daunnya dengan tangan kirimu yang lembut agar batangnya tidak patah.",
+          "Usap permukaannya dengan kain lembap: lihat daunnya kembali mengilap hijau segar!",
+          "Terima kasih sudah menjadi penyayang tanaman dan merawat lingkungan dengan sepenuh hati."
       ],
       "skills": [
           "tanggung-jawab",
@@ -12466,10 +12466,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri pujian saat anak berhasil menebak dan ajak ia membuat teka-teki gilirannya sendiri."
       ],
       "parentScript": [
-          "\"Telinga siap, pikiran siap! Ada teka-teki misteri benda rumah dari Bunda.\"",
-          "\"Benda ini berkaki empat, tapi tidak berjalan, selalu setia menemani meja makan...\"",
-          "\"Tepat sekali, jawabannya adalah KURSI! Tebakanmu sangat jitu!\"",
-          "\"Sekarang giliranmu, buatkan tebak-tebakan yang paling seru untuk Bunda tebak!\""
+          "Telinga siap, pikiran siap! Ada teka-teki misteri benda rumah dari Bunda.",
+          "Benda ini berkaki empat, tapi tidak berjalan, selalu setia menemani meja makan...",
+          "Tepat sekali, jawabannya adalah KURSI! Tebakanmu sangat jitu!",
+          "Sekarang giliranmu, buatkan tebak-tebakan yang paling seru untuk Bunda tebak!"
       ],
       "skills": [
           "bahasa",
@@ -12504,10 +12504,10 @@ export const ACTIVITIES: Activity[] = [
           "Tersenyumlah saat bayi menatap mata Bunda dan menikmati belaian lembut."
       ],
       "parentScript": [
-          "\"Lembut sekali kain ini menyentuh pipi mungilmu ya.\"",
-          "\"Kanan... kiri... sepoi-sepoi seperti belaian angin yang tenang.\"",
-          "\"Tuhan memberikan kulit yang peka dan sehat untuk merasakan kasih sayang.\"",
-          "\"Senyum manis anak pintar Bunda sangat menentramkan hati.\""
+          "Lembut sekali kain ini menyentuh pipi mungilmu ya.",
+          "Kanan... kiri... sepoi-sepoi seperti belaian angin yang tenang.",
+          "Tuhan memberikan kulit yang peka dan sehat untuk merasakan kasih sayang.",
+          "Senyum manis anak pintar Bunda sangat menentramkan hati."
       ],
       "skills": [
           "sensorik-taktil",
@@ -12541,10 +12541,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri semangat saat bayi mengulurkan satu tangannya ke depan untuk meraih gagang sendok."
       ],
       "parentScript": [
-          "\"Lihat apa yang ada di depanmu: sendok kayu yang halus!\"",
-          "\"Tok... tok... ulurkan tangan kananmu ke depan sayang.\"",
-          "\"Ayo raih sedikit lagi, kamu pasti bisa menggapainya!\"",
-          "\"Hebat sekali, lengan dan lehermu semakin kuat menopang tubuh!\""
+          "Lihat apa yang ada di depanmu: sendok kayu yang halus!",
+          "Tok... tok... ulurkan tangan kananmu ke depan sayang.",
+          "Ayo raih sedikit lagi, kamu pasti bisa menggapainya!",
+          "Hebat sekali, lengan dan lehermu semakin kuat menopang tubuh!"
       ],
       "skills": [
           "motorik-kasar",
@@ -12579,10 +12579,10 @@ export const ACTIVITIES: Activity[] = [
           "Dekatkan mangkuk agar bayi dapat menyentuh tepi mangkuk dan merasakan getaran bunyinya."
       ],
       "parentScript": [
-          "\"Dengarkan suara dentingnya: ting... ting... merdu sekali ya.\"",
-          "\"Sentuh tepian mangkuknya, terasa getaran halusnya di jarimu.\"",
-          "\"Tuhan menganugerahkan telinga yang indah untuk mendengar aneka bunyi merdu.\"",
-          "\"Mata bulatmu berbinar mencari dari mana asal suara itu datang.\""
+          "Dengarkan suara dentingnya: ting... ting... merdu sekali ya.",
+          "Sentuh tepian mangkuknya, terasa getaran halusnya di jarimu.",
+          "Tuhan menganugerahkan telinga yang indah untuk mendengar aneka bunyi merdu.",
+          "Mata bulatmu berbinar mencari dari mana asal suara itu datang."
       ],
       "skills": [
           "auditori",
@@ -12617,10 +12617,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati bagaimana bayi memperhatikan butiran beras yang bergerak ke kanan dan ke kiri."
       ],
       "parentScript": [
-          "\"Kricik... kricik... seperti rintik gerimis sejuk yang membasahi bumi.\"",
-          "\"Pegang botolnya dengan kedua tangan mungilmu ya.\"",
-          "\"Goyangkan sedikit: satu, dua! Berasnya bergerak-gerak di dalam botol.\"",
-          "\"Pintar sekali genggaman tanganmu, semakin erat dan mantap.\""
+          "Kricik... kricik... seperti rintik gerimis sejuk yang membasahi bumi.",
+          "Pegang botolnya dengan kedua tangan mungilmu ya.",
+          "Goyangkan sedikit: satu, dua! Berasnya bergerak-gerak di dalam botol.",
+          "Pintar sekali genggaman tanganmu, semakin erat dan mantap."
       ],
       "skills": [
           "auditori",
@@ -12654,10 +12654,10 @@ export const ACTIVITIES: Activity[] = [
           "Perhatikan ekspresi kekaguman bayi saat menyadari gerak tangannya menghasilkan bunyi."
       ],
       "parentScript": [
-          "\"Kreeek... suara apa yang sedang berbisik di tanganmu sayang?\"",
-          "\"Remas kertasnya dengan jemarimu: remas, remas!\"",
-          "\"Kertasnya berkerut dan mengeluarkan suara yang lucu ya.\"",
-          "\"Gerakan tanganmu menciptakan bunyi yang menarik!\""
+          "Kreeek... suara apa yang sedang berbisik di tanganmu sayang?",
+          "Remas kertasnya dengan jemarimu: remas, remas!",
+          "Kertasnya berkerut dan mengeluarkan suara yang lucu ya.",
+          "Gerakan tanganmu menciptakan bunyi yang menarik!"
       ],
       "skills": [
           "sebab-akibat",
@@ -12689,10 +12689,10 @@ export const ACTIVITIES: Activity[] = [
           "Iringi gerakan dengan hitungan \"kayuh-kayuh\" yang riang untuk membuat suasana gembira."
       ],
       "parentScript": [
-          "\"Ayo kayuh sepedanya: kanan, kiri, kanan, kiri!\"",
-          "\"Luruskan kakimu pelan-pelan, lalu tekuk ke arah perut: hap!\"",
-          "\"Perutmu jadi lega dan otot kakimu makin lentur dan kuat.\"",
-          "\"Masya Allah, tawa riangmu membuat hari Bunda jadi sangat bahagia!\""
+          "Ayo kayuh sepedanya: kanan, kiri, kanan, kiri!",
+          "Luruskan kakimu pelan-pelan, lalu tekuk ke arah perut: hap!",
+          "Perutmu jadi lega dan otot kakimu makin lentur dan kuat.",
+          "Masya Allah, tawa riangmu membuat hari Bunda jadi sangat bahagia!"
       ],
       "skills": [
           "motorik-kasar",
@@ -12727,10 +12727,10 @@ export const ACTIVITIES: Activity[] = [
           "Gerakkan jemari bayi mengaduk air pelan hingga tercipta riak gelombang kecil."
       ],
       "parentScript": [
-          "\"Rasakan airnya, hangat dan menenangkan sekali di kulitmu.\"",
-          "\"Kecipak kecipuk... jemari mungilmu bermain di atas air hangat.\"",
-          "\"Tuhan menganugerahkan air yang bersih untuk kesegaran tubuh kita.\"",
-          "\"Wajahmu tampak sangat tenang dan menikmati belaian air ini.\""
+          "Rasakan airnya, hangat dan menenangkan sekali di kulitmu.",
+          "Kecipak kecipuk... jemari mungilmu bermain di atas air hangat.",
+          "Tuhan menganugerahkan air yang bersih untuk kesegaran tubuh kita.",
+          "Wajahmu tampak sangat tenang dan menikmati belaian air ini."
       ],
       "skills": [
           "sensorik",
@@ -12764,10 +12764,10 @@ export const ACTIVITIES: Activity[] = [
           "Buka kainnya dengan cepat sambil tersenyum lebar: \"Ciluk... baaa!\""
       ],
       "parentScript": [
-          "\"Di mana Bunda pergi ya? Ssst...\"",
-          "\"Ciluk... baaa! Bunda ada di sini kembali bersama anak pintar!\"",
-          "\"Lihat senyuman lebarmu saat Bunda membuka kain ini.\"",
-          "\"Walau tersembunyi sebentar, Bunda selalu ada menyayangimu.\""
+          "Di mana Bunda pergi ya? Ssst...",
+          "Ciluk... baaa! Bunda ada di sini kembali bersama anak pintar!",
+          "Lihat senyuman lebarmu saat Bunda membuka kain ini.",
+          "Walau tersembunyi sebentar, Bunda selalu ada menyayangimu."
       ],
       "skills": [
           "sebab-akibat",
@@ -12801,10 +12801,10 @@ export const ACTIVITIES: Activity[] = [
           "Tirukan setiap ekspresi mulut terbuka atau senyuman yang dilakukan bayi di depan cermin."
       ],
       "parentScript": [
-          "\"Siapa bayi tampan dan pintar di dalam cermin itu? Itu kamu sayang!\"",
-          "\"Sentuh kaca cerminnya, terasa sejuk dan halus di telapak tanganmu.\"",
-          "\"Lambaikan tanganmu ke cermin: halo teman baik!\"",
-          "\"Masya Allah, wajah ceriamu adalah anugerah terindah dari Tuhan.\""
+          "Siapa bayi tampan dan pintar di dalam cermin itu? Itu kamu sayang!",
+          "Sentuh kaca cerminnya, terasa sejuk dan halus di telapak tanganmu.",
+          "Lambaikan tanganmu ke cermin: halo teman baik!",
+          "Masya Allah, wajah ceriamu adalah anugerah terindah dari Tuhan."
       ],
       "skills": [
           "visual",
@@ -12839,10 +12839,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut bayi saat tubuhnya berhasil memutar miring menghadap mainan incarannya."
       ],
       "parentScript": [
-          "\"Lihat di sebelah kananmu ada mainan kesayangan yang memanggil!\"",
-          "\"Ayo putar pinggulmu, dorong kakimu perlahan ke samping.\"",
-          "\"Satu... dua... miring! Hore, tanganmu berhasil menyentuh mainannya!\"",
-          "\"Tubuhmu semakin lincah dan bersemangat menjelajah dunia di sekitarmu.\""
+          "Lihat di sebelah kananmu ada mainan kesayangan yang memanggil!",
+          "Ayo putar pinggulmu, dorong kakimu perlahan ke samping.",
+          "Satu... dua... miring! Hore, tanganmu berhasil menyentuh mainannya!",
+          "Tubuhmu semakin lincah dan bersemangat menjelajah dunia di sekitarmu."
       ],
       "skills": [
           "motorik-kasar",
@@ -12874,10 +12874,10 @@ export const ACTIVITIES: Activity[] = [
           "Bisikkan doa pendek dengan suara rendah dan tenang untuk memberikan ketenangan mendalam."
       ],
       "parentScript": [
-          "\"Dengarkan detak jantung Bunda yang berirama tenang: deg... deg... deg...\"",
-          "\"Irama detak ini sudah menemanimu sejak kamu masih berada di dalam kandungan.\"",
-          "\"Tuhan menganugerahkan ketenangan hati di setiap dekapan kasih sayang ini.\"",
-          "\"Tidurlah atau istirahatlah dengan nyaman, anak tersayang Bunda.\""
+          "Dengarkan detak jantung Bunda yang berirama tenang: deg... deg... deg...",
+          "Irama detak ini sudah menemanimu sejak kamu masih berada di dalam kandungan.",
+          "Tuhan menganugerahkan ketenangan hati di setiap dekapan kasih sayang ini.",
+          "Tidurlah atau istirahatlah dengan nyaman, anak tersayang Bunda."
       ],
       "skills": [
           "regulasi-emosi",
@@ -12912,10 +12912,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan bayi menarik kainnya hingga seluruh kain terurai keluar dari gelas."
       ],
       "parentScript": [
-          "\"Ada ujung kain rahasia yang mengintip dari dalam gelas!\"",
-          "\"Pegang ujungnya, lalu tarik ke atas: srrrk!\"",
-          "\"Kainnya keluar panjang sekali seperti pita ajaib!\"",
-          "\"Jemari tanganmu semakin kuat dan pandai menggenggam erat.\""
+          "Ada ujung kain rahasia yang mengintip dari dalam gelas!",
+          "Pegang ujungnya, lalu tarik ke atas: srrrk!",
+          "Kainnya keluar panjang sekali seperti pita ajaib!",
+          "Jemari tanganmu semakin kuat dan pandai menggenggam erat."
       ],
       "skills": [
           "motorik-halus",
@@ -12950,10 +12950,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak tersenyum dan mengulang ketukan tangan kanan dan tangan kirinya."
       ],
       "parentScript": [
-          "\"Satu di tangan kanan, satu di tangan kiri!\"",
-          "\"Ayo pertemukan di tengah: ketuk! Tong... tong... tong!\"",
-          "\"Kedua tanganmu bekerja sama membuat bunyi yang riang.\"",
-          "\"Pintar sekali, koordinasi kedua tanganmu semakin hebat!\""
+          "Satu di tangan kanan, satu di tangan kiri!",
+          "Ayo pertemukan di tengah: ketuk! Tong... tong... tong!",
+          "Kedua tanganmu bekerja sama membuat bunyi yang riang.",
+          "Pintar sekali, koordinasi kedua tanganmu semakin hebat!"
       ],
       "skills": [
           "koordinasi-bilateral",
@@ -12989,10 +12989,10 @@ export const ACTIVITIES: Activity[] = [
           "Dengarkan bunyi 'duk' saat bola kaus kaki mendarat di dasar baskom."
       ],
       "parentScript": [
-          "\"Pegang bola kaus kaki empuk ini erat-erat.\"",
-          "\"Bawa ke atas baskom... lalu buka jemarimu: lepas! Puk!\"",
-          "\"Bolanya mendarat tepat di dalam baskom!\"",
-          "\"Hebat, tanganmu belajar menggenggam dan melepas benda dengan sengaja.\""
+          "Pegang bola kaus kaki empuk ini erat-erat.",
+          "Bawa ke atas baskom... lalu buka jemarimu: lepas! Puk!",
+          "Bolanya mendarat tepat di dalam baskom!",
+          "Hebat, tanganmu belajar menggenggam dan melepas benda dengan sengaja."
       ],
       "skills": [
           "motorik-halus",
@@ -13027,10 +13027,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri tepuk tangan meriah saat tangan mungil bayi berhasil menangkap gulungan handuk."
       ],
       "parentScript": [
-          "\"Lihat handuknya menggelinding pelan di atas karpet: wuuush!\"",
-          "\"Ayo kejar dengan tangan dan lututmu: maju, maju, maju!\"",
-          "\"Haaap! Tertangkap sudah gulungan handuknya oleh jagoan cilik Bunda!\"",
-          "\"Alhamdulillah, gerak merangkakmu semakin mantap dan tangkas!\""
+          "Lihat handuknya menggelinding pelan di atas karpet: wuuush!",
+          "Ayo kejar dengan tangan dan lututmu: maju, maju, maju!",
+          "Haaap! Tertangkap sudah gulungan handuknya oleh jagoan cilik Bunda!",
+          "Alhamdulillah, gerak merangkakmu semakin mantap dan tangkas!"
       ],
       "skills": [
           "motorik-kasar",
@@ -13066,10 +13066,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan bayi meraba kedua spons secara bergantian dengan rasa takjub."
       ],
       "parentScript": [
-          "\"Spons yang ini kering dan terasa ringan di tanganmu.\"",
-          "\"Kalau spons yang ini sejuk dan basah oleh air bersih!\"",
-          "\"Tuhan menganugerahkan kulit jemari yang pintar merasakan perbedaan suhu dan kelembapan.\"",
-          "\"Kamu tampak sangat penasaran meremas kedua spons ini bergantian!\""
+          "Spons yang ini kering dan terasa ringan di tanganmu.",
+          "Kalau spons yang ini sejuk dan basah oleh air bersih!",
+          "Tuhan menganugerahkan kulit jemari yang pintar merasakan perbedaan suhu dan kelembapan.",
+          "Kamu tampak sangat penasaran meremas kedua spons ini bergantian!"
       ],
       "skills": [
           "sensorik-taktil",
@@ -13104,10 +13104,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan bayi memegang tangkai daun dan meraba permukaan daunnya yang halus."
       ],
       "parentScript": [
-          "\"Rasakan semilir angin sejuk dari lambaian daun hijau ini sayang.\"",
-          "\"Daun-daun hijau yang indah ini adalah ciptaan Tuhan yang menyejukkan bumi kita.\"",
-          "\"Pegang tangkainya pelan-pelan, raba helai daunnya yang lembut.\"",
-          "\"Alhamdulillah, udara pagi hari ini sungguh menyegarkan tubuh kita.\""
+          "Rasakan semilir angin sejuk dari lambaian daun hijau ini sayang.",
+          "Daun-daun hijau yang indah ini adalah ciptaan Tuhan yang menyejukkan bumi kita.",
+          "Pegang tangkainya pelan-pelan, raba helai daunnya yang lembut.",
+          "Alhamdulillah, udara pagi hari ini sungguh menyegarkan tubuh kita."
       ],
       "skills": [
           "sensorik",
@@ -13140,10 +13140,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati reaksi bayi menoleh ke arah sumber suara bisikan dengan senyuman geli."
       ],
       "parentScript": [
-          "\"Sssst... Bunda bisikkan kata rahasia di telingamu ya.\"",
-          "\"Bunda sayang anak pintar... kamu buah hati Bunda yang sholeh.\"",
-          "\"Sekarang di telinga kiri: kamu selalu dilindungi dan disayangi Tuhan.\"",
-          "\"Tawa gelimu sangat manis saat merasakan hembusan bisikan Bunda.\""
+          "Sssst... Bunda bisikkan kata rahasia di telingamu ya.",
+          "Bunda sayang anak pintar... kamu buah hati Bunda yang sholeh.",
+          "Sekarang di telinga kiri: kamu selalu dilindungi dan disayangi Tuhan.",
+          "Tawa gelimu sangat manis saat merasakan hembusan bisikan Bunda."
       ],
       "skills": [
           "auditori-spasial",
@@ -13179,10 +13179,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak bayi meraih kain dan menyingkirkannya untuk menemukan mainan yang bersembunyi."
       ],
       "parentScript": [
-          "\"Lihat, beruang kecilnya sembunyi di balik kain saputangan!\"",
-          "\"Ke mana beruangnya? Coba tarik kainnya dengan tanganmu sayang.\"",
-          "\"Srrk... taraaa! Beruangnya ada di sini! Kamu menemukannya!\"",
-          "\"Walaupun tertutup kain, bendanya tetap ada di sana. Pintar sekali pikiranmu!\""
+          "Lihat, beruang kecilnya sembunyi di balik kain saputangan!",
+          "Ke mana beruangnya? Coba tarik kainnya dengan tanganmu sayang.",
+          "Srrk... taraaa! Beruangnya ada di sini! Kamu menemukannya!",
+          "Walaupun tertutup kain, bendanya tetap ada di sana. Pintar sekali pikiranmu!"
       ],
       "skills": [
           "kognitif",
@@ -13215,10 +13215,10 @@ export const ACTIVITIES: Activity[] = [
           "Lepaskan tangan bayi dan beri ruang baginya untuk mencoba menepuk tangannya sendiri."
       ],
       "parentScript": [
-          "\"Tepuk tangan gembira: prok, prok, prok!\"",
-          "\"Ayo satukan kedua tangan mungilmu di depan dada: tepuk bersama Bunda!\"",
-          "\"Wah hebat, kedua telapak tanganmu saling menyentuh dan menghasilkan bunyi!\"",
-          "\"Hore untuk anak hebat yang pandai bertepuk tangan riang!\""
+          "Tepuk tangan gembira: prok, prok, prok!",
+          "Ayo satukan kedua tangan mungilmu di depan dada: tepuk bersama Bunda!",
+          "Wah hebat, kedua telapak tanganmu saling menyentuh dan menghasilkan bunyi!",
+          "Hore untuk anak hebat yang pandai bertepuk tangan riang!"
       ],
       "skills": [
           "motorik-kasar",
@@ -13253,10 +13253,10 @@ export const ACTIVITIES: Activity[] = [
           "Perhatikan jari-jari kaki bayi yang merekah dan menekuk merespons geli lembut kapas."
       ],
       "parentScript": [
-          "\"Ada kapas selembut awan menyapa jari-jari kakimu sayang.\"",
-          "\"Geli-geli manis ya di telapak kakimu yang mungil.\"",
-          "\"Lihat jari kakimu membuka dan menutup seperti bunga mekar!\"",
-          "\"Kulit tubuhmu sangat sehat dan peka merasakan kelembutan ciptaan Tuhan ini.\""
+          "Ada kapas selembut awan menyapa jari-jari kakimu sayang.",
+          "Geli-geli manis ya di telapak kakimu yang mungil.",
+          "Lihat jari kakimu membuka dan menutup seperti bunga mekar!",
+          "Kulit tubuhmu sangat sehat dan peka merasakan kelembutan ciptaan Tuhan ini."
       ],
       "skills": [
           "sensorik-taktil",
@@ -13291,10 +13291,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan bayi menangkap bola dan mendorongnya kembali secara bebas."
       ],
       "parentScript": [
-          "\"Bola menggelinding membawa suara gemerincing: krincing... krincing!\"",
-          "\"Tangkap bolanya dengan kedua tanganmu: hap!\"",
-          "\"Sekarang dorong kembali ke arah Bunda ya sayang.\"",
-          "\"Bagus sekali dorongan tanganmu, bolanya menggelinding lurus ke Bunda!\""
+          "Bola menggelinding membawa suara gemerincing: krincing... krincing!",
+          "Tangkap bolanya dengan kedua tanganmu: hap!",
+          "Sekarang dorong kembali ke arah Bunda ya sayang.",
+          "Bagus sekali dorongan tanganmu, bolanya menggelinding lurus ke Bunda!"
       ],
       "skills": [
           "visual-tracking",
@@ -13329,10 +13329,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati mata bayi yang bergerak lincah mengantisipasi arah kemunculan wajah Bunda."
       ],
       "parentScript": [
-          "\"Bunda sembunyi di balik bantal empuk ini...\"",
-          "\"Ciluk dari kanan! Lalu ciluk dari kiri!\"",
-          "\"Mata bulatmu pintar sekali mencari dari mana kepala Bunda akan muncul.\"",
-          "\"Tawa riangmu memenuhi seluruh ruangan rumah kita tercinta!\""
+          "Bunda sembunyi di balik bantal empuk ini...",
+          "Ciluk dari kanan! Lalu ciluk dari kiri!",
+          "Mata bulatmu pintar sekali mencari dari mana kepala Bunda akan muncul.",
+          "Tawa riangmu memenuhi seluruh ruangan rumah kita tercinta!"
       ],
       "skills": [
           "visual-tracking",
@@ -13368,10 +13368,10 @@ export const ACTIVITIES: Activity[] = [
           "Rasakan sensasi kenyal dan empuk tepung yang bergerak di dalam kantong tanpa berantakan."
       ],
       "parentScript": [
-          "\"Tekan kantongnya dengan jari mungilmu: empuk sekali ya!\"",
-          "\"Tepung di dalamnya bergeser halus saat tanganmu menekan permukaannya.\"",
-          "\"Aman dan bersih, tanganmu tidak terkena debu tepung sama sekali.\"",
-          "\"Jemari tanganmu semakin lincah mengeksplorasi aneka rasa rabaan!\""
+          "Tekan kantongnya dengan jari mungilmu: empuk sekali ya!",
+          "Tepung di dalamnya bergeser halus saat tanganmu menekan permukaannya.",
+          "Aman dan bersih, tanganmu tidak terkena debu tepung sama sekali.",
+          "Jemari tanganmu semakin lincah mengeksplorasi aneka rasa rabaan!"
       ],
       "skills": [
           "sensorik-taktil",
@@ -13404,10 +13404,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan bayi merasakan kekuatan telapak kakinya menjejak tanah secara seimbang."
       ],
       "parentScript": [
-          "\"Pijakkan kedua telapak kakimu yang mungil ke lantai ya sayang.\"",
-          "\"Tegakkan badanmu, Bunda pegang pinggangmu dengan erat dan aman.\"",
-          "\"Lutut dan kakimu berdiri kokoh menopang tubuhmu yang sehat.\"",
-          "\"Alhamdulillah, calon penjelajah hebat Bunda sudah mulai berdiri tegak!\""
+          "Pijakkan kedua telapak kakimu yang mungil ke lantai ya sayang.",
+          "Tegakkan badanmu, Bunda pegang pinggangmu dengan erat dan aman.",
+          "Lutut dan kakimu berdiri kokoh menopang tubuhmu yang sehat.",
+          "Alhamdulillah, calon penjelajah hebat Bunda sudah mulai berdiri tegak!"
       ],
       "skills": [
           "motorik-kasar",
@@ -13443,10 +13443,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan bayi menjumput ujung pita dan menariknya keluar satu per satu dengan rasa ingin tahu."
       ],
       "parentScript": [
-          "\"Jepit ujung pita merah ini dengan jari telunjuk dan jempolmu: jepit!\"",
-          "\"Tarik ke atas perlahan: srrrk... keluar pita kuning cerah di belakangnya!\"",
-          "\"Tarik lagi: sekarang pita biru yang sejuk ikut muncul!\"",
-          "\"Jemari tanganmu semakin terampil melakukan gerakan menjumput yang presisi.\""
+          "Jepit ujung pita merah ini dengan jari telunjuk dan jempolmu: jepit!",
+          "Tarik ke atas perlahan: srrrk... keluar pita kuning cerah di belakangnya!",
+          "Tarik lagi: sekarang pita biru yang sejuk ikut muncul!",
+          "Jemari tanganmu semakin terampil melakukan gerakan menjumput yang presisi."
       ],
       "skills": [
           "motorik-halus",
@@ -13482,10 +13482,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan bayi memegang botol dan memperhatikan pergerakan gelembung air di dalamnya."
       ],
       "parentScript": [
-          "\"Lihat ombak air biru di dalam botol ini: bergoyang ke kanan dan ke kiri.\"",
-          "\"Ada gelembung-gelembung kecil naik ke atas saat botolnya dimiringkan.\"",
-          "\"Air ciptaan Tuhan yang jernih dan segar ini memantulkan cahaya indah.\"",
-          "\"Matamu mengikuti ke mana gelembung airnya meluncur dengan penuh perhatian.\""
+          "Lihat ombak air biru di dalam botol ini: bergoyang ke kanan dan ke kiri.",
+          "Ada gelembung-gelembung kecil naik ke atas saat botolnya dimiringkan.",
+          "Air ciptaan Tuhan yang jernih dan segar ini memantulkan cahaya indah.",
+          "Matamu mengikuti ke mana gelembung airnya meluncur dengan penuh perhatian."
       ],
       "skills": [
           "visual-tracking",
@@ -13520,10 +13520,10 @@ export const ACTIVITIES: Activity[] = [
           "Diskusikan bentuknya yang melengkung unik dan warnanya yang kuning cerah."
       ],
       "parentScript": [
-          "\"Ini buah pisang yang manis dan lezat untuk kesehatan tubuhmu.\"",
-          "\"Sentuh kulitnya yang licin dan mulus: bentuknya melengkung seperti bulan sabit!\"",
-          "\"Hmm, aromanya harum manis dan segar ya sayang.\"",
-          "\"Alhamdulillah atas rezeki buah-buahan yang bergizi dari Tuhan untuk keluarga kita.\""
+          "Ini buah pisang yang manis dan lezat untuk kesehatan tubuhmu.",
+          "Sentuh kulitnya yang licin dan mulus: bentuknya melengkung seperti bulan sabit!",
+          "Hmm, aromanya harum manis dan segar ya sayang.",
+          "Alhamdulillah atas rezeki buah-buahan yang bergizi dari Tuhan untuk keluarga kita."
       ],
       "skills": [
           "sensorik",
@@ -13558,10 +13558,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi bayi merangkak menaiki dan melompati bantal dengan kedua lutut dan tangannya."
       ],
       "parentScript": [
-          "\"Ayo daki rintangan bantal empuk ini sayang: naik satu langkah!\"",
-          "\"Tumpukan tanganmu di atas bantal, lalu dorong lututmu ke depan.\"",
-          "\"Berhasil melewati puncak bantal dan meluncur turun ke dekapan Bunda!\"",
-          "\"Luar biasa, keberanian dan kekuatan otot tubuhmu semakin berkembang pesat!\""
+          "Ayo daki rintangan bantal empuk ini sayang: naik satu langkah!",
+          "Tumpukan tanganmu di atas bantal, lalu dorong lututmu ke depan.",
+          "Berhasil melewati puncak bantal dan meluncur turun ke dekapan Bunda!",
+          "Luar biasa, keberanian dan kekuatan otot tubuhmu semakin berkembang pesat!"
       ],
       "skills": [
           "motorik-kasar",
@@ -13596,10 +13596,10 @@ export const ACTIVITIES: Activity[] = [
           "Dengarkan suara 'byur byur' air yang memantul di dinding bak mandi."
       ],
       "parentScript": [
-          "\"Byur... byur... air hangatnya segar sekali di kulitmu!\"",
-          "\"Tepuk airnya perlahan dengan telapak tangan terbuka: tepuk, tepuk!\"",
-          "\"Airnya memercik riang membawa kesegaran tubuh setelah seharian beraktivitas.\"",
-          "\"Alhamdulillah, mandi sore kita penuh dengan tawa dan kebahagiaan!\""
+          "Byur... byur... air hangatnya segar sekali di kulitmu!",
+          "Tepuk airnya perlahan dengan telapak tangan terbuka: tepuk, tepuk!",
+          "Airnya memercik riang membawa kesegaran tubuh setelah seharian beraktivitas.",
+          "Alhamdulillah, mandi sore kita penuh dengan tawa dan kebahagiaan!"
       ],
       "skills": [
           "sensorik",
@@ -13635,10 +13635,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri semangat saat bayi menarik selotip hingga terlepas mengeluarkan bunyi 'kreeek'."
       ],
       "parentScript": [
-          "\"Ada ujung selotip yang terangkat di nampan: jepit ujungnya sayang!\"",
-          "\"Tarik kuat-kuat ke atas: srrrk... terlepas!\"",
-          "\"Bunyinya renyah saat selotipnya terangkat dari nampan ya.\"",
-          "\"Jemari tanganmu semakin jago melakukan jepitan pincer grasp yang teliti!\""
+          "Ada ujung selotip yang terangkat di nampan: jepit ujungnya sayang!",
+          "Tarik kuat-kuat ke atas: srrrk... terlepas!",
+          "Bunyinya renyah saat selotipnya terangkat dari nampan ya.",
+          "Jemari tanganmu semakin jago melakukan jepitan pincer grasp yang teliti!"
       ],
       "skills": [
           "motorik-halus",
@@ -13673,10 +13673,10 @@ export const ACTIVITIES: Activity[] = [
           "Ucapkan kata-kata penuh kasih sayang tentang merawat boneka dengan lembut."
       ],
       "parentScript": [
-          "\"Pegang sisir lembut ini dengan tangan kananmu ya sayang.\"",
-          "\"Sisir bulu beruangnya pelan-pelan: usap... usap... rapi sekali.\"",
-          "\"Lihat beruangnya tersenyum senang dirawat dengan penuh kelembutan olehmu.\"",
-          "\"Hatimu dipenuhi rasa sayang dan kelembutan sikap yang sangat terpuji.\""
+          "Pegang sisir lembut ini dengan tangan kananmu ya sayang.",
+          "Sisir bulu beruangnya pelan-pelan: usap... usap... rapi sekali.",
+          "Lihat beruangnya tersenyum senang dirawat dengan penuh kelembutan olehmu.",
+          "Hatimu dipenuhi rasa sayang dan kelembutan sikap yang sangat terpuji."
       ],
       "skills": [
           "sosial-emosional",
@@ -13709,10 +13709,10 @@ export const ACTIVITIES: Activity[] = [
           "Tirukan suara detiknya dengan bisikan mulut Bunda yang selaras dengan detikan jam."
       ],
       "parentScript": [
-          "\"Sssst... dengarkan suara lembut jarum jam ini: tik... tok... tik... tok...\"",
-          "\"Bunyinya teratur sekali, melangkah tanpa henti menghitung waktu.\"",
-          "\"Tuhan menganugerahkan waktu yang berharga di setiap detik kebersamaan kita.\"",
-          "\"Matamu memperhatikan jarum detik yang melingkar dengan penuh rasa kagum.\""
+          "Sssst... dengarkan suara lembut jarum jam ini: tik... tok... tik... tok...",
+          "Bunyinya teratur sekali, melangkah tanpa henti menghitung waktu.",
+          "Tuhan menganugerahkan waktu yang berharga di setiap detik kebersamaan kita.",
+          "Matamu memperhatikan jarum detik yang melingkar dengan penuh rasa kagum."
       ],
       "skills": [
           "auditori",
@@ -13747,10 +13747,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri kesempatan bayi memegang mangkuk atas dan mencoba memasukkannya sendiri ke mangkuk bawah."
       ],
       "parentScript": [
-          "\"Ini mangkuk hijau, dan ini mangkuk kuning.\"",
-          "\"Masukkan mangkuk hijau ke dalam mangkuk kuning: sreeek... pas sekali!\"",
-          "\"Sekarang angkat mangkuknya: keluar lagi!\"",
-          "\"Ayo coba sendiri, satukan kedua mangkuknya menjadi satu tumpukan rapi.\""
+          "Ini mangkuk hijau, dan ini mangkuk kuning.",
+          "Masukkan mangkuk hijau ke dalam mangkuk kuning: sreeek... pas sekali!",
+          "Sekarang angkat mangkuknya: keluar lagi!",
+          "Ayo coba sendiri, satukan kedua mangkuknya menjadi satu tumpukan rapi."
       ],
       "skills": [
           "spasial",
@@ -13785,10 +13785,10 @@ export const ACTIVITIES: Activity[] = [
           "Serahkan botol ke tangan bayi agar bayi mengamati kancing yang bergerak saat botol digerakkan."
       ],
       "parentScript": [
-          "\"Klotok... klotok... dengarkan ketukan kancing di dalam botol!\"",
-          "\"Pegang botolnya dengan kedua tanganmu, goyangkan ke atas dan ke bawah!\"",
-          "\"Kancing merahnya melompat-lompat riang di dalam ruang botol.\"",
-          "\"Tanganmu semakin tangkas dan pandang matamu sangat fokus mengamati gerak benda.\""
+          "Klotok... klotok... dengarkan ketukan kancing di dalam botol!",
+          "Pegang botolnya dengan kedua tanganmu, goyangkan ke atas dan ke bawah!",
+          "Kancing merahnya melompat-lompat riang di dalam ruang botol.",
+          "Tanganmu semakin tangkas dan pandang matamu sangat fokus mengamati gerak benda."
       ],
       "skills": [
           "auditori",
@@ -13824,10 +13824,10 @@ export const ACTIVITIES: Activity[] = [
           "Kagumi bersama garis putih yang tercipta dari goresan jari mungil bayi."
       ],
       "parentScript": [
-          "\"Sentuh tepung putih yang lembut ini dengan jari telunjukmu sayang.\"",
-          "\"Tarik jarimu ke bawah: srrrk... lihat ada garis jalan yang terbentuk!\"",
-          "\"Tepung yang halus membuka jalan saat jarimu meluncur di atasnya.\"",
-          "\"Alhamdulillah, jari-jemarimu yang mungil sudah mulai membuat goresan seni pertamanya!\""
+          "Sentuh tepung putih yang lembut ini dengan jari telunjukmu sayang.",
+          "Tarik jarimu ke bawah: srrrk... lihat ada garis jalan yang terbentuk!",
+          "Tepung yang halus membuka jalan saat jarimu meluncur di atasnya.",
+          "Alhamdulillah, jari-jemarimu yang mungil sudah mulai membuat goresan seni pertamanya!"
       ],
       "skills": [
           "sensorik",
@@ -13862,10 +13862,10 @@ export const ACTIVITIES: Activity[] = [
           "Munculkan wajah Bunda ke samping kursi sambil tersenyum hangat: \"Ciluk... baaa!\""
       ],
       "parentScript": [
-          "\"Intip Bunda dari celah kursi ini: halo sayang!\"",
-          "\"Sembunyi sebentar... lalu ciluk... baaa!\"",
-          "\"Lihat senyuman manis dan tawa lebarmu saat melihat wajah Bunda.\"",
-          "\"Bunda sangat bahagia bisa bermain dan tertawa bersamamu setiap hari!\""
+          "Intip Bunda dari celah kursi ini: halo sayang!",
+          "Sembunyi sebentar... lalu ciluk... baaa!",
+          "Lihat senyuman manis dan tawa lebarmu saat melihat wajah Bunda.",
+          "Bunda sangat bahagia bisa bermain dan tertawa bersamamu setiap hari!"
       ],
       "skills": [
           "sosial-emosional",
@@ -13900,10 +13900,10 @@ export const ACTIVITIES: Activity[] = [
           "Lepaskan stik hingga meluncur jatuh ke dasar botol dengan bunyi gemerincing yang memuaskan."
       ],
       "parentScript": [
-          "\"Pegang stik kayunya tegak lurus dengan jempol dan telunjukmu.\"",
-          "\"Arahkan ke lubang botol yang bulat: bidik... dan masukkan: cuss!\"",
-          "\"Dengarkan bunyinya saat stik mendarat di dalam botol: ting!\"",
-          "\"Fokus matamu dan ketelitian jemarimu sangat luar biasa!\""
+          "Pegang stik kayunya tegak lurus dengan jempol dan telunjukmu.",
+          "Arahkan ke lubang botol yang bulat: bidik... dan masukkan: cuss!",
+          "Dengarkan bunyinya saat stik mendarat di dalam botol: ting!",
+          "Fokus matamu dan ketelitian jemarimu sangat luar biasa!"
       ],
       "skills": [
           "motorik-halus",
@@ -13938,10 +13938,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mengambil benda di dalamnya dan mencoba menutup kembali wadah tersebut."
       ],
       "parentScript": [
-          "\"Ada harta karun rahasia di dalam kotak ini!\"",
-          "\"Cungkil tepi tutupnya dengan jempolmu: dorong ke atas... pop! Terbuka!\"",
-          "\"Ambil mainan di dalamnya, lalu pasang kembali tutupnya ya.\"",
-          "\"Tekan bagian tengahnya sampai berbunyi klik tanda tertutup rapat.\""
+          "Ada harta karun rahasia di dalam kotak ini!",
+          "Cungkil tepi tutupnya dengan jempolmu: dorong ke atas... pop! Terbuka!",
+          "Ambil mainan di dalamnya, lalu pasang kembali tutupnya ya.",
+          "Tekan bagian tengahnya sampai berbunyi klik tanda tertutup rapat."
       ],
       "skills": [
           "motorik-halus",
@@ -13977,10 +13977,10 @@ export const ACTIVITIES: Activity[] = [
           "Jaga agar air di dalam cangkir tetap tenang tanpa menetes keluar."
       ],
       "parentScript": [
-          "\"Pegang cangkir air ini dengan dua tangan yang tenang ya sayang.\"",
-          "\"Langkahkan kakimu satu... dua... perlahan seperti mengantar minuman istimewa.\"",
-          "\"Lihat airnya bergoyang tenang di dalam cangkir tanpa ada yang tumpah!\"",
-          "\"Hebat sekali, langkah kakimu seimbang dan tubuhmu semakin mantap mengendalikan gerak!\""
+          "Pegang cangkir air ini dengan dua tangan yang tenang ya sayang.",
+          "Langkahkan kakimu satu... dua... perlahan seperti mengantar minuman istimewa.",
+          "Lihat airnya bergoyang tenang di dalam cangkir tanpa ada yang tumpah!",
+          "Hebat sekali, langkah kakimu seimbang dan tubuhmu semakin mantap mengendalikan gerak!"
       ],
       "skills": [
           "keseimbangan",
@@ -14015,10 +14015,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri sorakan gembira saat kedua kakinya berhasil mendarat aman di seberang rintangan."
       ],
       "parentScript": [
-          "\"Ada bukit handuk kecil di depan jalanmu sayang!\"",
-          "\"Angkat lutut kananmu tinggi-tinggi: langkah! Lalu susul kaki kiri: hap!\"",
-          "\"Kaki kirimu menopang dengan kuat saat kaki kananmu melangkah.\"",
-          "\"Alhamdulillah, kamu berhasil melangkahi rintangan dengan sangat gagah!\""
+          "Ada bukit handuk kecil di depan jalanmu sayang!",
+          "Angkat lutut kananmu tinggi-tinggi: langkah! Lalu susul kaki kiri: hap!",
+          "Kaki kirimu menopang dengan kuat saat kaki kananmu melangkah.",
+          "Alhamdulillah, kamu berhasil melangkahi rintangan dengan sangat gagah!"
       ],
       "skills": [
           "motorik-kasar",
@@ -14053,10 +14053,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mengumpulkan suwiran daun hijau harum tersebut ke dalam wadah mangkuk."
       ],
       "parentScript": [
-          "\"Pegang daun pisang harum ini dengan kedua tanganmu: satu di kanan, satu di kiri.\"",
-          "\"Tarik perlahan mengikuti garis seratnya: sreeek! Suaranya renyah sekali!\"",
-          "\"Lihat sekarang menjadi pita daun hijau yang panjang dan rapi.\"",
-          "\"Kedua tanganmu bekerja sama dengan sangat lincah dan terarah.\""
+          "Pegang daun pisang harum ini dengan kedua tanganmu: satu di kanan, satu di kiri.",
+          "Tarik perlahan mengikuti garis seratnya: sreeek! Suaranya renyah sekali!",
+          "Lihat sekarang menjadi pita daun hijau yang panjang dan rapi.",
+          "Kedua tanganmu bekerja sama dengan sangat lincah dan terarah."
       ],
       "skills": [
           "motorik-halus",
@@ -14091,10 +14091,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menikmati detik-detik menara berdiri tegak, lalu biarkan ia meruntuhkannya dengan tawa."
       ],
       "parentScript": [
-          "\"Kita bangun menara tinggi: satu gelas di bawah, kokoh berdiri!\"",
-          "\"Simpan gelas kedua di atasnya: pelan-pelan... seimbang!\"",
-          "\"Satu gelas lagi di puncak paling atas: taraaa! Menara tiga tingkat!\"",
-          "\"Tepuk tangan untuk arsitek cilik Bunda yang sangat hebat!\""
+          "Kita bangun menara tinggi: satu gelas di bawah, kokoh berdiri!",
+          "Simpan gelas kedua di atasnya: pelan-pelan... seimbang!",
+          "Satu gelas lagi di puncak paling atas: taraaa! Menara tiga tingkat!",
+          "Tepuk tangan untuk arsitek cilik Bunda yang sangat hebat!"
       ],
       "skills": [
           "motorik-halus",
@@ -14129,10 +14129,10 @@ export const ACTIVITIES: Activity[] = [
           "Dampingi dari dekat untuk memastikan kecepatan dorongan tetap terkendali dan aman."
       ],
       "parentScript": [
-          "\"Pegang sandaran kursi dengan erat, langkahkan kakimu maju ke depan.\"",
-          "\"Satu... dua... dorong perlahan seperti mobil derek yang bertenaga besar!\"",
-          "\"Langkah kakimu semakin lurus dan percaya dirimu semakin terpancar indah.\"",
-          "\"Alhamdulillah, kamu berhasil melintasi ruang tengah dengan selamat dan gembira!\""
+          "Pegang sandaran kursi dengan erat, langkahkan kakimu maju ke depan.",
+          "Satu... dua... dorong perlahan seperti mobil derek yang bertenaga besar!",
+          "Langkah kakimu semakin lurus dan percaya dirimu semakin terpancar indah.",
+          "Alhamdulillah, kamu berhasil melintasi ruang tengah dengan selamat dan gembira!"
       ],
       "skills": [
           "motorik-kasar",
@@ -14168,10 +14168,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak mencabut seluruh jepitan satu per satu dan memasukkannya ke wadah mangkuk."
       ],
       "parentScript": [
-          "\"Ada jepitan warna-warni yang menggigit tepian kardus!\"",
-          "\"Tarik jepitannya kuat-kuat dengan jemari tanganmu: cabut!\"",
-          "\"Lepas satu... masukkan ke mangkuk! Sekarang jepitan yang merah!\"",
-          "\"Tenaga jari-jarimu semakin kuat dan cekatan menyelesaikan misi ini!\""
+          "Ada jepitan warna-warni yang menggigit tepian kardus!",
+          "Tarik jepitannya kuat-kuat dengan jemari tanganmu: cabut!",
+          "Lepas satu... masukkan ke mangkuk! Sekarang jepitan yang merah!",
+          "Tenaga jari-jarimu semakin kuat dan cekatan menyelesaikan misi ini!"
       ],
       "skills": [
           "motorik-halus",
@@ -14207,10 +14207,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak mengangkat cangkir yang tepat untuk menemukan mainan incarannya."
       ],
       "parentScript": [
-          "\"Lihat bolanya masuk ke bawah cangkir warna merah ini ya sayang.\"",
-          "\"Di mana bolanya sekarang? Coba buka salah satu cangkir!\"",
-          "\"Angkat cangkirnya... taraaa! Bolanya ada di sana! Tebakanmu tepat sekali!\"",
-          "\"Daya ingat dan konsentrasi matamu bekerja dengan sangat cemerlang!\""
+          "Lihat bolanya masuk ke bawah cangkir warna merah ini ya sayang.",
+          "Di mana bolanya sekarang? Coba buka salah satu cangkir!",
+          "Angkat cangkirnya... taraaa! Bolanya ada di sana! Tebakanmu tepat sekali!",
+          "Daya ingat dan konsentrasi matamu bekerja dengan sangat cemerlang!"
       ],
       "skills": [
           "kognitif",
@@ -14246,10 +14246,10 @@ export const ACTIVITIES: Activity[] = [
           "Bangkit berdiri tegak kembali dan melangkah memasukkan bola ke dalam keranjang."
       ],
       "parentScript": [
-          "\"Ada bola kaus kaki di lantai: yuk jongkok ambil bolanya!\"",
-          "\"Tekuk lututmu, ambil dengan tanganmu... lalu berdiri tegak kembali!\"",
-          "\"Bawa bolanya ke keranjang: lempar masuk, hap!\"",
-          "\"Otot paha dan pinggulmu semakin kuat terlatih setiap kali kamu berjongkok dan berdiri!\""
+          "Ada bola kaus kaki di lantai: yuk jongkok ambil bolanya!",
+          "Tekuk lututmu, ambil dengan tanganmu... lalu berdiri tegak kembali!",
+          "Bawa bolanya ke keranjang: lempar masuk, hap!",
+          "Otot paha dan pinggulmu semakin kuat terlatih setiap kali kamu berjongkok dan berdiri!"
       ],
       "skills": [
           "motorik-kasar",
@@ -14284,10 +14284,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak melangkah atau melompat kecil menyentuh gelembung dengan jari telunjuk hingga pecah: pop!"
       ],
       "parentScript": [
-          "\"Lihat gelembung bulat melayang indah tertiup angin sepoi-sepoi!\"",
-          "\"Sentuh dengan jarimu sayang: pop! Gelembungnya pecah menjadi butiran air.\"",
-          "\"Tuhan menciptakan udara yang mengalirkan gelembung-gelembung indah ini.\"",
-          "\"Langkah kakimu lincah sekali mengejar ke mana arah gelembung terbang!\""
+          "Lihat gelembung bulat melayang indah tertiup angin sepoi-sepoi!",
+          "Sentuh dengan jarimu sayang: pop! Gelembungnya pecah menjadi butiran air.",
+          "Tuhan menciptakan udara yang mengalirkan gelembung-gelembung indah ini.",
+          "Langkah kakimu lincah sekali mengejar ke mana arah gelembung terbang!"
       ],
       "skills": [
           "visual-tracking",
@@ -14323,10 +14323,10 @@ export const ACTIVITIES: Activity[] = [
           "Bersoraklah gembira saat botol tersenggol bola dan roboh berjatuhan di karpet."
       ],
       "parentScript": [
-          "\"Siap di garis lempar: ayunkan tanganmu ke depan!\"",
-          "\"Gelindingkan bolanya di lantai: srrrk... bumm! Tiga botol roboh bersamaan!\"",
-          "\"Hore, lemparan bolamu tepat sasaran!\"",
-          "\"Yuk kita berdirikan botolnya kembali bersama-sama untuk babak berikutnya.\""
+          "Siap di garis lempar: ayunkan tanganmu ke depan!",
+          "Gelindingkan bolanya di lantai: srrrk... bumm! Tiga botol roboh bersamaan!",
+          "Hore, lemparan bolamu tepat sasaran!",
+          "Yuk kita berdirikan botolnya kembali bersama-sama untuk babak berikutnya."
       ],
       "skills": [
           "motorik-kasar",
@@ -14362,10 +14362,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menirukan gerakan mengelap kaca cermin dengan kedua tangannya."
       ],
       "parentScript": [
-          "\"Ayo bantu Bunda membuat cermin ini berkilau bersih dan jernih.\"",
-          "\"Pegang kain lapmu, gerakkan memutar: putar ke kanan, putar ke kiri!\"",
-          "\"Lihat bayangan wajahmu di cermin tampak semakin jelas dan berseri-seri.\"",
-          "\"Terima kasih asisten cilik Bunda yang rajin dan penuh semangat membantu!\""
+          "Ayo bantu Bunda membuat cermin ini berkilau bersih dan jernih.",
+          "Pegang kain lapmu, gerakkan memutar: putar ke kanan, putar ke kiri!",
+          "Lihat bayangan wajahmu di cermin tampak semakin jelas dan berseri-seri.",
+          "Terima kasih asisten cilik Bunda yang rajin dan penuh semangat membantu!"
       ],
       "skills": [
           "kemandirian",
@@ -14401,10 +14401,10 @@ export const ACTIVITIES: Activity[] = [
           "Ucapkan doa syukur sebelum makan dan nikmati biskuit bersama dalam suasana penuh keakraban."
       ],
       "parentScript": [
-          "\"Kita patahkan biskuit ini jadi dua: satu untuk kamu, satu untuk Bunda.\"",
-          "\"Boleh Bunda minta sepotong biskuit manis ini sayang? Terima kasih banyak!\"",
-          "\"Alhamdulillah atas rezeki makanan lezat dan nikmatnya saling berbagi rezeki.\"",
-          "\"Hatimu dipenuhi rasa dermawan dan kasih sayang yang tulus kepada sesama.\""
+          "Kita patahkan biskuit ini jadi dua: satu untuk kamu, satu untuk Bunda.",
+          "Boleh Bunda minta sepotong biskuit manis ini sayang? Terima kasih banyak!",
+          "Alhamdulillah atas rezeki makanan lezat dan nikmatnya saling berbagi rezeki.",
+          "Hatimu dipenuhi rasa dermawan dan kasih sayang yang tulus kepada sesama."
       ],
       "skills": [
           "sosial-emosional",
@@ -14439,10 +14439,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut anak dengan pelukan hangat saat ia berhasil menemukan posisi Bunda."
       ],
       "parentScript": [
-          "\"Dengarkan suara gemerincing kuncinya: krincing... krincing!\"",
-          "\"Di mana Bunda bersembunyi ya? Ikuti arah bunyinya dengan telingamu.\"",
-          "\"Hore! Kamu berhasil menemukan Bunda di balik sofa ini!\"",
-          "\"Telingamu sangat peka dan langkah kakimu sangat lincah mencari arah!\""
+          "Dengarkan suara gemerincing kuncinya: krincing... krincing!",
+          "Di mana Bunda bersembunyi ya? Ikuti arah bunyinya dengan telingamu.",
+          "Hore! Kamu berhasil menemukan Bunda di balik sofa ini!",
+          "Telingamu sangat peka dan langkah kakimu sangat lincah mencari arah!"
       ],
       "skills": [
           "auditori-spasial",
@@ -14478,10 +14478,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memilah dan meletakkan benda sesuai wadah yang cocok."
       ],
       "parentScript": [
-          "\"Ini sendok bulat untuk sup, dan ini garpu bergerigi untuk buah.\"",
-          "\"Pegang sendok ini, masukkan ke mangkuk biru yang ini ya.\"",
-          "\"Lalu yang bergerigi ini garpu, kumpulkan di mangkuk hijau.\"",
-          "\"Pintar sekali, kamu sudah bisa membedakan bentuk benda dengan sangat cermat!\""
+          "Ini sendok bulat untuk sup, dan ini garpu bergerigi untuk buah.",
+          "Pegang sendok ini, masukkan ke mangkuk biru yang ini ya.",
+          "Lalu yang bergerigi ini garpu, kumpulkan di mangkuk hijau.",
+          "Pintar sekali, kamu sudah bisa membedakan bentuk benda dengan sangat cermat!"
       ],
       "skills": [
           "kognitif",
@@ -14514,10 +14514,10 @@ export const ACTIVITIES: Activity[] = [
           "Bungkukkan badan sesekali seolah sedang menotol biji jagung lezat di tanah."
       ],
       "parentScript": [
-          "\"Ayo jadi anak ayam mungil ciptaan Tuhan yang lucu dan menggemaskan!\"",
-          "\"Angkat tumit kakimu, jalan jinjit kecil-kecil: ciap, ciap, ciap!\"",
-          "\"Sekarang menunduk: totol jagungnya di lantai: tuk, tuk, kenyang!\"",
-          "\"Gerak kakimu lincah sekali dan keseimbangan badanmu semakin mantap!\""
+          "Ayo jadi anak ayam mungil ciptaan Tuhan yang lucu dan menggemaskan!",
+          "Angkat tumit kakimu, jalan jinjit kecil-kecil: ciap, ciap, ciap!",
+          "Sekarang menunduk: totol jagungnya di lantai: tuk, tuk, kenyang!",
+          "Gerak kakimu lincah sekali dan keseimbangan badanmu semakin mantap!"
       ],
       "skills": [
           "motorik-kasar",
@@ -14554,10 +14554,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mengulang menuang air bolak-balik dengan asyik di atas nampan."
       ],
       "parentScript": [
-          "\"Pegang cangkirnya dengan dua tangan yang kuat ya sayang.\"",
-          "\"Miringkan pelan-pelan: currr... airnya mengalir masuk ke mangkuk!\"",
-          "\"Dengar suara gemericik airnya yang segar.\"",
-          "\"Hebat, tangan adik semakin stabil dan pintar mengontrol gerakan!\""
+          "Pegang cangkirnya dengan dua tangan yang kuat ya sayang.",
+          "Miringkan pelan-pelan: currr... airnya mengalir masuk ke mangkuk!",
+          "Dengar suara gemericik airnya yang segar.",
+          "Hebat, tangan adik semakin stabil dan pintar mengontrol gerakan!"
       ],
       "skills": [
           "motorik-halus",
@@ -14594,10 +14594,10 @@ export const ACTIVITIES: Activity[] = [
           "Perhatikan langkah kaki anak yang stabil saat menarik beban mainan di belakangnya."
       ],
       "parentScript": [
-          "\"Kereta api kardus siap berangkat membawa penumpang beruang: tuuut!\"",
-          "\"Pegang talinya erat-erat, langkahkan kakimu maju ke depan.\"",
-          "\"Lihat beruangnya meluncur tenang di belakang langkah kakimu yang gagah!\"",
-          "\"Hebat sekali, kamu masinis cilik yang andal dan bertanggung jawab!\""
+          "Kereta api kardus siap berangkat membawa penumpang beruang: tuuut!",
+          "Pegang talinya erat-erat, langkahkan kakimu maju ke depan.",
+          "Lihat beruangnya meluncur tenang di belakang langkah kakimu yang gagah!",
+          "Hebat sekali, kamu masinis cilik yang andal dan bertanggung jawab!"
       ],
       "skills": [
           "motorik-kasar",
@@ -14630,10 +14630,10 @@ export const ACTIVITIES: Activity[] = [
           "Diskusikan bagaimana sinar matahari ciptaan Tuhan menciptakan bayangan indah yang bergoyang."
       ],
       "parentScript": [
-          "\"Lihat di lantai teras, ada bayangan dedaunan yang bergoyang ditiup angin sejuk.\"",
-          "\"Sentuh bayangannya dengan tanganmu: hap! Bayangannya bergerak ke sana kemari.\"",
-          "\"Matahari pagi ciptaan Tuhan memberikan cahaya terang dan kehangatan bagi bumi kita.\"",
-          "\"Matamu begitu teduh dan penuh rasa kagum memandang keindahan alam sekitar.\""
+          "Lihat di lantai teras, ada bayangan dedaunan yang bergoyang ditiup angin sejuk.",
+          "Sentuh bayangannya dengan tanganmu: hap! Bayangannya bergerak ke sana kemari.",
+          "Matahari pagi ciptaan Tuhan memberikan cahaya terang dan kehangatan bagi bumi kita.",
+          "Matamu begitu teduh dan penuh rasa kagum memandang keindahan alam sekitar."
       ],
       "skills": [
           "visual-tracking",
@@ -14668,10 +14668,10 @@ export const ACTIVITIES: Activity[] = [
           "Ganti posisi cangkir agar anak berbicara ke dalam cangkir dan Bunda mendengarkan."
       ],
       "parentScript": [
-          "\"Kring... kring! Halo, apakah ini anak pintar Bunda?\"",
-          "\"Dengarkan suara Bunda berbisik lewat telepon cangkir ajaib ini ya.\"",
-          "\"Sekarang giliranmu berbicara: katakan halo pada Bunda!\"",
-          "\"Senang sekali mendengar ceritamu yang riang lewat telepon kita!\""
+          "Kring... kring! Halo, apakah ini anak pintar Bunda?",
+          "Dengarkan suara Bunda berbisik lewat telepon cangkir ajaib ini ya.",
+          "Sekarang giliranmu berbicara: katakan halo pada Bunda!",
+          "Senang sekali mendengar ceritamu yang riang lewat telepon kita!"
       ],
       "skills": [
           "bahasa",
@@ -14708,10 +14708,10 @@ export const ACTIVITIES: Activity[] = [
           "Bantu memasang satu jepitan jemuran di atas kain kaus kaki agar tidak terjatuh."
       ],
       "parentScript": [
-          "\"Yuk kita jemur kaus kaki bersih ini seperti Bunda di pagi hari.\"",
-          "\"Gantungkan kaus kakinya di atas tali: luruskan kainnya dengan rapi.\"",
-          "\"Pasang jepitannya di atas kain: klik! Kaus kakinya menempel aman!\"",
-          "\"Alhamdulillah, cucian kaus kaki kita sudah rapi berjajar tertiup angin sejuk.\""
+          "Yuk kita jemur kaus kaki bersih ini seperti Bunda di pagi hari.",
+          "Gantungkan kaus kakinya di atas tali: luruskan kainnya dengan rapi.",
+          "Pasang jepitannya di atas kain: klik! Kaus kakinya menempel aman!",
+          "Alhamdulillah, cucian kaus kaki kita sudah rapi berjajar tertiup angin sejuk."
       ],
       "skills": [
           "kemandirian",
@@ -14748,10 +14748,10 @@ export const ACTIVITIES: Activity[] = [
           "Tunjukkan cara menyendok satu bola kertas dan memindahkannya ke mangkuk B dengan stabil."
       ],
       "parentScript": [
-          "\"Pegang sendok makanmu seperti memegang alat ajaib penangkap bola.\"",
-          "\"Sendok satu bola kertas di mangkuk kiri: angkat perlahan jangan sampai jatuh.\"",
-          "\"Pindahkan ke mangkuk kanan: masukkan! Hore, berhasil satu bola!\"",
-          "\"Konsentrasi dan kesabaran tanganmu sungguh luar biasa!\""
+          "Pegang sendok makanmu seperti memegang alat ajaib penangkap bola.",
+          "Sendok satu bola kertas di mangkuk kiri: angkat perlahan jangan sampai jatuh.",
+          "Pindahkan ke mangkuk kanan: masukkan! Hore, berhasil satu bola!",
+          "Konsentrasi dan kesabaran tanganmu sungguh luar biasa!"
       ],
       "skills": [
           "motorik-halus",
@@ -14786,10 +14786,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak merangkak atau berjongkok mendorong mobil kardus mengikuti garis ubin sampai ujung kamar."
       ],
       "parentScript": [
-          "\"Brum... brum! Mobil kardus kita siap meluncur di jalan tol ubin!\"",
-          "\"Dorong mobilnya lurus di atas garis ya sayang: ngenggg!\"",
-          "\"Awas ada tanjakan karpet di depan, dorong lebih kuat sedikit!\"",
-          "\"Hebat sekali, mobil kardusmu parkir dengan selamat di garasi sofa!\""
+          "Brum... brum! Mobil kardus kita siap meluncur di jalan tol ubin!",
+          "Dorong mobilnya lurus di atas garis ya sayang: ngenggg!",
+          "Awas ada tanjakan karpet di depan, dorong lebih kuat sedikit!",
+          "Hebat sekali, mobil kardusmu parkir dengan selamat di garasi sofa!"
       ],
       "skills": [
           "motorik-kasar",
@@ -14825,10 +14825,10 @@ export const ACTIVITIES: Activity[] = [
           "Tarik selimut ke bawah bersamaan dan lihat dua wajah bahagia tersenyum di cermin: \"Ciluk... baaa!\""
       ],
       "parentScript": [
-          "\"Satu, dua, tiga... kita sembunyi di dalam gua selimut rahasia!\"",
-          "\"Sekarang kita buka bersama-sama: ciluk... baaa!\"",
-          "\"Lihat dua orang tersenyum manis di dalam cermin: Bunda dan kamu sayang!\"",
-          "\"Masya Allah, wajah ceriamu membawa kehangatan dan kebahagiaan bagi seluruh keluarga!\""
+          "Satu, dua, tiga... kita sembunyi di dalam gua selimut rahasia!",
+          "Sekarang kita buka bersama-sama: ciluk... baaa!",
+          "Lihat dua orang tersenyum manis di dalam cermin: Bunda dan kamu sayang!",
+          "Masya Allah, wajah ceriamu membawa kehangatan dan kebahagiaan bagi seluruh keluarga!"
       ],
       "skills": [
           "sosial-emosional",
@@ -14864,10 +14864,10 @@ export const ACTIVITIES: Activity[] = [
           "Jelaskan bahwa air adalah rezeki dari Tuhan yang membuat daun tanaman tumbuh hijau dan segar."
       ],
       "parentScript": [
-          "\"Pegang cangkir airmu dengan hati-hati ya penyayang tanaman cilik.\"",
-          "\"Tuang airnya ke tanah di dekat akar tanaman: kucur... kucur... segar!\"",
-          "\"Lihat tanahnya menyerap air yang sejuk agar bunganya mekar indah.\"",
-          "\"Terima kasih sudah merawat makhluk hidup ciptaan Tuhan dengan penuh kasih sayang!\""
+          "Pegang cangkir airmu dengan hati-hati ya penyayang tanaman cilik.",
+          "Tuang airnya ke tanah di dekat akar tanaman: kucur... kucur... segar!",
+          "Lihat tanahnya menyerap air yang sejuk agar bunganya mekar indah.",
+          "Terima kasih sudah merawat makhluk hidup ciptaan Tuhan dengan penuh kasih sayang!"
       ],
       "skills": [
           "tanggung-jawab",
@@ -14904,10 +14904,10 @@ export const ACTIVITIES: Activity[] = [
           "Dudukkan boneka di atas puncak tumpukan bantal seperti di atas tahta kerajaan empuk."
       ],
       "parentScript": [
-          "\"Ayo kita bangun bukit bantal empuk: satu bantal di bawah!\"",
-          "\"Dua bantal di tengah... dan tiga bantal di atas puncak!\"",
-          "\"Hitung bersama Bunda: satu... dua... tiga bantal bertumpuk rapi!\"",
-          "\"Sekarang beruang kecil boleh duduk istirahat di puncak bantal yang empuk.\""
+          "Ayo kita bangun bukit bantal empuk: satu bantal di bawah!",
+          "Dua bantal di tengah... dan tiga bantal di atas puncak!",
+          "Hitung bersama Bunda: satu... dua... tiga bantal bertumpuk rapi!",
+          "Sekarang beruang kecil boleh duduk istirahat di puncak bantal yang empuk."
       ],
       "skills": [
           "konsep-angka",
@@ -14944,10 +14944,10 @@ export const ACTIVITIES: Activity[] = [
           "Pindahkan spons ke mangkuk kosong dan remas sekuat tenaga hingga air mengucur deras keluar."
       ],
       "parentScript": [
-          "\"Celupkan sponsnya ke dalam air: lihat sponsnya minum air banyak sekali!\"",
-          "\"Angkat ke mangkuk kosong, lalu peras dengan kedua tanganmu: remas kencang!\"",
-          "\"Kucur... kucur... airnya mengalir keluar sampai sponsnya kempes kembali!\"",
-          "\"Otot jemari dan telapak tanganmu semakin kuat dan terlatih luar biasa!\""
+          "Celupkan sponsnya ke dalam air: lihat sponsnya minum air banyak sekali!",
+          "Angkat ke mangkuk kosong, lalu peras dengan kedua tanganmu: remas kencang!",
+          "Kucur... kucur... airnya mengalir keluar sampai sponsnya kempes kembali!",
+          "Otot jemari dan telapak tanganmu semakin kuat dan terlatih luar biasa!"
       ],
       "skills": [
           "motorik-halus",
@@ -14982,10 +14982,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menggunakan kedua telapak tangannya untuk menggulung handuk hingga menjadi silinder rapi."
       ],
       "parentScript": [
-          "\"Koki cilik, mari kita buat kue bolu gulung istimewa dari handuk bersih ini!\"",
-          "\"Pegang tepiannya, gulung ke depan perlahan dengan kedua tanganmu: dorong, gulung!\"",
-          "\"Roti gulung handuknya sudah matang dan berbentuk bulat rapi sempurna.\"",
-          "\"Kedua tanganmu bekerja sama dengan sangat kompak dan berhati-hati.\""
+          "Koki cilik, mari kita buat kue bolu gulung istimewa dari handuk bersih ini!",
+          "Pegang tepiannya, gulung ke depan perlahan dengan kedua tanganmu: dorong, gulung!",
+          "Roti gulung handuknya sudah matang dan berbentuk bulat rapi sempurna.",
+          "Kedua tanganmu bekerja sama dengan sangat kompak dan berhati-hati."
       ],
       "skills": [
           "motorik-halus",
@@ -15020,10 +15020,10 @@ export const ACTIVITIES: Activity[] = [
           "Rentangkan kedua tangan ke samping untuk menjaga keseimbangan tubuh tetap tegak."
       ],
       "parentScript": [
-          "\"Ini rel kereta api lurus di pegunungan: ayo jalan di atas relnya!\"",
-          "\"Pijak talinya dengan telapak kakimu yang peka, rasakan jalurnya di bawah kaki.\"",
-          "\"Rentangkan tanganmu seperti sayap burung yang sedang melayang seimbang.\"",
-          "\"Satu, dua, tiga... sampai di ujung rel dengan selamat! Keseimbanganmu hebat sekali!\""
+          "Ini rel kereta api lurus di pegunungan: ayo jalan di atas relnya!",
+          "Pijak talinya dengan telapak kakimu yang peka, rasakan jalurnya di bawah kaki.",
+          "Rentangkan tanganmu seperti sayap burung yang sedang melayang seimbang.",
+          "Satu, dua, tiga... sampai di ujung rel dengan selamat! Keseimbanganmu hebat sekali!"
       ],
       "skills": [
           "motorik-kasar",
@@ -15061,10 +15061,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak asyik meneteskan air ke kapas dan mengamati air terserap menyebar dengan indah."
       ],
       "parentScript": [
-          "\"Tutup lubang atas sedotan dengan jempolmu yang kuat: tahan airnya!\"",
-          "\"Bawa ke atas kapas, lalu buka jempolmu: tik... tik... menetes!\"",
-          "\"Lihat kapas putihnya menyerap air warna-warni seperti bunga mekar.\"",
-          "\"Jari-jemarimu sungguh sangat teliti mengontrol tetesan air ini!\""
+          "Tutup lubang atas sedotan dengan jempolmu yang kuat: tahan airnya!",
+          "Bawa ke atas kapas, lalu buka jempolmu: tik... tik... menetes!",
+          "Lihat kapas putihnya menyerap air warna-warni seperti bunga mekar.",
+          "Jari-jemarimu sungguh sangat teliti mengontrol tetesan air ini!"
       ],
       "skills": [
           "motorik-halus",
@@ -15101,10 +15101,10 @@ export const ACTIVITIES: Activity[] = [
           "Latih anak menyapa dengan sopan, menyerahkan buah pesanan, dan menerima koin sambil berhitung."
       ],
       "parentScript": [
-          "\"Selamat pagi penjual cilik, buah apa yang segar dan manis hari ini?\"",
-          "\"Bunda mau beli satu buah pisang kuning ini ya, ini uang koinnya: terima kasih!\"",
-          "\"Ucapkan dengan santun: 'Sama-sama Bunda, selamat menikmati buah manis!'\"",
-          "\"Pintar sekali tutur katamu yang santun dan adab berjualanmu yang sangat ramah!\""
+          "Selamat pagi penjual cilik, buah apa yang segar dan manis hari ini?",
+          "Bunda mau beli satu buah pisang kuning ini ya, ini uang koinnya: terima kasih!",
+          "Ucapkan dengan santun: 'Sama-sama Bunda, selamat menikmati buah manis!'",
+          "Pintar sekali tutur katamu yang santun dan adab berjualanmu yang sangat ramah!"
       ],
       "skills": [
           "bahasa",
@@ -15141,10 +15141,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati bagaimana mobil meluncur kencang menuruni tanjakan dan melaju jauh di lantai."
       ],
       "parentScript": [
-          "\"Siap di garis start di puncak bukit kardus: tiga... dua... satu... luncurkan!\"",
-          "\"Wuuush! Mobilnya melesat kencang menuruni tanjakan miring!\"",
-          "\"Gravitasi menarik mobil meluncur ke bawah dengan sangat cepat!\"",
-          "\"Ayo ambil mobilnya lagi di seberang ruangan dan coba luncurkan bersama mobil kedua!\""
+          "Siap di garis start di puncak bukit kardus: tiga... dua... satu... luncurkan!",
+          "Wuuush! Mobilnya melesat kencang menuruni tanjakan miring!",
+          "Gravitasi menarik mobil meluncur ke bawah dengan sangat cepat!",
+          "Ayo ambil mobilnya lagi di seberang ruangan dan coba luncurkan bersama mobil kedua!"
       ],
       "skills": [
           "sebab-akibat",
@@ -15182,10 +15182,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menebak nama benda tersebut sebelum mengeluarkannya untuk pembuktian gembira."
       ],
       "parentScript": [
-          "\"Masukkan tangan kananmu ke dalam kantong misteri rahasia ini sayang.\"",
-          "\"Raba satu benda dengan jemarimu: rasanya keras atau empuk? Bentuknya bulat atau panjang?\"",
-          "\"Tebakanmu sendok makan? Ayo kita tarik keluar bersama: taraaa! Tepat sekali!\"",
-          "\"Jemari tangan dan otak pintarmu bisa melihat bentuk benda hanya lewat sentuhan!\""
+          "Masukkan tangan kananmu ke dalam kantong misteri rahasia ini sayang.",
+          "Raba satu benda dengan jemarimu: rasanya keras atau empuk? Bentuknya bulat atau panjang?",
+          "Tebakanmu sendok makan? Ayo kita tarik keluar bersama: taraaa! Tepat sekali!",
+          "Jemari tangan dan otak pintarmu bisa melihat bentuk benda hanya lewat sentuhan!"
       ],
       "skills": [
           "sensorik-taktil",
@@ -15222,10 +15222,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil bebas berkreasi mencetak lingkaran warna-warni seperti balon-balon indah di udara."
       ],
       "parentScript": [
-          "\"Celupkan bibir tutup botol ke cap warna: satu, dua, angkat!\"",
-          "\"Tekan ke kertas putih: caaap! Lihat ada lingkaran sempurna!\"",
-          "\"Bagus sekali polanya, seperti gelembung udara yang terbang tinggi.\"",
-          "\"Tanganmu sangat kreatif dan terampil mencetak pola rapi!\""
+          "Celupkan bibir tutup botol ke cap warna: satu, dua, angkat!",
+          "Tekan ke kertas putih: caaap! Lihat ada lingkaran sempurna!",
+          "Bagus sekali polanya, seperti gelembung udara yang terbang tinggi.",
+          "Tanganmu sangat kreatif dan terampil mencetak pola rapi!"
       ],
       "skills": [
           "motorik-halus",
@@ -15261,10 +15261,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri sorakan riang saat tiap mainan berhasil bebas dari jeratan selotip."
       ],
       "parentScript": [
-          "\"Pahlawan cilik, mobil dan beruangmu terjebak selotip di lantai!\"",
-          "\"Kupas ujung selotipnya dengan jemarimu yang kuat: tarik kuat-kuat, srrrk!\"",
-          "\"Hore! Satu mobil berhasil diselamatkan dan siap meluncur kembali!\"",
-          "\"Jemari tanganmu bekerja keras pantang menyerah menyelesaikan misi penyelamatan ini!\""
+          "Pahlawan cilik, mobil dan beruangmu terjebak selotip di lantai!",
+          "Kupas ujung selotipnya dengan jemarimu yang kuat: tarik kuat-kuat, srrrk!",
+          "Hore! Satu mobil berhasil diselamatkan dan siap meluncur kembali!",
+          "Jemari tanganmu bekerja keras pantang menyerah menyelesaikan misi penyelamatan ini!"
       ],
       "skills": [
           "motorik-halus",
@@ -15299,10 +15299,10 @@ export const ACTIVITIES: Activity[] = [
           "Lipat sekali lagi dari sisi samping ke tengah sehingga menjadi persegi kecil yang rapi."
       ],
       "parentScript": [
-          "\"Bentangkan kain serbet makanmu sampai halus tanpa kerutan ya.\"",
-          "\"Pegang dua sudut bawah, satukan ke atas: lipat menjadi dua bagian!\"",
-          "\"Usap dengan telapak tanganmu: setrika alami yang membuat lipatannya rapi.\"",
-          "\"Sekarang serbet makan kita sudah rapi dan siap diletakkan di samping piring makan keluarga!\""
+          "Bentangkan kain serbet makanmu sampai halus tanpa kerutan ya.",
+          "Pegang dua sudut bawah, satukan ke atas: lipat menjadi dua bagian!",
+          "Usap dengan telapak tanganmu: setrika alami yang membuat lipatannya rapi.",
+          "Sekarang serbet makan kita sudah rapi dan siap diletakkan di samping piring makan keluarga!"
       ],
       "skills": [
           "kemandirian",
@@ -15338,10 +15338,10 @@ export const ACTIVITIES: Activity[] = [
           "Rasakan keajaiban gelombang suara yang merambat melalui getaran tali ke telinga anak."
       ],
       "parentScript": [
-          "\"Tarik talinya sampai kencang dan lurus ya sayang, jangan sampai kendor.\"",
-          "\"Tempelkan gelas ke telingamu, dengarkan bisikan Bunda: halo anak pintar!\"",
-          "\"Suara Bunda merambat lewat getaran tali langsung ke telingamu!\"",
-          "\"Masya Allah, begitu menakjubkan cara suara bisa merambat melalui benda ciptaan Tuhan!\""
+          "Tarik talinya sampai kencang dan lurus ya sayang, jangan sampai kendor.",
+          "Tempelkan gelas ke telingamu, dengarkan bisikan Bunda: halo anak pintar!",
+          "Suara Bunda merambat lewat getaran tali langsung ke telingamu!",
+          "Masya Allah, begitu menakjubkan cara suara bisa merambat melalui benda ciptaan Tuhan!"
       ],
       "skills": [
           "sains-awal",
@@ -15377,10 +15377,10 @@ export const ACTIVITIES: Activity[] = [
           "Saksikan bersama saat kincir angin berputar kencang menghasilkan hembusan angin sejuk."
       ],
       "parentScript": [
-          "\"Tarik napas panjang dari hidung yang dalam...\"",
-          "\"Lalu hembuskan tiupan bibirmu kencang-kencang: fuuuuh!\"",
-          "\"Lihat baling-baling kincirnya berputar cepat sekali: wusss!\"",
-          "\"Hebat, tiupan napasmu sangat terarah dan kuat!\""
+          "Tarik napas panjang dari hidung yang dalam...",
+          "Lalu hembuskan tiupan bibirmu kencang-kencang: fuuuuh!",
+          "Lihat baling-baling kincirnya berputar cepat sekali: wusss!",
+          "Hebat, tiupan napasmu sangat terarah dan kuat!"
       ],
       "skills": [
           "motorik-oral",
@@ -15416,10 +15416,10 @@ export const ACTIVITIES: Activity[] = [
           "Beri tos hangat di garis akhir penjelajahan dengan wajah berseri-seri."
       ],
       "parentScript": [
-          "\"Penjelajah cilik yang tangguh, siap menembus rintangan terowongan kursi!\"",
-          "\"Merangkak rendah di bawah kursi: tundukkan kepala sedikit, maju terus!\"",
-          "\"Keluar dari terowongan... sekarang melompat melangkahi bantal: hap!\"",
-          "\"Alhamdulillah, rintangan berhasil dilalui dengan kelincahan dan kecerdikan yang hebat!\""
+          "Penjelajah cilik yang tangguh, siap menembus rintangan terowongan kursi!",
+          "Merangkak rendah di bawah kursi: tundukkan kepala sedikit, maju terus!",
+          "Keluar dari terowongan... sekarang melompat melangkahi bantal: hap!",
+          "Alhamdulillah, rintangan berhasil dilalui dengan kelincahan dan kecerdikan yang hebat!"
       ],
       "skills": [
           "motorik-kasar",
@@ -15455,10 +15455,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menirukan pola ketukan secara bergantian seperti obrolan ketukan yang bersahut-sahutan."
       ],
       "parentScript": [
-          "\"Dengarkan ketukan drum panci Bunda: dung... dung... deng!\"",
-          "\"Sekarang giliranmu membalas ketukannya dengan sendok kayumu: ketuk!\"",
-          "\"Irama ketukanmu sangat rapi dan bersemangat seperti musisi cilik profesional!\"",
-          "\"Mari kita mengetuk riang bersama sambil mengiringi dengan ketukan panci ini!\""
+          "Dengarkan ketukan drum panci Bunda: dung... dung... deng!",
+          "Sekarang giliranmu membalas ketukannya dengan sendok kayumu: ketuk!",
+          "Irama ketukanmu sangat rapi dan bersemangat seperti musisi cilik profesional!",
+          "Mari kita mengetuk riang bersama sambil mengiringi dengan ketukan panci ini!"
       ],
       "skills": [
           "auditori",
@@ -15494,10 +15494,10 @@ export const ACTIVITIES: Activity[] = [
           "Langkahkan kaki ke handuk kering dan rasakan sensasi hangat kesat yang mengeringkan telapak kaki."
       ],
       "parentScript": [
-          "\"Langkahkan kedua kakimu di atas handuk basah yang sejuk ini sayang: nyeees!\"",
-          "\"Rasakan air dinginnya menyegarkan telapak kakimu yang mungil.\"",
-          "\"Sekarang melangkah ke handuk kering: gosok-gosok sampai kakimu hangat dan kering kembali!\"",
-          "\"Tuhan menganugerahkan saraf kulit telapak kaki yang luar biasa peka merasakan perbedaan tekstur!\""
+          "Langkahkan kedua kakimu di atas handuk basah yang sejuk ini sayang: nyeees!",
+          "Rasakan air dinginnya menyegarkan telapak kakimu yang mungil.",
+          "Sekarang melangkah ke handuk kering: gosok-gosok sampai kakimu hangat dan kering kembali!",
+          "Tuhan menganugerahkan saraf kulit telapak kaki yang luar biasa peka merasakan perbedaan tekstur!"
       ],
       "skills": [
           "sensorik-taktil",
@@ -15532,10 +15532,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mengangkat kedua tangannya ke depan cahaya dan mencoba membuat bentuk bayangannya sendiri."
       ],
       "parentScript": [
-          "\"Lihat di dinding kamar, ada burung bayangan terbang tinggi di angkasa!\"",
-          "\"Kaitkan kedua jempol tanganmu seperti ini, lalu gerakkan keempat jarimu mengepak pelan.\"",
-          "\"Wah, sekarang ada kupu-kupu bayangan buatanmu yang bergoyang di dinding!\"",
-          "\"Cahaya dan bayangan ciptaan Tuhan sungguh mempesona untuk kita amati bersama.\""
+          "Lihat di dinding kamar, ada burung bayangan terbang tinggi di angkasa!",
+          "Kaitkan kedua jempol tanganmu seperti ini, lalu gerakkan keempat jarimu mengepak pelan.",
+          "Wah, sekarang ada kupu-kupu bayangan buatanmu yang bergoyang di dinding!",
+          "Cahaya dan bayangan ciptaan Tuhan sungguh mempesona untuk kita amati bersama."
       ],
       "skills": [
           "visual",
@@ -15570,10 +15570,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut anak di seberang sungai dengan sorakan bangga dan pelukan hangat."
       ],
       "parentScript": [
-          "\"Lihat ada sungai berair jernih di depan kita: ayo kita seberangi bersama!\"",
-          "\"Tekuk kedua lututmu, ayunkan tangan ke depan: lompat hap!\"",
-          "\"Mendarat dengan dua kaki bersamaan di tanah seberang: seimbang dan aman!\"",
-          "\"Alhamdulillah, kamu berhasil melompati sungai seperti katak kecil yang lincah!\""
+          "Lihat ada sungai berair jernih di depan kita: ayo kita seberangi bersama!",
+          "Tekuk kedua lututmu, ayunkan tangan ke depan: lompat hap!",
+          "Mendarat dengan dua kaki bersamaan di tanah seberang: seimbang dan aman!",
+          "Alhamdulillah, kamu berhasil melompati sungai seperti katak kecil yang lincah!"
       ],
       "skills": [
           "motorik-kasar",
@@ -15608,10 +15608,10 @@ export const ACTIVITIES: Activity[] = [
           "Kumpulkan kulit jeruk di tepi piring dan pisahkan bulir jeruk manis untuk dicicipi bersama."
       ],
       "parentScript": [
-          "\"Pegang buah jeruk bulat ini dengan mantap sayang.\"",
-          "\"Jepit kulit oranyenya dengan jari telunjuk dan jempol: tarik ke luar pelan-pelan!\"",
-          "\"Hmm... harum sekali aroma segar kulit jeruknya ya!\"",
-          "\"Jemari tanganmu sangat terampil dan mandiri mengupas buah!\""
+          "Pegang buah jeruk bulat ini dengan mantap sayang.",
+          "Jepit kulit oranyenya dengan jari telunjuk dan jempol: tarik ke luar pelan-pelan!",
+          "Hmm... harum sekali aroma segar kulit jeruknya ya!",
+          "Jemari tanganmu sangat terampil dan mandiri mengupas buah!"
       ],
       "skills": [
           "motorik-halus",
@@ -15647,10 +15647,10 @@ export const ACTIVITIES: Activity[] = [
           "Saksikan kincir kertas berputar kencang menghasilkan warna-warni yang berputar memikat."
       ],
       "parentScript": [
-          "\"Tarik napas dalam-dalam lewat hidungmu sayang... lalu tiup kincirnya: fuuuuh!\"",
-          "\"Lihat sayap kincirnya berputar cepat seperti baling-baling helikopter!\"",
-          "\"Udara hembusan napasmu yang kuat membuat kincir berputar riang.\"",
-          "\"Tiup lagi sekali lagi, kita buat kincirnya berputar semakin kencang!\""
+          "Tarik napas dalam-dalam lewat hidungmu sayang... lalu tiup kincirnya: fuuuuh!",
+          "Lihat sayap kincirnya berputar cepat seperti baling-baling helikopter!",
+          "Udara hembusan napasmu yang kuat membuat kincir berputar riang.",
+          "Tiup lagi sekali lagi, kita buat kincirnya berputar semakin kencang!"
       ],
       "skills": [
           "motorik-oral",
@@ -15683,10 +15683,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak bergantian menirukan suara bisik rahasia dan suara seruan gembira."
       ],
       "parentScript": [
-          "\"Sssst... sekarang suara bisik rahasia seperti angin malam: halo anak pintar...\"",
-          "\"Sekarang suara lantang penuh semangat seperti matahari terbit: HALO DUNIA!\"",
-          "\"Wah, kamu bisa mengendalikan volume suaramu dari pelan hingga lantang dengan sangat baik!\"",
-          "\"Bibir dan pita suaramu belajar mengontrol nada bicara dengan sangat fleksibel!\""
+          "Sssst... sekarang suara bisik rahasia seperti angin malam: halo anak pintar...",
+          "Sekarang suara lantang penuh semangat seperti matahari terbit: HALO DUNIA!",
+          "Wah, kamu bisa mengendalikan volume suaramu dari pelan hingga lantang dengan sangat baik!",
+          "Bibir dan pita suaramu belajar mengontrol nada bicara dengan sangat fleksibel!"
       ],
       "skills": [
           "kontrol-suara",
@@ -15723,10 +15723,10 @@ export const ACTIVITIES: Activity[] = [
           "Perhatikan riak ombak air dan perahu kertas yang meluncur tenang ke dermaga seberang."
       ],
       "parentScript": [
-          "\"Perahu layar kita siap mengarungi samudra air yang tenang!\"",
-          "\"Tiup bagian belakang perahumu: wuuush! Lihat perahumu meluncur maju!\"",
-          "\"Perahu kertasmu berlayar kencang sekali mendahului perahu Bunda.\"",
-          "\"Alhamdulillah, perahu kita bersandar dengan aman di tepi baskom seberang!\""
+          "Perahu layar kita siap mengarungi samudra air yang tenang!",
+          "Tiup bagian belakang perahumu: wuuush! Lihat perahumu meluncur maju!",
+          "Perahu kertasmu berlayar kencang sekali mendahului perahu Bunda.",
+          "Alhamdulillah, perahu kita bersandar dengan aman di tepi baskom seberang!"
       ],
       "skills": [
           "motorik-oral",
@@ -15762,10 +15762,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memilah sisa bola dan memasukkan ke dalam wadah warna yang sesuai."
       ],
       "parentScript": [
-          "\"Ayo bantu bola-bola ceria ini pulang ke rumah warnanya masing-masing.\"",
-          "\"Pegang bola biru ini: mana rumahnya yang berwarna biru sama? Tepat sekali!\"",
-          "\"Sekarang bola merah: masukkan ke rumah merah! Hore, semua sudah berkumpul rapi!\"",
-          "\"Matamu sangat jeli dan cerdas membedakan warna-warna indah ini!\""
+          "Ayo bantu bola-bola ceria ini pulang ke rumah warnanya masing-masing.",
+          "Pegang bola biru ini: mana rumahnya yang berwarna biru sama? Tepat sekali!",
+          "Sekarang bola merah: masukkan ke rumah merah! Hore, semua sudah berkumpul rapi!",
+          "Matamu sangat jeli dan cerdas membedakan warna-warna indah ini!"
       ],
       "skills": [
           "kognitif",
@@ -15800,10 +15800,10 @@ export const ACTIVITIES: Activity[] = [
           "Lalu melompat kembali ke samping kiri melewati tali dengan riang gembira."
       ],
       "parentScript": [
-          "\"Ada sungai tali kecil di samping kakimu: ayo lompat ke seberang kanan: hap!\"",
-          "\"Sekarang lompat kembali ke seberang kiri: hop! Mendarat dengan dua kaki seimbang!\"",
-          "\"Lompatanmu gesit dan kedua kakimu menolak lantai dengan tenaga yang kuat.\"",
-          "\"Hore! Penjelajah cilik Bunda sangat lincah dan berenergi positif hari ini!\""
+          "Ada sungai tali kecil di samping kakimu: ayo lompat ke seberang kanan: hap!",
+          "Sekarang lompat kembali ke seberang kiri: hop! Mendarat dengan dua kaki seimbang!",
+          "Lompatanmu gesit dan kedua kakimu menolak lantai dengan tenaga yang kuat.",
+          "Hore! Penjelajah cilik Bunda sangat lincah dan berenergi positif hari ini!"
       ],
       "skills": [
           "motorik-kasar",
@@ -15838,10 +15838,10 @@ export const ACTIVITIES: Activity[] = [
           "Kumpulkan benda yang ditemukan ke dalam keranjang dan raba bentuk tepiannya yang melingkar bersama-sama."
       ],
       "parentScript": [
-          "\"Misi rahasia kita hari ini mencari benda-benda yang bentuknya bulat sempurna!\"",
-          "\"Lihat bola itu, apakah bentuknya bulat melingkar? Ya, betul sekali! Masukkan ke keranjang.\"",
-          "\"Apa lagi benda yang bulat di dekat meja? Tutup toples kue! Hebat sekali pengamatanmu!\"",
-          "\"Tuhan menciptakan beraneka ragam bentuk benda di bumi ini dengan sangat indah dan serasi.\""
+          "Misi rahasia kita hari ini mencari benda-benda yang bentuknya bulat sempurna!",
+          "Lihat bola itu, apakah bentuknya bulat melingkar? Ya, betul sekali! Masukkan ke keranjang.",
+          "Apa lagi benda yang bulat di dekat meja? Tutup toples kue! Hebat sekali pengamatanmu!",
+          "Tuhan menciptakan beraneka ragam bentuk benda di bumi ini dengan sangat indah dan serasi."
       ],
       "skills": [
           "kognitif",
@@ -15878,10 +15878,10 @@ export const ACTIVITIES: Activity[] = [
           "Balut kaki boneka yang 'sedang lelah' dengan kain dan beri kata-kata penghiburan yang hangat."
       ],
       "parentScript": [
-          "\"Selamat pagi dokter hewan yang baik hati! Kucing kecil ini butuh pemeriksaan.\"",
-          "\"Dengarkan detak jantungnya dengan sendok periksa: deg... deg... sehat sekali!\"",
-          "\"Balut kakinya dengan kain lembut ini agar terasa hangat dan nyaman istirahat.\"",
-          "\"Menyayangi dan merawat hewan ciptaan Tuhan adalah perbuatan mulia yang sangat terpuji.\""
+          "Selamat pagi dokter hewan yang baik hati! Kucing kecil ini butuh pemeriksaan.",
+          "Dengarkan detak jantungnya dengan sendok periksa: deg... deg... sehat sekali!",
+          "Balut kakinya dengan kain lembut ini agar terasa hangat dan nyaman istirahat.",
+          "Menyayangi dan merawat hewan ciptaan Tuhan adalah perbuatan mulia yang sangat terpuji."
       ],
       "skills": [
           "sosial-emosional",
@@ -15917,10 +15917,10 @@ export const ACTIVITIES: Activity[] = [
           "Dudukkan figur mainan kecil di dalam rumah yang sudah selesai dibangun."
       ],
       "parentScript": [
-          "\"Ayo arsitek cilik, kita bangun rumah yang kokoh dan nyaman untuk keluarga mainan.\"",
-          "\"Pasang dindingnya tegak lurus di empat sudut: satu, dua, tiga, empat!\"",
-          "\"Sekarang taruh atap segitiganya di puncak atas: pas sekali seperti rumah kita!\"",
-          "\"Alhamdulillah, rumah buatanmu berdiri tegak, indah, dan penuh kenyamanan!\""
+          "Ayo arsitek cilik, kita bangun rumah yang kokoh dan nyaman untuk keluarga mainan.",
+          "Pasang dindingnya tegak lurus di empat sudut: satu, dua, tiga, empat!",
+          "Sekarang taruh atap segitiganya di puncak atas: pas sekali seperti rumah kita!",
+          "Alhamdulillah, rumah buatanmu berdiri tegak, indah, dan penuh kenyamanan!"
       ],
       "skills": [
           "spasial",
@@ -15955,10 +15955,10 @@ export const ACTIVITIES: Activity[] = [
           "Rentangkan kedua tangan ke samping untuk menjaga keseimbangan badan tetap stabil."
       ],
       "parentScript": [
-          "\"Lihat jalan setapak di pegunungan ini berkelok-kelok tajam!\"",
-          "\"Angkat tumitmu tinggi-tinggi, jalan jinjit mengikuti setiap sudut belokan: belok kanan, belok kiri!\"",
-          "\"Keseimbangan tubuhmu sangat prima dan pandang matamu fokus mengarahkan langkah kakimu.\"",
-          "\"Hore! Berhasil sampai di puncak garis finis dengan sangat anggun dan tangkas!\""
+          "Lihat jalan setapak di pegunungan ini berkelok-kelok tajam!",
+          "Angkat tumitmu tinggi-tinggi, jalan jinjit mengikuti setiap sudut belokan: belok kanan, belok kiri!",
+          "Keseimbangan tubuhmu sangat prima dan pandang matamu fokus mengarahkan langkah kakimu.",
+          "Hore! Berhasil sampai di puncak garis finis dengan sangat anggun dan tangkas!"
       ],
       "skills": [
           "motorik-kasar",
@@ -15994,10 +15994,10 @@ export const ACTIVITIES: Activity[] = [
           "Bimbing anak menggosokkan sisi samping krayon secara mendatar di atas kertas hingga pola tulang daun muncul jelas."
       ],
       "parentScript": [
-          "\"Letakkan kertas di atas daun, pegang kertasnya erat-erat agar tidak bergeser ya.\"",
-          "\"Gosokkan krayon secara mendatar: srrrk... srrrk! Lihat apa yang muncul di kertas!\"",
-          "\"Garis-garis tulang daunnya tercetak ajaib seperti lukisan rahasia!\"",
-          "\"Masya Allah, begitu teratur dan indahnya pola tulang daun ciptaan Tuhan yang kita jiplak ini!\""
+          "Letakkan kertas di atas daun, pegang kertasnya erat-erat agar tidak bergeser ya.",
+          "Gosokkan krayon secara mendatar: srrrk... srrrk! Lihat apa yang muncul di kertas!",
+          "Garis-garis tulang daunnya tercetak ajaib seperti lukisan rahasia!",
+          "Masya Allah, begitu teratur dan indahnya pola tulang daun ciptaan Tuhan yang kita jiplak ini!"
       ],
       "skills": [
           "sensorik",
@@ -16034,10 +16034,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memilah seluruh tutup botol ke dalam mangkuk yang warnanya cocok secepat dan seteliti mungkin."
       ],
       "parentScript": [
-          "\"Tiga mangkuk kosong ini menunggu tutup botol warna merah, hijau, dan biru pulang!\"",
-          "\"Pilah dengan kedua tanganmu: merah ke mangkuk kiri, hijau ke tengah, biru ke kanan!\"",
-          "\"Semua tutup botol sudah masuk ke rumah yang tepat tanpa ada yang tertukar!\"",
-          "\"Matamu sangat cermat dan daya analisismu bekerja dengan sangat cepat dan tepat!\""
+          "Tiga mangkuk kosong ini menunggu tutup botol warna merah, hijau, dan biru pulang!",
+          "Pilah dengan kedua tanganmu: merah ke mangkuk kiri, hijau ke tengah, biru ke kanan!",
+          "Semua tutup botol sudah masuk ke rumah yang tepat tanpa ada yang tertukar!",
+          "Matamu sangat cermat dan daya analisismu bekerja dengan sangat cepat dan tepat!"
       ],
       "skills": [
           "kognitif",
@@ -16074,10 +16074,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menata koin pisang di piring dan menyajikannya untuk camilan keluarga yang menyehatkan."
       ],
       "parentScript": [
-          "\"Koki hebat, kita siapkan potongan pisang manis yang kaya vitamin untuk keluarga.\"",
-          "\"Pegang sendok dengan mantap, tekan ke bawah: krek! Terpotong satu koin pisang bulat!\"",
-          "\"Potong lagi satu per satu dengan jarak yang rapi dan teratur.\"",
-          "\"Alhamdulillah, potongan pisang buatan tanganmu siap disantap dengan rasa syukur!\""
+          "Koki hebat, kita siapkan potongan pisang manis yang kaya vitamin untuk keluarga.",
+          "Pegang sendok dengan mantap, tekan ke bawah: krek! Terpotong satu koin pisang bulat!",
+          "Potong lagi satu per satu dengan jarak yang rapi dan teratur.",
+          "Alhamdulillah, potongan pisang buatan tanganmu siap disantap dengan rasa syukur!"
       ],
       "skills": [
           "kemandirian",
@@ -16113,10 +16113,10 @@ export const ACTIVITIES: Activity[] = [
           "Berhenti di setiap sudut ruangan untuk memberi hormat dan memperkenalkan hewan pawai."
       ],
       "parentScript": [
-          "\"Pawai gembira hewan sahabat anak cerdas siap dimulai: jalan tegap maju jalan!\"",
-          "\"Satu dua satu dua... langkah kakimu mantap dan kepalamu terangkat percaya diri!\"",
-          "\"Berhenti di stasiun jendela: sapa pohon-pohon hijau ciptaan Tuhan yang asri!\"",
-          "\"Semangat kepemimpinanmu sangat terpancar dan membawa kegembiraan bagi seisi rumah!\""
+          "Pawai gembira hewan sahabat anak cerdas siap dimulai: jalan tegap maju jalan!",
+          "Satu dua satu dua... langkah kakimu mantap dan kepalamu terangkat percaya diri!",
+          "Berhenti di stasiun jendela: sapa pohon-pohon hijau ciptaan Tuhan yang asri!",
+          "Semangat kepemimpinanmu sangat terpancar dan membawa kegembiraan bagi seisi rumah!"
       ],
       "skills": [
           "motorik-kasar",
@@ -16153,10 +16153,10 @@ export const ACTIVITIES: Activity[] = [
           "Pegang topeng di depan wajah dan ajak anak menyapa Bunda dengan suara karakter topengnya."
       ],
       "parentScript": [
-          "\"Ayo kita gambar senyuman manis dan kumis kucing di topeng kertas ini!\"",
-          "\"Warnai pipinya dengan krayon merah muda yang cerah dan berseri-seri.\"",
-          "\"Pegang di depan wajahmu, intip lewat dua lubang mata: meong! Siapa kucing menggemaskan ini?\"",
-          "\"Kreativitas dan imajinasimu sungguh kaya menghasilkan karya seni yang menghibur!\""
+          "Ayo kita gambar senyuman manis dan kumis kucing di topeng kertas ini!",
+          "Warnai pipinya dengan krayon merah muda yang cerah dan berseri-seri.",
+          "Pegang di depan wajahmu, intip lewat dua lubang mata: meong! Siapa kucing menggemaskan ini?",
+          "Kreativitas dan imajinasimu sungguh kaya menghasilkan karya seni yang menghibur!"
       ],
       "skills": [
           "kreativitas",
@@ -16191,10 +16191,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak membuka kedua tangannya mendekap bola saat bola mencapai puncak pantulan."
       ],
       "parentScript": [
-          "\"Fokuskan pandanganmu ke bola: pantul ke bawah... lalu melambung naik!\"",
-          "\"Buka kedua tanganmu lebar-lebar: tangkap di dada! Haaap!\"",
-          "\"Bagus sekali dekapannya! Bolanya tidak jatuh ke lantai sama sekali.\"",
-          "\"Sekarang pantulkan kembali ke arah Bunda dengan kedua tanganmu yang tangkas!\""
+          "Fokuskan pandanganmu ke bola: pantul ke bawah... lalu melambung naik!",
+          "Buka kedua tanganmu lebar-lebar: tangkap di dada! Haaap!",
+          "Bagus sekali dekapannya! Bolanya tidak jatuh ke lantai sama sekali.",
+          "Sekarang pantulkan kembali ke arah Bunda dengan kedua tanganmu yang tangkas!"
       ],
       "skills": [
           "motorik-kasar",
@@ -16230,10 +16230,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memeriksa apakah susunan warnanya sudah teratur rapi sampai ujung tali."
       ],
       "parentScript": [
-          "\"Kita buat kalung berpola teratur: satu sedotan kuning, satu sedotan hijau.\"",
-          "\"Setelah warna hijau ini, sedotan warna apa yang harus kita pasang?\"",
-          "\"Betul sekali, warna kuning! Masukkan talinya menembus lubang sedotan: srrrk!\"",
-          "\"Ketelitian dan konsentrasi pikiranmu menyelesaikan pola ini sangat membanggakan!\""
+          "Kita buat kalung berpola teratur: satu sedotan kuning, satu sedotan hijau.",
+          "Setelah warna hijau ini, sedotan warna apa yang harus kita pasang?",
+          "Betul sekali, warna kuning! Masukkan talinya menembus lubang sedotan: srrrk!",
+          "Ketelitian dan konsentrasi pikiranmu menyelesaikan pola ini sangat membanggakan!"
       ],
       "skills": [
           "kognitif",
@@ -16271,10 +16271,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memasukkan bola di lubang pipa paling atas dan saksikan bola meluncur cepat keluar ke mangkuk: ting!"
       ],
       "parentScript": [
-          "\"Masukkan bolanya ke lubang pipa atas: luncurkan sayang!\"",
-          "\"Wuuush... bolanya meluncur cepat di dalam terowongan pipa gelap!\"",
-          "\"Pluk! Mendarat tepat di dalam mangkuk penampung! Seru sekali ya!\"",
-          "\"Konstruksi jalur pipa buatanmu bekerja dengan sangat sempurna!\""
+          "Masukkan bolanya ke lubang pipa atas: luncurkan sayang!",
+          "Wuuush... bolanya meluncur cepat di dalam terowongan pipa gelap!",
+          "Pluk! Mendarat tepat di dalam mangkuk penampung! Seru sekali ya!",
+          "Konstruksi jalur pipa buatanmu bekerja dengan sangat sempurna!"
       ],
       "skills": [
           "sebab-akibat",
@@ -16307,10 +16307,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak memimpin cerita dan menambahkan suara kendaraan atau hewan kesukaannya."
       ],
       "parentScript": [
-          "\"Kereta apinya melaju kencang: bagaimana bunyinya sayang? Tuuut... gujes gujes!\"",
-          "\"Di pinggir sawah ada sapi gemuk ciptaan Tuhan sedang makan rumput: moooo!\"",
-          "\"Lalu hujan rintik-rintik turun membasahi bumi: tik tik tik bunyi hujan di atas genting!\"",
-          "\"Pita suaramu sangat ekspresif dan imajinasimu hidup sekali menghidupkan cerita!\""
+          "Kereta apinya melaju kencang: bagaimana bunyinya sayang? Tuuut... gujes gujes!",
+          "Di pinggir sawah ada sapi gemuk ciptaan Tuhan sedang makan rumput: moooo!",
+          "Lalu hujan rintik-rintik turun membasahi bumi: tik tik tik bunyi hujan di atas genting!",
+          "Pita suaramu sangat ekspresif dan imajinasimu hidup sekali menghidupkan cerita!"
       ],
       "skills": [
           "bahasa",
@@ -16348,10 +16348,10 @@ export const ACTIVITIES: Activity[] = [
           "Masukkan boneka beruang dan mobil-mobilan kecil ke dalam rumah kardus untuk bermain peran rumah tangga."
       ],
       "parentScript": [
-          "\"Selamat datang di rumah mungil yang hangat untuk sahabat bonekamu!\"",
-          "\"Gelar karpet kain lembut ini di lantai dalam rumah agar boneka bisa tidur nyenyak.\"",
-          "\"Buka pintu kardusnya: silakan masuk beruang, rumah ini sangat aman dan nyaman!\"",
-          "\"Kreativitasmu mengubah barang bekas menjadi tempat bermain yang penuh kebahagiaan!\""
+          "Selamat datang di rumah mungil yang hangat untuk sahabat bonekamu!",
+          "Gelar karpet kain lembut ini di lantai dalam rumah agar boneka bisa tidur nyenyak.",
+          "Buka pintu kardusnya: silakan masuk beruang, rumah ini sangat aman dan nyaman!",
+          "Kreativitasmu mengubah barang bekas menjadi tempat bermain yang penuh kebahagiaan!"
       ],
       "skills": [
           "kreativitas",
@@ -16387,10 +16387,10 @@ export const ACTIVITIES: Activity[] = [
           "Lanjutkan dengan makanan kedua dan diskusikan keajaiban lidah yang bisa mengecap aneka rasa makanan."
       ],
       "parentScript": [
-          "\"Buka mulutmu sedikit sayang, rasakan di ujung lidahmu: rasa apakah ini?\"",
-          "\"Hmm, manis sekali seperti buah pisang yang ranum di pohon!\"",
-          "\"Sekarang cicipi yang kedua: rasanya gurih dan renyah di gigi.\"",
-          "\"Segala puji bagi Tuhan yang menganugerahkan lidah pengecap sehingga kita bisa menikmati kelezatan rezeki makanan sehat!\""
+          "Buka mulutmu sedikit sayang, rasakan di ujung lidahmu: rasa apakah ini?",
+          "Hmm, manis sekali seperti buah pisang yang ranum di pohon!",
+          "Sekarang cicipi yang kedua: rasanya gurih dan renyah di gigi.",
+          "Segala puji bagi Tuhan yang menganugerahkan lidah pengecap sehingga kita bisa menikmati kelezatan rezeki makanan sehat!"
       ],
       "skills": [
           "sensorik-pengecap",
@@ -16427,10 +16427,10 @@ export const ACTIVITIES: Activity[] = [
           "Mainkan pola ketukan sederhana bersama-sama yang berpadu indah."
       ],
       "parentScript": [
-          "\"Alat dapur kita hari ini berubah menjadi sumber bunyi yang seru!\"",
-          "\"Ketuk panci: dung! Ketuk mangkuk: tong! Ketuk gelas: ting!\"",
-          "\"Dengarkan bagaimana bunyinya berpadu harmonis saat kita ketuk bersamaan.\"",
-          "\"Pendengaranmu peka dan ketukan tanganmu sangat selaras!\""
+          "Alat dapur kita hari ini berubah menjadi sumber bunyi yang seru!",
+          "Ketuk panci: dung! Ketuk mangkuk: tong! Ketuk gelas: ting!",
+          "Dengarkan bagaimana bunyinya berpadu harmonis saat kita ketuk bersamaan.",
+          "Pendengaranmu peka dan ketukan tanganmu sangat selaras!"
       ],
       "skills": [
           "auditori",
@@ -16467,10 +16467,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mencetak hiasan di atas pancake menggunakan garpu plastik atau tutup botol."
       ],
       "parentScript": [
-          "\"Remas adonan tepung kenyal ini dengan kedua telapak tanganmu: tekan, pipihkan!\"",
-          "\"Lihat bentuknya sekarang bulat pipih seperti kue pancake yang lezat.\"",
-          "\"Cetak pola garis di atasnya dengan garpu plastik: tekan perlahan membentuk motif cantik!\"",
-          "\"Kekuatan jemari dan imajinasi kulinermu sangat memikat hati Bunda!\""
+          "Remas adonan tepung kenyal ini dengan kedua telapak tanganmu: tekan, pipihkan!",
+          "Lihat bentuknya sekarang bulat pipih seperti kue pancake yang lezat.",
+          "Cetak pola garis di atasnya dengan garpu plastik: tekan perlahan membentuk motif cantik!",
+          "Kekuatan jemari dan imajinasi kulinermu sangat memikat hati Bunda!"
       ],
       "skills": [
           "motorik-halus",
@@ -16507,10 +16507,10 @@ export const ACTIVITIES: Activity[] = [
           "Tunjukkan cara menggulung kedua kaus kaki menjadi bulatan donat rapi untuk disimpan di keranjang."
       ],
       "parentScript": [
-          "\"Detektif cilik, ada kaus kaki yang terpisah dari sahabat kembarnya!\"",
-          "\"Lihat kaus kaki bergaris biru ini: mana pasangannya yang bermotif sama persis?\"",
-          "\"Tepat sekali! Keduanya kembar dan saling melengkapi!\"",
-          "\"Sekarang gulung keduanya jadi bola donat rapi: putar dan kunci lipatannya!\""
+          "Detektif cilik, ada kaus kaki yang terpisah dari sahabat kembarnya!",
+          "Lihat kaus kaki bergaris biru ini: mana pasangannya yang bermotif sama persis?",
+          "Tepat sekali! Keduanya kembar dan saling melengkapi!",
+          "Sekarang gulung keduanya jadi bola donat rapi: putar dan kunci lipatannya!"
       ],
       "skills": [
           "kognitif",
@@ -16544,10 +16544,10 @@ export const ACTIVITIES: Activity[] = [
           "Tingkatkan kecepatan seruan menjadi sangat cepat di babak kedua sambil tertawa gembira bersama."
       ],
       "parentScript": [
-          "\"Kepala, pundak, lutut, kaki, lutut, kaki! Sentuh dengan kedua tanganmu!\"",
-          "\"Mata, telinga, mulut, dan hidung: ciptaan Tuhan yang sangat sempurna dan lengkap!\"",
-          "\"Sekarang babak kilat super cepat: kepala pundak lutut kaki! Jangan sampai salah sentuh ya!\"",
-          "\"Konsentrasi gerakmu sangat kilat dan koordinasi tubuhmu luar biasa tangkas!\""
+          "Kepala, pundak, lutut, kaki, lutut, kaki! Sentuh dengan kedua tanganmu!",
+          "Mata, telinga, mulut, dan hidung: ciptaan Tuhan yang sangat sempurna dan lengkap!",
+          "Sekarang babak kilat super cepat: kepala pundak lutut kaki! Jangan sampai salah sentuh ya!",
+          "Konsentrasi gerakmu sangat kilat dan koordinasi tubuhmu luar biasa tangkas!"
       ],
       "skills": [
           "kesadaran-tubuh",
@@ -16584,10 +16584,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memutar dan mencocokkan garis gambar hingga rumah terbentuk utuh kembali."
       ],
       "parentScript": [
-          "\"Lihat gambar rumah ini terbagi menjadi tiga kepingan puzzle misteri.\"",
-          "\"Mana bagian atap segitiganya? Pasang di bagian paling atas ya sayang.\"",
-          "\"Lalu pasang bagian dinding pintu di tengah, dan halaman rumput di bawah.\"",
-          "\"Alhamdulillah, ketiga kepingan bersatu pas dan gambar rumah kembali utuh sempurna!\""
+          "Lihat gambar rumah ini terbagi menjadi tiga kepingan puzzle misteri.",
+          "Mana bagian atap segitiganya? Pasang di bagian paling atas ya sayang.",
+          "Lalu pasang bagian dinding pintu di tengah, dan halaman rumput di bawah.",
+          "Alhamdulillah, ketiga kepingan bersatu pas dan gambar rumah kembali utuh sempurna!"
       ],
       "skills": [
           "pemecahan-masalah",
@@ -16622,10 +16622,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menumpuk kotak berikutnya yang berukuran lebih kecil hingga membentuk piramida mengerucut di puncak."
       ],
       "parentScript": [
-          "\"Mana kotak yang paling besar dan kuat? Letakkan di lantai sebagai fondasi dasar.\"",
-          "\"Bandingkan dua kotak ini, mana yang ukurannya sedang? Pasang di tingkat kedua!\"",
-          "\"Terakhir, letakkan kotak yang paling mungil di pucuk paling atas: seimbang!\"",
-          "\"Piramida tanggamu berdiri sangat tegak dan urutan ukuranmu sangat tepat logis!\""
+          "Mana kotak yang paling besar dan kuat? Letakkan di lantai sebagai fondasi dasar.",
+          "Bandingkan dua kotak ini, mana yang ukurannya sedang? Pasang di tingkat kedua!",
+          "Terakhir, letakkan kotak yang paling mungil di pucuk paling atas: seimbang!",
+          "Piramida tanggamu berdiri sangat tegak dan urutan ukuranmu sangat tepat logis!"
       ],
       "skills": [
           "kognitif",
@@ -16661,10 +16661,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menempelkan serpihan kertas sobekan di sepanjang garis lengkung menggunakan sedikit lem rumahan atau selotip bolak-balik."
       ],
       "parentScript": [
-          "\"Robek kertasnya kecil-kecil dengan jemari tanganmu: srrk... kepingan kecil warna-warni!\"",
-          "\"Sekarang tempelkan serpihan kertas merah di garis lengkung pertama pelangi.\"",
-          "\"Lalu tempelkan warna kuning dan biru di bawahnya: Masya Allah indahnya pelangi buatanmu!\"",
-          "\"Tuhan menciptakan pelangi di langit setelah hujan sebagai tanda keindahan alam yang menakjubkan.\""
+          "Robek kertasnya kecil-kecil dengan jemari tanganmu: srrk... kepingan kecil warna-warni!",
+          "Sekarang tempelkan serpihan kertas merah di garis lengkung pertama pelangi.",
+          "Lalu tempelkan warna kuning dan biru di bawahnya: Masya Allah indahnya pelangi buatanmu!",
+          "Tuhan menciptakan pelangi di langit setelah hujan sebagai tanda keindahan alam yang menakjubkan."
       ],
       "skills": [
           "motorik-halus",
@@ -16702,10 +16702,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak mengusap nampan dengan gerakan melingkar sampai permukaan nampan benar-benar kering dan kesat."
       ],
       "parentScript": [
-          "\"Ada sedikit tumpahan air di atas nampan: asisten cilik siap membersihkan!\"",
-          "\"Tekan kain lapmu di atas air: nyesss! Airnya langsung terserap ke serat kain.\"",
-          "\"Gosok permukaannya memutar: usap ke kanan, usap ke kiri sampai kering kesat.\"",
-          "\"Alhamdulillah, nampannya kembali bersih mengilap berkat ketelitian dan tanggung jawabmu!\""
+          "Ada sedikit tumpahan air di atas nampan: asisten cilik siap membersihkan!",
+          "Tekan kain lapmu di atas air: nyesss! Airnya langsung terserap ke serat kain.",
+          "Gosok permukaannya memutar: usap ke kanan, usap ke kiri sampai kering kesat.",
+          "Alhamdulillah, nampannya kembali bersih mengilap berkat ketelitian dan tanggung jawabmu!"
       ],
       "skills": [
           "kemandirian",
@@ -16743,10 +16743,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menyentuh salah satu kepalan tangan Bunda untuk membuka dan membuktikan tebakannya."
       ],
       "parentScript": [
-          "\"Perhatikan kancing ini baik-baik... sekarang Bunda sembunyikan di belakang punggung: simsalabim!\"",
-          "\"Dua tangan terkepal di depanmu: mana tangan yang menyimpan kancing ajaib?\"",
-          "\"Sentuh kepalan tangan pilihanmu: buka jemarinya... taraaa! Tebakanmu tepat sekali!\"",
-          "\"Sekarang giliranmu menyembunyikan kancing di tanganmu untuk ditebak Bunda!\""
+          "Perhatikan kancing ini baik-baik... sekarang Bunda sembunyikan di belakang punggung: simsalabim!",
+          "Dua tangan terkepal di depanmu: mana tangan yang menyimpan kancing ajaib?",
+          "Sentuh kepalan tangan pilihanmu: buka jemarinya... taraaa! Tebakanmu tepat sekali!",
+          "Sekarang giliranmu menyembunyikan kancing di tanganmu untuk ditebak Bunda!"
       ],
       "skills": [
           "kognitif",
@@ -16782,10 +16782,10 @@ export const ACTIVITIES: Activity[] = [
           "Lepaskan pegangan balon dan biarkan balon meluncur terbang berputar di udara mengeluarkan bunyi 'pfrrr' yang lucu hingga kempis di lantai."
       ],
       "parentScript": [
-          "\"Lihat balon ini terisi udara yang padat: bersiap untuk terbang ke angkasa!\"",
-          "\"Tiga, dua, satu: lepas! Wuuush... pfrrr! Balonnya meluncur berputar-putar di udara!\"",
-          "\"Udara di dalamnya mendorong balon melesat cepat ke langit-langit kamar!\"",
-          "\"Ayo kejar di mana balonnya mendarat di karpet, kita tiup sekali lagi!\""
+          "Lihat balon ini terisi udara yang padat: bersiap untuk terbang ke angkasa!",
+          "Tiga, dua, satu: lepas! Wuuush... pfrrr! Balonnya meluncur berputar-putar di udara!",
+          "Udara di dalamnya mendorong balon melesat cepat ke langit-langit kamar!",
+          "Ayo kejar di mana balonnya mendarat di karpet, kita tiup sekali lagi!"
       ],
       "skills": [
           "sebab-akibat",
@@ -16822,10 +16822,10 @@ export const ACTIVITIES: Activity[] = [
           "Minta anak mengarahkan teropongnya melihat burung di pohon, awan di langit, atau bunga mekar di pagar."
       ],
       "parentScript": [
-          "\"Kalungkan teropong penjelajahmu: siap mengamati keindahan alam sekitar!\"",
-          "\"Dekatkan ke kedua matamu, lihat ke arah pohon mangga di seberang jalan.\"",
-          "\"Ada burung kecil ciptaan Tuhan sedang hinggap di dahan sambil berkicau riang!\"",
-          "\"Teropong buatanmu membuat pengamatanmu semakin fokus dan penuh rasa syukur!\""
+          "Kalungkan teropong penjelajahmu: siap mengamati keindahan alam sekitar!",
+          "Dekatkan ke kedua matamu, lihat ke arah pohon mangga di seberang jalan.",
+          "Ada burung kecil ciptaan Tuhan sedang hinggap di dahan sambil berkicau riang!",
+          "Teropong buatanmu membuat pengamatanmu semakin fokus dan penuh rasa syukur!"
       ],
       "skills": [
           "visual-fokus",
@@ -16861,10 +16861,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak meraba garis bentuk huruf tersebut dan menggoyangkan nampan lembut untuk menghapus dan menulis huruf baru."
       ],
       "parentScript": [
-          "\"Rasakan tekstur butiran garam yang halus dan sejuk di ujung jarimu sayang.\"",
-          "\"Tarik jarimu dari atas ke bawah: buat garis tegak huruf awal namamu!\"",
-          "\"Lihat nampan gelap di bawahnya mengintip membentuk huruf yang sangat tegas dan indah.\"",
-          "\"Jemari tanganmu semakin siap dan mantap berlatih menulis dengan penuh percaya diri!\""
+          "Rasakan tekstur butiran garam yang halus dan sejuk di ujung jarimu sayang.",
+          "Tarik jarimu dari atas ke bawah: buat garis tegak huruf awal namamu!",
+          "Lihat nampan gelap di bawahnya mengintip membentuk huruf yang sangat tegas dan indah.",
+          "Jemari tanganmu semakin siap dan mantap berlatih menulis dengan penuh percaya diri!"
       ],
       "skills": [
           "motorik-halus",
@@ -16898,10 +16898,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak memotong mengikuti lekukan garis gelombang dengan memutar posisi kertas secara luwes."
       ],
       "parentScript": [
-          "\"Pegang guntingmu dengan mantap: jempol di lubang atas, dua jari di lubang bawah.\"",
-          "\"Buka mulut guntingnya, potong ikuti garis ombak: belok ke atas, lalu belok ke bawah!\"",
-          "\"Tangan kirimu memutar kertas dengan sangat luwes mengimbangi gerakan gunting.\"",
-          "\"Potongan ombak buatanmu sangat rapi dan koordinasi kedua tanganmu luar biasa matang!\""
+          "Pegang guntingmu dengan mantap: jempol di lubang atas, dua jari di lubang bawah.",
+          "Buka mulut guntingnya, potong ikuti garis ombak: belok ke atas, lalu belok ke bawah!",
+          "Tangan kirimu memutar kertas dengan sangat luwes mengimbangi gerakan gunting.",
+          "Potongan ombak buatanmu sangat rapi dan koordinasi kedua tanganmu luar biasa matang!"
       ],
       "skills": [
           "motorik-halus",
@@ -16937,10 +16937,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati bersama bagaimana air merah merambat naik menembus serat tisu dan perlahan menetes ke gelas B."
       ],
       "parentScript": [
-          "\"Lihat keajaiban sains air berjalan di jembatan tisu ini sayang!\"",
-          "\"Air merahnya merambat naik melawan gravitasi menyusuri pori-pori halus tisu.\"",
-          "\"Serat tisu menyerap air dan mengalirkannya menetes pelan ke gelas kosong di sebelahnya.\"",
-          "\"Masya Allah, begitu sempurna hukum alam yang Tuhan ciptakan pada sifat zat cair dan serat!\""
+          "Lihat keajaiban sains air berjalan di jembatan tisu ini sayang!",
+          "Air merahnya merambat naik melawan gravitasi menyusuri pori-pori halus tisu.",
+          "Serat tisu menyerap air dan mengalirkannya menetes pelan ke gelas kosong di sebelahnya.",
+          "Masya Allah, begitu sempurna hukum alam yang Tuhan ciptakan pada sifat zat cair dan serat!"
       ],
       "skills": [
           "sains-awal",
@@ -16977,10 +16977,10 @@ export const ACTIVITIES: Activity[] = [
           "Bunda berbelanja dan anak bertugas mencocokkan harga, menghitung total belanjaan, dan memberikan ucapan terima kasih."
       ],
       "parentScript": [
-          "\"Selamat datang di supermarket cilik yang lengkap dan rapi!\"",
-          "\"Bunda mau beli satu kotak sereal seharga 3 koin dan sabun seharga 2 koin.\"",
-          "\"Berapa total semuanya anak pintar? Tiga ditambah dua sama dengan... lima!\"",
-          "\"Ini uang lima koinnya. Pelayanan tokomu sangat jujur, teliti, dan menyenangkan!\""
+          "Selamat datang di supermarket cilik yang lengkap dan rapi!",
+          "Bunda mau beli satu kotak sereal seharga 3 koin dan sabun seharga 2 koin.",
+          "Berapa total semuanya anak pintar? Tiga ditambah dua sama dengan... lima!",
+          "Ini uang lima koinnya. Pelayanan tokomu sangat jujur, teliti, dan menyenangkan!"
       ],
       "skills": [
           "kognitif",
@@ -17013,10 +17013,10 @@ export const ACTIVITIES: Activity[] = [
           "Tantang anak mempraktikkan ketiga gerakan tersebut secara berurutan dan persis sama tanpa ada yang tertukar."
       ],
       "parentScript": [
-          "\"Perhatikan kode gerak rahasia Bunda: lompat... putar badan... sentuh lantai!\"",
-          "\"Sekarang giliranmu: ulangi ketiga gerakan itu dalam satu rangkaian gerak!\"",
-          "\"Lompat, putar, sentuh lantai: tepat sekali urutannya!\"",
-          "\"Daya ingat memorimu tajam sekali dan koordinasi tubuhmu sangat cekatan!\""
+          "Perhatikan kode gerak rahasia Bunda: lompat... putar badan... sentuh lantai!",
+          "Sekarang giliranmu: ulangi ketiga gerakan itu dalam satu rangkaian gerak!",
+          "Lompat, putar, sentuh lantai: tepat sekali urutannya!",
+          "Daya ingat memorimu tajam sekali dan koordinasi tubuhmu sangat cekatan!"
       ],
       "skills": [
           "motorik-kasar",
@@ -17051,10 +17051,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menggambar pintu, jendela, dan bunga di dinding rumah kertasnya."
       ],
       "parentScript": [
-          "\"Lipat kertas perseginya tepat di garis tengah, setrika lipatannya dengan jari telunjukmu: sreeek!\"",
-          "\"Buka atap segitiganya ke arah luar: lihat sekarang sudah punya atap pelindung dari hujan!\"",
-          "\"Gambarkan pintu dan jendela dengan krayon agar cahaya matahari bisa masuk ke dalam rumah.\"",
-          "\"Ketelitian jemarimu dan keindahan rumah kertas buatanmu sangat mempesona!\""
+          "Lipat kertas perseginya tepat di garis tengah, setrika lipatannya dengan jari telunjukmu: sreeek!",
+          "Buka atap segitiganya ke arah luar: lihat sekarang sudah punya atap pelindung dari hujan!",
+          "Gambarkan pintu dan jendela dengan krayon agar cahaya matahari bisa masuk ke dalam rumah.",
+          "Ketelitian jemarimu dan keindahan rumah kertas buatanmu sangat mempesona!"
       ],
       "skills": [
           "motorik-halus",
@@ -17088,10 +17088,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati pola sidik tekstur kulit pohon yang tercetak unik di atas kertas gambar."
       ],
       "parentScript": [
-          "\"Pegang batang pohon yang kuat dan kokoh ini dengan kedua telapak tanganmu.\"",
-          "\"Rasakan kulit batangnya yang tebal, melindungi pohon dari panas terik dan hujan.\"",
-          "\"Gosokkan krayon di atas kertas: lihat alur serat pohonnya tercetak jelas sekali!\"",
-          "\"Pohon ciptaan Tuhan yang rindang ini memberi kita oksigen segar dan tempat berteduh yang teduh.\""
+          "Pegang batang pohon yang kuat dan kokoh ini dengan kedua telapak tanganmu.",
+          "Rasakan kulit batangnya yang tebal, melindungi pohon dari panas terik dan hujan.",
+          "Gosokkan krayon di atas kertas: lihat alur serat pohonnya tercetak jelas sekali!",
+          "Pohon ciptaan Tuhan yang rindang ini memberi kita oksigen segar dan tempat berteduh yang teduh."
       ],
       "skills": [
           "sensorik",
@@ -17126,10 +17126,10 @@ export const ACTIVITIES: Activity[] = [
           "Lingkari setiap huruf yang berhasil ditemukan menggunakan spidol warna bersama-sama."
       ],
       "parentScript": [
-          "\"Detektif aksara, misi rahasiamu hari ini mencari huruf 'B' di kotak biskuit ini!\"",
-          "\"Telusuri baris tulisannya dengan jari telunjukmu: jalan perlahan... stop! Ada satu huruf B di sini!\"",
-          "\"Apakah ada huruf B yang lain lagi? Coba cari di bagian bawah kotak!\"",
-          "\"Matamu sangat awas dan pengenalan hurufmu semakin matang dan membanggakan!\""
+          "Detektif aksara, misi rahasiamu hari ini mencari huruf 'B' di kotak biskuit ini!",
+          "Telusuri baris tulisannya dengan jari telunjukmu: jalan perlahan... stop! Ada satu huruf B di sini!",
+          "Apakah ada huruf B yang lain lagi? Coba cari di bagian bawah kotak!",
+          "Matamu sangat awas dan pengenalan hurufmu semakin matang dan membanggakan!"
       ],
       "skills": [
           "bahasa",
@@ -17161,10 +17161,10 @@ export const ACTIVITIES: Activity[] = [
           "Tahan posisi berdiri satu kaki selama hitungan 1 sampai 5 sambil bernapas teratur lewat hidung."
       ],
       "parentScript": [
-          "\"Tegakkan punggungmu, pandang satu titik tenang di depan matamu.\"",
-          "\"Angkat kaki kananmu perlahan, tempelkan di betis kiri: jadilah pohon yang kokoh!\"",
-          "\"Satukan kedua tangan di dada, bernapas tenang lewat hidung: satu... dua... tiga... empat... lima!\"",
-          "\"Keseimbangan tubuh dan ketenangan pikiranmu sungguh luar biasa terkendali!\""
+          "Tegakkan punggungmu, pandang satu titik tenang di depan matamu.",
+          "Angkat kaki kananmu perlahan, tempelkan di betis kiri: jadilah pohon yang kokoh!",
+          "Satukan kedua tangan di dada, bernapas tenang lewat hidung: satu... dua... tiga... empat... lima!",
+          "Keseimbangan tubuh dan ketenangan pikiranmu sungguh luar biasa terkendali!"
       ],
       "skills": [
           "keseimbangan",
@@ -17199,10 +17199,10 @@ export const ACTIVITIES: Activity[] = [
           "Ambil piala boneka dan merayap keluar kembali dengan hati-hati dan penuh kewaspadaan gerak."
       ],
       "parentScript": [
-          "\"Agen rahasia cilik, misi pengamanan ruangan dimulai!\"",
-          "\"Merayap rendah di lantai: awasi benang di atas punggungmu, jangan sampai tersentuh!\"",
-          "\"Raih piala boneka di tengah ruangan dengan tangan kananmu: hap!\"",
-          "\"Kelincahan tubuhmu dan kehati-hatian gerakmu meloloskanmu dari rintangan rumit ini!\""
+          "Agen rahasia cilik, misi pengamanan ruangan dimulai!",
+          "Merayap rendah di lantai: awasi benang di atas punggungmu, jangan sampai tersentuh!",
+          "Raih piala boneka di tengah ruangan dengan tangan kananmu: hap!",
+          "Kelincahan tubuhmu dan kehati-hatian gerakmu meloloskanmu dari rintangan rumit ini!"
       ],
       "skills": [
           "motorik-kasar",
@@ -17239,10 +17239,10 @@ export const ACTIVITIES: Activity[] = [
           "Uji benda di dalam air dan beri tanda centang di kolom tabel hasil pengamatan."
       ],
       "parentScript": [
-          "\"Ilmuwan cilik, mari kita uji sifat benda di dalam air baskom ini.\"",
-          "\"Pegang batu ini: berat dan padat ya. Apa prediksimu? Terapung atau tenggelam?\"",
-          "\"Celupkan perlahan: blup! Batu langsung meluncur ke dasar baskom: tenggelam!\"",
-          "\"Sekarang tutup botol plastik: meluncur mengapung di permukaan air! Analisismu sangat tepat!\""
+          "Ilmuwan cilik, mari kita uji sifat benda di dalam air baskom ini.",
+          "Pegang batu ini: berat dan padat ya. Apa prediksimu? Terapung atau tenggelam?",
+          "Celupkan perlahan: blup! Batu langsung meluncur ke dasar baskom: tenggelam!",
+          "Sekarang tutup botol plastik: meluncur mengapung di permukaan air! Analisismu sangat tepat!"
       ],
       "skills": [
           "sains-awal",
@@ -17277,10 +17277,10 @@ export const ACTIVITIES: Activity[] = [
           "Minta anak mempresentasikan dan menceritakan komik buatannya kepada Ayah atau keluarga."
       ],
       "parentScript": [
-          "\"Komikus cilik, mari kita buat cerita bergambar tentang bunga yang mekar indah.\"",
-          "\"Di kotak pertama: gambar biji kecil di dalam tanah yang subur.\"",
-          "\"Di kotak kedua: rintik hujan ciptaan Tuhan turun menyirami tanah dengan sejuk.\"",
-          "\"Di kotak ketiga: bunga merah mekar berseri-seri! Urutan ceritamu sangat logis dan gambarmu penuh warna!\""
+          "Komikus cilik, mari kita buat cerita bergambar tentang bunga yang mekar indah.",
+          "Di kotak pertama: gambar biji kecil di dalam tanah yang subur.",
+          "Di kotak kedua: rintik hujan ciptaan Tuhan turun menyirami tanah dengan sejuk.",
+          "Di kotak ketiga: bunga merah mekar berseri-seri! Urutan ceritamu sangat logis dan gambarmu penuh warna!"
       ],
       "skills": [
           "kreativitas",
@@ -17315,10 +17315,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menyebutkan angka dengan lantang setiap kali kakinya mendarat di dalam kotak."
       ],
       "parentScript": [
-          "\"Lompat satu kaki ke angka satu: hap! Lompat ke angka dua: hop!\"",
-          "\"Jaga keseimbangan tubuhmu, jangan sampai menginjak garis selotip ya!\"",
-          "\"Sekarang mendarat dua kaki bersamaan di angka empat dan lima: bumm!\"",
-          "\"Kekuatan otot kakimu luar biasa tangguh dan pengenalan angkamu sangat lancar!\""
+          "Lompat satu kaki ke angka satu: hap! Lompat ke angka dua: hop!",
+          "Jaga keseimbangan tubuhmu, jangan sampai menginjak garis selotip ya!",
+          "Sekarang mendarat dua kaki bersamaan di angka empat dan lima: bumm!",
+          "Kekuatan otot kakimu luar biasa tangguh dan pengenalan angkamu sangat lancar!"
       ],
       "skills": [
           "motorik-kasar",
@@ -17354,10 +17354,10 @@ export const ACTIVITIES: Activity[] = [
           "Lanjutkan hingga seluruh strip tersambung membentuk untaian rantai dekorasi yang panjang dan indah."
       ],
       "parentScript": [
-          "\"Satukan ujung kertas pertama membentuk cincin: rekatkan selotipnya dengan rapi!\"",
-          "\"Masukkan strip kedua ke dalam lubang cincin, lalu kunci melingkar: klik tersambung!\"",
-          "\"Rantai kertasmu bertambah panjang dan saling mengait kuat seperti persahabatan kita.\"",
-          "\"Ketelitian jemari tanganmu merangkai rantai hiasan ini sangat mengagumkan!\""
+          "Satukan ujung kertas pertama membentuk cincin: rekatkan selotipnya dengan rapi!",
+          "Masukkan strip kedua ke dalam lubang cincin, lalu kunci melingkar: klik tersambung!",
+          "Rantai kertasmu bertambah panjang dan saling mengait kuat seperti persahabatan kita.",
+          "Ketelitian jemari tanganmu merangkai rantai hiasan ini sangat mengagumkan!"
       ],
       "skills": [
           "motorik-halus",
@@ -17393,10 +17393,10 @@ export const ACTIVITIES: Activity[] = [
           "Turunkan tangan kanan sedikit untuk meniru gerakan timbangan yang miring karena beban lebih berat."
       ],
       "parentScript": [
-          "\"Kedua tanganmu adalah timbangan yang peka dan adil: buka telapak tanganmu lebar-lebar.\"",
-          "\"Tutup matamu, rasakan beratnya di telapak tangan kanan dan kirimu.\"",
-          "\"Mana yang lebih berat menarik tanganmu ke bawah? Betul, buku tebal di tangan kanan!\"",
-          "\"Otot dan indra proprioseptif tubuhmu sangat cerdas menganalisis berat benda!\""
+          "Kedua tanganmu adalah timbangan yang peka dan adil: buka telapak tanganmu lebar-lebar.",
+          "Tutup matamu, rasakan beratnya di telapak tangan kanan dan kirimu.",
+          "Mana yang lebih berat menarik tanganmu ke bawah? Betul, buku tebal di tangan kanan!",
+          "Otot dan indra proprioseptif tubuhmu sangat cerdas menganalisis berat benda!"
       ],
       "skills": [
           "sains-awal",
@@ -17431,10 +17431,10 @@ export const ACTIVITIES: Activity[] = [
           "Ulangi cap sidik jari berulang-ulang hingga pohon dipenuhi dedaunan hijau yang rimbun mempesona."
       ],
       "parentScript": [
-          "\"Tempelkan jempolmu ke warna hijau segar, lalu capkan di dahan pohon: cap, cap!\"",
-          "\"Lihat sidik jarimu yang unik menjadi helai dedaunan yang rimbun dan asri.\"",
-          "\"Setiap manusia memiliki pola sidik jari yang berbeda dan istimewa dari Tuhan.\"",
-          "\"Lukisan pohon buatanmu tampak begitu hidup, teduh, dan penuh keindahan seni!\""
+          "Tempelkan jempolmu ke warna hijau segar, lalu capkan di dahan pohon: cap, cap!",
+          "Lihat sidik jarimu yang unik menjadi helai dedaunan yang rimbun dan asri.",
+          "Setiap manusia memiliki pola sidik jari yang berbeda dan istimewa dari Tuhan.",
+          "Lukisan pohon buatanmu tampak begitu hidup, teduh, dan penuh keindahan seni!"
       ],
       "skills": [
           "kreativitas",
@@ -17467,10 +17467,10 @@ export const ACTIVITIES: Activity[] = [
           "Tepuk tangan setiap kali anak berhasil menemukan kata yang berima merdu."
       ],
       "parentScript": [
-          "\"Yuk kita bermain sajak berima! Bunyi akhirnya harus sama merdu.\"",
-          "\"Kata Bunda: KUCING! Kata apa yang bunyinya mirip di belakangnya?\"",
-          "\"KANCING! Hebat sekali, bunyi 'cing' di belakangnya sama persis!\"",
-          "\"Pendengaran fonemikmu sangat tajam dan kemampuan bahasamu berkembang sangat pesat!\""
+          "Yuk kita bermain sajak berima! Bunyi akhirnya harus sama merdu.",
+          "Kata Bunda: KUCING! Kata apa yang bunyinya mirip di belakangnya?",
+          "KANCING! Hebat sekali, bunyi 'cing' di belakangnya sama persis!",
+          "Pendengaran fonemikmu sangat tajam dan kemampuan bahasamu berkembang sangat pesat!"
       ],
       "skills": [
           "bahasa",
@@ -17507,10 +17507,10 @@ export const ACTIVITIES: Activity[] = [
           "Kagumi bersama ruangan kamar yang kembali rapi, bersih, dan lapang berkat kerja keras anak."
       ],
       "parentScript": [
-          "\"Waktunya tim beres-beres cilik beraksi membuat kamar kembali rapi berkilau!\"",
-          "\"Mobil-mobilan masuk ke kotak garasi, balok susun masuk ke kotak bangunan.\"",
-          "\"Semua mainan kembali ke rumahnya masing-masing dengan teratur dan tertib.\"",
-          "\"Alhamdulillah, kamar kita jadi sangat nyaman dan kamu anak yang penuh tanggung jawab terpuji!\""
+          "Waktunya tim beres-beres cilik beraksi membuat kamar kembali rapi berkilau!",
+          "Mobil-mobilan masuk ke kotak garasi, balok susun masuk ke kotak bangunan.",
+          "Semua mainan kembali ke rumahnya masing-masing dengan teratur dan tertib.",
+          "Alhamdulillah, kamar kita jadi sangat nyaman dan kamu anak yang penuh tanggung jawab terpuji!"
       ],
       "skills": [
           "kemandirian",
@@ -17545,10 +17545,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak menangkap bola dengan dua tangan terbuka, lalu untuk tantangan lanjutan mencoba menangkap dengan satu tangan."
       ],
       "parentScript": [
-          "\"Fokuskan pandangan matamu ke arah lintasan bola yang melambung di udara.\"",
-          "\"Siapkan tanganmu: ayunkan tangan ke depan dan dekap bolanya dengan mantap!\"",
-          "\"Tepat sasaran! Refleks tanganmu cepat dan koordinasi gerakmu sangat cekatan!\"",
-          "\"Sekarang lempar kembali ke dada Bunda dengan ayunan bahu yang terarah!\""
+          "Fokuskan pandangan matamu ke arah lintasan bola yang melambung di udara.",
+          "Siapkan tanganmu: ayunkan tangan ke depan dan dekap bolanya dengan mantap!",
+          "Tepat sasaran! Refleks tanganmu cepat dan koordinasi gerakmu sangat cekatan!",
+          "Sekarang lempar kembali ke dada Bunda dengan ayunan bahu yang terarah!"
       ],
       "skills": [
           "motorik-kasar",
@@ -17582,10 +17582,10 @@ export const ACTIVITIES: Activity[] = [
           "Buka bagian bawah topi dan kenakan di kepala anak sebagai topi kapten kapal yang gagah."
       ],
       "parentScript": [
-          "\"Pegang kertas koran lebarmu: kita lipat menjadi topi nahkoda samudra luas!\"",
-          "\"Lipat sudut segitiganya bertemu di tengah dengan rapi dan setrika garis lipatannya.\"",
-          "\"Tekuk bagian bawahnya ke atas... buka rongganya: pasang di kepalamu!\"",
-          "\"Masya Allah, kapten cilik Bunda tampak sangat gagah dan kreatif memanfaatkan barang bekas!\""
+          "Pegang kertas koran lebarmu: kita lipat menjadi topi nahkoda samudra luas!",
+          "Lipat sudut segitiganya bertemu di tengah dengan rapi dan setrika garis lipatannya.",
+          "Tekuk bagian bawahnya ke atas... buka rongganya: pasang di kepalamu!",
+          "Masya Allah, kapten cilik Bunda tampak sangat gagah dan kreatif memanfaatkan barang bekas!"
       ],
       "skills": [
           "motorik-halus",
@@ -17617,10 +17617,10 @@ export const ACTIVITIES: Activity[] = [
           "Tanyakan juga: \"Kebaikan apa yang sudah kita lakukan untuk orang lain hari ini?\" dan tutup dengan doa bersama."
       ],
       "parentScript": [
-          "\"Mari kita renungkan hal-hal indah yang kita lalui bersama hari ini sayang.\"",
-          "\"Apa kenangan paling membahagiakan yang membuat hatimu bersyukur kepada Tuhan hari ini?\"",
-          "\"Ceritamu sangat menyentuh hati Bunda: membantu teman adalah perbuatan yang sangat mulia.\"",
-          "\"Alhamdulillah atas limpahan hari yang penuh berkah, kesehatan, dan kasih sayang keluarga kita.\""
+          "Mari kita renungkan hal-hal indah yang kita lalui bersama hari ini sayang.",
+          "Apa kenangan paling membahagiakan yang membuat hatimu bersyukur kepada Tuhan hari ini?",
+          "Ceritamu sangat menyentuh hati Bunda: membantu teman adalah perbuatan yang sangat mulia.",
+          "Alhamdulillah atas limpahan hari yang penuh berkah, kesehatan, dan kasih sayang keluarga kita."
       ],
       "skills": [
           "sosial-emosional",
@@ -17655,10 +17655,10 @@ export const ACTIVITIES: Activity[] = [
           "Berikan botolnya dan biarkan anak mengocok sendiri."
       ],
       "parentScript": [
-          "\"Dengar bunyinya: kricik-kricik!\"",
-          "\"Goyang botolnya, goyang!\"",
-          "\"Sekarang giliranmu mengocok botolnya.\"",
-          "\"Asyik ya bunyinya, hore!\""
+          "Dengar bunyinya: kricik-kricik!",
+          "Goyang botolnya, goyang!",
+          "Sekarang giliranmu mengocok botolnya.",
+          "Asyik ya bunyinya, hore!"
       ],
       "skills": [
           "auditori",
@@ -17692,10 +17692,10 @@ export const ACTIVITIES: Activity[] = [
           "Ingatkan dengan lembut agar beras hanya diraba, bukan dimakan."
       ],
       "parentScript": [
-          "\"Lihat, jari Bunda menggambar garis lurus.\"",
-          "\"Sekarang jarimu yang menggambar ya.\"",
-          "\"Halus ya rasanya beras ini.\"",
-          "\"Ingat, berasnya untuk main saja, tidak masuk mulut.\""
+          "Lihat, jari Bunda menggambar garis lurus.",
+          "Sekarang jarimu yang menggambar ya.",
+          "Halus ya rasanya beras ini.",
+          "Ingat, berasnya untuk main saja, tidak masuk mulut."
       ],
       "skills": [
           "sensorik-taktil",
@@ -17729,10 +17729,10 @@ export const ACTIVITIES: Activity[] = [
           "Akhiri dengan memungut beras bersama ke satu tumpukan."
       ],
       "parentScript": [
-          "\"Raup berasnya pakai dua tangan.\"",
-          "\"Tuang perlahan: wus!\"",
-          "\"Coba lagi, kamu pasti bisa.\"",
-          "\"Beres! Kita kumpulkan berasnya bersama.\""
+          "Raup berasnya pakai dua tangan.",
+          "Tuang perlahan: wus!",
+          "Coba lagi, kamu pasti bisa.",
+          "Beres! Kita kumpulkan berasnya bersama."
       ],
       "skills": [
           "motorik-halus",
@@ -17766,10 +17766,10 @@ export const ACTIVITIES: Activity[] = [
           "Keringkan tangan anak setelah selesai bermain."
       ],
       "parentScript": [
-          "\"Aduk pelan-pelan: putar-putar!\"",
-          "\"Lihat airnya berputar mengikuti sendok.\"",
-          "\"Sekarang giliranmu mengaduk.\"",
-          "\"Wah putarannya bagus sekali!\""
+          "Aduk pelan-pelan: putar-putar!",
+          "Lihat airnya berputar mengikuti sendok.",
+          "Sekarang giliranmu mengaduk.",
+          "Wah putarannya bagus sekali!"
       ],
       "skills": [
           "sebab-akibat",
@@ -17803,10 +17803,10 @@ export const ACTIVITIES: Activity[] = [
           "Bergantian: Bunda mengetuk, anak menjawab dengan ketukannya."
       ],
       "parentScript": [
-          "\"Dengar: tok-tok! Sekarang tirukan.\"",
-          "\"Ketuk pelan, lalu ketuk semangat!\"",
-          "\"Giliranmu menjawab ketukan Bunda.\"",
-          "\"Hore, pesta ketukan kita meriah!\""
+          "Dengar: tok-tok! Sekarang tirukan.",
+          "Ketuk pelan, lalu ketuk semangat!",
+          "Giliranmu menjawab ketukan Bunda.",
+          "Hore, pesta ketukan kita meriah!"
       ],
       "skills": [
           "ritme",
@@ -17841,10 +17841,10 @@ export const ACTIVITIES: Activity[] = [
           "Puji kepedulian anak yang merawat bonekanya."
       ],
       "parentScript": [
-          "\"Bonekanya lapar, suapi yuk: am!\"",
-          "\"Satu suap lagi untuk boneka sayang.\"",
-          "\"Bonekanya senang disuapi kamu.\"",
-          "\"Kamu anak penyayang, masyaallah.\""
+          "Bonekanya lapar, suapi yuk: am!",
+          "Satu suap lagi untuk boneka sayang.",
+          "Bonekanya senang disuapi kamu.",
+          "Kamu anak penyayang, masyaallah."
       ],
       "skills": [
           "empati",
@@ -17878,10 +17878,10 @@ export const ACTIVITIES: Activity[] = [
           "Bisikkan \"sst, bonekanya sudah tidur\" sambil tersenyum."
       ],
       "parentScript": [
-          "\"Ayo tidurkan bonekanya: baca doa tidur.\"",
-          "\"Elus pelan, bonekanya mengantuk.\"",
-          "\"Sst, sudah tidur bonekanya.\"",
-          "\"Kamu menidurkan dengan lembut sekali.\""
+          "Ayo tidurkan bonekanya: baca doa tidur.",
+          "Elus pelan, bonekanya mengantuk.",
+          "Sst, sudah tidur bonekanya.",
+          "Kamu menidurkan dengan lembut sekali."
       ],
       "skills": [
           "empati",
@@ -17915,10 +17915,10 @@ export const ACTIVITIES: Activity[] = [
           "Tirukan suara kucing \"meong\" dari boneka saat muncul."
       ],
       "parentScript": [
-          "\"Di mana bonekanya? Cilukba!\"",
-          "\"Sekarang kamu yang menyembunyikan.\"",
-          "\"Bonekanya bersuara: meong-meong!\"",
-          "\"Ketemu! Kamu hebat menemukannya.\""
+          "Di mana bonekanya? Cilukba!",
+          "Sekarang kamu yang menyembunyikan.",
+          "Bonekanya bersuara: meong-meong!",
+          "Ketemu! Kamu hebat menemukannya."
       ],
       "skills": [
           "sosial-emosional",
@@ -17953,10 +17953,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menirukan langkah sambil memegangi bonekanya."
       ],
       "parentScript": [
-          "\"Bonekanya mau jalan, pegangi tangannya.\"",
-          "\"Langkah kecil: satu, dua!\"",
-          "\"Ayo jalan bersama boneka sayang.\"",
-          "\"Langkahmu makin kuat, masyaallah!\""
+          "Bonekanya mau jalan, pegangi tangannya.",
+          "Langkah kecil: satu, dua!",
+          "Ayo jalan bersama boneka sayang.",
+          "Langkahmu makin kuat, masyaallah!"
       ],
       "skills": [
           "motorik-kasar",
@@ -17990,10 +17990,10 @@ export const ACTIVITIES: Activity[] = [
           "Awasi setiap saat dan singkirkan balon bila pecah."
       ],
       "parentScript": [
-          "\"Balonnya terbang! Tepuk agar tidak jatuh.\"",
-          "\"Tepuk pakai dua tangan: plak!\"",
-          "\"Jaga balonnya tetap di udara.\"",
-          "\"Hebat, balonnya melayang lama!\""
+          "Balonnya terbang! Tepuk agar tidak jatuh.",
+          "Tepuk pakai dua tangan: plak!",
+          "Jaga balonnya tetap di udara.",
+          "Hebat, balonnya melayang lama!"
       ],
       "skills": [
           "motorik-kasar",
@@ -18027,10 +18027,10 @@ export const ACTIVITIES: Activity[] = [
           "Rayakan setiap tendangan yang berhasil."
       ],
       "parentScript": [
-          "\"Balonnya datang! Tendang kembali.\"",
-          "\"Tendang pakai kakimu: duar!\"",
-          "\"Balonnya kembali ke Bunda, hore!\"",
-          "\"Tendanganmu makin kuat!\""
+          "Balonnya datang! Tendang kembali.",
+          "Tendang pakai kakimu: duar!",
+          "Balonnya kembali ke Bunda, hore!",
+          "Tendanganmu makin kuat!"
       ],
       "skills": [
           "motorik-kasar",
@@ -18064,10 +18064,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menepuk balon yang turun mendekat."
       ],
       "parentScript": [
-          "\"Lihat balonnya melayang ditiup angin!\"",
-          "\"Raih balonnya, hampir sampai!\"",
-          "\"Wah indahnya balon bergoyang-goyang.\"",
-          "\"Tepuk balonnya yang turun!\""
+          "Lihat balonnya melayang ditiup angin!",
+          "Raih balonnya, hampir sampai!",
+          "Wah indahnya balon bergoyang-goyang.",
+          "Tepuk balonnya yang turun!"
       ],
       "skills": [
           "visual-tracking",
@@ -18101,10 +18101,10 @@ export const ACTIVITIES: Activity[] = [
           "Bergantian peran menjadi tamu dan tuan rumah yang ramah."
       ],
       "parentScript": [
-          "\"Ini rumah kardusmu yang nyaman!\"",
-          "\"Tok-tok! Boleh Bunda bertamu?\"",
-          "\"Silakan masuk, duduk di sini.\"",
-          "\"Kamu tuan rumah yang ramah sekali!\""
+          "Ini rumah kardusmu yang nyaman!",
+          "Tok-tok! Boleh Bunda bertamu?",
+          "Silakan masuk, duduk di sini.",
+          "Kamu tuan rumah yang ramah sekali!"
       ],
       "skills": [
           "pretend-play",
@@ -18140,10 +18140,10 @@ export const ACTIVITIES: Activity[] = [
           "Minta anak mengeluarkan dan menyebut ukurannya."
       ],
       "parentScript": [
-          "\"Lihat dua kardus ini, mana yang besar?\"",
-          "\"Masukkan yang kecil ke dalam yang besar.\"",
-          "\"Sekarang keluarkan lagi, sebut ukurannya.\"",
-          "\"Kamu bisa membedakan besar dan kecil!\""
+          "Lihat dua kardus ini, mana yang besar?",
+          "Masukkan yang kecil ke dalam yang besar.",
+          "Sekarang keluarkan lagi, sebut ukurannya.",
+          "Kamu bisa membedakan besar dan kecil!"
       ],
       "skills": [
           "klasifikasi",
@@ -18177,10 +18177,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak anak merangkak melewati terowongan keluar sisi lain."
       ],
       "parentScript": [
-          "\"Ini terowongan rahasia kita!\"",
-          "\"Merangkak masuk pelan-pelan.\"",
-          "\"Ayo keluar di ujung sana, Bunda tunggu!\"",
-          "\"Berani sekali kamu melewatinya!\""
+          "Ini terowongan rahasia kita!",
+          "Merangkak masuk pelan-pelan.",
+          "Ayo keluar di ujung sana, Bunda tunggu!",
+          "Berani sekali kamu melewatinya!"
       ],
       "skills": [
           "motorik-kasar",
@@ -18215,10 +18215,10 @@ export const ACTIVITIES: Activity[] = [
           "Bergantian memimpin pola ketukan."
       ],
       "parentScript": [
-          "\"Sendok besar bunyinya tung, yang kecil ting!\"",
-          "\"Tirukan pola Bunda: tung-ting-tung-ting.\"",
-          "\"Sekarang kamu yang memimpin ketukan.\"",
-          "\"Ketukan sendok kita kompak sekali!\""
+          "Sendok besar bunyinya tung, yang kecil ting!",
+          "Tirukan pola Bunda: tung-ting-tung-ting.",
+          "Sekarang kamu yang memimpin ketukan.",
+          "Ketukan sendok kita kompak sekali!"
       ],
       "skills": [
           "ritme",
@@ -18253,10 +18253,10 @@ export const ACTIVITIES: Activity[] = [
           "Ulangi sambil menambah jarak garis sedikit."
       ],
       "parentScript": [
-          "\"Taruh sendoknya di telapak tanganmu.\"",
-          "\"Jalan pelan mengikuti garis, jangan sampai jatuh.\"",
-          "\"Fokus ke sendoknya, langkah kecil.\"",
-          "\"Seimbang sekali! Kamu sampai ujung.\""
+          "Taruh sendoknya di telapak tanganmu.",
+          "Jalan pelan mengikuti garis, jangan sampai jatuh.",
+          "Fokus ke sendoknya, langkah kecil.",
+          "Seimbang sekali! Kamu sampai ujung."
       ],
       "skills": [
           "keseimbangan",
@@ -18290,10 +18290,10 @@ export const ACTIVITIES: Activity[] = [
           "Bergantian: anak mengetuk, Bunda menebak."
       ],
       "parentScript": [
-          "\"Dengar baik-baik: tong atau buk?\"",
-          "\"Tutup matamu, Bunda mengetuk sekarang.\"",
-          "\"Betul! Itu bunyi dari lantai.\"",
-          "\"Telingamu tajam sekali!\""
+          "Dengar baik-baik: tong atau buk?",
+          "Tutup matamu, Bunda mengetuk sekarang.",
+          "Betul! Itu bunyi dari lantai.",
+          "Telingamu tajam sekali!"
       ],
       "skills": [
           "diskriminasi-sensorik",
@@ -18328,10 +18328,10 @@ export const ACTIVITIES: Activity[] = [
           "Rayakan menara berdiri lalu biarkan anak merobohkannya dengan gembira."
       ],
       "parentScript": [
-          "\"Urutkan wadahnya dari yang paling besar.\"",
-          "\"Taruh yang besar di bawah, kecil di atas.\"",
-          "\"Menaranya tinggi sekali, hati-hati!\"",
-          "\"Robohkan! Prang! Kita susun lagi.\""
+          "Urutkan wadahnya dari yang paling besar.",
+          "Taruh yang besar di bawah, kecil di atas.",
+          "Menaranya tinggi sekali, hati-hati!",
+          "Robohkan! Prang! Kita susun lagi."
       ],
       "skills": [
           "spasial",
@@ -18366,10 +18366,10 @@ export const ACTIVITIES: Activity[] = [
           "Sebutkan warna setiap tutup yang dipilah."
       ],
       "parentScript": [
-          "\"Tutup merah rumahnya di wadah merah.\"",
-          "\"Warna apa ini? Betul, biru!\"",
-          "\"Pilah semuanya sampai habis.\"",
-          "\"Rapinya! Kamu pandai memilah warna.\""
+          "Tutup merah rumahnya di wadah merah.",
+          "Warna apa ini? Betul, biru!",
+          "Pilah semuanya sampai habis.",
+          "Rapinya! Kamu pandai memilah warna."
       ],
       "skills": [
           "klasifikasi-warna",
@@ -18404,10 +18404,10 @@ export const ACTIVITIES: Activity[] = [
           "Lap tumpahan bersama sebagai bagian main."
       ],
       "parentScript": [
-          "\"Tuang pelan-pelan, jangan sampai tumpah.\"",
-          "\"Fokus ke aliran airnya.\"",
-          "\"Tumpah sedikit tidak apa, kita lap bersama.\"",
-          "\"Tanganmu makin mantap menuang!\""
+          "Tuang pelan-pelan, jangan sampai tumpah.",
+          "Fokus ke aliran airnya.",
+          "Tumpah sedikit tidak apa, kita lap bersama.",
+          "Tanganmu makin mantap menuang!"
       ],
       "skills": [
           "kemandirian",
@@ -18441,10 +18441,10 @@ export const ACTIVITIES: Activity[] = [
           "Berhenti di angka enam dan rayakan."
       ],
       "parentScript": [
-          "\"Ambil satu butir pakai ujung jarimu.\"",
-          "\"Kita hitung: satu, dua, tiga!\"",
-          "\"Alhamdulillah, sudah sampai enam!\"",
-          "\"Jemari mungilmu cekatan sekali.\""
+          "Ambil satu butir pakai ujung jarimu.",
+          "Kita hitung: satu, dua, tiga!",
+          "Alhamdulillah, sudah sampai enam!",
+          "Jemari mungilmu cekatan sekali."
       ],
       "skills": [
           "konsep-angka",
@@ -18478,10 +18478,10 @@ export const ACTIVITIES: Activity[] = [
           "Hapus dengan menggoyang nampan dan buat huruf baru."
       ],
       "parentScript": [
-          "\"Ini huruf depannya namamu, lihat!\"",
-          "\"Ikuti garisnya dengan jarimu.\"",
-          "\"Bagus! Sekarang hapus dan buat lagi.\"",
-          "\"Kamu calon penulis hebat!\""
+          "Ini huruf depannya namamu, lihat!",
+          "Ikuti garisnya dengan jarimu.",
+          "Bagus! Sekarang hapus dan buat lagi.",
+          "Kamu calon penulis hebat!"
       ],
       "skills": [
           "koordinasi-mata-tangan",
@@ -18515,10 +18515,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak menggali tangannya keluar sendiri."
       ],
       "parentScript": [
-          "\"Kubur tanganmu: satu, dua, tiga, hilang!\"",
-          "\"Di mana tanganmu? Cari!\"",
-          "\"Itu dia! Keluar lagi tangannya.\"",
-          "\"Rasanya seru ya main beras?\""
+          "Kubur tanganmu: satu, dua, tiga, hilang!",
+          "Di mana tanganmu? Cari!",
+          "Itu dia! Keluar lagi tangannya.",
+          "Rasanya seru ya main beras?"
       ],
       "skills": [
           "sensorik-taktil",
@@ -18552,10 +18552,10 @@ export const ACTIVITIES: Activity[] = [
           "Bergantian melempar dan menangkap sambil menghitung bersama."
       ],
       "parentScript": [
-          "\"Tangkap balonnya, Bunda lempar sekarang!\"",
-          "\"Bagus! Sekarang lempar balik ke Bunda.\"",
-          "\"Kita hitung: satu, dua, tiga!\"",
-          "\"Seru ya main tangkap-tangkapan balon!\""
+          "Tangkap balonnya, Bunda lempar sekarang!",
+          "Bagus! Sekarang lempar balik ke Bunda.",
+          "Kita hitung: satu, dua, tiga!",
+          "Seru ya main tangkap-tangkapan balon!"
       ],
       "skills": [
           "motorik-kasar",
@@ -18589,10 +18589,10 @@ export const ACTIVITIES: Activity[] = [
           "Lanjutkan lagi beberapa kali sambil tertawa bersama."
       ],
       "parentScript": [
-          "\"Pegang balonnya, kita bergerak!\"",
-          "\"Seruannya berbunyi, diam! Jangan bergerak!\"",
-          "\"Siapa yang masih bergerak? Ketahuan!\"",
-          "\"Seru sekali, main lagi yuk!\""
+          "Pegang balonnya, kita bergerak!",
+          "Seruannya berbunyi, diam! Jangan bergerak!",
+          "Siapa yang masih bergerak? Ketahuan!",
+          "Seru sekali, main lagi yuk!"
       ],
       "skills": [
           "motorik-kasar",
@@ -18626,10 +18626,10 @@ export const ACTIVITIES: Activity[] = [
           "Tirukan suara katak \"kung-kung\" setiap melompat."
       ],
       "parentScript": [
-          "\"Lihat Bunda jadi katak: hop!\"",
-          "\"Jongkok dulu, lalu lompat tinggi!\"",
-          "\"Satu bantal, dua bantal, tiga bantal!\"",
-          "\"Lompatan katakmu jauh sekali!\""
+          "Lihat Bunda jadi katak: hop!",
+          "Jongkok dulu, lalu lompat tinggi!",
+          "Satu bantal, dua bantal, tiga bantal!",
+          "Lompatan katakmu jauh sekali!"
       ],
       "skills": [
           "motorik-kasar",
@@ -18664,10 +18664,10 @@ export const ACTIVITIES: Activity[] = [
           "Ucapkan terima kasih seperti menerima paket sungguhan."
       ],
       "parentScript": [
-          "\"Paket untuk Bunda, tolong antar ya Kurir!\"",
-          "\"Peluk paketnya, antar ke rumah sana.\"",
-          "\"Terima kasih paketnya sudah sampai!\"",
-          "\"Kurir hebat, antar satu paket lagi yuk!\""
+          "Paket untuk Bunda, tolong antar ya Kurir!",
+          "Peluk paketnya, antar ke rumah sana.",
+          "Terima kasih paketnya sudah sampai!",
+          "Kurir hebat, antar satu paket lagi yuk!"
       ],
       "skills": [
           "motorik-kasar",
@@ -18701,10 +18701,10 @@ export const ACTIVITIES: Activity[] = [
           "Bergantian: Bunda menggulingkan, anak menjadi gawang."
       ],
       "parentScript": [
-          "\"Bidik kolong kaki Bunda, gulingkan!\"",
-          "\"Gol! Bolanya masuk kolong!\"",
-          "\"Sekarang Bunda yang menggulingkan.\"",
-          "\"Bidikkanmu tepat sekali!\""
+          "Bidik kolong kaki Bunda, gulingkan!",
+          "Gol! Bolanya masuk kolong!",
+          "Sekarang Bunda yang menggulingkan.",
+          "Bidikkanmu tepat sekali!"
       ],
       "skills": [
           "motorik-kasar",
@@ -18738,10 +18738,10 @@ export const ACTIVITIES: Activity[] = [
           "Ulangi dan bandingkan tebakan dengan hitungan."
       ],
       "parentScript": [
-          "\"Lihat bolanya jatuh, kita hitung pantulannya!\"",
-          "\"Satu! Tebak, masih memantul lagi tidak?\"",
-          "\"Betul tebakanmu, dua kali!\"",
-          "\"Alhamdulillah, hitunganmu tepat!\""
+          "Lihat bolanya jatuh, kita hitung pantulannya!",
+          "Satu! Tebak, masih memantul lagi tidak?",
+          "Betul tebakanmu, dua kali!",
+          "Alhamdulillah, hitunganmu tepat!"
       ],
       "skills": [
           "bahasa",
@@ -18775,10 +18775,10 @@ export const ACTIVITIES: Activity[] = [
           "Tutup dengan boneka sembuh dan ucapkan terima kasih dokter."
       ],
       "parentScript": [
-          "\"Bonekanya sakit perut, tolong jadi dokternya!\"",
-          "\"Periksa dulu, sakitnya di mana?\"",
-          "\"Elus perutnya biar sembuh.\"",
-          "\"Terima kasih Dokter, bonekanya sembuh!\""
+          "Bonekanya sakit perut, tolong jadi dokternya!",
+          "Periksa dulu, sakitnya di mana?",
+          "Elus perutnya biar sembuh.",
+          "Terima kasih Dokter, bonekanya sembuh!"
       ],
       "skills": [
           "imajinasi",
@@ -18813,10 +18813,10 @@ export const ACTIVITIES: Activity[] = [
           "Minta anak menjadi guru yang menyapa setiap murid."
       ],
       "parentScript": [
-          "\"Kumpulkan semua bonekanya, kita buka sekolah!\"",
-          "\"Hitung muridnya: satu, dua, tiga!\"",
+          "Kumpulkan semua bonekanya, kita buka sekolah!",
+          "Hitung muridnya: satu, dua, tiga!",
           "\"Selamat pagi anak-anak!\" kata Bu Guru.",
-          "\"Sekolah bonekamu ramai sekali!\""
+          "Sekolah bonekamu ramai sekali!"
       ],
       "skills": [
           "bahasa",
@@ -18851,10 +18851,10 @@ export const ACTIVITIES: Activity[] = [
           "Lap tumpahan bersama sebagai bagian main."
       ],
       "parentScript": [
-          "\"Tuang pelan-pelan ke botol kecil.\"",
-          "\"Fokus ke aliran airnya.\"",
-          "\"Tumpah sedikit tidak apa, kita lap bersama.\"",
-          "\"Tanganmu makin mantap menuang!\""
+          "Tuang pelan-pelan ke botol kecil.",
+          "Fokus ke aliran airnya.",
+          "Tumpah sedikit tidak apa, kita lap bersama.",
+          "Tanganmu makin mantap menuang!"
       ],
       "skills": [
           "kemandirian",
@@ -18889,10 +18889,10 @@ export const ACTIVITIES: Activity[] = [
           "Bergantian: anak mengocok, Bunda menebak."
       ],
       "parentScript": [
-          "\"Dengar bedanya: plak-plak dan bluk-bluk!\"",
-          "\"Tutup matamu, Bunda mengocok sekarang.\"",
-          "\"Betul! Itu botol yang berisi air.\"",
-          "\"Telingamu tajam sekali!\""
+          "Dengar bedanya: plak-plak dan bluk-bluk!",
+          "Tutup matamu, Bunda mengocok sekarang.",
+          "Betul! Itu botol yang berisi air.",
+          "Telingamu tajam sekali!"
       ],
       "skills": [
           "auditori",
@@ -18926,10 +18926,10 @@ export const ACTIVITIES: Activity[] = [
           "Buka lagi untuk membuktikan tebakan bersama."
       ],
       "parentScript": [
-          "\"Lihat cepat, tutup! Gambar apa tadi?\"",
-          "\"Tebak, hewan atau buah?\"",
-          "\"Buka lagi, betul tebakanmu!\"",
-          "\"Ingatanmu kuat sekali!\""
+          "Lihat cepat, tutup! Gambar apa tadi?",
+          "Tebak, hewan atau buah?",
+          "Buka lagi, betul tebakanmu!",
+          "Ingatanmu kuat sekali!"
       ],
       "skills": [
           "bahasa",
@@ -18964,10 +18964,10 @@ export const ACTIVITIES: Activity[] = [
           "Tutup dengan pujian untuk cerita karangannya."
       ],
       "parentScript": [
-          "\"Coba Bunda dengar ceritamu tentang gambar ini.\"",
-          "\"Lalu apa yang terjadi? Seru!\"",
-          "\"Siapa lagi yang datang? Ceritakan.\"",
-          "\"Masyaallah, pendongeng hebat!\""
+          "Coba Bunda dengar ceritamu tentang gambar ini.",
+          "Lalu apa yang terjadi? Seru!",
+          "Siapa lagi yang datang? Ceritakan.",
+          "Masyaallah, pendongeng hebat!"
       ],
       "skills": [
           "bahasa",
@@ -19001,10 +19001,10 @@ export const ACTIVITIES: Activity[] = [
           "Rayakan piramida berdiri lalu robohkan bersama."
       ],
       "parentScript": [
-          "\"Susun dua di bawah, satu di atas.\"",
-          "\"Pelan-pelan, jangan sampai goyang.\"",
-          "\"Piramidanya jadi! Hore!\"",
-          "\"Robohkan! Prang! Susun lagi yuk.\""
+          "Susun dua di bawah, satu di atas.",
+          "Pelan-pelan, jangan sampai goyang.",
+          "Piramidanya jadi! Hore!",
+          "Robohkan! Prang! Susun lagi yuk."
       ],
       "skills": [
           "motorik-halus",
@@ -19038,10 +19038,10 @@ export const ACTIVITIES: Activity[] = [
           "Lap tumpahan bersama sebagai bagian main."
       ],
       "parentScript": [
-          "\"Tuang pelan-pelan ke gelas kosong.\"",
-          "\"Lihat airnya pindah dengan rapi.\"",
-          "\"Tumpah sedikit tidak apa, kita lap.\"",
-          "\"Kamu menuang seperti orang besar!\""
+          "Tuang pelan-pelan ke gelas kosong.",
+          "Lihat airnya pindah dengan rapi.",
+          "Tumpah sedikit tidak apa, kita lap.",
+          "Kamu menuang seperti orang besar!"
       ],
       "skills": [
           "kemandirian",
@@ -19075,10 +19075,10 @@ export const ACTIVITIES: Activity[] = [
           "Tirukan suara hujan \"tik-tik\" sambil melangkah bersama."
       ],
       "parentScript": [
-          "\"Pakai jas hujannya, kita hujan-hujanan!\"",
-          "\"Dengar hujannya: tik-tik-tik!\"",
-          "\"Jalan keliling rumah, jangan sampai basah!\"",
-          "\"Seru ya main hujan di dalam rumah!\""
+          "Pakai jas hujannya, kita hujan-hujanan!",
+          "Dengar hujannya: tik-tik-tik!",
+          "Jalan keliling rumah, jangan sampai basah!",
+          "Seru ya main hujan di dalam rumah!"
       ],
       "skills": [
           "imajinasi",
@@ -19112,10 +19112,10 @@ export const ACTIVITIES: Activity[] = [
           "Berhenti dan lihat plastik melayang turun perlahan."
       ],
       "parentScript": [
-          "\"Pegang ujungnya, kita lari pelan!\"",
-          "\"Lihat plastiknya terbang seperti layangan!\"",
-          "\"Wah indahnya berkibar ditiup angin.\"",
-          "\"Larimu kencang, layangannya tinggi!\""
+          "Pegang ujungnya, kita lari pelan!",
+          "Lihat plastiknya terbang seperti layangan!",
+          "Wah indahnya berkibar ditiup angin.",
+          "Larimu kencang, layangannya tinggi!"
       ],
       "skills": [
           "motorik-kasar",
@@ -19149,10 +19149,10 @@ export const ACTIVITIES: Activity[] = [
           "Tepuk tangan meriah saat menara berdiri."
       ],
       "parentScript": [
-          "\"Taruh satu di atas yang lain.\"",
-          "\"Pelan-pelan, jangan goyang.\"",
-          "\"Menaranya jadi! Hore!\"",
-          "\"Hebat, kamu bisa menumpuk!\""
+          "Taruh satu di atas yang lain.",
+          "Pelan-pelan, jangan goyang.",
+          "Menaranya jadi! Hore!",
+          "Hebat, kamu bisa menumpuk!"
       ],
       "skills": [
           "motorik-halus",
@@ -19187,10 +19187,10 @@ export const ACTIVITIES: Activity[] = [
           "Belokkan kereta ke kanan dan kiri bersama."
       ],
       "parentScript": [
-          "\"Ini keretanya: tut-tut!\"",
-          "\"Dorong dari belakang, jalan!\"",
-          "\"Kereta belok kanan, belok kiri!\"",
-          "\"Masinis hebat, keretanya jauh!\""
+          "Ini keretanya: tut-tut!",
+          "Dorong dari belakang, jalan!",
+          "Kereta belok kanan, belok kiri!",
+          "Masinis hebat, keretanya jauh!"
       ],
       "skills": [
           "imajinasi",
@@ -19224,10 +19224,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut setiap gulingan balik dengan sorak gembira."
       ],
       "parentScript": [
-          "\"Bunda gulingkan bolanya ke kamu!\"",
-          "\"Sekarang gulingkan balik ke Bunda.\"",
-          "\"Dapat! Bolanya kembali!\"",
-          "\"Main bergantian itu seru ya!\""
+          "Bunda gulingkan bolanya ke kamu!",
+          "Sekarang gulingkan balik ke Bunda.",
+          "Dapat! Bolanya kembali!",
+          "Main bergantian itu seru ya!"
       ],
       "skills": [
           "sosial-emosional",
@@ -19261,10 +19261,10 @@ export const ACTIVITIES: Activity[] = [
           "Rayakan saat anak berhasil menyentuh bola."
       ],
       "parentScript": [
-          "\"Bolanya kabur! Kejar!\"",
-          "\"Merangkak cepat, hampir sampai!\"",
-          "\"Dapat! Bolanya ketangkap!\"",
-          "\"Kejaranmu cepat sekali!\""
+          "Bolanya kabur! Kejar!",
+          "Merangkak cepat, hampir sampai!",
+          "Dapat! Bolanya ketangkap!",
+          "Kejaranmu cepat sekali!"
       ],
       "skills": [
           "motorik-kasar",
@@ -19298,10 +19298,10 @@ export const ACTIVITIES: Activity[] = [
           "Tirukan kupu-kupu terbang mengelilingi ruangan."
       ],
       "parentScript": [
-          "\"Kibaskan kainnya: wus-wus!\"",
-          "\"Kita jadi kupu-kupu terbang!\"",
-          "\"Terbang tinggi, lalu hinggap!\"",
-          "\"Sayap kupumu indah sekali!\""
+          "Kibaskan kainnya: wus-wus!",
+          "Kita jadi kupu-kupu terbang!",
+          "Terbang tinggi, lalu hinggap!",
+          "Sayap kupumu indah sekali!"
       ],
       "skills": [
           "imajinasi",
@@ -19336,10 +19336,10 @@ export const ACTIVITIES: Activity[] = [
           "Buka bersama sambil tertawa."
       ],
       "parentScript": [
-          "\"Bunda hilang! Di mana Bunda?\"",
-          "\"Cilukba! Ketemu!\"",
-          "\"Sekarang kamu yang sembunyi.\"",
-          "\"Kamu pintar main sembunyi!\""
+          "Bunda hilang! Di mana Bunda?",
+          "Cilukba! Ketemu!",
+          "Sekarang kamu yang sembunyi.",
+          "Kamu pintar main sembunyi!"
       ],
       "skills": [
           "sosial-emosional",
@@ -19373,10 +19373,10 @@ export const ACTIVITIES: Activity[] = [
           "Gulingkan bola kertasnya di lantai bersama."
       ],
       "parentScript": [
-          "\"Remas kertasnya: kresek-kresek!\"",
-          "\"Remas kuat pakai dua tangan.\"",
-          "\"Jadi bola kertas! Gulingkan!\"",
-          "\"Tanganmu kuat sekali meremas!\""
+          "Remas kertasnya: kresek-kresek!",
+          "Remas kuat pakai dua tangan.",
+          "Jadi bola kertas! Gulingkan!",
+          "Tanganmu kuat sekali meremas!"
       ],
       "skills": [
           "motorik-halus",
@@ -19410,10 +19410,10 @@ export const ACTIVITIES: Activity[] = [
           "Kumpulkan robekan menjadi hujan kertas bersama."
       ],
       "parentScript": [
-          "\"Robek pelan: srek!\"",
-          "\"Tarik dengan dua tanganmu.\"",
-          "\"Hujan kertas! Hore!\"",
-          "\"Robekanmu panjang sekali!\""
+          "Robek pelan: srek!",
+          "Tarik dengan dua tanganmu.",
+          "Hujan kertas! Hore!",
+          "Robekanmu panjang sekali!"
       ],
       "skills": [
           "motorik-halus",
@@ -19447,10 +19447,10 @@ export const ACTIVITIES: Activity[] = [
           "Sembunyikan satu benda aman di dalam untuk ditemukan."
       ],
       "parentScript": [
-          "\"Buka tutupnya: buka!\"",
-          "\"Sekarang tutup lagi: tutup!\"",
-          "\"Ada apa di dalamnya? Buka!\"",
-          "\"Kamu bisa membuka sendiri, hebat!\""
+          "Buka tutupnya: buka!",
+          "Sekarang tutup lagi: tutup!",
+          "Ada apa di dalamnya? Buka!",
+          "Kamu bisa membuka sendiri, hebat!"
       ],
       "skills": [
           "motorik-halus",
@@ -19484,10 +19484,10 @@ export const ACTIVITIES: Activity[] = [
           "Keringkan tangan anak setelah selesai."
       ],
       "parentScript": [
-          "\"Celup jarinya, dingin ya airnya.\"",
-          "\"Tepuk airnya: pluk-pluk!\"",
-          "\"Rasakan airnya mengalir di jari.\"",
-          "\"Seru ya main air!\""
+          "Celup jarinya, dingin ya airnya.",
+          "Tepuk airnya: pluk-pluk!",
+          "Rasakan airnya mengalir di jari.",
+          "Seru ya main air!"
       ],
       "skills": [
           "sensorik",
@@ -19521,10 +19521,10 @@ export const ACTIVITIES: Activity[] = [
           "Tepuk balon kembali ke udara setiap anak menyentuhnya."
       ],
       "parentScript": [
-          "\"Balonnya kabur! Kejar cepat!\"",
-          "\"Lari kecil, hampir sampai!\"",
-          "\"Dapat! Tepuk lagi ke udara!\"",
-          "\"Kakimu lincah sekali mengejar!\""
+          "Balonnya kabur! Kejar cepat!",
+          "Lari kecil, hampir sampai!",
+          "Dapat! Tepuk lagi ke udara!",
+          "Kakimu lincah sekali mengejar!"
       ],
       "skills": [
           "motorik-kasar",
@@ -19558,10 +19558,10 @@ export const ACTIVITIES: Activity[] = [
           "Minta anak menjaga balon tidak jatuh sampai finish."
       ],
       "parentScript": [
-          "\"Peluk balon besarnya erat-erat!\"",
-          "\"Jalan keliling, jangan sampai jatuh.\"",
-          "\"Hati-hati belok, peluk terus!\"",
-          "\"Sampai finish! Balonnya selamat!\""
+          "Peluk balon besarnya erat-erat!",
+          "Jalan keliling, jangan sampai jatuh.",
+          "Hati-hati belok, peluk terus!",
+          "Sampai finish! Balonnya selamat!"
       ],
       "skills": [
           "keseimbangan",
@@ -19595,10 +19595,10 @@ export const ACTIVITIES: Activity[] = [
           "Sambut setiap tendangan dengan sorak gembira."
       ],
       "parentScript": [
-          "\"Bolanya datang! Tendang ke Bunda!\"",
-          "\"Tendang pakai kakimu: duar!\"",
-          "\"Gol! Tendanganmu hebat!\"",
-          "\"Main bergantian itu seru ya!\""
+          "Bolanya datang! Tendang ke Bunda!",
+          "Tendang pakai kakimu: duar!",
+          "Gol! Tendanganmu hebat!",
+          "Main bergantian itu seru ya!"
       ],
       "skills": [
           "motorik-kasar",
@@ -19633,10 +19633,10 @@ export const ACTIVITIES: Activity[] = [
           "Tangkap pantulan bersama sebelum jatuh ke lantai."
       ],
       "parentScript": [
-          "\"Lempar bolanya ke dinding: wus!\"",
-          "\"Lihat memantul kembali, tangkap!\"",
-          "\"Lempar lagi lebih jauh sedikit.\"",
-          "\"Lemparanmu kuat sekali!\""
+          "Lempar bolanya ke dinding: wus!",
+          "Lihat memantul kembali, tangkap!",
+          "Lempar lagi lebih jauh sedikit.",
+          "Lemparanmu kuat sekali!"
       ],
       "skills": [
           "motorik-kasar",
@@ -19670,10 +19670,10 @@ export const ACTIVITIES: Activity[] = [
           "Kumpulkan sisa beras bersama setelah selesai."
       ],
       "parentScript": [
-          "\"Pindahkan berasnya ke sini.\"",
-          "\"Pakai dua tangan biar banyak.\"",
-          "\"Ingat, berasnya untuk main saja.\"",
-          "\"Pindahanmu cepat sekali!\""
+          "Pindahkan berasnya ke sini.",
+          "Pakai dua tangan biar banyak.",
+          "Ingat, berasnya untuk main saja.",
+          "Pindahanmu cepat sekali!"
       ],
       "skills": [
           "motorik-halus",
@@ -19707,10 +19707,10 @@ export const ACTIVITIES: Activity[] = [
           "Bandingkan besar tangan Bunda dan tangan mungilnya."
       ],
       "parentScript": [
-          "\"Tempel tangan Bunda: tap! Lihat jejaknya.\"",
-          "\"Sekarang tanganmu di sampingnya.\"",
-          "\"Tanganmu mungil sekali di sebelah Bunda!\"",
-          "\"Alhamdulillah, tangan sehat untuk bermain.\""
+          "Tempel tangan Bunda: tap! Lihat jejaknya.",
+          "Sekarang tanganmu di sampingnya.",
+          "Tanganmu mungil sekali di sebelah Bunda!",
+          "Alhamdulillah, tangan sehat untuk bermain."
       ],
       "skills": [
           "sensorik",

@@ -19,6 +19,8 @@ const fmt = (total: number): string => {
   return `${m}:${s}`
 }
 
+const cleanQuote = (text: string) => text.replace(/^["'“”«»\s]+|["'“”«»\s]+$/g, '').trim()
+
 export const Activity = ({ id }: { id: string }) => {
   const isPro = useIsPro()
   const [paywallOpen, setPaywallOpen] = useState(false)
@@ -216,7 +218,7 @@ export const Activity = ({ id }: { id: string }) => {
             <ul className="mt-3 space-y-2">
               {activity.parentScript.map((p, i) => (
                 <li key={i} className="rounded-2xl bg-paper border border-border-subtle px-3 py-2.5 text-sm font-bold text-ink leading-relaxed">
-                  {p}
+                  “{cleanQuote(p)}”
                 </li>
               ))}
             </ul>
