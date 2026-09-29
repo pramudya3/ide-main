@@ -80,6 +80,51 @@ export const MANUAL_GUIDES: ManualGuide[] = [
     text: 'Cukup sortir warna atau menempel stiker besar. Dampingi tanpa mengoreksi. Berhasil bila ia menyelesaikan satu tugas.'
   },
   {
+    templateId: 'belajar-doa-harian',
+    ageGroup: '6-18',
+    text: 'Perdengarkan doa pendek sebelum makan setiap hari. Ucapkan perlahan sambil mengusap tangannya. Berhasil bila ia tenang mendengarkan.'
+  },
+  {
+    templateId: 'belajar-doa-harian',
+    ageGroup: '18-36',
+    text: 'Ajak menirukan satu doa pendek, contohnya doa sebelum makan. Ulangi kata per kata dengan ceria. Berhasil bila ia menirukan sebagian.'
+  },
+  {
+    templateId: 'belajar-doa-harian',
+    ageGroup: '36-60',
+    text: 'Minta ia memimpin doa sebelum makan bergantian. Jelaskan artinya dengan sederhana. Berhasil bila ia mengucap sendiri.'
+  },
+  {
+    templateId: 'belajar-kisah-nabi',
+    ageGroup: '6-18',
+    text: 'Ceritakan kisah nabi satu kalimat sambil menunjukkan gambar. Pakai suara lembut dan ekspresi hangat. Berhasil bila ia menyimak sampai selesai.'
+  },
+  {
+    templateId: 'belajar-kisah-nabi',
+    ageGroup: '18-36',
+    text: 'Bacakan kisah nabi bergambar yang pendek. Tunjuk tokohnya dan sebut namanya. Berhasil bila ia menunjuk tokoh yang disebut.'
+  },
+  {
+    templateId: 'belajar-kisah-nabi',
+    ageGroup: '36-60',
+    text: 'Ceritakan satu kisah nabi lalu tanya pesan baiknya. Kaitkan dengan hari ini, contohnya berbagi. Berhasil bila ia menyebut pesannya.'
+  },
+  {
+    templateId: 'belajar-adab',
+    ageGroup: '6-18',
+    text: 'Biasakan mengucap salam dan Bismillah di depannya setiap hari. Ia belajar dari meniru. Berhasil bila rutinitasnya konsisten.'
+  },
+  {
+    templateId: 'belajar-adab',
+    ageGroup: '18-36',
+    text: 'Latih mengucap salam dan terima kasih bergantian. Beri contoh langsung setiap kejadian. Berhasil bila ia mengucap tanpa diingatkan sekali.'
+  },
+  {
+    templateId: 'belajar-adab',
+    ageGroup: '36-60',
+    text: 'Latih adab makan, bertamu, dan meminta izin lewat peran. Puji spesifik perilakunya. Berhasil bila ia mempraktikkan dua adab berbeda.'
+  },
+  {
     templateId: 'belajar-worksheet',
     ageGroup: '36-60',
     text: 'Beri menebalkan garis, menghitung 1–10, atau mencocokkan pola. Akhiri sebelum ia bosan. Berhasil bila ia fokus sampai selesai.'
