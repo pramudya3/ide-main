@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Cari, Chevron, Tunas } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, categoryFor } from '../data/activities'
+import { findBankActivity } from '../data/bankActivities'
 import { milestonesForBucket } from '../data/milestones'
 import { bucketLabel, childBucket } from '../lib/child'
 import { countSkillPlays } from '../lib/skillStats'
@@ -160,9 +161,11 @@ export const Progress = () => {
     .map((id) => {
       const found = ACTIVITIES.find((a) => a.id === id)
       if (found) return { key: id, title: found.title, sub: `${found.durationMin} menit`, emoji: ACTIVITY_EMOJI[id] ?? '🧸', meta: CATEGORY_META[categoryFor(found)], href: `#/activity/${id}` }
+      const bank = findBankActivity(id)
       const rec = dailyRecords.find((r) => r.activityId === id)
-      const cat = rec?.category ?? 'bermain'
-      return { key: id, title: rec?.title ?? id, sub: CATEGORY_META[cat].label, emoji: '🧸', meta: CATEGORY_META[cat], href: null as string | null }
+      const cat = rec?.category ?? bank?.category ?? 'bermain'
+      const emoji = bank ? (bank.category === 'belajar' ? '📚' : '🌱') : '🧸'
+      return { key: id, title: rec?.title ?? bank?.title ?? id, sub: CATEGORY_META[cat].label, emoji, meta: CATEGORY_META[cat], href: bank ? `#/activity/${id}` : null }
     })
   const selectedPhoto = useDayPhoto(selectedDate)
   const isToday = selectedDate === isoNow

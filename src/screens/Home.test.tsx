@@ -100,12 +100,16 @@ describe('dasbor 3 kategori', () => {
   })
   it('saran bank tetap bisa dibuka walau sudah selesai', async () => {
     const { addPlayRecord } = await import('../store/store')
-    const { bankForBucket } = await import('../data/bankActivities')
-    const top = bankForBucket('9-12', 'belajar')[0]
-    addPlayRecord(top.id, { source: 'bank', category: 'belajar', title: top.title })
     const host = renderScreen(<Home />)
-    clickOn(host.querySelector('[data-bank-open="belajar"]')!)
-    expect(host.querySelector('[data-testid="bank-modal"]')).not.toBeNull()
+    const link = host.querySelector('[data-bank-open="belajar"]')!
+    const href = link.getAttribute('href')!
+    expect(href).toMatch(/^#\/activity\/bank-belajar-/)
+    const id = href.replace('#/activity/', '')
+    addPlayRecord(id, { source: 'bank', category: 'belajar' })
+    const rerender = renderScreen(<Home />)
+    const linkAfter = rerender.querySelector('[data-bank-open="belajar"]')!
+    expect(linkAfter.getAttribute('href')).toBe(href)
+    expect(rerender.querySelector('[data-bank-open="belajar"]')?.textContent).toContain('Selesai')
   })
   it('entri manual yang selesai tetap bisa dibuka', async () => {
     const { addPlayRecord } = await import('../store/store')
@@ -124,29 +128,13 @@ describe('dasbor 3 kategori', () => {
     expect(sessionStorage.getItem('library_bucket_preset')).toBe('9-12')
   })
 
-  it('modal bank menampilkan langkah bila ada', async () => {
+  it('saran bank mengarah ke halaman aktivitas', async () => {
     const { resetStore, addChild } = await import('../store/store')
     await resetStore()
     addChild({ name: 'Besar', bucket: '18-24' })
     const host = renderScreen(<Home />)
-    clickOn(host.querySelector('[data-bank-open="mandiri"]')!)
-    const modal = host.querySelector('[data-testid="bank-modal"]')!
-    expect(modal.querySelectorAll('[data-bank-step]').length).toBeGreaterThanOrEqual(3)
-  })
-
-  it('ketuk saran bank membuka detail dan menyimpan dengan catatan', () => {
-    const host = renderScreen(<Home />)
-    clickOn(host.querySelector('[data-bank-open="belajar"]')!)
-    expect(host.querySelector('[data-testid="bank-modal"]')).not.toBeNull()
-    clickOn(host.querySelector('[data-obs="sangat-tertarik"]')!)
-    const note = host.querySelector('#bank-note') as HTMLTextAreaElement
-    note.value = 'Huruf A lancar'
-    note.dispatchEvent(new Event('input', { bubbles: true }))
-    clickOn(host.querySelector('[data-save-bank]')!)
-    const saved = getHistory().find((r) => r.source === 'bank')
-    expect(saved?.category).toBe('belajar')
-    expect(saved?.note).toBe('Huruf A lancar')
-    expect(saved?.mood).toBe('sangat-tertarik')
+    const link = host.querySelector('[data-bank-open="mandiri"]')!
+    expect(link.getAttribute('href')).toMatch(/^#\/activity\/bank-mandiri-/)
   })
 
   it('menyelesaikan saran bank tercatat bersumber bank', () => {

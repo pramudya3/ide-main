@@ -715,3 +715,6 @@ export const BANK_ACTIVITIES: BankActivity[] = [
 
 export const bankForBucket = (bucket: Bucket, category?: BankActivity['category']): BankActivity[] =>
   BANK_ACTIVITIES.filter((a) => a.buckets.includes(bucket) && (!category || a.category === category))
+
+export const findBankActivity = (id: string): BankActivity | undefined =>
+  BANK_ACTIVITIES.find((a) => a.id === id)

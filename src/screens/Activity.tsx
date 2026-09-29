@@ -3,6 +3,7 @@ import { AppShell } from '../components/AppShell'
 import { Btn } from '../components/Ui'
 import { BebasLayar, Chevron, DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, ENERGY_META, SKILL_META, categoryFor } from '../data/activities'
+import { findBankActivity } from '../data/bankActivities'
 import { bucketLabel, childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
 import { addPlayRecord, isoToday, setLastPlayedId } from '../store/store'
@@ -31,8 +32,24 @@ export const Activity = ({ id }: { id: string }) => {
   const [running, setRunning] = useState(false)
   const recordedRef = useRef<string | null>(null)
 
-  const activity = ACTIVITIES.find((a) => a.id === id) ?? null
-  const isFree = activity ? isActivityFree(activity.id, isPro) : true
+  const bankActivity = findBankActivity(id)
+  const activity = ACTIVITIES.find((a) => a.id === id) ?? (bankActivity ? {
+    id: bankActivity.id,
+    title: bankActivity.title,
+    ageBuckets: bankActivity.buckets,
+    durationMin: 5,
+    energy: 'calm' as const,
+    location: 'indoor' as const,
+    materials: [] as string[],
+    prep: 'none',
+    steps: bankActivity.steps && bankActivity.steps.length > 0 ? bankActivity.steps : [bankActivity.guide],
+    parentScript: bankActivity.script ?? [],
+    skills: [bankActivity.category === 'belajar' ? 'bahasa' : 'kemandirian'],
+    ifNotInterested: [] as string[],
+    variation: ''
+  } : null)
+
+  const isFree = bankActivity ? true : (activity ? isActivityFree(activity.id, isPro) : true)
   const now = isoToday()
   const activeBuckets = activeChildren
     .map((c) => childBucket(c, now))
@@ -76,6 +93,10 @@ export const Activity = ({ id }: { id: string }) => {
   if (!activity) return null
 
   const meta = CATEGORY_META[categoryFor(activity)]
+  const categoryLabel = bankActivity
+    ? (bankActivity.category === 'belajar' ? 'Pagi · Belajar' : 'Malam · Kemandirian')
+    : meta.label
+  const emoji = ACTIVITY_EMOJI[activity.id] ?? (bankActivity ? (bankActivity.category === 'belajar' ? '📚' : '🌱') : '🧸')
 
   const goDone = () => {
     setRunning(false)
@@ -109,10 +130,10 @@ export const Activity = ({ id }: { id: string }) => {
 
       <div className="card p-4">
         <div className={`flex items-center justify-center h-36 rounded-2xl ${meta.tile} border border-ink/10 mb-4`}>
-          <span className="emoji-kid text-6xl">{ACTIVITY_EMOJI[activity.id] ?? '🧸'}</span>
+          <span className="emoji-kid text-6xl">{emoji}</span>
         </div>
 
-        <p className={`text-[11px] font-black ${meta.text}`}>{meta.label}</p>
+        <p className={`text-[11px] font-black ${meta.text}`}>{categoryLabel}</p>
         <h1 className="mt-0.5 text-2xl font-black leading-tight tracking-tight text-ink">{activity.title}</h1>
 
         {!isAgeMatched ? (
@@ -197,10 +218,15 @@ export const Activity = ({ id }: { id: string }) => {
             <div className="mb-4 flex items-center gap-2 rounded-2xl border border-pine/15 bg-candy-mint/40 px-3 py-2 text-ink">
               <BebasLayar className="w-5 h-5 shrink-0" />
               <p className="text-xs font-bold text-pine-deep leading-relaxed">
-                <span className="font-black">Bebas Screen Time:</span> Letakkan HP Bunda setelah membaca instruksi, selamat bermain penuh kehangatan!
+                <span className="font-black">Bebas Screen Time:</span> Letakkan HP Bunda setelah membaca instruksi, selamat {bankActivity ? 'beraktivitas' : 'bermain'} penuh kehangatan!
               </p>
             </div>
-            <h2 className="text-base font-black text-ink">Cara bermain</h2>
+            <h2 className="text-base font-black text-ink">{bankActivity ? 'Cara melakukan' : 'Cara bermain'}</h2>
+            {bankActivity?.guide ? (
+              <p className="mt-1 text-sm font-bold text-ink/70 leading-relaxed">
+                {cleanQuote(bankActivity.guide)}
+              </p>
+            ) : null}
             <ol className="mt-3 space-y-3">
               {activity.steps.map((s, i) => (
                 <li key={i} className="flex items-start gap-3">
@@ -213,16 +239,18 @@ export const Activity = ({ id }: { id: string }) => {
             </ol>
           </div>
 
-          <div className="card mt-4 p-4">
-            <h2 className="text-base font-black text-ink">Yang bisa dikatakan</h2>
-            <ul className="mt-3 space-y-2">
-              {activity.parentScript.map((p, i) => (
-                <li key={i} className="rounded-2xl bg-paper border border-border-subtle px-3 py-2.5 text-sm font-bold text-ink leading-relaxed">
-                  “{cleanQuote(p)}”
-                </li>
-              ))}
-            </ul>
-          </div>
+          {activity.parentScript.length ? (
+            <div className="card mt-4 p-4">
+              <h2 className="text-base font-black text-ink">Yang bisa dikatakan</h2>
+              <ul className="mt-3 space-y-2">
+                {activity.parentScript.map((p, i) => (
+                  <li key={i} className="rounded-2xl bg-paper border border-border-subtle px-3 py-2.5 text-sm font-bold text-ink leading-relaxed">
+                    “{cleanQuote(p)}”
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </>
       )}
 
@@ -248,22 +276,41 @@ export const Activity = ({ id }: { id: string }) => {
         <div className="fixed bottom-0 inset-x-0 z-30 bg-gradient-to-t from-paper via-paper/95 to-transparent pb-6 pt-5 px-4 backdrop-blur-sm">
           <div className="max-w-md mx-auto flex flex-col gap-2.5">
             {isFree ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => setMode('play')}
-                  className="btn btn-yellow w-full min-h-[52px] text-base"
-                >
-                  Mulai Bermain (Fokus)
-                </button>
-                <button
-                  type="button"
-                  onClick={goDone}
-                  className="checkin-option w-full min-h-[48px] text-sm"
-                >
-                  Selesai bermain
-                </button>
-              </>
+              bankActivity ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={goDone}
+                    className="btn btn-yellow w-full min-h-[52px] text-base"
+                  >
+                    {bankActivity.category === 'belajar' ? 'Selesai Belajar' : 'Selesai & Catat'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMode('play')}
+                    className="checkin-option w-full min-h-[48px] text-sm"
+                  >
+                    Mulai dengan Timer
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setMode('play')}
+                    className="btn btn-yellow w-full min-h-[52px] text-base"
+                  >
+                    Mulai Bermain (Fokus)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goDone}
+                    className="checkin-option w-full min-h-[48px] text-sm"
+                  >
+                    Selesai bermain
+                  </button>
+                </>
+              )
             ) : (
               <button
                 type="button"
@@ -293,10 +340,10 @@ export const Activity = ({ id }: { id: string }) => {
             </div>
 
             <div className="mt-6 text-center">
-              <span className="emoji-kid text-6xl mb-2 drop-shadow-md">{ACTIVITY_EMOJI[activity.id] ?? '🧸'}</span>
+              <span className="emoji-kid text-6xl mb-2 drop-shadow-md">{emoji}</span>
               <h1 className="text-2xl font-black mt-2 tracking-tight text-white">{activity.title}</h1>
               <p className="mt-1 text-xs font-bold text-white/80">
-                Letakkan HP Bunda, selamat bermain!
+                Letakkan HP Bunda, selamat {bankActivity ? 'beraktivitas' : 'bermain'}!
               </p>
             </div>
 
@@ -342,7 +389,7 @@ export const Activity = ({ id }: { id: string }) => {
                 onClick={goDone}
                 className="btn btn-yellow w-full min-h-[52px] text-base"
               >
-                Selesai Bermain
+                {bankActivity ? (bankActivity.category === 'belajar' ? 'Selesai Belajar' : 'Selesai & Catat') : 'Selesai Bermain'}
               </button>
             </div>
           </div>

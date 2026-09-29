@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { ACTIVITIES, ACTIVITY_EMOJI } from '../data/activities'
+import { findBankActivity } from '../data/bankActivities'
 import { navigate } from '../router/useHashRoute'
 import { addPlayRecord, isoToday, setLastPlayedId, updatePlayRecordFeedback } from '../store/store'
 
@@ -24,7 +25,13 @@ export const Done = ({ id }: { id: string }) => {
   const [mood, setMood] = useState<string | null>(null)
   const [behaviors, setBehaviors] = useState<string[]>([])
 
-  const activity = ACTIVITIES.find((a) => a.id === id) ?? null
+  const bank = findBankActivity(id)
+  const activity = ACTIVITIES.find((a) => a.id === id) ?? (bank ? {
+    id: bank.id,
+    title: bank.title,
+    durationMin: 5,
+    category: bank.category
+  } : null)
 
   useEffect(() => {
     if (!activity) navigate('#/home')
@@ -37,13 +44,20 @@ export const Done = ({ id }: { id: string }) => {
     try {
       autoRecorded = sessionStorage.getItem('auto_recorded_play') === `${activity.id}|${isoToday()}`
     } catch {}
+    const payload = {
+      ...(bank ? { source: 'bank' as const, category: bank.category, title: bank.title } : {}),
+      ...(extras ?? {})
+    }
     if (autoRecorded) {
       try {
         sessionStorage.removeItem('auto_recorded_play')
       } catch {}
       if (extras) updatePlayRecordFeedback(activity.id, extras)
-    } else if (extras) addPlayRecord(activity.id, extras)
-    else addPlayRecord(activity.id)
+    } else if (Object.keys(payload).length > 0) {
+      addPlayRecord(activity.id, payload)
+    } else {
+      addPlayRecord(activity.id)
+    }
     setLastPlayedId(activity.id)
     try {
       sessionStorage.setItem('pick_next_play_idea', 'true')
@@ -54,18 +68,30 @@ export const Done = ({ id }: { id: string }) => {
   const toggleBehavior = (v: string) =>
     setBehaviors((prev) => (prev.includes(v) ? prev.filter((b) => b !== v) : [...prev, v]))
 
+  const emoji = ACTIVITY_EMOJI[activity.id] ?? (bank ? (bank.category === 'belajar' ? '📚' : '🌱') : '🎉')
+
   return (
     <AppShell active="home" hideNav={true}>
       <div className="card text-center mt-2 p-6">
-        <p className="emoji-kid text-6xl">{ACTIVITY_EMOJI[activity.id] ?? '🎉'}</p>
-        <h1 className="mt-3 text-2xl font-black tracking-tight text-ink">Hebat!</h1>
+        <p className="emoji-kid text-6xl">{emoji}</p>
+        <h1 className="mt-3 text-2xl font-black tracking-tight text-ink">
+          {bank?.category === 'mandiri' ? 'Bagus Sekali!' : 'Hebat!'}
+        </h1>
         <p className="mt-1 text-sm font-bold text-ink/60 leading-relaxed">
-          Kalian sudah bermain <span className="font-black text-ink">{activity.title}</span> selama <span className="font-black text-ink">{activity.durationMin} menit</span>.
+          {bank?.category === 'belajar' ? (
+            <>Kalian sudah belajar <span className="font-black text-ink">{activity.title}</span>.</>
+          ) : bank?.category === 'mandiri' ? (
+            <>Si kecil sudah melatih kemandirian <span className="font-black text-ink">{activity.title}</span>.</>
+          ) : (
+            <>Kalian sudah bermain <span className="font-black text-ink">{activity.title}</span> selama <span className="font-black text-ink">{activity.durationMin} menit</span>.</>
+          )}
         </p>
       </div>
 
       <div className="card mt-4 p-4">
-        <h2 className="text-base font-black text-ink">Selesai bermain!</h2>
+        <h2 className="text-base font-black text-ink">
+          {bank?.category === 'belajar' ? 'Selesai belajar!' : bank?.category === 'mandiri' ? 'Selesai melatih kemandirian!' : 'Selesai bermain!'}
+        </h2>
         <p className="text-xs font-bold text-ink/50 mt-1 leading-relaxed">Bagaimana respons si kecil? Catatan ini untukmu, bukan penilaian.</p>
 
         <div className="grid grid-cols-4 gap-2 mt-4">

@@ -100,4 +100,41 @@ describe('Done', () => {
     mulai = [...home.querySelectorAll('a')].find((a) => a.textContent?.includes('Mulai'));
     expect(mulai!.getAttribute('href')).toBe(newIdea);
   });
+
+  it('menyimpan ulasan untuk bank belajar dengan kategori dan judul yang tepat', () => {
+    location.hash = '#/selesai/bank-belajar-6-9-01';
+    const done = renderScreen(<Done id="bank-belajar-6-9-01" />);
+    expect(done.textContent).toContain('Kalian sudah belajar');
+    expect(done.textContent).toContain('Selesai belajar!');
+    clickOn(done.querySelector('[data-mood="sangat-tertarik"]')!);
+    clickOn(done.querySelector('[data-behavior="meniru"]')!);
+    const saveBtn = [...done.querySelectorAll('button')].find((b) => b.textContent?.includes('Simpan catatan'));
+    clickOn(saveBtn!);
+
+    const records = getHistory();
+    expect(records).toHaveLength(1);
+    expect(records[0].source).toBe('bank');
+    expect(records[0].category).toBe('belajar');
+    expect(records[0].title).toBe('Sapa dengan nama');
+    expect(records[0].mood).toBe('sangat-tertarik');
+    expect(records[0].behaviors).toEqual(['meniru']);
+    expect(location.hash).toBe('#/progress');
+  });
+
+  it('menyimpan ulasan untuk bank mandiri dengan kategori dan selebrasi yang tepat', () => {
+    location.hash = '#/selesai/bank-mandiri-18-24-01';
+    const done = renderScreen(<Done id="bank-mandiri-18-24-01" />);
+    expect(done.textContent).toContain('Bagus Sekali!');
+    expect(done.textContent).toContain('Si kecil sudah melatih kemandirian');
+    expect(done.textContent).toContain('Selesai melatih kemandirian!');
+    clickOn(done.querySelector('[data-mood="tertarik"]')!);
+    const saveBtn = [...done.querySelectorAll('button')].find((b) => b.textContent?.includes('Simpan catatan'));
+    clickOn(saveBtn!);
+
+    const records = getHistory();
+    expect(records).toHaveLength(1);
+    expect(records[0].source).toBe('bank');
+    expect(records[0].category).toBe('mandiri');
+    expect(records[0].mood).toBe('tertarik');
+  });
 });

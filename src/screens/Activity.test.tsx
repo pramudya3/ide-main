@@ -42,4 +42,27 @@ describe('Activity', () => {
     expect(host.textContent).toContain('Aktivitas Khusus Versi Pro')
     expect(host.textContent).toContain('Buka Akses Pro Sekarang')
   })
+
+  it('menampilkan detail aktivitas bank belajar dengan tema dan tombol selesai belajar', () => {
+    location.hash = '#/activity/bank-belajar-6-9-01'
+    const host = renderScreen(<Activity id="bank-belajar-6-9-01" />)
+    expect(host.textContent).toContain('Sapa dengan nama')
+    expect(host.textContent).toContain('Pagi · Belajar')
+    expect(host.textContent).toContain('Cara melakukan')
+    expect(host.textContent).toContain('Yang bisa dikatakan')
+    const doneBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Selesai Belajar'))
+    expect(doneBtn).not.toBeUndefined()
+    clickOn(doneBtn!)
+    expect(location.hash).toBe('#/selesai/bank-belajar-6-9-01')
+  })
+
+  it('menampilkan detail aktivitas bank mandiri dengan tombol selesai & catat', () => {
+    location.hash = '#/activity/bank-mandiri-18-24-01'
+    const host = renderScreen(<Activity id="bank-mandiri-18-24-01" />)
+    expect(host.textContent).toContain('Malam · Kemandirian')
+    const doneBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Selesai & Catat'))
+    expect(doneBtn).not.toBeUndefined()
+    clickOn(doneBtn!)
+    expect(location.hash).toBe('#/selesai/bank-mandiri-18-24-01')
+  })
 })

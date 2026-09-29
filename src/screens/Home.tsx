@@ -5,7 +5,7 @@ import { Buku, Cari, CentangBulatan, Chevron, Durasi, Kalender, Kamera, ParentCh
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyTopByCategory, dailyBankTop, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
-import { bankForBucket, type BankActivity } from '../data/bankActivities'
+import { bankForBucket, findBankActivity, type BankActivity } from '../data/bankActivities'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { compressPhoto } from '../lib/photo'
 import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, updatePlayRecordFeedback, setDayPhoto, deleteDayPhoto } from '../store/store'
@@ -228,9 +228,17 @@ export const Home = () => {
 
   const bankBucket = childBucket(active[0], isoNow) ?? active[0].bucket
   const bankPlayed = getPlayedIdsLast7Days(isoNow)
+  const todayBank = (cat: 'belajar' | 'mandiri'): BankActivity | null => {
+    const rec = todayRecords.find((r) => r.category === cat && r.source === 'bank')
+    if (rec) {
+      const found = findBankActivity(rec.activityId)
+      if (found) return found
+    }
+    return dailyBankTop({ pool: bankForBucket(bankBucket, cat), playedIds: bankPlayed, isoNow, activeKey: listKey })
+  }
   const bankTops: Record<'belajar' | 'mandiri', BankActivity | null> = {
-    belajar: dailyBankTop({ pool: bankForBucket(bankBucket, 'belajar'), playedIds: bankPlayed, isoNow, activeKey: listKey }),
-    mandiri: dailyBankTop({ pool: bankForBucket(bankBucket, 'mandiri'), playedIds: bankPlayed, isoNow, activeKey: listKey })
+    belajar: todayBank('belajar'),
+    mandiri: todayBank('mandiri')
   }
 
   const checkBank = (cat: 'belajar' | 'mandiri', bank: BankActivity) => {
@@ -473,10 +481,9 @@ export const Home = () => {
                     </ul>
                   ) : null}
                   {bank ? (
-                    <button
-                      type="button"
+                    <a
+                      href={`#/activity/${bank.id}`}
                       data-bank-open={cat}
-                      onClick={() => setBankOpen(bank)}
                       className="flex min-h-[44px] items-center gap-3 mt-1.5 w-full text-left rounded-2xl"
                     >
                       <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META[cat].tile}`} aria-hidden="true">
@@ -490,7 +497,7 @@ export const Home = () => {
                         <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-pine-deep shrink-0">Selesai</span>
                       ) : null}
                       <Chevron className="w-4 h-4 text-ink/35 shrink-0" flip />
-                    </button>
+                    </a>
                   ) : (
                     <p className="text-xs font-bold text-ink/60">Belum ada saran hari ini.</p>
                   )}
