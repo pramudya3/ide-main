@@ -13,7 +13,6 @@ import { useActiveChildren, useChildren, useDayPhoto, useHistory, useIsPro } fro
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
-import { ManualModal } from '../components/ManualModal'
 import { SosModal } from '../components/SosModal'
 import { bucketForMonths } from '../lib/child'
 
@@ -140,7 +139,6 @@ export const Home = () => {
   const photo = useDayPhoto(homeIso)
   const [captionDraft, setCaptionDraft] = useState(photo?.caption ?? '')
   const [photoError, setPhotoError] = useState('')
-  const [manualOpen, setManualOpen] = useState<{ open: boolean; category: 'belajar' | 'mandiri' | null }>({ open: false, category: null })
 
   const handleSaveChild = (data: {
     name: string
@@ -471,34 +469,15 @@ export const Home = () => {
                     <p className="text-xs font-bold text-ink/60">Belum ada saran bermain hari ini.</p>
                   )}
                   {suggestion && !isDone ? (
-                    <div className="mt-2.5 flex gap-2">
-                      <button
-                        type="button"
-                        data-check={cat}
-                        onClick={() => checkActivity(cat, suggestion.id)}
-                        className="checkin-option flex-1 min-h-[44px] text-sm font-extrabold"
-                      >
-                        Tandai selesai
-                      </button>
-                      <button
-                        type="button"
-                        data-add={cat}
-                        onClick={() => setManualOpen({ open: true, category: cat })}
-                        className="checkin-option px-3.5 min-h-[44px] text-xs font-bold text-ink/65"
-                      >
-                        Catat manual
-                      </button>
-                    </div>
-                  ) : (
                     <button
                       type="button"
-                      data-add={cat}
-                      onClick={() => setManualOpen({ open: true, category: cat })}
+                      data-check={cat}
+                      onClick={() => checkActivity(cat, suggestion.id)}
                       className="checkin-option mt-2.5 w-full min-h-[44px] text-sm font-extrabold"
                     >
-                      Catat {CATEGORY_META[cat].label}
+                      Tandai selesai
                     </button>
-                  )}
+                  ) : null}
                 </li>
               )
             })}
@@ -652,11 +631,6 @@ export const Home = () => {
       <InstallModal
         open={installOpen}
         onClose={() => setInstallOpen(false)}
-      />
-      <ManualModal
-        open={manualOpen.open}
-        category={manualOpen.category}
-        onClose={() => setManualOpen({ open: false, category: null })}
       />
       <SosModal open={sosOpen} onClose={() => setSosOpen(false)} />
     </AppShell>
