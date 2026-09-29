@@ -1515,7 +1515,7 @@ export const ACTIVITIES: Activity[] = [
           "Tatap mata si kecil dan perhatikan pandangan matanya mengikuti cahaya."
       ],
       "parentScript": [
-          "\"Lihat ada cahaya menari di dinding!\"",
+          "\"Lihat ada cahaya bergoyang di dinding!\"",
           "\"Bagus sekali cahayanya berkilau.\"",
           "\"Ayo tangkap cahayanya!\"",
           "\"Wah, cahayanya melompat ke atas!\""
@@ -5548,7 +5548,7 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil merangkak mengejar botol dan mengamati kancing di dalamnya."
       ],
       "parentScript": [
-          "\"Kancing warna-warni menari di dalam botol!\"",
+          "\"Kancing warna-warni bergoyang di dalam botol!\"",
           "\"Klotak klotak bunyinya seru.\"",
           "\"Ayo kejar botolnya yang menggelinding!\"",
           "\"Pintar sekali merangkak cepat!\""
@@ -9646,7 +9646,7 @@ export const ACTIVITIES: Activity[] = [
   },
   {
       "id": "suara-ketukan-sendok-irama",
-      "title": "Orkestra Ketuk Sendok dan Panci",
+      "title": "Ketuk Sendok dan Panci Bergiliran",
       "ageBuckets": [
           "36-48"
       ],
@@ -9667,8 +9667,8 @@ export const ACTIVITIES: Activity[] = [
       "parentScript": [
           "\"Dengarkan ketukan Bunda ya: tuk... tuk... tuk!\"",
           "\"Sekarang giliranmu, ketuk lembut sekali.\"",
-          "\"Bagus, ketukanmu berirama riang seperti musik!\"",
-          "\"Yuk kita bernyanyi bersama sambil mengetuk pelan-pelan.\""
+          "\"Bagus, ketukanmu kompak dan riang seperti drum mainan!\"",
+          "\"Yuk kita mengetuk pelan-pelan bergantian.\""
       ],
       "skills": [
           "auditori",
@@ -9677,7 +9677,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "ifNotInterested": [
           "Ketukkan sendok ke bantal untuk suara yang lebih lembut dan tenang.",
-          "Bernyanyilah lagu anak kesukaannya sambil mengetuk irama dasar.",
+          "Berseru ceria mengikuti ketukan irama dasar.",
           "Ganti sendok dengan mengetuk kedua telapak tangan bersama-sama."
       ],
       "variation": "Coba bandingkan bunyi ketukan di bagian atas panci dengan bagian tepi sampingnya."
@@ -9704,7 +9704,7 @@ export const ACTIVITIES: Activity[] = [
       "parentScript": [
           "\"Lihat di dinding, ada bayangan burung terbang tinggi!\"",
           "\"Kaitkan kedua jempol tanganmu seperti ini, lalu goyangkan jari-jarimu.\"",
-          "\"Wah indahnya bayangan buatanmu, seperti kupu-kupu yang menari!\"",
+          "\"Wah indahnya bayangan buatanmu, seperti kupu-kupu yang terbang!\"",
           "\"Tuhan menciptakan cahaya sehingga kita bisa melihat bayangan unik ini.\""
       ],
       "skills": [
@@ -10751,8 +10751,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Uji asal arah suara: minta anak menunjuk ke arah kiri atau kanan dari mana bunyi terdengar."
   },
   {
-      "id": "tangga-nada-gelas-air",
-      "title": "Bermain Tangga Nada Denting Gelas Air",
+      "id": "tebak-bunyi-gelas-air",
+      "title": "Tebak Bunyi Tinggi Rendah Gelas Air",
       "ageBuckets": [
           "36-48",
           "48-60"
@@ -10775,7 +10775,7 @@ export const ACTIVITIES: Activity[] = [
       "parentScript": [
           "\"Ketuk gelas yang airnya sedikit: ting! Suaranya tinggi dan nyaring.\"",
           "\"Sekarang ketuk gelas yang penuh air: tong! Suaranya lebih berat dan rendah.\"",
-          "\"Masya Allah, air dan kaca bisa bernyanyi menghasilkan irama yang indah!\"",
+          "\"Masya Allah, air sedikit berbunyi tinggi dan air banyak berbunyi rendah!\"",
           "\"Ayo kamu coba mengetuknya dari yang nadanya rendah ke yang tinggi.\""
       ],
       "skills": [
@@ -10788,7 +10788,7 @@ export const ACTIVITIES: Activity[] = [
           "Teteskan pewarna makanan pada air agar tiap gelas memiliki warna berbeda yang memikat.",
           "Gunakan sendok kayu untuk ketukan yang lebih lembut jika anak sensitif suara kaca."
       ],
-      "variation": "Ajak anak memainkan lagu anak sederhana dengan ketukan bergantian antar gelas."
+      "variation": "Ajak anak menebak gelas mana yang diketuk tanpa melihat."
   },
   {
       "id": "peta-harta-karun-kamar",
@@ -10866,7 +10866,7 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak hanya memakai kaus kaki di kakinya dan menggerakkan jemari kakinya.",
           "Gunakan krayon untuk menggambar langsung mata dan hidung di kaus kaki bekas."
       ],
-      "variation": "Ajak boneka menyanyikan lagu anak bersama dengan gerakan mulut yang seirama."
+      "variation": "Ajak boneka bermain tebak suara hewan bersama dengan gerakan mulut yang seirama."
   },
   {
       "id": "menyusun-domino-buku-tebal",
@@ -11103,7 +11103,7 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Hitung berapa banyak lingkaran yang berhasil dicetak sebelum tepungnya digoyang rata kembali."
   },
   {
-      "id": "patung-membeku-saat-lagu-henti",
+      "id": "patung-membeku-saat-seruan-berhenti",
       "title": "Patung Membeku Riang",
       "ageBuckets": [
           "36-48",
@@ -11115,16 +11115,16 @@ export const ACTIVITIES: Activity[] = [
       "materials": [],
       "prep": "none",
       "steps": [
-          "Bunda bernyanyi riang atau bersenandung sambil mengajak anak menari dan bergoyang bebas di ruangan.",
-          "Ketika Bunda tiba-tiba berkata \"Membeku!\" dan berhenti bernyanyi, semua harus mematung diam tanpa bergerak.",
+          "Bunda bertepuk tangan sambil mengajak anak bergerak dan bergoyang bebas di ruangan.",
+          "Ketika Bunda tiba-tiba berkata \"Membeku!\" dan berhenti bertepuk, semua harus mematung diam tanpa bergerak.",
           "Tahan posisi patung selama 3 sampai 5 detik sambil saling menatap dan menahan senyum.",
-          "Lanjutkan bernyanyi kembali dan mulai bergerak bebas dengan penuh semangat."
+          "Lanjutkan bertepuk kembali dan mulai bergerak bebas dengan penuh semangat."
       ],
       "parentScript": [
-          "\"Yuk kita menari gembira, goyangkan tangan dan kakimu ke kanan dan kiri!\"",
+          "\"Yuk kita bergerak gembira, goyangkan tangan dan kakimu ke kanan dan kiri!\"",
           "\"Membeku...! Ssst, jangan ada yang bergerak sedikit pun ya.\"",
           "\"Patung kecil ini hebat sekali, bisa menahan gerak dengan tenang dan sabar!\"",
-          "\"Lagu berbunyi lagi, ayo melompat dan menari ceria kembali!\""
+          "\"Tepuk berbunyi lagi, ayo melompat dan bergerak ceria kembali!\""
       ],
       "skills": [
           "regulasi-emosi",
@@ -11133,7 +11133,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "ifNotInterested": [
           "Kurangi durasi membeku menjadi hanya 1-2 detik.",
-          "Jadikan anak yang bertugas menyanyikan lagu dan memberi aba-aba membeku untuk Bunda.",
+          "Jadikan anak yang bertugas bertepuk dan memberi aba-aba membeku untuk Bunda.",
           "Gunakan gerakan lembut melambai daripada melompat jika suasana sedang santai."
       ],
       "variation": "Saat membeku, minta anak membentuk pose hewan tertentu (seperti patung bangau satu kaki)."
@@ -11362,7 +11362,7 @@ export const ACTIVITIES: Activity[] = [
       "ifNotInterested": [
           "Gunakan pola yang sangat sederhana: dua tepukan cepat saja.",
           "Tepukkan tangan ke paha atau tepukkan dua balok untuk bunyi yang lebih berbobot.",
-          "Lakukan sambil menyanyikan sebaris lirik lagu anak kesukaannya."
+          "Lakukan sambil menghitung satu sampai tiga dengan suara ceria."
       ],
       "variation": "Tingkatkan tantangan dengan menambahkan hentakan kaki pelan ke dalam pola tepukan."
   },
@@ -12294,7 +12294,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "ifNotInterested": [
           "Kurangi menjadi 2 hitungan sederhana (tepuk paha lalu tepuk tangan).",
-          "Gunakan lagu anak yang berirama riang sebagai pengiring gerakan.",
+          "Gunakan hitungan suara yang mantap sebagai pengiring gerakan.",
           "Duduk di karpet saat melakukan gerakan untuk menghemat tenaga."
       ],
       "variation": "Tantang anak memimpin senam dan menentukan gerakan hitungan ketiga sesuai kreasinya."
@@ -12517,7 +12517,7 @@ export const ACTIVITIES: Activity[] = [
       "ifNotInterested": [
           "Usapkan kain ke telapak tangan bayi terlebih dahulu.",
           "Gunakan kain selimut bayi yang sudah memiliki aroma wangi khas anak.",
-          "Ajak bernyanyi lagu pengantar tidur dengan nada pelan."
+          "Elus punggungnya dengan usapan berirama pelan."
       ],
       "variation": "Gerakkan kain di atas tubuh bayi seperti payung pelindung yang melayang turun perlahan."
   },
@@ -12619,7 +12619,7 @@ export const ACTIVITIES: Activity[] = [
       "parentScript": [
           "\"Kricik... kricik... seperti rintik gerimis sejuk yang membasahi bumi.\"",
           "\"Pegang botolnya dengan kedua tangan mungilmu ya.\"",
-          "\"Goyangkan sedikit: satu, dua! Berasnya menari-nari di dalam botol.\"",
+          "\"Goyangkan sedikit: satu, dua! Berasnya bergerak-gerak di dalam botol.\"",
           "\"Pintar sekali genggaman tanganmu, semakin erat dan mantap.\""
       ],
       "skills": [
@@ -12686,7 +12686,7 @@ export const ACTIVITIES: Activity[] = [
           "Baringkan bayi telentang di atas kasur beralas kain bersih dan nyaman.",
           "Pegang kedua pergelangan kaki bayi secara lembut dan mantap.",
           "Gerakkan kaki bayi bergantian menekuk dan meluruskan seperti mengayuh pedal sepeda mini.",
-          "Iringi gerakan dengan senandung berirama riang untuk membuat suasana gembira."
+          "Iringi gerakan dengan hitungan \"kayuh-kayuh\" yang riang untuk membuat suasana gembira."
       ],
       "parentScript": [
           "\"Ayo kayuh sepedanya: kanan, kiri, kanan, kiri!\"",
@@ -12728,7 +12728,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "parentScript": [
           "\"Rasakan airnya, hangat dan menenangkan sekali di kulitmu.\"",
-          "\"Kecipak kecipuk... jemari mungilmu menari di atas air hangat.\"",
+          "\"Kecipak kecipuk... jemari mungilmu bermain di atas air hangat.\"",
           "\"Tuhan menganugerahkan air yang bersih untuk kesegaran tubuh kita.\"",
           "\"Wajahmu tampak sangat tenang dan menikmati belaian air ini.\""
       ],
@@ -12858,7 +12858,7 @@ export const ACTIVITIES: Activity[] = [
   },
   {
       "id": "dengarkan-irama-detak-jantung-ibu",
-      "title": "Mendengar Nyanyian Detak Jantung Bunda",
+      "title": "Mendengar Detak Jantung Bunda",
       "ageBuckets": [
           "6-9"
       ],
@@ -12871,7 +12871,7 @@ export const ACTIVITIES: Activity[] = [
           "Duduk bersandar nyaman di sofa atau ranjang dengan bantal di punggung.",
           "Dekapkan kepala bayi di dada Bunda dengan posisi telinga menempel lembut di area dada.",
           "Elus punggung bayi secara teratur dari atas ke bawah mengikuti irama detak jantung.",
-          "Bersenandunglah dengan suara rendah dan tenang untuk memberikan ketenangan mendalam."
+          "Bisikkan doa pendek dengan suara rendah dan tenang untuk memberikan ketenangan mendalam."
       ],
       "parentScript": [
           "\"Dengarkan detak jantung Bunda yang berirama tenang: deg... deg... deg...\"",
@@ -12952,7 +12952,7 @@ export const ACTIVITIES: Activity[] = [
       "parentScript": [
           "\"Satu di tangan kanan, satu di tangan kiri!\"",
           "\"Ayo pertemukan di tengah: ketuk! Tong... tong... tong!\"",
-          "\"Kedua tanganmu bekerja sama membuat bunyi musik yang riang.\"",
+          "\"Kedua tanganmu bekerja sama membuat bunyi yang riang.\"",
           "\"Pintar sekali, koordinasi kedua tanganmu semakin hebat!\""
       ],
       "skills": [
@@ -12963,7 +12963,7 @@ export const ACTIVITIES: Activity[] = [
       "ifNotInterested": [
           "Bunda yang memegang satu mangkuk dan bayi yang memegang mangkuk lainnya untuk diketuk bersama.",
           "Ketukkan mangkuk ke lantai empuk karpet terlebih dahulu.",
-          "Bernyanyi lagu ceria mengiringi setiap ketukan."
+          "Berseru ceria mengiringi setiap ketukan."
       ],
       "variation": "Bandingkan bunyi ketukan mangkuk plastik dengan ketukan balok kayu halus."
   },
@@ -13122,7 +13122,7 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Petik sehelai daun dan apungkan di atas mangkuk air kecil di hadapan bayi."
   },
   {
-      "id": "suara-bisik-dan-senandung-pipi",
+      "id": "bisikan-doa-kasih-sayang",
       "title": "Bisikan Kata Kasih Sayang di Telinga",
       "ageBuckets": [
           "6-9",
@@ -13151,7 +13151,7 @@ export const ACTIVITIES: Activity[] = [
           "bahasa"
       ],
       "ifNotInterested": [
-          "Gunakan suara senandung lagu tidur yang lembut.",
+          "Gunakan bisikan doa yang lembut.",
           "Kecup pipi bayi setelah berbisik.",
           "Lakukan saat bayi sedang santai menjelang tidur siang."
       ],
@@ -13227,7 +13227,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "ifNotInterested": [
           "Tepukkan tangan Bunda ke paha Bunda sendiri dengan suara ketukan berbobot.",
-          "Gunakan lagu anak yang terkenal dengan gerakan tepuk tangan.",
+          "Gunakan hitungan satu-dua yang terkenal dengan gerakan tepuk tangan.",
           "Tos lima jari secara lembut satu per satu ke tangan bayi."
       ],
       "variation": "Kombinasikan dengan melambaikan tangan dadah setelah bertepuk tangan."
@@ -13416,7 +13416,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "ifNotInterested": [
           "Lakukan dengan bayi bertumpu pada bantal sofa yang empuk.",
-          "Goyang-goyangkan pinggang bayi secara lembut sambil bersenandung lagu riang.",
+          "Goyang-goyangkan pinggang bayi secara lembut sambil menghitung dengan ceria.",
           "Jangan dipaksa jika bayi tampak menekuk kakinya, coba lagi lain waktu."
       ],
       "variation": "Ajak bayi melompat-lompat kecil di tempat sambil tetap dipegangi pinggangnya dengan aman."
@@ -13478,7 +13478,7 @@ export const ACTIVITIES: Activity[] = [
       "steps": [
           "Isi botol plastik kecil dengan air bersih dan teteskan sedikit pewarna makanan biru cerah.",
           "Tutup botol sangat rapat dan pastikan tidak bocor.",
-          "Gulingkan dan miringkan botol di hadapan bayi agar air bergelombang dan buihnya menari.",
+          "Gulingkan dan miringkan botol di hadapan bayi agar air bergelombang dan buihnya bergoyang.",
           "Biarkan bayi memegang botol dan memperhatikan pergerakan gelembung air di dalamnya."
       ],
       "parentScript": [
@@ -14625,12 +14625,12 @@ export const ACTIVITIES: Activity[] = [
       "prep": "none",
       "steps": [
           "Ajak anak duduk santai di teras yang teduh saat matahari pagi bersinar cerah.",
-          "Tunjuk bayangan dedaunan pohon yang menari-nari di atas lantai teras saat ditiup angin.",
+          "Tunjuk bayangan dedaunan pohon yang bergoyang di atas lantai teras saat ditiup angin.",
           "Sentuhkan telapak tangan anak ke lantai tepat di atas bayangan daun yang bergerak.",
-          "Diskusikan bagaimana sinar matahari ciptaan Tuhan menciptakan bayangan indah yang menari."
+          "Diskusikan bagaimana sinar matahari ciptaan Tuhan menciptakan bayangan indah yang bergoyang."
       ],
       "parentScript": [
-          "\"Lihat di lantai teras, ada bayangan dedaunan yang menari-nari ditiup angin sejuk.\"",
+          "\"Lihat di lantai teras, ada bayangan dedaunan yang bergoyang ditiup angin sejuk.\"",
           "\"Sentuh bayangannya dengan tanganmu: hap! Bayangannya bergerak ke sana kemari.\"",
           "\"Matahari pagi ciptaan Tuhan memberikan cahaya terang dan kehangatan bagi bumi kita.\"",
           "\"Matamu begitu teduh dan penuh rasa kagum memandang keindahan alam sekitar.\""
@@ -15353,7 +15353,7 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan anak meraba getaran tali saat Bunda berbicara di ujung gelas.",
           "Gunakan telepon mainan tanpa tali jika anak belum sabar merentangkan tali."
       ],
-      "variation": "Ajak anak menyanyikan lagu anak favorit lewat corong gelas telepon kaleng."
+      "variation": "Ajak anak berbisik tebak kata lewat corong gelas telepon kaleng."
   },
   {
       "id": "meniup-kincir-angin-kertas",
@@ -15435,7 +15435,7 @@ export const ACTIVITIES: Activity[] = [
   },
   {
       "id": "bermain-ketukan-panci-dapur-berirama",
-      "title": "Ketukan Nada Panci Dapur",
+      "title": "Ketukan Pola Panci Dapur",
       "ageBuckets": [
           "24-36",
           "36-48"
@@ -15452,13 +15452,13 @@ export const ACTIVITIES: Activity[] = [
           "Siapkan sebuah panci terbalik di atas alas kain di lantai karpet.",
           "Berikan sendok kayu atau sendok makan plastik tebal pada anak.",
           "Contohkan mengetuk dasar panci dengan pola tempo teratur: satu-dua... jeda... satu-dua!",
-          "Ajak anak menirukan pola ketukan secara bergantian seperti obrolan musik yang bersahut-sahutan."
+          "Ajak anak menirukan pola ketukan secara bergantian seperti obrolan ketukan yang bersahut-sahutan."
       ],
       "parentScript": [
           "\"Dengarkan ketukan drum panci Bunda: dung... dung... deng!\"",
           "\"Sekarang giliranmu membalas ketukannya dengan sendok kayumu: ketuk!\"",
           "\"Irama ketukanmu sangat rapi dan bersemangat seperti musisi cilik profesional!\"",
-          "\"Mari kita bernyanyi lagu riang bersama sambil mengiringi dengan ketukan panci ini!\""
+          "\"Mari kita mengetuk riang bersama sambil mengiringi dengan ketukan panci ini!\""
       ],
       "skills": [
           "auditori",
@@ -15468,7 +15468,7 @@ export const ACTIVITIES: Activity[] = [
       "ifNotInterested": [
           "Ketukkan sendok ke bantal empuk untuk suara yang lebih lembut dan tenang.",
           "Gunakan wadah plastik biskuit sebagai ganti panci logam.",
-          "Bernyanyilah lagu anak kesukaannya sambil bertepuk tangan."
+          "Bertepuk tanganlah mengikuti ketukan pola."
       ],
       "variation": "Bandingkan bunyi ketukan di bagian tengah panci dengan bagian tepi pinggirannya."
   },
@@ -15534,7 +15534,7 @@ export const ACTIVITIES: Activity[] = [
       "parentScript": [
           "\"Lihat di dinding kamar, ada burung bayangan terbang tinggi di angkasa!\"",
           "\"Kaitkan kedua jempol tanganmu seperti ini, lalu gerakkan keempat jarimu mengepak pelan.\"",
-          "\"Wah, sekarang ada kupu-kupu bayangan buatanmu yang menari di dinding!\"",
+          "\"Wah, sekarang ada kupu-kupu bayangan buatanmu yang bergoyang di dinding!\"",
           "\"Cahaya dan bayangan ciptaan Tuhan sungguh mempesona untuk kita amati bersama.\""
       ],
       "skills": [
@@ -15696,7 +15696,7 @@ export const ACTIVITIES: Activity[] = [
       "ifNotInterested": [
           "Gunakan boneka beruang yang berbicara bisik dan boneka harimau yang bersuara lantang.",
           "Kombinasikan dengan gerakan melangkah jinjit (suara bisik) dan melompat tinggi (suara lantang).",
-          "Lakukan sambil bernyanyi lagu anak favorit dengan variasi volume suara."
+          "Lakukan sambil menghitung angka favorit dengan variasi volume suara."
       ],
       "variation": "Tantang anak membisikkan satu kata rahasia ke telinga Bunda untuk ditebak."
   },
@@ -16109,7 +16109,7 @@ export const ACTIVITIES: Activity[] = [
       "steps": [
           "Kumpulkan 3 boneka kesayangan berjejer di belakang anak.",
           "Anak menjadi pemimpin barisan pawai yang membawa bendera kain kecil.",
-          "Langkahkan kaki tegap berkeliling ruang keluarga sambil menyanyikan lagu baris-berbaris riang.",
+          "Langkahkan kaki tegap berkeliling ruang keluarga sambil menyerukan \"kiri-kanan\" dengan mantap.",
           "Berhenti di setiap sudut ruangan untuk memberi hormat dan memperkenalkan hewan pawai."
       ],
       "parentScript": [
@@ -16405,8 +16405,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Bandingkan tekstur makanan yang renyah (kerupuk/biskuit) dengan yang lembut (puding/pisang)."
   },
   {
-      "id": "bermain-suara-alat-musik-dapur",
-      "title": "Orkestra Musik Dapur Harmoni",
+      "id": "eksplorasi-bunyi-alat-dapur",
+      "title": "Eksplorasi Bunyi Alat Dapur",
       "ageBuckets": [
           "36-48",
           "48-60"
@@ -16424,13 +16424,13 @@ export const ACTIVITIES: Activity[] = [
           "Kumpulkan satu panci kecil, satu mangkuk plastik, dan satu gelas kaca tebal di atas meja beralas lap.",
           "Berikan sendok kayu pada anak dan Bunda memegang sendok makan logam.",
           "Ketuk masing-masing alat dapur secara bergantian untuk membandingkan karakternya: dung (panci), tong (mangkuk), ting (gelas).",
-          "Mainkan lagu anak sederhana bersama-sama dengan ketukan harmoni yang berpadu indah."
+          "Mainkan pola ketukan sederhana bersama-sama yang berpadu indah."
       ],
       "parentScript": [
-          "\"Alat dapur kita hari ini berubah menjadi panggung konser musik yang meriah!\"",
+          "\"Alat dapur kita hari ini berubah menjadi sumber bunyi yang seru!\"",
           "\"Ketuk panci: dung! Ketuk mangkuk: tong! Ketuk gelas: ting!\"",
           "\"Dengarkan bagaimana bunyinya berpadu harmonis saat kita ketuk bersamaan.\"",
-          "\"Pendengaranmu peka dan ketukan tanganmu sangat selaras dengan alunan melodi lagu!\""
+          "\"Pendengaranmu peka dan ketukan tanganmu sangat selaras!\""
       ],
       "skills": [
           "auditori",
@@ -16439,7 +16439,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "ifNotInterested": [
           "Kurangi jumlah alat dapur menjadi satu panci saja.",
-          "Bernyanyilah lagu kesukaan anak tanpa ketukan terlebih dahulu.",
+          "Berseru ceria tanpa ketukan terlebih dahulu.",
           "Gunakan sendok plastik untuk suara yang lebih lembut jika anak sensitif kebisingan."
       ],
       "variation": "Mainkan permainan 'keras dan lembut': ketuk dengan tenaga pelan lalu beralih ke ketukan lantang."
@@ -16539,9 +16539,9 @@ export const ACTIVITIES: Activity[] = [
       "prep": "none",
       "steps": [
           "Berdiri berhadapan dengan anak di ruang tengah dengan pakaian santai yang nyaman.",
-          "Nyanyikan lagu 'Kepala Pundak Lutut Kaki' sambil menyentuh anggota tubuh yang disebutkan secara berurutan.",
+          "Sebutkan 'Kepala Pundak Lutut Kaki' dengan suara jelas sambil menyentuh anggota tubuh yang disebutkan secara berurutan.",
           "Mulai dengan tempo lambat dan tenang agar anak menyentuh setiap anggota tubuh dengan tepat.",
-          "Tingkatkan kecepatan lagu menjadi sangat cepat di babak kedua sambil tertawa gembira bersama."
+          "Tingkatkan kecepatan seruan menjadi sangat cepat di babak kedua sambil tertawa gembira bersama."
       ],
       "parentScript": [
           "\"Kepala, pundak, lutut, kaki, lutut, kaki! Sentuh dengan kedua tanganmu!\"",
@@ -16824,7 +16824,7 @@ export const ACTIVITIES: Activity[] = [
       "parentScript": [
           "\"Kalungkan teropong penjelajahmu: siap mengamati keindahan alam sekitar!\"",
           "\"Dekatkan ke kedua matamu, lihat ke arah pohon mangga di seberang jalan.\"",
-          "\"Ada burung kecil ciptaan Tuhan sedang hinggap di dahan sambil bernyanyi riang!\"",
+          "\"Ada burung kecil ciptaan Tuhan sedang hinggap di dahan sambil berkicau riang!\"",
           "\"Teropong buatanmu membuat pengamatanmu semakin fokus dan penuh rasa syukur!\""
       ],
       "skills": [
@@ -17480,7 +17480,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "ifNotInterested": [
           "Bunda yang memberikan dua pilihan kata dan anak memilih kata yang berima cocok.",
-          "Gunakan lagu anak yang liriknya bersajak teratur.",
+          "Gunakan pasangan kata yang bunyinya bersajak teratur.",
           "Buat sajak lucu tentang nama anggota keluarga."
       ],
       "variation": "Rangkai kata berima tersebut menjadi pantun jenaka anak dua baris sederhana."
@@ -17520,7 +17520,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "ifNotInterested": [
           "Jadikan lomba memungut 3 mainan tercepat bersama Bunda.",
-          "Gunakan lagu riang sebagai pengiring waktu beres-beres.",
+          "Gunakan hitungan mundur ceria sebagai pengiring waktu beres-beres.",
           "Beri tanda gambar simbol di luar kotak agar anak lebih mudah memilah."
       ],
       "variation": "Hitung bersama berapa banyak mainan yang berhasil dirapikan ke dalam kotak."
@@ -17668,7 +17668,7 @@ export const ACTIVITIES: Activity[] = [
       "ifNotInterested": [
           "Biarkan anak memeluk dan menggulingkan botolnya saja",
           "Isi separuh saja agar bunyinya lebih pelan",
-          "Kocok mengikuti lagu favorit keluarga"
+          "Kocok mengikuti hitungan favorit keluarga"
       ],
       "variation": "Tempel stiker warna di badan botol agar tampilannya berubah."
   },
@@ -17798,7 +17798,7 @@ export const ACTIVITIES: Activity[] = [
       "prep": "none",
       "steps": [
           "Dudukkan anak di lantai dan beri satu sendok kayu atau plastik.",
-          "Ketukkan sendok ke lantai dengan pola \"tok-tok\" sambil bernyanyi.",
+          "Ketukkan sendok ke lantai dengan pola \"tok-tok\" sambil menghitung.",
           "Ajak anak meniru ketukan Bunda.",
           "Bergantian: Bunda mengetuk, anak menjawab dengan ketukannya."
       ],
@@ -17806,7 +17806,7 @@ export const ACTIVITIES: Activity[] = [
           "\"Dengar: tok-tok! Sekarang tirukan.\"",
           "\"Ketuk pelan, lalu ketuk semangat!\"",
           "\"Giliranmu menjawab ketukan Bunda.\"",
-          "\"Hore, musik sendok kita meriah!\""
+          "\"Hore, pesta ketukan kita meriah!\""
       ],
       "skills": [
           "ritme",
@@ -17859,8 +17859,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Tambahkan suara \"nyam-nyam\" setiap suapan boneka."
   },
   {
-      "id": "tidurkan-boneka-nina-bobo",
-      "title": "Tidurkan Boneka Nina Bobo",
+      "id": "tidurkan-boneka-dengan-doa",
+      "title": "Tidurkan Boneka dengan Doa",
       "ageBuckets": [
           "12-18"
       ],
@@ -17873,12 +17873,12 @@ export const ACTIVITIES: Activity[] = [
       "prep": "none",
       "steps": [
           "Pangku boneka kesayangan bersama anak.",
-          "Ayun perlahan sambil menyanyikan nina bobo dengan suara lembut.",
+          "Ayun perlahan sambil membacakan doa tidur dengan suara lembut.",
           "Ajak anak mengelus boneka hingga \"tertidur\".",
           "Bisikkan \"sst, bonekanya sudah tidur\" sambil tersenyum."
       ],
       "parentScript": [
-          "\"Ayo tidurkan bonekanya: nina bobo.\"",
+          "\"Ayo tidurkan bonekanya: baca doa tidur.\"",
           "\"Elus pelan, bonekanya mengantuk.\"",
           "\"Sst, sudah tidur bonekanya.\"",
           "\"Kamu menidurkan dengan lembut sekali.\""
@@ -17890,7 +17890,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "ifNotInterested": [
           "Bunda menidurkan dan anak memeluk saja",
-          "Ganti lagu dengan senandung favorit",
+          "Ganti doa dengan elusan lembut favorit",
           "Tidurkan boneka di pangkuan anak"
       ],
       "variation": "Selimuti boneka dengan sapu tangan kecil agar makin pulas."
@@ -18195,8 +18195,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Sebutkan \"satu, dua, tiga\" sebagai aba-aba masuk terowongan."
   },
   {
-      "id": "orkestra-dua-sendok-dapur",
-      "title": "Orkestra Dua Sendok Dapur",
+      "id": "duet-dua-sendok-dapur",
+      "title": "Duet Dua Sendok Dapur",
       "ageBuckets": [
           "36-48"
       ],
@@ -18217,8 +18217,8 @@ export const ACTIVITIES: Activity[] = [
       "parentScript": [
           "\"Sendok besar bunyinya tung, yang kecil ting!\"",
           "\"Tirukan pola Bunda: tung-ting-tung-ting.\"",
-          "\"Sekarang kamu yang memimpin orkestra.\"",
-          "\"Musik sendok kita merdu sekali!\""
+          "\"Sekarang kamu yang memimpin ketukan.\"",
+          "\"Ketukan sendok kita kompak sekali!\""
       ],
       "skills": [
           "ritme",
@@ -18227,7 +18227,7 @@ export const ACTIVITIES: Activity[] = [
       ],
       "ifNotInterested": [
           "Biarkan ia mengetuk bebas tanpa pola",
-          "Ketuk mengikuti lagu yang dinyanyikan Bunda",
+          "Ketuk mengikuti hitungan Bunda",
           "Ketukkan ke bantal agar bunyinya lembut"
       ],
       "variation": "Mainkan pola cepat dan lambat lalu tebak perbedaannya."
@@ -18530,7 +18530,7 @@ export const ACTIVITIES: Activity[] = [
           "Bunda yang dikubur tangannya bergantian",
           "Biarkan ia mengacak-acak gundukan bebas"
       ],
-      "variation": "Ganti berseru dengan bernyanyi sambil mengubur."
+      "variation": "Ganti berseru dengan menghitung sambil mengubur."
   },
   {
       "id": "lempar-tangkap-balon-bunda",
@@ -18570,8 +18570,8 @@ export const ACTIVITIES: Activity[] = [
       "variation": "Lempar makin jauh sedikit demi sedikit."
   },
   {
-      "id": "balon-joget-lagu-berhenti",
-      "title": "Balon Berjoget Saat Lagu Berhenti",
+      "id": "balon-diam-saat-kata-berhenti",
+      "title": "Balon Diam Saat Kata Berhenti",
       "ageBuckets": [
           "36-48"
       ],
@@ -18584,13 +18584,13 @@ export const ACTIVITIES: Activity[] = [
       "prep": "minimal",
       "steps": [
           "Siapkan balon utuh yang sudah ditiup dan awasi setiap saat.",
-          "Berikan balon ke anak dan nyanyikan lagu ceria bersama.",
-          "Berhenti bernyanyi tiba-tiba dan minta semua diam mematung.",
+          "Berikan balon ke anak dan ajak bergerak ceria bersama.",
+          "Berhenti bergerak tiba-tiba saat Bunda berseru \"Berhenti!\" dan minta semua diam mematung.",
           "Lanjutkan lagi beberapa kali sambil tertawa bersama."
       ],
       "parentScript": [
-          "\"Pegang balonnya, kita berjoget!\"",
-          "\"Lagunya berhenti, diam! Jangan bergerak!\"",
+          "\"Pegang balonnya, kita bergerak!\"",
+          "\"Seruannya berbunyi, diam! Jangan bergerak!\"",
           "\"Siapa yang masih bergerak? Ketahuan!\"",
           "\"Seru sekali, main lagi yuk!\""
       ],
@@ -18604,7 +18604,7 @@ export const ACTIVITIES: Activity[] = [
           "Bunda yang mencontohkan diam mematung dulu",
           "Perpendek lagunya agar cepat berhenti"
       ],
-      "variation": "Ganti mematung dengan jongkok saat lagu berhenti."
+      "variation": "Ganti mematung dengan jongkok saat kata berhenti."
   },
   {
       "id": "lompat-katak-tiga-bantal",
@@ -19728,6 +19728,18 @@ export const ACTIVITIES: Activity[] = [
 
 export const eligibleActivities = (bucket: Bucket): Activity[] => ACTIVITIES.filter((a) => a.ageBuckets.includes(bucket))
 
+export const LEGACY_ACTIVITY_IDS: Record<string, string> = {
+  'tangga-nada-gelas-air': 'tebak-bunyi-gelas-air',
+  'patung-membeku-saat-lagu-henti': 'patung-membeku-saat-seruan-berhenti',
+  'balon-joget-lagu-berhenti': 'balon-diam-saat-kata-berhenti',
+  'bermain-suara-alat-musik-dapur': 'eksplorasi-bunyi-alat-dapur',
+  'orkestra-dua-sendok-dapur': 'duet-dua-sendok-dapur',
+  'tidurkan-boneka-nina-bobo': 'tidurkan-boneka-dengan-doa',
+  'suara-bisik-dan-senandung-pipi': 'bisikan-doa-kasih-sayang'
+}
+
+export const migrateActivityId = (id: string): string => LEGACY_ACTIVITY_IDS[id] ?? id
+
 export const CATEGORIES = ['bermain', 'belajar', 'mandiri'] as const
 
 export type Category = (typeof CATEGORIES)[number]
@@ -20275,7 +20287,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "merapikan-sepatu-sesuai-pasangan": "👟",
   "tiup-bola-kapas-lintas-garis": "💨",
   "detektif-bunyi-mata-tertutup": "👂",
-  "tangga-nada-gelas-air": "🎶",
+  "tebak-bunyi-gelas-air": "🥛",
   "peta-harta-karun-kamar": "🗺️",
   "membuat-boneka-kaus-kaki": "🧦",
   "menyusun-domino-buku-tebal": "📚",
@@ -20284,7 +20296,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "estafet-air-spons-baskom": "🧽",
   "lompat-sesuai-tanda-jejak": "👣",
   "mencetak-bentuk-dengan-tutup-toples": "⭕",
-  "patung-membeku-saat-lagu-henti": "🗿",
+  "patung-membeku-saat-seruan-berhenti": "🗿",
   "merajut-sederhana-kardus-lubang": "🪡",
   "meremas-dan-membentuk-adonan-angka": "🔢",
   "tebak-hewan-lewat-gerak-tubuh": "🐾",
@@ -20338,7 +20350,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "merangkak-kejar-gulungan-kain": "🧻",
   "sentuhan-spons-kering-dan-basah": "🧽",
   "goyang-ranting-daun-sejuk": "🌿",
-  "suara-bisik-dan-senandung-pipi": "👂",
+  "bisikan-doa-kasih-sayang": "👂",
   "menyembunyikan-mainan-bawah-kain": "🙈",
   "tepuk-tangan-irama-bersama": "👏",
   "sentuhan-bulu-kapas-di-jemari-kaki": "☁️",
@@ -20423,7 +20435,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "meniru-suara-kendaraan-dan-hewan-cerita": "🐮",
   "membuat-rumah-rumahan-kardus-boneka-keluarga": "🏡",
   "mencicipi-rasa-manis-dan-gurih": "🍯",
-  "bermain-suara-alat-musik-dapur": "🎶",
+  "eksplorasi-bunyi-alat-dapur": "🥄",
   "bermain-koki-membuat-pancake-adonan-tepung": "🥞",
   "mencocokkan-kaos-kaki-sesuai-pasangan-warna": "🧦",
   "gerak-tubuh-kepala-pundak-lutut-kaki-riang": "🙆",
@@ -20462,7 +20474,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "aduk-air-dengan-sendok": "🥄",
   "ketuk-sendok-irama-ceria": "🥁",
   "suapi-boneka-sendok-kosong": "🍲",
-  "tidurkan-boneka-nina-bobo": "😴",
+  "tidurkan-boneka-dengan-doa": "😴",
   "ajak-boneka-cilukba": "🙉",
   "ajari-boneka-berjalan": "🚶",
   "tepuk-balon-melambung": "🫧",
@@ -20471,7 +20483,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "rumah-kardus-kecilku": "🛖",
   "sortir-kardus-besar-kecil": "📐",
   "terowongan-kardus-merangkak": "🚇",
-  "orkestra-dua-sendok-dapur": "🎵",
+  "duet-dua-sendok-dapur": "🥄",
   "jalan-seimbang-sendok-garis": "🤹",
   "tebak-bunyi-sendok-lantai": "👂",
   "susun-menara-tiga-wadah": "🗼",
@@ -20481,7 +20493,7 @@ export const ACTIVITY_EMOJI: Record<string, string> = {
   "jejak-huruf-di-atas-beras": "✏️",
   "kubur-tangan-dalam-beras": "🙌",
   "lempar-tangkap-balon-bunda": "🤾",
-  "balon-joget-lagu-berhenti": "💃",
+  "balon-diam-saat-kata-berhenti": "🎈",
   "lompat-katak-tiga-bantal": "🐸",
   "kurir-bantal-antar-rumah": "🛵",
   "guling-bola-kolong-kaki": "🎳",

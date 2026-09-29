@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { ACTIVITIES, categoryFor, eligibleActivities, ACTIVITY_EMOJI } from './activities'
+import { ACTIVITIES, categoryFor, eligibleActivities, ACTIVITY_EMOJI, LEGACY_ACTIVITY_IDS, migrateActivityId } from './activities'
 import { HOME_ITEMS } from '../components/ChildDefaults'
 import { matchMaterial } from '../lib/filter'
 import type { Activity, Bucket } from '../lib/types'
@@ -29,6 +29,25 @@ describe('ACTIVITIES', () => {
       expect(text).not.toContain('alam mengatur')
       expect(/\bpukul\b/.test(text)).toBe(false)
       expect(/\btelanjang\b/.test(text)).toBe(false)
+    }
+  })
+  it('id lama bermigrasi ke id baru dan emoji mengikuti', () => {
+    expect(migrateActivityId('tangga-nada-gelas-air')).toBe('tebak-bunyi-gelas-air')
+    expect(migrateActivityId('tidurkan-boneka-nina-bobo')).toBe('tidurkan-boneka-dengan-doa')
+    expect(migrateActivityId('masuk-keluar')).toBe('masuk-keluar')
+    for (const old of Object.keys(LEGACY_ACTIVITY_IDS)) {
+      expect(ACTIVITIES.some((a) => a.id === old)).toBe(false)
+      expect(ACTIVITY_EMOJI[migrateActivityId(old)]).toBeDefined()
+    }
+  })
+  it('bebas aktivitas berbasis musik atau nyanyian', () => {
+    const allowed = new Set<string>()
+    for (const a of ACTIVITIES) {
+      const text = JSON.stringify(a).toLowerCase()
+      const musical = /musik|menyanyi|bernyanyi|nyanyian|\blagu\b|\bmenari\b|tarian|senandung|orkestra|nina[-\s]?bobo|tangga[-\s]?nada/.test(text)
+      if (musical && !allowed.has(a.id)) {
+        expect(`musik: ${a.id}`).toBe('')
+      }
     }
   })
   it('setiap aktivitas memiliki pemetaan emoji', () => {

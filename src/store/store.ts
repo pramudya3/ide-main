@@ -10,6 +10,7 @@ import type {
   SyncOperation,
   TodayPrefs
 } from '../lib/types'
+import { migrateActivityId } from '../data/activities'
 import { idbClear, idbDeleteKeys, idbDeletePrefix, idbGet, idbSetMany } from './idb'
 
 export const LOCAL_WORKSPACE = 'local'
@@ -186,7 +187,7 @@ const recordSignature = (record: PlayRecord): string =>
 const normalizeRecord = (value: PlayRecord, index: number): PlayRecord => {
   const id = typeof value.id === 'string' && value.id ? value.id : `legacy-${hash(recordSignature(value))}-${index}`
   const createdAt = typeof value.createdAt === 'string' ? value.createdAt : `${value.date}T12:00:00.000Z`
-  return { ...value, id, createdAt }
+  return { ...value, activityId: migrateActivityId(value.activityId), id, createdAt }
 }
 
 const withChildIds = (history: PlayRecord[], fallbackId: string | null): PlayRecord[] =>
