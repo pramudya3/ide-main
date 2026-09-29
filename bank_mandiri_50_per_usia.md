@@ -305,7 +305,7 @@ Fokus: mandi, gosok gigi, pakaian, tugas rumah nyata.
 22. Cuci kaki + kuku — sikat kuku lembut.
 23. Ikat rambut 2 — ekor + jepit.
 24. Pakai kaus kaki + sepatu — berangkat <10 menit.
-25. Setrika? TIDAK — ganti: rapikan kerah + kancing.
+25. Rapikan kerah + kancing — ganti: rapikan kerah + kancing.
 26. Buka semua kemasan — + daur ulang bungkus.
 27. Cuci piring 3 — + sabun + tiriskan di rak.
 28. Gantung + lipat handuk — handuk mandi.
@@ -317,19 +317,19 @@ Fokus: mandi, gosok gigi, pakaian, tugas rumah nyata.
 34. Cuci sayur — 3 jenis untuk masak.
 35. Pilih bekal seimbang — buah + lauk (diajari).
 36. Kunci kamar — privasi + buka lagi (dengan Bunda).
-37. Parkir + semir? — bersihkan sepatu dengan lap.
+37. Lap sepatu bersih — bersihkan sepatu dengan lap.
 38. Siram + pupuk — jadwal + takar 1 gelas.
 39. Angkat jemuran kering — lipat kasar per item.
 40. Cuci tangan bedah — 7 langkah WHO disederhanakan.
-41. Flossing? — sikat sela dengan sikat kecil.
+41. Bersihkan sela gigi — sikat sela dengan sikat kecil.
 42. Lipat celana — lipat + susun laci.
 43. Atur meja belajar — buku-krayon-tong sampah.
 44. Ambilkan belanja — 3 item ringan dari warung (dengan Bunda).
-45. Tutup kompor? TIDAK — ganti: matikan lampu kamar.
+45. Matikan lampu kamar — ganti: matikan lampu kamar.
 46. Rapikan kasur hotel — sudut + guling sejajar.
 47. Siapkan baju esok — malam sebelum tidur.
 48. Cuci kaus kaki — kucek + bilas + jemur (3 pasang).
-49. Sikat toilet? — sikat lantai kamar mandi (didampingi).
+49. Sikat lantai kamar mandi — sikat lantai kamar mandi (didampingi).
 50. Doa + evaluasi — 1 hal mandiri hari ini diceritakan.
 
 ## 48–60 Bulan — Kemandirian (50)
@@ -351,7 +351,7 @@ Fokus: penuh, tanggung jawab rumah, persiapan sekolah.
 13. Siapkan meja 4 orang — + gelas + serbet.
 14. Siram + rawat 1 tanaman — miliknya (tandai nama).
 15. Cuci + potong buah tumpul — pisau plastik + piring saji.
-16. Lipat + setrika? — lipat + gantung baju (5 item).
+16. Lipat + gantung baju santai — lipat + gantung baju (5 item).
 17. Pilih + mix-match seminggu — susun Senin-Jumat.
 18. Rapikan tas + cek bekal — daftar gambar 4 item.
 19. Kunci rumah — pegang kunci + buka-tutup (dengan Bunda).
@@ -365,7 +365,7 @@ Fokus: penuh, tanggung jawab rumah, persiapan sekolah.
 27. Ganti sprei dibantu — tarik sudut + sarung bantal.
 28. Sapu + pel teras — tiap sore.
 29. Payung + jas hujan — pakai-lepas-lipat.
-30. Isi dispenser? — tuang galon kecil (didampingi).
+30. Siram halaman — tuang galon kecil (didampingi).
 31. Lap tumpahan besar — mandiri penuh.
 32. Katalog buku 30 — susun + daftar judul.
 33. Cuci + iris buah — pisau tumpul + piring saji.

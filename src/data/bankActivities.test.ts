@@ -23,20 +23,15 @@ describe('BANK_ACTIVITIES', () => {
       expect(a.buckets.length).toBeGreaterThan(0)
     }
   })
-  it('batch mandiri 18-24 punya langkah dan kalimat', () => {
-    const batch = bankForBucket('18-24', 'mandiri')
-    expect(batch).toHaveLength(50)
-    for (const a of batch) {
+  it('semua butir punya langkah dan kalimat', () => {
+    for (const a of BANK_ACTIVITIES) {
       expect(a.steps?.length ?? 0, a.id).toBeGreaterThanOrEqual(3)
       expect(a.script?.length ?? 0, a.id).toBeGreaterThanOrEqual(2)
-      for (const t of [...(a.steps ?? []), ...(a.script ?? [])]) {
-        expect(/\bpukul\b|\btelanjang\b|musik|menyanyi|bernyanyi|nyanyi|\blagu\b/i.test(t), `${a.id}: ${t}`).toBe(false)
-      }
     }
   })
   it('lolos standar tauhid, diksi, dan tanpa musik', () => {
     for (const a of BANK_ACTIVITIES) {
-      const text = `${a.title} ${a.guide}`.toLowerCase()
+      const text = [a.title, a.guide, ...(a.steps ?? []), ...(a.script ?? [])].join(' ').toLowerCase()
       for (const banned of ['ciptaan alam', 'ibu pertiwi', 'mother nature', 'alam mengatur']) {
         expect(text, a.id).not.toContain(banned)
       }

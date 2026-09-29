@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 
 const BUCKET_MAP = {
   '6–9 Bulan': '6-9',
@@ -59,14 +59,26 @@ const items = [
   ...parse('bank_mandiri_50_per_usia.md', 'mandiri')
 ]
 
-const lengkap = parseLengkap('bank_mandiri_18-24_lengkap.md')
+const lengkap = new Map()
+for (const f of readdirSync('.').filter((f) => /^bank_.+_lengkap\.md$/.test(f))) {
+  const meta = f.match(/^bank_(belajar|mandiri)_([\d-]+)_lengkap\.md$/)
+  if (!meta) throw new Error(`Nama berkas tak dikenal: ${f}`)
+  const [, category, bucket] = meta
+  for (const [title, entry] of parseLengkap(f)) {
+    const key = `${category}|${bucket}|${title}`
+    if (lengkap.has(key)) throw new Error(`Judul ganda: ${title} (${f})`)
+    lengkap.set(key, entry)
+  }
+}
 
 const counters = {}
+const seenLengkap = new Set()
 const rows = items.map((a) => {
   const key = `${a.category}-${a.bucket}`
   counters[key] = (counters[key] ?? 0) + 1
   const id = `bank-${key}-${String(counters[key]).padStart(2, '0')}`
-  const extra = lengkap.get(a.title)
+  const extra = lengkap.get(`${a.category}|${a.bucket}|${a.title}`)
+  if (extra) seenLengkap.add(`${a.category}|${a.bucket}|${a.title}`)
   if (extra && (extra.steps.length || extra.script.length)) {
     return `  { id: ${JSON.stringify(id)}, title: ${JSON.stringify(a.title)}, guide: ${JSON.stringify(a.guide)}, buckets: [${JSON.stringify(a.bucket)}], category: ${JSON.stringify(a.category)}, steps: ${JSON.stringify(extra.steps)}, script: ${JSON.stringify(extra.script)} }`
   }
@@ -75,6 +87,9 @@ const rows = items.map((a) => {
 
 const summary = Object.entries(counters).map(([k, v]) => `${k}:${v}`).join(' ')
 if (items.length !== 700) throw new Error(`Harus 700, dapat ${items.length} (${summary})`)
+for (const key of lengkap.keys()) {
+  if (!seenLengkap.has(key)) throw new Error(`Lengkap tak terpakai: ${key}`)
+}
 
 const src = `import type { Bucket } from '../lib/types'
 
