@@ -128,7 +128,7 @@ describe('dasbor 3 kategori', () => {
     const host = renderScreen(<Home />)
     clickOn(host.querySelector('[data-bank-open="belajar"]')!)
     expect(host.querySelector('[data-testid="bank-modal"]')).not.toBeNull()
-    clickOn(host.querySelector('[data-obs="antusias"]')!)
+    clickOn(host.querySelector('[data-obs="sangat-tertarik"]')!)
     const note = host.querySelector('#bank-note') as HTMLTextAreaElement
     note.value = 'Huruf A lancar'
     note.dispatchEvent(new Event('input', { bubbles: true }))
@@ -136,7 +136,7 @@ describe('dasbor 3 kategori', () => {
     const saved = getHistory().find((r) => r.source === 'bank')
     expect(saved?.category).toBe('belajar')
     expect(saved?.note).toBe('Huruf A lancar')
-    expect(saved?.mood).toBe('antusias')
+    expect(saved?.mood).toBe('sangat-tertarik')
   })
 
   it('menyelesaikan saran bank tercatat bersumber bank', () => {

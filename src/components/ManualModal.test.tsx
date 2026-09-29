@@ -16,7 +16,7 @@ describe('ManualModal', () => {
     const onClose = vi.fn()
     const host = renderScreen(<ManualModal open category="belajar" onClose={onClose} />)
     clickOn(host.querySelector('[data-template="belajar-membaca-buku"]')!)
-    clickOn(host.querySelector('[data-obs="mengikuti"]')!)
+    clickOn(host.querySelector('[data-obs="tertarik"]')!)
     const note = host.querySelector('#manual-note') as HTMLTextAreaElement
     note.value = 'Buku: Aku Sayang Allah'
     note.dispatchEvent(new Event('input', { bubbles: true }))
@@ -26,7 +26,7 @@ describe('ManualModal', () => {
     expect(saved?.category).toBe('belajar')
     expect(saved?.title).toBe('Membaca buku')
     expect(saved?.note).toBe('Buku: Aku Sayang Allah')
-    expect(saved?.mood).toBe('mengikuti')
+    expect(saved?.mood).toBe('tertarik')
     expect(onClose).toHaveBeenCalled()
   })
 

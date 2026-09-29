@@ -1,24 +1,24 @@
-export const MOODS = ['antusias', 'mengikuti', 'mengamati', 'coba-lagi'] as const
+export const MOODS = ['sangat-tertarik', 'tertarik', 'biasa', 'tidak-tertarik'] as const
 
 export type MoodKey = (typeof MOODS)[number]
 
 export const MOOD_META: Record<MoodKey, { label: string; emoji: string }> = {
-  antusias: { label: 'Antusias', emoji: '😊' },
-  mengikuti: { label: 'Mengikuti', emoji: '🙂' },
-  mengamati: { label: 'Mengamati', emoji: '👀' },
-  'coba-lagi': { label: 'Coba lagi', emoji: '🔄' }
+  'sangat-tertarik': { label: 'Sangat tertarik', emoji: '😊' },
+  tertarik: { label: 'Tertarik', emoji: '🙂' },
+  biasa: { label: 'Biasa saja', emoji: '😐' },
+  'tidak-tertarik': { label: 'Tidak tertarik', emoji: '😴' }
 }
 
-const LEGACY_MOOD: Record<string, MoodKey> = {
-  'sangat-tertarik': 'antusias',
-  tertarik: 'mengikuti',
-  biasa: 'mengamati',
-  'tidak-tertarik': 'coba-lagi'
+const RENAMED_MOOD: Record<string, MoodKey> = {
+  antusias: 'sangat-tertarik',
+  mengikuti: 'tertarik',
+  mengamati: 'biasa',
+  'coba-lagi': 'tidak-tertarik'
 }
 
 export const moodDisplay = (mood: string | undefined): string => {
   if (!mood) return ''
-  const key = (MOODS as readonly string[]).includes(mood) ? (mood as MoodKey) : LEGACY_MOOD[mood]
+  const key = (MOODS as readonly string[]).includes(mood) ? (mood as MoodKey) : RENAMED_MOOD[mood]
   if (!key) return ''
   return `${MOOD_META[key].emoji} ${MOOD_META[key].label}`
 }
