@@ -135,12 +135,29 @@ describe('dasbor 3 kategori', () => {
     expect(linkAfter.getAttribute('href')).toBe(href)
     expect(rerender.querySelector('[data-bank-open="belajar"]')?.textContent).toContain('Selesai')
   })
-  it('entri manual yang selesai tetap bisa dibuka', async () => {
+  it('entri manual tidak lagi ditampilkan sebagai baris di kartu kategori', async () => {
     const { addPlayRecord } = await import('../store/store')
     addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku', note: 'Huruf A dan B' })
     const host = renderScreen(<Home />)
-    clickOn(host.querySelector('[data-manual-open="manual:belajar-membaca-buku"]')!)
-    expect(host.querySelector('[data-testid="bank-modal"]')?.textContent).toContain('Huruf A dan B')
+    const row = host.querySelector('[data-testid="daily-cat-belajar"]')!
+    expect(row.textContent).not.toContain('Membaca buku')
+    expect(row.querySelector('[data-manual-open]')).toBeNull()
+    expect(host.textContent).not.toContain('Catatanmu')
+  })
+
+  it('entri manual tetap bisa dicatat ulang lewat tombol catat aktivitas lain', async () => {
+    const { addPlayRecord } = await import('../store/store')
+    addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku' })
+    const host = renderScreen(<Home />)
+    clickOn(host.querySelector('[data-catat-lain="belajar"]')!)
+    expect(host.textContent).toContain('Tambah Aktivitas')
+  })
+
+  it('tombol tandai selesai tetap muncul walau kategori punya entri manual', async () => {
+    const { addPlayRecord } = await import('../store/store')
+    addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku' })
+    const host = renderScreen(<Home />)
+    expect(host.querySelector('[data-check-bank="belajar"]')).not.toBeNull()
   })
 
   it('tombol cari ide main di bawah section bermain dan memfilter usia', () => {
@@ -176,13 +193,13 @@ describe('dasbor 3 kategori', () => {
     expect(img?.src).toContain('data:image/jpeg;base64,AAA')
     expect(host.textContent).toContain('Main pagi ini')
   })
-  it('entri manual tampil di baris belajar beserta catatan', async () => {
+  it('kartu belajar menampilkan saran bank sebagai satu-satunya ide', async () => {
     const { addPlayRecord } = await import('../store/store')
     addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku', note: 'Huruf A dan B' })
     const host = renderScreen(<Home />)
     const row = host.querySelector('[data-testid="daily-cat-belajar"]')!
-    expect(row.textContent).toContain('Membaca buku')
-    expect(row.textContent).toContain('Huruf A dan B')
+    expect(row.querySelectorAll('[data-bank-open="belajar"]')).toHaveLength(1)
+    expect(row.textContent).not.toContain('Membaca buku')
   })
   it('tidak menampilkan banner dan selebrasi berlebihan di beranda', () => {
     setProStatus(true)

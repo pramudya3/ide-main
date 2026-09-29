@@ -8,13 +8,12 @@ import { dailyTopByCategory, dailyBankTop, applyDefaults, jointPool, nextAlterna
 import { bankForBucket, findBankActivity, type BankActivity } from '../data/bankActivities'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { compressPhoto } from '../lib/photo'
-import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, updatePlayRecordFeedback, setDayPhoto, deleteDayPhoto } from '../store/store'
+import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, setDayPhoto, deleteDayPhoto } from '../store/store'
 import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
 import { useActiveChildren, useChildren, useDayPhoto, useHistory, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
-import { BankModal, type BankDetail } from '../components/BankModal'
 import { ManualModal } from '../components/ManualModal'
 import { SosModal } from '../components/SosModal'
 import { bucketForMonths } from '../lib/child'
@@ -142,7 +141,6 @@ export const Home = () => {
   }, [isPro])
 
   const [childModalOpen, setChildModalOpen] = useState(false)
-  const [bankOpen, setBankOpen] = useState<(BankDetail & { manualId?: string }) | null>(null)
   const [manualOpen, setManualOpen] = useState<{ open: boolean; category: 'belajar' | 'mandiri' | null }>({ open: false, category: null })
   const homeIso = isoToday()
   const photo = useDayPhoto(homeIso)
@@ -203,7 +201,6 @@ export const Home = () => {
   const featured = overrideActivity ?? tops.bermain
   const todayRecords = getHistoryFor(activeIds).filter((r) => r.date === isoNow)
   const doneIds = new Set(todayRecords.map((r) => r.activityId))
-  const manualToday = todayRecords.filter((r) => r.source === 'manual')
 
   const isCategoryDone = (cat: 'bermain' | 'belajar' | 'mandiri'): boolean => {
     const act = cat === 'bermain' ? featured : tops[cat]
@@ -450,9 +447,8 @@ export const Home = () => {
               </a>
             </li>
             {(['belajar', 'mandiri'] as const).map((cat) => {
-              const entries = manualToday.filter((r) => r.category === cat)
               const bank = bankTops[cat]
-              const isDone = isCategoryDone(cat)
+              const isBankDone = !!bank && doneIds.has(bank.id)
               const isNow = (cat === 'belajar' && currentSlot === 'pagi') || (cat === 'mandiri' && currentSlot === 'malam')
               const badgeText = cat === 'belajar' ? 'Pagi · Belajar' : 'Malam · Kemandirian'
 
@@ -466,34 +462,11 @@ export const Home = () => {
                       </span>
                     ) : null}
                   </div>
-                  {entries.length ? (
-                    <ul className="space-y-1.5">
-                      {entries.map((r) => (
-                        <li key={r.id ?? r.activityId}>
-                          <button
-                            type="button"
-                            data-manual-open={r.activityId}
-                            onClick={() => setBankOpen({ id: r.activityId, title: r.title ?? r.activityId, guide: r.note ?? '', category: cat, manualId: r.activityId })}
-                            className="flex items-center gap-3 w-full text-left rounded-2xl"
-                          >
-                            <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META[cat].tile}`} aria-hidden="true">
-                              <CentangBulatan className="h-8 w-8" />
-                            </span>
-                            <span className="min-w-0 flex-1">
-                              <span className="block truncate text-sm font-black text-ink leading-snug">{r.title ?? r.activityId}</span>
-                              <span className="mt-0.5 block truncate text-xs font-bold text-ink/60">Catatanmu · {r.note || 'sudah selesai'}</span>
-                            </span>
-                            <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-pine-deep shrink-0">Selesai</span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
                   {bank ? (
                     <a
                       href={`#/activity/${bank.id}`}
                       data-bank-open={cat}
-                      className="flex min-h-[44px] items-center gap-3 mt-1.5 w-full text-left rounded-2xl"
+                      className="flex min-h-[44px] items-center gap-3 w-full text-left rounded-2xl"
                     >
                       <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META[cat].tile}`} aria-hidden="true">
                         {cat === 'belajar' ? <Buku className="h-8 w-8" /> : <ParentChild className="h-8 w-8" />}
@@ -510,7 +483,7 @@ export const Home = () => {
                   ) : (
                     <p className="text-xs font-bold text-ink/60">Belum ada saran hari ini.</p>
                   )}
-                  {bank && !isDone ? (
+                  {bank && !isBankDone ? (
                     <button
                       type="button"
                       data-check-bank={cat}
@@ -695,12 +668,6 @@ export const Home = () => {
         open={manualOpen.open}
         category={manualOpen.category}
         onClose={() => setManualOpen({ open: false, category: null })}
-      />
-      <BankModal
-        open={bankOpen !== null}
-        bank={bankOpen}
-        onClose={() => setBankOpen(null)}
-        onSaveNote={bankOpen?.manualId ? (note, mood) => updatePlayRecordFeedback(bankOpen.manualId as string, { note, ...(mood ? { mood } : {}) }) : undefined}
       />
     </AppShell>
   )
