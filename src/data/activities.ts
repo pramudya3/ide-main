@@ -1,4 +1,4 @@
-import type { Activity, Bucket, Energy } from '../lib/types'
+import type { Activity, Bucket, Energy, TimeOfDay } from '../lib/types'
 
 export const ACTIVITIES: Activity[] = [
   {
@@ -19768,6 +19768,41 @@ export const categoryFor = (activity: Pick<Activity, 'skills'>): Category => {
     if (keys.some((k) => hay.includes(k))) return category
   }
   return 'bermain'
+}
+
+export const TIME_OF_DAY_META: Record<TimeOfDay, { label: string; periodLabel: string; focus: string; tag: string }> = {
+  pagi: { label: 'Pagi', periodLabel: 'Fokus Pagi', focus: 'Kognitif & Bahasa', tag: 'bg-candy-sky' },
+  siang_sore: { label: 'Siang/Sore', periodLabel: 'Aktif Siang/Sore', focus: 'Motorik & Fisik', tag: 'bg-candy-peach' },
+  malam: { label: 'Malam', periodLabel: 'Tenang Malam', focus: 'Bonding & Karakter', tag: 'bg-candy-lav' },
+  kapan_saja: { label: 'Fleksibel', periodLabel: 'Kapan Saja', focus: 'Stimulasi Umum', tag: 'bg-candy-lime' }
+}
+
+export const timeOfDayFor = (activity: Pick<Activity, 'timeOfDay' | 'energy' | 'skills' | 'location'>): TimeOfDay => {
+  if (activity.timeOfDay) return activity.timeOfDay
+  const skillsStr = activity.skills.join(' ').toLowerCase()
+  if (
+    activity.energy === 'active' ||
+    activity.location === 'outdoor' ||
+    skillsStr.includes('kasar') ||
+    skillsStr.includes('lompat') ||
+    skillsStr.includes('lari') ||
+    skillsStr.includes('keseimbangan') ||
+    skillsStr.includes('bola')
+  ) {
+    return 'siang_sore'
+  }
+  if (
+    activity.energy === 'calm' ||
+    skillsStr.includes('tidur') ||
+    skillsStr.includes('dongeng') ||
+    skillsStr.includes('mandiri') ||
+    skillsStr.includes('bonding') ||
+    skillsStr.includes('adab') ||
+    skillsStr.includes('sosial')
+  ) {
+    return 'malam'
+  }
+  return 'pagi'
 }
 
 export const ENERGY_META: Record<Energy, { label: string }> = {

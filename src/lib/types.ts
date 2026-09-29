@@ -19,6 +19,8 @@ export type Energy = 'calm' | 'chill' | 'active'
 
 export type Location = 'indoor' | 'outdoor'
 
+export type TimeOfDay = 'pagi' | 'siang_sore' | 'malam' | 'kapan_saja'
+
 export interface Activity {
   id: string
   title: string
@@ -33,6 +35,7 @@ export interface Activity {
   skills: string[]
   ifNotInterested: string[]
   variation: string
+  timeOfDay?: TimeOfDay
 }
 
 export interface PlayRecord {

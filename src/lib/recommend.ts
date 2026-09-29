@@ -91,6 +91,35 @@ export const dailyTopByCategory = ({ pool, playedIds = new Set(), offeredIds = [
   return out
 }
 
+export type CircadianSlotKey = 'pagi' | 'siang_sore' | 'malam'
+
+export const circadianSlotForHour = (hour: number): CircadianSlotKey => {
+  if (hour < 12) return 'pagi'
+  if (hour < 18) return 'siang_sore'
+  return 'malam'
+}
+
+export const CIRCADIAN_SLOT_META = {
+  pagi: {
+    label: 'Pagi',
+    category: 'belajar' as const,
+    focus: 'Kognitif & Bahasa',
+    badge: '🌅 Pagi · Kognitif & Bahasa'
+  },
+  siang_sore: {
+    label: 'Siang/Sore',
+    category: 'bermain' as const,
+    focus: 'Motorik & Fisik',
+    badge: '☀️ Siang/Sore · Motorik & Fisik'
+  },
+  malam: {
+    label: 'Malam',
+    category: 'mandiri' as const,
+    focus: 'Bonding & Karakter',
+    badge: '🌙 Malam · Karakter & Adab'
+  }
+} as const
+
 interface NextAlternativeOpts extends RecommendOpts {
   currentId: string | undefined
 }

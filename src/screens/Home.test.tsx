@@ -108,6 +108,20 @@ describe('dasbor 3 kategori', () => {
     expect(row.textContent).toContain('Membaca buku')
     expect(row.textContent).toContain('Huruf A dan B')
   })
+  it('menampilkan banner bebas screen time dan micro-copy anti-mom guilt', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    expect(host.textContent).toContain('Bebas Screen Time')
+    expect(host.textContent).toContain('Letakkan HP Bunda')
+    expect(host.textContent).toContain('Bermain 5–10 menit sehari sudah cukup menstimulasi')
+  })
+  it('menampilkan tag sirkadian pada setiap kartu kategori', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    expect(host.textContent).toContain('Pagi · Kognitif & Bahasa')
+    expect(host.textContent).toContain('Siang/Sore · Motorik Kasar & Fisik')
+    expect(host.textContent).toContain('Malam · Karakter & Adab')
+  })
 })
 
 describe('greetingForHour', () => {

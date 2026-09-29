@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { dailyRecommendation, dailyList, dailyTopByCategory, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool, applyDefaults } from './recommend'
+import { dailyRecommendation, dailyList, dailyTopByCategory, hashStr, nextAlternative, filterByPrefs, quickPlayPicker, jointPool, applyDefaults, circadianSlotForHour } from './recommend'
 import { ACTIVITIES, CATEGORIES, categoryFor } from '../data/activities'
 import type { Bucket } from './types'
 
@@ -204,5 +204,16 @@ describe('applyDefaults', () => {
     const tiny = ALL.filter((a) => a.durationMin > 10)
     const { pool: p } = applyDefaults(tiny, { duration: '5' })
     expect(p.length).toBe(tiny.length)
+  })
+})
+
+describe('circadian engine', () => {
+  it('circadianSlotForHour membagi pagi, siang_sore, dan malam', () => {
+    expect(circadianSlotForHour(6)).toBe('pagi')
+    expect(circadianSlotForHour(11)).toBe('pagi')
+    expect(circadianSlotForHour(12)).toBe('siang_sore')
+    expect(circadianSlotForHour(17)).toBe('siang_sore')
+    expect(circadianSlotForHour(18)).toBe('malam')
+    expect(circadianSlotForHour(22)).toBe('malam')
   })
 })

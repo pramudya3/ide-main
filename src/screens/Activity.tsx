@@ -196,6 +196,12 @@ export const Activity = ({ id }: { id: string }) => {
       ) : (
         <>
           <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
+            <div className="mb-4 flex items-center gap-2.5 rounded-2xl border border-pine/20 bg-candy-mint/40 px-3.5 py-2.5 text-ink">
+              <span className="text-lg shrink-0" aria-hidden="true">📵</span>
+              <p className="text-xs font-bold text-pine-deep leading-relaxed">
+                <span className="font-extrabold">Bebas Screen Time:</span> Letakkan HP Bunda setelah membaca instruksi, selamat bermain penuh kehangatan!
+              </p>
+            </div>
             <h2 className="text-lg font-black text-ink">Cara bermain</h2>
             <ol className="mt-3.5 space-y-3.5">
               {activity.steps.map((s, i) => (
@@ -293,6 +299,9 @@ export const Activity = ({ id }: { id: string }) => {
             <div className="mt-6 text-center">
               <span className="emoji-kid text-6xl mb-2 drop-shadow-md">{ACTIVITY_EMOJI[activity.id] ?? '🧸'}</span>
               <h1 className="text-2xl font-black mt-2 text-white">{activity.title}</h1>
+              <p className="mt-1 text-xs font-black text-white/90">
+                📵 Letakkan HP Bunda, selamat bermain!
+              </p>
             </div>
 
             <div className="mt-6 mx-auto w-52 bg-white/95 rounded-3xl py-3 px-5 text-center shadow-xl border border-white">

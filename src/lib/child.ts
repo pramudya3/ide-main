@@ -28,9 +28,10 @@ export const bucketForMonths = (months: number): Bucket | null => {
   return '48-60'
 }
 
-export const childBucket = (child: Child, nowISO: string): Bucket | null => {
-  if (child.birthDate) return bucketForMonths(monthsBetween(child.birthDate, nowISO))
-  return child.bucket
+export const childBucket = (child?: Child | null, nowISO?: string): Bucket | null => {
+  if (!child) return null
+  if (child.birthDate && nowISO) return bucketForMonths(monthsBetween(child.birthDate, nowISO))
+  return child.bucket ?? null
 }
 
 export const birthDateRange = (nowISO: string): { min: string; max: string } => {

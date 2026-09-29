@@ -4,7 +4,7 @@ import { Btn, Card } from '../components/Ui'
 import { Buku, Cari, CentangBulatan, Chevron, Durasi, Kalender, Kamera, ParentChild, Tunas, WajahSedih } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
-import { dailyTopByCategory, applyDefaults, jointPool, nextAlternative } from '../lib/recommend'
+import { dailyTopByCategory, applyDefaults, jointPool, nextAlternative, circadianSlotForHour } from '../lib/recommend'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { compressPhoto } from '../lib/photo'
 import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, setDayPhoto, deleteDayPhoto } from '../store/store'
@@ -45,9 +45,9 @@ const pickTodayTops = (isPro: boolean, activeKey: string): Record<string, Activi
 }
 
 export const greetingForHour = (h: number): string => {
-  if (h < 11) return 'Selamat pagi'
+  if (h < 12) return 'Selamat pagi'
   if (h < 15) return 'Selamat siang'
-  if (h < 19) return 'Selamat sore'
+  if (h < 18) return 'Selamat sore'
   return 'Selamat malam'
 }
 
@@ -197,7 +197,16 @@ export const Home = () => {
   const todayRecords = getHistoryFor(activeIds).filter((r) => r.date === isoNow)
   const doneIds = new Set(todayRecords.map((r) => r.activityId))
   const manualToday = todayRecords.filter((r) => r.source === 'manual')
-  const doneCount = (featured && doneIds.has(featured.id) ? 1 : 0) + manualToday.length
+
+  const isCategoryDone = (cat: 'bermain' | 'belajar' | 'mandiri'): boolean => {
+    const act = cat === 'bermain' ? featured : tops[cat]
+    if (act && doneIds.has(act.id)) return true
+    return todayRecords.some((r) => r.category === cat)
+  }
+
+  const doneCount = (['bermain', 'belajar', 'mandiri'] as const).filter(isCategoryDone).length
+  const currentHour = new Date().getHours()
+  const currentSlot = circadianSlotForHour(currentHour)
   const ageBuckets = active.map((c) => childBucket(c, isoNow)).filter((b): b is Bucket => !!b)
   const ageLine = [...new Set(ageBuckets.map((b) => bucketLabel(b)))].join(', ')
   const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)
@@ -208,9 +217,14 @@ export const Home = () => {
   const weekDays = getWeekDays(isoNow)
   const playedDates = getPlayedDatesInRange(weekDays[0].iso, weekDays[6].iso, activeIds)
 
+  const checkActivity = (cat: 'bermain' | 'belajar' | 'mandiri', actId: string) => {
+    if (doneIds.has(actId)) return
+    addPlayRecord(actId, { source: 'ide', category: cat })
+  }
+
   const checkFeatured = () => {
     if (!featured || doneIds.has(featured.id)) return
-    addPlayRecord(featured.id, { source: 'ide', category: 'bermain' })
+    checkActivity('bermain', featured.id)
   }
 
   const onPhotoFile = (file: File | undefined) => {
@@ -336,8 +350,35 @@ export const Home = () => {
             </div>
           </div>
 
+          <div className="mt-2.5 rounded-2xl bg-white/80 border border-ink/10 px-3 py-2 text-ink">
+            <p className="text-xs font-bold leading-relaxed text-ink/80">
+              {doneCount === 0
+                ? '💡 Bermain 5–10 menit sehari sudah cukup menstimulasi si kecil.'
+                : doneCount === 1
+                ? '❤️ Hebat Bunda! 1 aktivitas hari ini sudah sangat berarti untuk perkembangannya.'
+                : doneCount === 2
+                ? '🌟 Luar biasa! Si kecil mendapat stimulasi beragam hari ini.'
+                : '🎉 Hebat sekali, Bunda! Seluruh aktivitas kurasi hari ini berhasil diselesaikan!'}
+            </p>
+          </div>
+
+          <div className="mt-2.5 flex items-center gap-2 rounded-2xl border border-pine/20 bg-candy-mint/40 px-3 py-2 text-ink">
+            <span className="text-base shrink-0" aria-hidden="true">📵</span>
+            <p className="text-xs font-bold text-pine-deep leading-relaxed">
+              <span className="font-black">Bebas Screen Time:</span> Letakkan HP Bunda setelah melihat ide main, nikmati interaksi berdua si kecil!
+            </p>
+          </div>
+
           <ul className="mt-3 space-y-2.5">
             <li data-testid="daily-cat-bermain" className="rounded-2xl border border-border-subtle bg-white px-3 py-3">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[11px] font-black text-ink/70">☀️ Siang/Sore · Motorik Kasar & Fisik</span>
+                {currentSlot === 'siang_sore' ? (
+                  <span className="rounded-full bg-candy-yellow border border-ink/15 px-2 py-0.5 text-[10px] font-black text-ink">
+                    Waktu Sekarang
+                  </span>
+                ) : null}
+              </div>
               {featured ? (
                 <a href={`#/activity/${featured.id}`} className="flex min-h-[44px] items-center gap-3">
                   <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META.bermain.tile} text-3xl`} aria-hidden="true">
@@ -376,8 +417,20 @@ export const Home = () => {
             {(['belajar', 'mandiri'] as const).map((cat) => {
               const entries = manualToday.filter((r) => r.category === cat)
               const suggestion = tops[cat] as Activity | null
+              const isDone = isCategoryDone(cat)
+              const isNow = (cat === 'belajar' && currentSlot === 'pagi') || (cat === 'mandiri' && currentSlot === 'malam')
+              const badgeText = cat === 'belajar' ? '🌅 Pagi · Kognitif & Bahasa' : '🌙 Malam · Karakter & Adab'
+
               return (
                 <li key={cat} data-testid={`daily-cat-${cat}`} className="rounded-2xl border border-border-subtle bg-white px-3 py-3">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-[11px] font-black text-ink/70">{badgeText}</span>
+                    {isNow ? (
+                      <span className="rounded-full bg-candy-yellow border border-ink/15 px-2 py-0.5 text-[10px] font-black text-ink">
+                        Waktu Sekarang
+                      </span>
+                    ) : null}
+                  </div>
                   {entries.length ? (
                     <ul className="space-y-1.5">
                       {entries.map((r) => (
@@ -406,21 +459,46 @@ export const Home = () => {
                         </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-1">
-                        <span className="rounded-full bg-candy-peach px-2.5 py-1 text-xs font-black text-ink">Mulai</span>
+                        {doneIds.has(suggestion.id) ? (
+                          <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-emerald-900">Selesai</span>
+                        ) : (
+                          <span className="rounded-full bg-candy-peach px-2.5 py-1 text-xs font-black text-ink">Mulai</span>
+                        )}
                         <Chevron className="w-4 h-4 text-ink/35" flip />
                       </span>
                     </a>
                   ) : (
-                    <p className="text-xs font-bold text-ink/60">Belum ada catatan hari ini.</p>
+                    <p className="text-xs font-bold text-ink/60">Belum ada saran bermain hari ini.</p>
                   )}
-                  <button
-                    type="button"
-                    data-add={cat}
-                    onClick={() => setManualOpen({ open: true, category: cat })}
-                    className="checkin-option mt-2.5 w-full min-h-[44px] text-sm font-extrabold"
-                  >
-                    Catat {CATEGORY_META[cat].label}
-                  </button>
+                  {suggestion && !isDone ? (
+                    <div className="mt-2.5 flex gap-2">
+                      <button
+                        type="button"
+                        data-check={cat}
+                        onClick={() => checkActivity(cat, suggestion.id)}
+                        className="checkin-option flex-1 min-h-[44px] text-sm font-extrabold"
+                      >
+                        Tandai selesai
+                      </button>
+                      <button
+                        type="button"
+                        data-add={cat}
+                        onClick={() => setManualOpen({ open: true, category: cat })}
+                        className="checkin-option px-3.5 min-h-[44px] text-xs font-bold text-ink/65"
+                      >
+                        Catat manual
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      data-add={cat}
+                      onClick={() => setManualOpen({ open: true, category: cat })}
+                      className="checkin-option mt-2.5 w-full min-h-[44px] text-sm font-extrabold"
+                    >
+                      Catat {CATEGORY_META[cat].label}
+                    </button>
+                  )}
                 </li>
               )
             })}
