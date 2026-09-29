@@ -5,5 +5,4 @@ dev-dist/
 .env
 .env.local
 threads/
-/docs/
 .impeccable/
