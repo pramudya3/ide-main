@@ -379,7 +379,7 @@ export const Home = () => {
           <ul className="mt-3 space-y-2.5">
             <li data-testid="daily-cat-bermain" className="rounded-2xl border border-border-subtle bg-white px-3 py-3">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-black text-ink/70">Siang/Sore · Motorik Kasar & Fisik</span>
+                <span className="text-[11px] font-black text-ink/70">Siang/Sore · Bermain</span>
                 {currentSlot === 'siang_sore' ? (
                   <span className="rounded-full bg-candy-yellow border border-ink/15 px-2 py-0.5 text-[10px] font-black text-ink">
                     Waktu Sekarang
@@ -426,7 +426,7 @@ export const Home = () => {
               const suggestion = tops[cat] as Activity | null
               const isDone = isCategoryDone(cat)
               const isNow = (cat === 'belajar' && currentSlot === 'pagi') || (cat === 'mandiri' && currentSlot === 'malam')
-              const badgeText = cat === 'belajar' ? 'Pagi · Kognitif & Bahasa' : 'Malam · Karakter & Adab'
+              const badgeText = cat === 'belajar' ? 'Pagi · Belajar' : 'Malam · Kemandirian'
 
               return (
                 <li key={cat} data-testid={`daily-cat-${cat}`} className="rounded-2xl border border-border-subtle bg-white px-3 py-3">

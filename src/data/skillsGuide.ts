@@ -282,7 +282,7 @@ export const SKILL_DETAILS: Record<string, SkillDetail> = {
       'Melatih gerak mengikuti irama dengan gembira',
       'Bekal awal memahami pola dalam bahasa dan angka'
     ],
-    homeExamples: 'Bertepuk tangan mengikuti lagu, ketuk sendok ke gelas dengan pola, atau bergoyang mengikuti musik.'
+    homeExamples: 'Bertepuk tangan mengikuti hitungan, ketuk sendok ke gelas dengan pola, atau bergoyang mengikuti hitungan.'
   },
   'konsep-angka': {
     label: 'Konsep angka',
@@ -510,7 +510,7 @@ export const SKILL_DETAILS: Record<string, SkillDetail> = {
       'Energi tersalurkan lewat gerak menyenangkan',
       'Tubuh tangkas dan jarang terjatuh'
     ],
-    homeExamples: 'Main kejar-kejaran ringan, zig-zag melewati botol, atau menari cepat-lambat mengikuti musik.'
+    homeExamples: 'Main kejar-kejaran ringan, zig-zag melewati botol, atau bergerak cepat-lambat mengikuti hitungan.'
   },
   'koordinasi': {
     label: 'Koordinasi',
@@ -762,7 +762,7 @@ export const SKILL_DETAILS: Record<string, SkillDetail> = {
       'Otot suara terlatih untuk bicara jelas',
       'Komunikasi makin sopan dan menyenangkan'
     ],
-    homeExamples: 'Main berbisik-bisik, bernyanyi keras lalu pelan, atau menirukan suara hewan besar dan kecil.'
+    homeExamples: 'Main berbisik-bisik, bersuara keras lalu pelan, atau menirukan suara hewan besar dan kecil.'
   },
   'kepercayaan-diri': {
     label: 'Percaya diri',

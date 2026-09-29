@@ -118,9 +118,9 @@ describe('dasbor 3 kategori', () => {
   it('menampilkan tag sirkadian pada setiap kartu kategori', () => {
     setProStatus(true)
     const host = renderScreen(<Home />)
-    expect(host.textContent).toContain('Pagi · Kognitif & Bahasa')
-    expect(host.textContent).toContain('Siang/Sore · Motorik Kasar & Fisik')
-    expect(host.textContent).toContain('Malam · Karakter & Adab')
+    expect(host.textContent).toContain('Pagi · Belajar')
+    expect(host.textContent).toContain('Siang/Sore · Bermain')
+    expect(host.textContent).toContain('Malam · Kemandirian')
   })
 })
 

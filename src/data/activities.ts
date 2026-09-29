@@ -19771,9 +19771,9 @@ export const categoryFor = (activity: Pick<Activity, 'skills'>): Category => {
 }
 
 export const TIME_OF_DAY_META: Record<TimeOfDay, { label: string; periodLabel: string; focus: string; tag: string }> = {
-  pagi: { label: 'Pagi', periodLabel: 'Fokus Pagi', focus: 'Kognitif & Bahasa', tag: 'bg-candy-sky' },
-  siang_sore: { label: 'Siang/Sore', periodLabel: 'Aktif Siang/Sore', focus: 'Motorik & Fisik', tag: 'bg-candy-peach' },
-  malam: { label: 'Malam', periodLabel: 'Tenang Malam', focus: 'Bonding & Karakter', tag: 'bg-candy-lav' },
+  pagi: { label: 'Pagi', periodLabel: 'Fokus Pagi', focus: 'Belajar', tag: 'bg-candy-sky' },
+  siang_sore: { label: 'Siang/Sore', periodLabel: 'Aktif Siang/Sore', focus: 'Bermain', tag: 'bg-candy-peach' },
+  malam: { label: 'Malam', periodLabel: 'Tenang Malam', focus: 'Kemandirian', tag: 'bg-candy-lav' },
   kapan_saja: { label: 'Fleksibel', periodLabel: 'Kapan Saja', focus: 'Stimulasi Umum', tag: 'bg-candy-lime' }
 }
 
