@@ -18,6 +18,13 @@ export interface BankDetail {
   script?: string[]
 }
 
+const cleanQuote = (text: string) => text.replace(/^["'“”«»\s]+|["'“”«»\s]+$/g, '').trim()
+const formatGuide = (text: string) => {
+  const trimmed = text.trim()
+  if (!trimmed) return ''
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1)
+}
+
 export const BankModal = ({
   open,
   bank,
@@ -97,7 +104,7 @@ export const BankModal = ({
         </div>
         <div className="pt-4 space-y-3 overflow-y-auto">
           <h3 id="bank-modal-title" className="text-lg font-black text-ink leading-snug">{bank.title}</h3>
-          <p className="text-sm font-bold text-ink/80 leading-relaxed">{bank.guide}</p>
+          <p className="text-sm font-bold text-ink/80 leading-relaxed">{formatGuide(bank.guide)}</p>
           {bank.steps?.length ? (
             <div>
               <SectionLabel>Cara melakukan</SectionLabel>
@@ -116,7 +123,7 @@ export const BankModal = ({
           {bank.script?.length ? (
             <div className="rounded-2xl bg-amber-50/70 border border-amber-200/60 px-4 py-2.5 space-y-1.5">
               {bank.script.map((s, i) => (
-                <p key={i} className="text-sm font-bold text-amber-950 leading-relaxed">“{s}”</p>
+                <p key={i} className="text-sm font-bold text-amber-950 leading-relaxed">“{cleanQuote(s)}”</p>
               ))}
             </div>
           ) : null}
