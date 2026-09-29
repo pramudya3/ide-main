@@ -98,6 +98,32 @@ describe('dasbor 3 kategori', () => {
     const row = host.querySelector('[data-testid="daily-cat-belajar"]')!
     expect(row.querySelector('[data-bank-open="belajar"]')).not.toBeNull()
   })
+  it('saran bank tetap bisa dibuka walau sudah selesai', async () => {
+    const { addPlayRecord } = await import('../store/store')
+    const { bankForBucket } = await import('../data/bankActivities')
+    const top = bankForBucket('9-12', 'belajar')[0]
+    addPlayRecord(top.id, { source: 'bank', category: 'belajar', title: top.title })
+    const host = renderScreen(<Home />)
+    clickOn(host.querySelector('[data-bank-open="belajar"]')!)
+    expect(host.querySelector('[data-testid="bank-modal"]')).not.toBeNull()
+  })
+  it('entri manual yang selesai tetap bisa dibuka', async () => {
+    const { addPlayRecord } = await import('../store/store')
+    addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku', note: 'Huruf A dan B' })
+    const host = renderScreen(<Home />)
+    clickOn(host.querySelector('[data-manual-open="manual:belajar-membaca-buku"]')!)
+    expect(host.querySelector('[data-testid="bank-modal"]')?.textContent).toContain('Huruf A dan B')
+  })
+
+  it('tombol cari ide main di bawah section bermain dan memfilter usia', () => {
+    const host = renderScreen(<Home />)
+    const bermain = host.querySelector('[data-testid="daily-cat-bermain"]')!
+    const cari = host.querySelector('[data-testid="cari-ide"]')!
+    expect(bermain.compareDocumentPosition(cari) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    clickOn(cari)
+    expect(sessionStorage.getItem('library_bucket_preset')).toBe('9-12')
+  })
+
   it('ketuk saran bank membuka detail dan menyimpan dengan catatan', () => {
     const host = renderScreen(<Home />)
     clickOn(host.querySelector('[data-bank-open="belajar"]')!)

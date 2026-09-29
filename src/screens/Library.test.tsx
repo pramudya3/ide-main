@@ -12,6 +12,14 @@ beforeEach(async () => {
 })
 
 describe('Library', () => {
+  it('preset bucket dari beranda langsung memfilter usia', () => {
+    sessionStorage.setItem('library_bucket_preset', '9-12')
+    const host = renderScreen(<Library />)
+    const pill = [...host.querySelectorAll('button')].find((b) => b.textContent === '9–12 bulan')!
+    expect(pill.className).toContain('is-selected')
+    expect(sessionStorage.getItem('library_bucket_preset')).toBeNull()
+  })
+
   it('menampilkan filter dan jumlah hasil bawaan', () => {
     const host = renderScreen(<Library />)
     expect(host.textContent).toContain('Cari aktivitas')

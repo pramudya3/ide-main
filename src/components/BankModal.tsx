@@ -6,14 +6,23 @@ import { CATEGORY_META } from '../data/activities'
 import type { BankActivity } from '../data/bankActivities'
 import { addPlayRecord } from '../store/store'
 
+export interface BankDetail {
+  id: string
+  title: string
+  guide: string
+  category: BankActivity['category']
+}
+
 export const BankModal = ({
   open,
   bank,
-  onClose
+  onClose,
+  onSaveNote
 }: {
   open: boolean
-  bank: BankActivity | null
+  bank: BankDetail | null
   onClose: () => void
+  onSaveNote?: (note: string) => void
 }) => {
   const noteRef = useRef<HTMLTextAreaElement>(null)
   useEscapeKey(open, onClose)
@@ -26,12 +35,17 @@ export const BankModal = ({
   const meta = CATEGORY_META[bank.category]
 
   const save = () => {
-    addPlayRecord(bank.id, {
-      source: 'bank',
-      category: bank.category,
-      title: bank.title,
-      note: noteRef.current?.value ?? ''
-    })
+    const note = noteRef.current?.value ?? ''
+    if (onSaveNote) {
+      onSaveNote(note)
+    } else {
+      addPlayRecord(bank.id, {
+        source: 'bank',
+        category: bank.category,
+        title: bank.title,
+        note
+      })
+    }
     onClose()
   }
 

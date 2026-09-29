@@ -8,13 +8,13 @@ import { dailyTopByCategory, dailyBankTop, applyDefaults, jointPool, nextAlterna
 import { bankForBucket, type BankActivity } from '../data/bankActivities'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { compressPhoto } from '../lib/photo'
-import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, setDayPhoto, deleteDayPhoto } from '../store/store'
+import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, updatePlayRecordFeedback, setDayPhoto, deleteDayPhoto } from '../store/store'
 import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
 import { useActiveChildren, useChildren, useDayPhoto, useHistory, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
-import { BankModal } from '../components/BankModal'
+import { BankModal, type BankDetail } from '../components/BankModal'
 import { SosModal } from '../components/SosModal'
 import { bucketForMonths } from '../lib/child'
 
@@ -141,7 +141,7 @@ export const Home = () => {
   }, [isPro])
 
   const [childModalOpen, setChildModalOpen] = useState(false)
-  const [bankOpen, setBankOpen] = useState<BankActivity | null>(null)
+  const [bankOpen, setBankOpen] = useState<(BankDetail & { manualId?: string }) | null>(null)
   const homeIso = isoToday()
   const photo = useDayPhoto(homeIso)
   const [captionDraft, setCaptionDraft] = useState(photo?.caption ?? '')
@@ -236,6 +236,12 @@ export const Home = () => {
   const checkBank = (cat: 'belajar' | 'mandiri', bank: BankActivity) => {
     if (doneIds.has(bank.id)) return
     addPlayRecord(bank.id, { source: 'bank', category: cat, title: bank.title })
+  }
+
+  const presetLibraryBucket = () => {
+    try {
+      sessionStorage.setItem('library_bucket_preset', bankBucket)
+    } catch {}
   }
 
   const checkFeatured = () => {
@@ -430,6 +436,21 @@ export const Home = () => {
                 </button>
               ) : null}
             </li>
+            <li>
+              <a
+                href="#/library"
+                data-testid="cari-ide"
+                onClick={presetLibraryBucket}
+                className="mt-0 flex min-h-[64px] items-center gap-3 rounded-2xl border border-pine/15 bg-candy-mint/40 px-4 py-3"
+              >
+                <Cari className="h-9 w-9 shrink-0" />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-base font-black text-ink leading-snug">Cari Ide Main</span>
+                  <span className="block text-xs font-bold text-ink/60">Sesuai usia & waktu Bunda</span>
+                </span>
+                <Chevron className="w-5 h-5 text-pine-deep shrink-0" flip />
+              </a>
+            </li>
             {(['belajar', 'mandiri'] as const).map((cat) => {
               const entries = manualToday.filter((r) => r.category === cat)
               const bank = bankTops[cat]
@@ -450,15 +471,22 @@ export const Home = () => {
                   {entries.length ? (
                     <ul className="space-y-1.5">
                       {entries.map((r) => (
-                        <li key={r.id ?? r.activityId} className="flex items-center gap-3">
-                          <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META[cat].tile}`} aria-hidden="true">
-                            {cat === 'belajar' ? <Buku className="h-8 w-8" /> : <ParentChild className="h-8 w-8" />}
-                          </span>
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm font-black text-ink leading-snug">{r.title ?? r.activityId}</span>
-                            {r.note ? <span className="mt-0.5 block truncate text-xs font-bold text-ink/60">{r.note}</span> : null}
-                          </span>
-                          <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-emerald-900 shrink-0">Selesai</span>
+                        <li key={r.id ?? r.activityId}>
+                          <button
+                            type="button"
+                            data-manual-open={r.activityId}
+                            onClick={() => setBankOpen({ id: r.activityId, title: r.title ?? r.activityId, guide: r.note ?? '', category: cat, manualId: r.activityId })}
+                            className="flex items-center gap-3 w-full text-left rounded-2xl"
+                          >
+                            <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META[cat].tile}`} aria-hidden="true">
+                              {cat === 'belajar' ? <Buku className="h-8 w-8" /> : <ParentChild className="h-8 w-8" />}
+                            </span>
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-sm font-black text-ink leading-snug">{r.title ?? r.activityId}</span>
+                              {r.note ? <span className="mt-0.5 block truncate text-xs font-bold text-ink/60">{r.note}</span> : null}
+                            </span>
+                            <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-emerald-900 shrink-0">Selesai</span>
+                          </button>
                         </li>
                       ))}
                     </ul>
@@ -501,17 +529,6 @@ export const Home = () => {
             })}
           </ul>
 
-          <a
-            href="#/library"
-            className="mt-2.5 flex min-h-[64px] items-center gap-3 rounded-2xl border border-pine/15 bg-candy-mint/40 px-4 py-3"
-          >
-            <Cari className="h-9 w-9 shrink-0" />
-            <span className="min-w-0 flex-1">
-              <span className="block text-base font-black text-ink leading-snug">Cari Ide Main</span>
-              <span className="block text-xs font-bold text-ink/60">Sesuai usia & waktu Bunda</span>
-            </span>
-            <Chevron className="w-5 h-5 text-pine-deep shrink-0" flip />
-          </a>
           <a
             href="#/progress"
             className="mt-2 flex min-h-[44px] items-center justify-center gap-1 text-xs font-black text-ink/50"
@@ -651,7 +668,12 @@ export const Home = () => {
         onClose={() => setInstallOpen(false)}
       />
       <SosModal open={sosOpen} onClose={() => setSosOpen(false)} />
-      <BankModal open={bankOpen !== null} bank={bankOpen} onClose={() => setBankOpen(null)} />
+      <BankModal
+        open={bankOpen !== null}
+        bank={bankOpen}
+        onClose={() => setBankOpen(null)}
+        onSaveNote={bankOpen?.manualId ? (note) => updatePlayRecordFeedback(bankOpen.manualId as string, { note }) : undefined}
+      />
     </AppShell>
   )
 }

@@ -119,6 +119,16 @@ export const Library = () => {
   const [visible, setVisible] = useState(PAGE_SIZE)
 
   useEffect(() => {
+    try {
+      const preset = sessionStorage.getItem('library_bucket_preset')
+      sessionStorage.removeItem('library_bucket_preset')
+      if (preset && (BUCKETS as string[]).includes(preset) && !cachedFilters.bucket) {
+        setBucket(preset as Bucket)
+      }
+    } catch {}
+  }, [])
+
+  useEffect(() => {
     cachedFilters.searchQuery = searchQuery
     cachedFilters.showFilters = showFilters
     cachedFilters.bucket = bucket
