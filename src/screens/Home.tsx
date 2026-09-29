@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card } from '../components/Ui'
-import { Buku, Cari, CentangBulatan, Chevron, Durasi, Kalender, Kamera, ParentChild, Tunas, WajahSedih } from '../components/icons'
+import { BebasLayar, Buku, Cari, CentangBulatan, Chevron, Durasi, Kalender, Kamera, ParentChild, Tunas, WajahSedih } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyTopByCategory, applyDefaults, jointPool, nextAlternative, circadianSlotForHour } from '../lib/recommend'
@@ -351,17 +351,17 @@ export const Home = () => {
           <div className="mt-2.5 rounded-2xl bg-white/80 border border-ink/10 px-3 py-2 text-ink">
             <p className="text-xs font-bold leading-relaxed text-ink/80">
               {doneCount === 0
-                ? '💡 Bermain 5–10 menit sehari sudah cukup menstimulasi si kecil.'
+                ? 'Bermain 5–10 menit sehari sudah cukup menstimulasi si kecil.'
                 : doneCount === 1
-                ? '❤️ Hebat Bunda! 1 aktivitas hari ini sudah sangat berarti untuk perkembangannya.'
+                ? 'Hebat Bunda! 1 aktivitas hari ini sudah sangat berarti untuk perkembangannya.'
                 : doneCount === 2
-                ? '🌟 Luar biasa! Si kecil mendapat stimulasi beragam hari ini.'
-                : '🎉 Hebat sekali, Bunda! Seluruh aktivitas kurasi hari ini berhasil diselesaikan!'}
+                ? 'Luar biasa! Si kecil mendapat stimulasi beragam hari ini.'
+                : 'Hebat sekali, Bunda! Seluruh aktivitas kurasi hari ini berhasil diselesaikan!'}
             </p>
           </div>
 
           <div className="mt-2.5 flex items-center gap-2 rounded-2xl border border-pine/20 bg-candy-mint/40 px-3 py-2 text-ink">
-            <span className="text-base shrink-0" aria-hidden="true">📵</span>
+            <BebasLayar className="w-5 h-5 shrink-0" />
             <p className="text-xs font-bold text-pine-deep leading-relaxed">
               <span className="font-black">Bebas Screen Time:</span> Letakkan HP Bunda setelah melihat ide main, nikmati interaksi berdua si kecil!
             </p>
@@ -370,7 +370,7 @@ export const Home = () => {
           <ul className="mt-3 space-y-2.5">
             <li data-testid="daily-cat-bermain" className="rounded-2xl border border-border-subtle bg-white px-3 py-3">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-black text-ink/70">☀️ Siang/Sore · Motorik Kasar & Fisik</span>
+                <span className="text-[11px] font-black text-ink/70">Siang/Sore · Motorik Kasar & Fisik</span>
                 {currentSlot === 'siang_sore' ? (
                   <span className="rounded-full bg-candy-yellow border border-ink/15 px-2 py-0.5 text-[10px] font-black text-ink">
                     Waktu Sekarang
@@ -417,7 +417,7 @@ export const Home = () => {
               const suggestion = tops[cat] as Activity | null
               const isDone = isCategoryDone(cat)
               const isNow = (cat === 'belajar' && currentSlot === 'pagi') || (cat === 'mandiri' && currentSlot === 'malam')
-              const badgeText = cat === 'belajar' ? '🌅 Pagi · Kognitif & Bahasa' : '🌙 Malam · Karakter & Adab'
+              const badgeText = cat === 'belajar' ? 'Pagi · Kognitif & Bahasa' : 'Malam · Karakter & Adab'
 
               return (
                 <li key={cat} data-testid={`daily-cat-${cat}`} className="rounded-2xl border border-border-subtle bg-white px-3 py-3">

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn } from '../components/Ui'
-import { DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
+import { BebasLayar, DalamRumah, Durasi, LuarRumah, MainSekarang } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, ENERGY_META, SKILL_META, categoryFor } from '../data/activities'
 import { bucketLabel, childBucket } from '../lib/child'
 import { navigate } from '../router/useHashRoute'
@@ -197,7 +197,7 @@ export const Activity = ({ id }: { id: string }) => {
         <>
           <div className="card mt-4 p-5 bg-white border border-border-subtle rounded-3xl shadow-[0_4px_20px_rgba(0,0,0,0.04)]">
             <div className="mb-4 flex items-center gap-2.5 rounded-2xl border border-pine/20 bg-candy-mint/40 px-3.5 py-2.5 text-ink">
-              <span className="text-lg shrink-0" aria-hidden="true">📵</span>
+              <BebasLayar className="w-5 h-5 shrink-0" />
               <p className="text-xs font-bold text-pine-deep leading-relaxed">
                 <span className="font-extrabold">Bebas Screen Time:</span> Letakkan HP Bunda setelah membaca instruksi, selamat bermain penuh kehangatan!
               </p>
@@ -300,7 +300,7 @@ export const Activity = ({ id }: { id: string }) => {
               <span className="emoji-kid text-6xl mb-2 drop-shadow-md">{ACTIVITY_EMOJI[activity.id] ?? '🧸'}</span>
               <h1 className="text-2xl font-black mt-2 text-white">{activity.title}</h1>
               <p className="mt-1 text-xs font-black text-white/90">
-                📵 Letakkan HP Bunda, selamat bermain!
+                Letakkan HP Bunda, selamat bermain!
               </p>
             </div>
 
