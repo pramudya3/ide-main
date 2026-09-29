@@ -124,6 +124,16 @@ describe('dasbor 3 kategori', () => {
     expect(sessionStorage.getItem('library_bucket_preset')).toBe('9-12')
   })
 
+  it('modal bank menampilkan langkah bila ada', async () => {
+    const { resetStore, addChild } = await import('../store/store')
+    await resetStore()
+    addChild({ name: 'Besar', bucket: '18-24' })
+    const host = renderScreen(<Home />)
+    clickOn(host.querySelector('[data-bank-open="mandiri"]')!)
+    const modal = host.querySelector('[data-testid="bank-modal"]')!
+    expect(modal.querySelectorAll('[data-bank-step]').length).toBeGreaterThanOrEqual(3)
+  })
+
   it('ketuk saran bank membuka detail dan menyimpan dengan catatan', () => {
     const host = renderScreen(<Home />)
     clickOn(host.querySelector('[data-bank-open="belajar"]')!)

@@ -14,6 +14,8 @@ export interface BankDetail {
   title: string
   guide: string
   category: BankActivity['category']
+  steps?: string[]
+  script?: string[]
 }
 
 export const BankModal = ({
@@ -96,6 +98,28 @@ export const BankModal = ({
         <div className="pt-4 space-y-3 overflow-y-auto">
           <h3 id="bank-modal-title" className="text-lg font-black text-ink leading-snug">{bank.title}</h3>
           <p className="text-sm font-bold text-ink/80 leading-relaxed">{bank.guide}</p>
+          {bank.steps?.length ? (
+            <div>
+              <SectionLabel>Cara melakukan</SectionLabel>
+              <ol className="mt-1.5 space-y-2">
+                {bank.steps.map((s, i) => (
+                  <li key={i} data-bank-step className="flex items-start gap-2.5">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-candy-yellow text-xs font-black text-ink">
+                      {i + 1}
+                    </span>
+                    <span className="text-sm font-bold text-ink leading-relaxed pt-0.5">{s}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+          {bank.script?.length ? (
+            <div className="rounded-2xl bg-amber-50/70 border border-amber-200/60 px-4 py-2.5 space-y-1.5">
+              {bank.script.map((s, i) => (
+                <p key={i} className="text-sm font-bold text-amber-950 leading-relaxed">“{s}”</p>
+              ))}
+            </div>
+          ) : null}
           <ObservasiPicker value={mood} onChange={setMood} />
           <div>
             <SectionLabel>Catatan tambahan · opsional</SectionLabel>

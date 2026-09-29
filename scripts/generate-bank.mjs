@@ -27,16 +27,49 @@ const parse = (path, category) => {
   return out
 }
 
+const parseLengkap = (path) => {
+  const lines = readFileSync(path, 'utf8').split('\n')
+  const out = new Map()
+  let title = null
+  let mode = null
+  for (const line of lines) {
+    const h = line.match(/^## (.+)$/)
+    if (h) {
+      title = h[1].trim()
+      mode = null
+      out.set(title, { steps: [], script: [] })
+      continue
+    }
+    if (/^Langkah:$/.test(line.trim())) {
+      mode = 'steps'
+      continue
+    }
+    if (/^Kalimat:$/.test(line.trim())) {
+      mode = 'script'
+      continue
+    }
+    const m = line.match(/^- (.+)$/)
+    if (m && title && mode) out.get(title)[mode].push(m[1].trim())
+  }
+  return out
+}
+
 const items = [
   ...parse('bank_belajar_50_per_usia.md', 'belajar'),
   ...parse('bank_mandiri_50_per_usia.md', 'mandiri')
 ]
+
+const lengkap = parseLengkap('bank_mandiri_18-24_lengkap.md')
 
 const counters = {}
 const rows = items.map((a) => {
   const key = `${a.category}-${a.bucket}`
   counters[key] = (counters[key] ?? 0) + 1
   const id = `bank-${key}-${String(counters[key]).padStart(2, '0')}`
+  const extra = lengkap.get(a.title)
+  if (extra && (extra.steps.length || extra.script.length)) {
+    return `  { id: ${JSON.stringify(id)}, title: ${JSON.stringify(a.title)}, guide: ${JSON.stringify(a.guide)}, buckets: [${JSON.stringify(a.bucket)}], category: ${JSON.stringify(a.category)}, steps: ${JSON.stringify(extra.steps)}, script: ${JSON.stringify(extra.script)} }`
+  }
   return `  { id: ${JSON.stringify(id)}, title: ${JSON.stringify(a.title)}, guide: ${JSON.stringify(a.guide)}, buckets: [${JSON.stringify(a.bucket)}], category: ${JSON.stringify(a.category)} }`
 })
 
@@ -51,6 +84,8 @@ export interface BankActivity {
   guide: string
   buckets: Bucket[]
   category: 'belajar' | 'mandiri'
+  steps?: string[]
+  script?: string[]
 }
 
 export const BANK_ACTIVITIES: BankActivity[] = [
