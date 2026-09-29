@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card } from '../components/Ui'
-import { Buku, Cari, CentangBulatan, Chevron, Durasi, Kalender, Kamera, ParentChild, Tunas, WajahSedih } from '../components/icons'
-import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, SKILL_META, eligibleActivities } from '../data/activities'
+import { DailyIdeaCard } from '../components/DailyIdeaCard'
+import { CentangBulatan, Chevron, Kalender, Kamera, ParentChild, Tunas, WajahSedih } from '../components/icons'
+import { ACTIVITIES, ACTIVITY_EMOJI, SKILL_META, eligibleActivities, type Category } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyTopByCategory, dailyBankTop, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
 import { bankForBucket, findBankActivity, type BankActivity } from '../data/bankActivities'
@@ -141,7 +142,7 @@ export const Home = () => {
   }, [isPro])
 
   const [childModalOpen, setChildModalOpen] = useState(false)
-  const [manualOpen, setManualOpen] = useState<{ open: boolean; category: 'belajar' | 'mandiri' | null }>({ open: false, category: null })
+  const [manualOpen, setManualOpen] = useState<{ open: boolean; category: Category | null }>({ open: false, category: null })
   const homeIso = isoToday()
   const photo = useDayPhoto(homeIso)
   const [captionDraft, setCaptionDraft] = useState(photo?.caption ?? '')
@@ -251,7 +252,7 @@ export const Home = () => {
     } catch {}
   }
 
-  const presetLibraryCategory = (cat: 'belajar' | 'mandiri') => {
+  const presetLibraryCategory = (cat: Category) => {
     presetLibraryBucket()
     try {
       sessionStorage.setItem('library_category_preset', cat)
@@ -306,21 +307,23 @@ export const Home = () => {
         />
       </header>
 
-      <div className="relative mt-2 min-h-[118px]">
-        <div className="max-w-[58%] pt-2">
+      <section className="relative mt-2 overflow-hidden rounded-3xl border border-border-subtle bg-gradient-to-br from-candy-sky/25 via-candy-lav/15 to-candy-peach/20 p-5">
+        <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-candy-yellow/30" aria-hidden="true" />
+        <div className="absolute -left-4 -bottom-4 h-16 w-16 rounded-full bg-candy-mint/30" aria-hidden="true" />
+        <div className="relative z-10 max-w-[62%]">
           <h1 className="text-2xl font-black text-ink tracking-tight leading-tight">Main apa hari ini?</h1>
-          <p className="text-xs font-bold text-ink/60 mt-1 leading-relaxed">Aktivitas untuk si kecil · {namesLine(active)}</p>
+          <p className="text-xs font-bold text-ink/60 mt-1.5 leading-relaxed">Aktivitas untuk si kecil · {namesLine(active)}</p>
         </div>
         <img
           data-testid="hero-ilustrasi"
           src="/img/beranda-ibu-anak.webp"
           alt="Ibu bermain susun balok bersama si kecil"
-          className="absolute right-0 top-1/2 w-36 -translate-y-1/2 pointer-events-none rounded-2xl object-cover"
+          className="absolute right-2 bottom-0 w-32 rounded-t-2xl rounded-br-3xl object-cover"
           decoding="async"
           width={576}
           height={384}
         />
-      </div>
+      </section>
 
       {children.length > 1 ? (
         <div className="mt-1 mb-3">
@@ -344,195 +347,107 @@ export const Home = () => {
         </div>
       ) : null}
 
-      <div id="idea-slot">
+      <div id="idea-slot" className="mt-1">
         {active.length > 1 ? (
           <p className="mb-2.5 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black">
             Main bersama: {active.map((a) => a.name).join(' & ')}
           </p>
         ) : null}
         {relaxed ? (
-          <p className="mb-2.5 text-xs font-bold text-ink/70">
+          <p className="mb-2.5 text-xs font-bold text-ink/75">
             Usia berjauhan — tidak ada yang pas untuk semuanya, ini gabungan. Dampingi sesuai umur masing-masing ya.
           </p>
         ) : null}
-        <section aria-label="Aktivitas hari ini" className="card card-enter border-border-subtle bg-sage-soft p-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-start gap-2.5">
-              <CentangBulatan className="h-7 w-7 shrink-0" />
-              <div className="min-w-0">
-                <h2 className="text-base font-black text-ink leading-snug">Aktivitas Hari Ini</h2>
-                {ageLine ? (
-                  <span className="mt-1 inline-block rounded-full bg-white/80 px-2.5 py-0.5 text-xs font-extrabold text-ink/60">
-                    {ageLine}
-                  </span>
-                ) : null}
-                {byDefaults ? (
-                  <span className="mt-1 ml-1 inline-block rounded-full border border-ink/10 bg-candy-lime/60 px-2.5 py-0.5 text-xs font-black text-ink/70">
-                    Sesuai bawaan si kecil
-                  </span>
-                ) : null}
-              </div>
-            </div>
-            <div
-              data-testid="daily-progress"
-              role="img"
-              aria-label={`${doneCount} dari 3 aktivitas selesai`}
-              className="shrink-0 text-right"
-            >
-              <p className="text-xs font-black text-ink/70">{doneCount} dari 3 aktivitas selesai</p>
-              <div className="mt-1.5 h-2 w-24 overflow-hidden rounded-full bg-white/80" aria-hidden="true">
-                <div className="h-full rounded-full bg-pine transition-all" style={{ width: `${Math.min(100, (doneCount / 3) * 100)}%` }} />
-              </div>
+
+        <div className="rounded-3xl bg-sage-soft px-4 py-3.5">
+          <div className="flex items-start gap-3">
+            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white">
+              <CentangBulatan className="h-6 w-6" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-base font-black leading-tight text-ink">Aktivitas Hari Ini</h2>
+              {ageLine || byDefaults ? (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {ageLine ? <span className="chip">{ageLine}</span> : null}
+                  {byDefaults ? <span className="chip bg-candy-lime">Sesuai bawaan si kecil</span> : null}
+                </div>
+              ) : null}
             </div>
           </div>
-
-          <ul className="mt-3 space-y-2.5">
-            <li data-testid="daily-cat-bermain" className="rounded-2xl border border-border-subtle bg-white px-3 py-3">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[11px] font-black text-ink/70">Siang/Sore · Bermain</span>
-                {currentSlot === 'siang_sore' ? (
-                  <span className="rounded-full bg-candy-yellow border border-ink/15 px-2 py-0.5 text-[10px] font-black text-ink">
-                    Waktu Sekarang
-                  </span>
-                ) : null}
-              </div>
-              {featured ? (
-                <a href={`#/activity/${featured.id}`} className="flex min-h-[44px] items-center gap-3">
-                  <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META.bermain.tile} text-3xl`} aria-hidden="true">
-                    {ACTIVITY_EMOJI[featured.id] ?? '🧸'}
-                  </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-black text-ink leading-snug">{featured.title}</span>
-                    <span className="mt-0.5 flex items-center gap-1.5 truncate text-xs font-bold text-ink/60">
-                      <Durasi className="w-3.5 h-3.5 shrink-0" />
-                      {metaLine(featured)}
-                    </span>
-                  </span>
-                  <span className="flex shrink-0 items-center gap-1">
-                    {doneIds.has(featured.id) ? (
-                      <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-pine-deep">Selesai</span>
-                    ) : (
-                      <span className="rounded-full bg-candy-peach px-2.5 py-1 text-xs font-black text-ink">Mulai</span>
-                    )}
-                    <Chevron className="w-4 h-4 text-ink/35" flip />
-                  </span>
-                </a>
-              ) : (
-                <p className="text-xs font-bold text-ink/60">Belum ada saran bermain hari ini.</p>
-              )}
-              {featured && !doneIds.has(featured.id) ? (
-                <button
-                  type="button"
-                  data-check="bermain"
-                  onClick={checkFeatured}
-                  className="checkin-option mt-2.5 w-full min-h-[44px] text-sm font-extrabold"
-                >
-                  Tandai selesai
-                </button>
-              ) : null}
-            </li>
-            <li>
-              <a
-                href="#/library"
-                data-testid="cari-ide"
-                onClick={presetLibraryBucket}
-                className="mt-0 flex min-h-[64px] items-center gap-3 rounded-2xl border border-pine/15 bg-candy-mint/40 px-4 py-3"
-              >
-                <Cari className="h-9 w-9 shrink-0" />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-base font-black text-ink leading-snug">Cari Ide Main</span>
-                  <span className="block text-xs font-bold text-ink/60">Sesuai usia & waktu Bunda</span>
-                </span>
-                <Chevron className="w-5 h-5 text-pine-deep shrink-0" flip />
-              </a>
-            </li>
-            {(['belajar', 'mandiri'] as const).map((cat) => {
-              const bank = bankTops[cat]
-              const isBankDone = !!bank && doneIds.has(bank.id)
-              const isNow = (cat === 'belajar' && currentSlot === 'pagi') || (cat === 'mandiri' && currentSlot === 'malam')
-              const badgeText = cat === 'belajar' ? 'Pagi · Belajar' : 'Malam · Kemandirian'
-
-              return (
-                <li key={cat} data-testid={`daily-cat-${cat}`} className="rounded-2xl border border-border-subtle bg-white px-3 py-3">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[11px] font-black text-ink/70">{badgeText}</span>
-                    {isNow ? (
-                      <span className="rounded-full bg-candy-yellow border border-ink/15 px-2 py-0.5 text-[10px] font-black text-ink">
-                        Waktu Sekarang
-                      </span>
-                    ) : null}
-                  </div>
-                  {bank ? (
-                    <a
-                      href={`#/activity/${bank.id}`}
-                      data-bank-open={cat}
-                      className="flex min-h-[44px] items-center gap-3 w-full text-left rounded-2xl"
-                    >
-                      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 ${CATEGORY_META[cat].tile}`} aria-hidden="true">
-                        {cat === 'belajar' ? <Buku className="h-8 w-8" /> : <ParentChild className="h-8 w-8" />}
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-black text-ink leading-snug">{bank.title}</span>
-                        <span className="mt-0.5 block truncate text-xs font-bold text-ink/60">{bank.guide}</span>
-                      </span>
-                      {doneIds.has(bank.id) ? (
-                        <span className="rounded-full bg-candy-mint/70 px-2.5 py-1 text-xs font-black text-pine-deep shrink-0">Selesai</span>
-                      ) : null}
-                      <Chevron className="w-4 h-4 text-ink/35 shrink-0" flip />
-                    </a>
-                  ) : (
-                    <p className="text-xs font-bold text-ink/60">Belum ada saran hari ini.</p>
-                  )}
-                  {bank && !isBankDone ? (
-                    <button
-                      type="button"
-                      data-check-bank={cat}
-                      onClick={() => checkBank(cat, bank)}
-                      className="checkin-option mt-2.5 w-full min-h-[44px] text-sm font-extrabold"
-                    >
-                      Tandai selesai
-                    </button>
-                  ) : null}
-                  {bank ? (
-                    <a
-                      href="#/library"
-                      data-cari-ide={cat}
-                      onClick={() => presetLibraryCategory(cat)}
-                      className="mt-2 flex min-h-[44px] items-center gap-2 rounded-2xl border border-border-subtle bg-candy-mint/40 px-3.5 py-2.5"
-                    >
-                      <Cari className="h-6 w-6 shrink-0" />
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-sm font-black text-ink leading-snug">
-                          {cat === 'belajar' ? 'Cari ide belajar lain' : 'Cari ide kemandirian lain'}
-                        </span>
-                        <span className="mt-0.5 block truncate text-xs font-bold text-ink/60">
-                          {bucketLabel(bankBucket)} · {CATEGORY_META[cat].label}
-                        </span>
-                      </span>
-                      <Chevron className="w-4 h-4 text-pine-deep shrink-0" flip />
-                    </a>
-                  ) : null}
-                  <button
-                    type="button"
-                    data-catat-lain={cat}
-                    onClick={() => setManualOpen({ open: true, category: cat })}
-                    className="checkin-option mt-2 w-full min-h-[44px] text-sm font-extrabold"
-                  >
-                    Catat aktivitas lain
-                  </button>
-                </li>
-              )
-            })}
-          </ul>
-
-          <a
-            href="#/progress"
-            className="mt-2 flex min-h-[44px] items-center justify-center gap-1 text-xs font-black text-ink/50"
+          <div
+            data-testid="daily-progress"
+            role="img"
+            aria-label={`${doneCount} dari 3 aktivitas selesai`}
+            className="mt-3 flex items-center gap-2.5 border-t border-white pt-2.5"
           >
-            Lihat semua aktivitas hari ini
-            <span aria-hidden="true">›</span>
-          </a>
-        </section>
+            <p className="shrink-0 text-xs font-black text-ink/80">{doneCount} dari 3 aktivitas selesai</p>
+            <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-white/90" aria-hidden="true">
+              <div
+                className="h-full rounded-full bg-pine transition-all"
+                style={{ width: `${Math.min(100, (doneCount / 3) * 100)}%` }}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-2.5 space-y-2.5">
+          <DailyIdeaCard
+            cat="bermain"
+            index={0}
+            slot={currentSlot}
+            bucket={bucketLabel(bankBucket)}
+            idea={
+              featured
+                ? {
+                    href: `#/activity/${featured.id}`,
+                    title: featured.title,
+                    meta: metaLine(featured),
+                    emoji: ACTIVITY_EMOJI[featured.id],
+                    done: doneIds.has(featured.id)
+                  }
+                : null
+            }
+            onDone={checkFeatured}
+            onBrowse={() => presetLibraryCategory('bermain')}
+            onManual={() => setManualOpen({ open: true, category: 'bermain' })}
+          />
+
+          {(['belajar', 'mandiri'] as const).map((cat, i) => {
+            const bank = bankTops[cat]
+            return (
+              <DailyIdeaCard
+                key={cat}
+                cat={cat}
+                index={i + 1}
+                slot={currentSlot}
+                bucket={bucketLabel(bankBucket)}
+                idea={
+                  bank
+                    ? {
+                        href: `#/activity/${bank.id}`,
+                        title: bank.title,
+                        meta: bank.guide,
+                        done: doneIds.has(bank.id)
+                      }
+                    : null
+                }
+                onDone={() => {
+                  if (bank) checkBank(cat, bank)
+                }}
+                onBrowse={() => presetLibraryCategory(cat)}
+                onManual={() => setManualOpen({ open: true, category: cat })}
+              />
+            )
+          })}
+        </div>
+
+        <a
+          href="#/progress"
+          className="mt-1 flex min-h-[44px] items-center justify-center gap-1 text-xs font-black text-ink/75"
+        >
+          Lihat semua aktivitas hari ini
+          <span aria-hidden="true">›</span>
+        </a>
       </div>
 
       <section data-testid="momen-hari-ini" aria-label="Momen hari ini" className="card card-enter border-border-subtle bg-white p-4 mt-4">
@@ -593,7 +508,7 @@ export const Home = () => {
         <div className="flex items-center gap-2">
           <Kalender className="h-7 w-7 shrink-0" />
           <p className="flex-1 text-base font-black text-ink">Minggu Ini</p>
-          <span className="rounded-full border border-border-subtle bg-white px-2.5 py-1 text-[11px] font-black text-ink/60">
+          <span className="rounded-full border border-border-subtle bg-white px-2.5 py-1 text-xs font-black text-ink/75">
             Konsisten itu hebat!
           </span>
         </div>
@@ -601,12 +516,12 @@ export const Home = () => {
           <Tunas className="h-12 w-12 shrink-0" />
           <div className="min-w-0">
             <p className="text-lg font-black text-ink leading-none">{weeklyRecords.length}×</p>
-            <p className="mt-1 text-xs font-bold text-ink/60">Bermain</p>
+            <p className="mt-1 text-xs font-bold text-ink/75">Bermain</p>
           </div>
           <span className="h-10 w-px bg-ink/10 shrink-0" aria-hidden="true" />
           <div className="min-w-0 flex-1">
             <p className="text-lg font-black text-ink leading-none">{weeklyMinutes} <span className="text-sm">menit</span></p>
-            <p className="mt-1 text-xs font-bold text-ink/55">Bersama</p>
+            <p className="mt-1 text-xs font-bold text-ink/75">Bersama</p>
           </div>
         </div>
         <div className="mt-3 flex items-center justify-between" role="img" aria-label={`${playedDates.size} dari 7 hari bermain minggu ini`}>
@@ -615,7 +530,7 @@ export const Home = () => {
             return (
               <span key={d.iso} className="flex flex-col items-center gap-1">
                 <span className={`h-3.5 w-3.5 rounded-full ${done ? 'bg-pine' : 'bg-ink/15'}`} aria-hidden="true" />
-                <span className="text-[10px] font-black text-ink/50">{d.dayName.charAt(0)}</span>
+                <span className="text-xs font-black text-ink/75">{d.dayName.charAt(0)}</span>
               </span>
             )
           })}

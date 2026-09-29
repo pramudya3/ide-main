@@ -101,7 +101,7 @@ components:
 
 Ide Main adalah layar operasi untuk orang tua yang lelah tapi ingin tetap main. Dunianya tenang dan rapi: satu kolom sempit di tengah, kartu putih di atas krem hangat, dan warna permen yang hanya muncul sebagai penanda kecil. Tidak ada yang berteriak minta perhatian; yang penting bisa dipindai dalam belasan detik, dipahami, lalu HP ditaruh.
 
-Menu dasbor (Beranda) adalah intinya: sapaan dan tanggal di atas, kartu Aktivitas Hari Ini berisi 5 baris siap main, lalu ringkasan mingguan. Navigasi bawah mengambang berisi 4 tujuan (Beranda, Koleksi, Jurnal, Profil). Ilustrasi tangkapan rujukan menunjukkan varian lama 5 tab; yang berlaku adalah implementasi 4 tab saat ini. Emoji hanya dipakai untuk isi aktivitas, tidak pernah sebagai ikon antarmuka.
+Menu dasbor (Beranda) adalah intinya: sapaan dan tanggal di atas, judul hari ini, lalu tiga kartu ide kategori yang identik (Bermain, Belajar, Kemandirian), baru ringkasan mingguan. Navigasi bawah mengambang berisi 4 tujuan (Beranda, Koleksi, Jurnal, Profil). Ilustrasi tangkapan rujukan menunjukkan varian lama 5 tab; yang berlaku adalah implementasi 4 tab saat ini. Emoji hanya dipakai untuk isi aktivitas, tidak pernah sebagai ikon antarmuka.
 
 **Key Characteristics:**
 - Tenang dan rapi, bukan taman hiburan
@@ -152,7 +152,9 @@ Palet krem hangat dengan aksen permen yang hemat; kuning madu hanya untuk momen 
 
 ## Layout
 
-Satu kolom terpusat (max-w-md / 448px, margin auto) di atas latar krem. Isi dibungkus px-4 (16px), pt-4 (16px), pb-32 (128px) agar tidak tertutup navigasi mengambang. Irama tumpukan: header rapat, kartu utama, kartu mingguan, kartu Pro. Di dalam kartu: padding 20px (p-5), jarak antar baris 12px (space-y-3), jarak tombol 10px (gap-2.5). Di layar lebar kolom tetap sempit dan terpusat; tidak ada multi-kolom.
+Satu kolom terpusat (max-w-md / 448px, margin auto) di atas latar krem. Isi dibungkus px-4 (16px), pt-4 (16px), pb-32 (128px) agar tidak tertutup navigasi mengambang. Irama tumpukan: header rapat, plat judul hari ini, tiga kartu ide kategori, kartu mingguan, kartu Pro. Di dalam kartu: padding 20px (p-5), jarak antar baris 12px (space-y-3), jarak tombol 10px (gap-2.5). Di layar lebar kolom tetap sempit dan terpusat; tidak ada multi-kolom.
+
+**Plat judul, bukan kartu.** Judul "Aktivitas Hari Ini" beserta chip usia dan bar progres duduk di bidang polos `bg-sage-soft` dengan sudut 24px tanpa border dan tanpa bayangan. Tiga kartu kategori lalu menjadi saudara sejajar di bawahnya dengan jarak 10px (space-y-2.5). Kartu di dalam kartu dilarang: plat memberi identitas kelompok, kartu memberi isi.
 
 ## Elevation & Depth
 
@@ -198,8 +200,17 @@ Bahasa bentuk yang empuk dan membulat: masukan dan logo 16px (rounded-2xl / 1rem
 ### Navigation
 - Bar bawah mengambang: putih 95% dengan blur, border halus, sudut 24px, inset-x-4 bottom-4, bayangan 0 8px 30px. Empat tab SVG (Beranda, Koleksi, Jurnal, Profil), tiap target ≥48px, label 11px. Aktif tinta bobot 900 dengan ikon membesar 105%; nonaktif tinta 45% bobot 700, hover 70%. Tombol SOS Rewel pink mengambang di kanan atas navigasi.
 
-### Baris Aktivitas Harian (Signature Component)
-Baris daftar dasbor: lencana nomor bulat (28px, warna kategori, border tinta), ubin emoji 48px (warna kategori, border halus), label kategori 12px, judul 14px hitam dengan truncate, meta durasi dan keterampilan 12px, tombol Mulai persik 44px di kanan. Status selesai menambah teks hijau tua ✓ Selesai tanpa mengubah bentuk baris.
+### Kartu Ide Kategori (Signature Component)
+Unit berulang Beranda, satu untuk Bermain, satu untuk Belajar, satu untuk Kemandirian. Ketiganya wajib berbagi anatomi yang persis sama; hanya isi dan warna kategori yang berubah. Komponen: `src/components/DailyIdeaCard.tsx`.
+
+- **Lapis 1 — slot waktu:** label 12px bobot 900 tracking lebar, tinta 75% (kontras 4.6:1), mis. "Pagi · Belajar". Di kanan, slot lencana tinggi tetap 20px yang memuat pil "Waktu Sekarang" (kuning madu, border tinta 15%, teks 12px bobot 900) hanya pada kartu yang cocok dengan jam sekarang, sehingga tinggi ketiga header sama persis dan Kuning Jarang tetap berlaku.
+- **Lapis 2 — ide hari ini:** satu tautan setinggi minimal 68px. Ubin 56px sudut 16px dengan warna kategori memuat ikon SVG kategori (Bola / Buku / ParentChild, viewBox 100×100 agar bobot visual seragam). Judul 16px bobot 900 dengan truncate; baris meta 12px bobot 700 tinta 80% (5.7:1) ber-token emoji aktivitas untuk ide dari dataset dan ber-token teks panduan (guide) untuk ide bank. Kanan: pil status 12px bobot 900 — persik "Mulai" atau mint "Selesai" — lalu chevron 16px tinta 45%.
+- **Lapis 3 — aksi:** strip berbatas `border-top border-border-subtle` berisi tiga kontrol setinggi 44px dengan ikon 24px dan teks 14px: "Tandai selesai" (lingkaran kosong 24px berborder tinta 30%), "Cari ide lain" (kualifikasi usia di kanan + chevron pinus), "Catat aktivitas lain". Ketiga kategori punya ketiga kontrol; Playing pun punya catat aktivitas lain, jadi ManualModal menerima kategori `bermain`.
+- **Kosong dan selesai:** tanpa ide, kartu menampilkan satu kalimat tenang dan tetap membuka dua aksi sekunder. Setelah dicentang, kontrol centang diganti kalimat "Sudah selesai hari ini" setinggi sama (44px) plus ikon centang pinus, sehingga kartu tidak bergeser.
+- **Gerakan:** ketiga kartu masuk berurutan dengan `animation-delay` 0/70/140ms di atas `card-enter`; yang lain di halaman memakai `card-enter` polos. `prefers-reduced-motion` mennolkan delay.
+
+### Baris Aktivitas Harian (Legacy)
+Bentuk lama — lencana nomor bulat 28px, ubin emoji 48px, judul 14px, tombol Mulai persik — sudah tidak berlaku; digantikan Kartu Ide Kategori di atas. Jangan dikembalikan.
 
 ## Do's and Don'ts
 
@@ -211,6 +222,8 @@ Concrete visual guardrails grounded in the incumbent implementation or the user'
 - **Do** pakai ikon SVG sendiri untuk UI; emoji hanya untuk isi aktivitas.
 - **Do** tulis seluruh UI dalam Bahasa Indonesia yang hangat dan tidak menuntut.
 - **Do** hormati `prefers-reduced-motion` untuk card-in dan goyang emoji.
+- **Do** beri setiap unit berulang di Beranda anatomi yang sama persis — kartu yang satu punya aksi, kartu yang lain punya juga; bedakan isi dan warna, bukan bentuk.
+- **Do** naikkan opasitas teks sekunder minimal 75% di atas putih dan 80% di atas plat sage, supaya kecil tetap di atas 4.5:1.
 
 ### Don't:
 - **Don't** pakai teks Inggris di antarmuka.

@@ -120,20 +120,20 @@ describe('dasbor 3 kategori', () => {
   it('baris belajar menampilkan saran bank harian', () => {
     const host = renderScreen(<Home />)
     const row = host.querySelector('[data-testid="daily-cat-belajar"]')!
-    expect(row.querySelector('[data-bank-open="belajar"]')).not.toBeNull()
+    expect(row.querySelector('[data-idea-open="belajar"]')).not.toBeNull()
   })
   it('saran bank tetap bisa dibuka walau sudah selesai', async () => {
     const { addPlayRecord } = await import('../store/store')
     const host = renderScreen(<Home />)
-    const link = host.querySelector('[data-bank-open="belajar"]')!
+    const link = host.querySelector('[data-idea-open="belajar"]')!
     const href = link.getAttribute('href')!
     expect(href).toMatch(/^#\/activity\/bank-belajar-/)
     const id = href.replace('#/activity/', '')
     addPlayRecord(id, { source: 'bank', category: 'belajar' })
     const rerender = renderScreen(<Home />)
-    const linkAfter = rerender.querySelector('[data-bank-open="belajar"]')!
+    const linkAfter = rerender.querySelector('[data-idea-open="belajar"]')!
     expect(linkAfter.getAttribute('href')).toBe(href)
-    expect(rerender.querySelector('[data-bank-open="belajar"]')?.textContent).toContain('Selesai')
+    expect(rerender.querySelector('[data-idea-open="belajar"]')?.textContent).toContain('Selesai')
   })
   it('entri manual tidak lagi ditampilkan sebagai baris di kartu kategori', async () => {
     const { addPlayRecord } = await import('../store/store')
@@ -144,7 +144,6 @@ describe('dasbor 3 kategori', () => {
     expect(row.querySelector('[data-manual-open]')).toBeNull()
     expect(host.textContent).not.toContain('Catatanmu')
   })
-
   it('entri manual tetap bisa dicatat ulang lewat tombol catat aktivitas lain', async () => {
     const { addPlayRecord } = await import('../store/store')
     addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku' })
@@ -157,16 +156,52 @@ describe('dasbor 3 kategori', () => {
     const { addPlayRecord } = await import('../store/store')
     addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku' })
     const host = renderScreen(<Home />)
-    expect(host.querySelector('[data-check-bank="belajar"]')).not.toBeNull()
+    expect(host.querySelector('[data-check="belajar"]')).not.toBeNull()
   })
 
-  it('tombol cari ide main di bawah section bermain dan memfilter usia', () => {
+  it('setiap kategori punya aksi cari ide lain yang memfilter usia dan kategori', () => {
     const host = renderScreen(<Home />)
-    const bermain = host.querySelector('[data-testid="daily-cat-bermain"]')!
-    const cari = host.querySelector('[data-testid="cari-ide"]')!
-    expect(bermain.compareDocumentPosition(cari) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    clickOn(cari)
+    for (const cat of ['bermain', 'belajar', 'mandiri']) {
+      const row = host.querySelector(`[data-testid="daily-cat-${cat}"]`)!
+      const cari = row.querySelector(`[data-cari-ide="${cat}"]`)
+      expect(cari).not.toBeNull()
+      expect(cari!.getAttribute('href')).toBe('#/library')
+    }
+    clickOn(host.querySelector('[data-cari-ide="bermain"]')!)
     expect(sessionStorage.getItem('library_bucket_preset')).toBe('9-12')
+    expect(sessionStorage.getItem('library_category_preset')).toBe('bermain')
+  })
+
+  it('tiga kartu kategori punya anatomi kontrol yang sama persis', () => {
+    const host = renderScreen(<Home />)
+    const mask = (s: string | null) => (s ?? '').replace(/bermain|belajar|kemandirian|\bmain\b/gi, 'KAT')
+    const shape = (cat: string) => {
+      const row = host.querySelector(`[data-testid="daily-cat-${cat}"]`)!
+      return {
+        slot: mask(row.querySelector('header > span')?.textContent?.trim() ?? ''),
+        idea: row.querySelectorAll('[data-idea-open]').length,
+        controls: [...row.querySelectorAll('[data-check], [data-cari-ide], [data-catat-lain]')].map((el) =>
+          mask(el.textContent?.trim() ?? '')
+        ),
+        labels: [...row.querySelectorAll('[data-check], [data-cari-ide], [data-catat-lain]')].map((el) =>
+          el.getAttribute('data-check') !== null ? 'done' : el.getAttribute('data-cari-ide') !== null ? 'browse' : 'manual'
+        )
+      }
+    }
+    const bermain = shape('bermain')
+    expect(bermain.slot).toBe('Siang/Sore · KAT')
+    for (const cat of ['belajar', 'mandiri']) {
+      const lain = shape(cat)
+      expect(lain.idea).toBe(bermain.idea)
+      expect(lain.slot.endsWith(' · KAT')).toBe(true)
+      expect(lain.labels).toEqual(['done', 'browse', 'manual'])
+      expect(lain.controls).toEqual(bermain.controls)    }
+    expect(bermain.controls[0]).toContain('Tandai selesai')
+    expect(bermain.controls[1]).toContain('Cari ide lain')
+    expect(bermain.controls[2]).toContain('Catat aktivitas lain')
+    expect(host.querySelectorAll('[data-cari-ide]')).toHaveLength(3)
+    expect(host.querySelectorAll('[data-catat-lain]')).toHaveLength(3)
+    expect(host.querySelectorAll('[data-check]')).toHaveLength(3)
   })
 
   it('saran bank mengarah ke halaman aktivitas', async () => {
@@ -174,13 +209,13 @@ describe('dasbor 3 kategori', () => {
     await resetStore()
     addChild({ name: 'Besar', bucket: '18-24' })
     const host = renderScreen(<Home />)
-    const link = host.querySelector('[data-bank-open="mandiri"]')!
+    const link = host.querySelector('[data-idea-open="mandiri"]')!
     expect(link.getAttribute('href')).toMatch(/^#\/activity\/bank-mandiri-/)
   })
 
   it('menyelesaikan saran bank tercatat bersumber bank', () => {
     const host = renderScreen(<Home />)
-    clickOn(host.querySelector('[data-check-bank="belajar"]')!)
+    clickOn(host.querySelector('[data-check="belajar"]')!)
     const saved = getHistory().find((r) => r.source === 'bank')
     expect(saved?.category).toBe('belajar')
     expect(saved?.title?.length).toBeGreaterThan(0)
@@ -198,7 +233,7 @@ describe('dasbor 3 kategori', () => {
     addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku', note: 'Huruf A dan B' })
     const host = renderScreen(<Home />)
     const row = host.querySelector('[data-testid="daily-cat-belajar"]')!
-    expect(row.querySelectorAll('[data-bank-open="belajar"]')).toHaveLength(1)
+    expect(row.querySelectorAll('[data-idea-open="belajar"]')).toHaveLength(1)
     expect(row.textContent).not.toContain('Membaca buku')
   })
   it('tidak menampilkan banner dan selebrasi berlebihan di beranda', () => {

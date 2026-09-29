@@ -19,7 +19,7 @@ export const ManualModal = ({
   onClose
 }: {
   open: boolean
-  category: 'belajar' | 'mandiri' | null
+  category: Category | null
   onClose: () => void
 }) => {
   const [cat, setCat] = useState<Category | null>(category)
@@ -110,24 +110,26 @@ export const ManualModal = ({
               ))}
             </div>
           </div>
-          <div>
-            <SectionLabel>Template</SectionLabel>
-            <div className="flex flex-wrap gap-2 mt-1.5">
-              {templates.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  data-template={t.id}
-                  onClick={() => setSelected(t.id)}
-                  className={`checkin-option px-3.5 min-h-[46px] text-sm font-extrabold${selected === t.id ? ' is-selected' : ''}`}
-                >
-                  {t.title}
-                </button>
-              ))}
+          {templates.length ? (
+            <div>
+              <SectionLabel>Template</SectionLabel>
+              <div className="flex flex-wrap gap-2 mt-1.5">
+                {templates.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    data-template={t.id}
+                    onClick={() => setSelected(t.id)}
+                    className={`checkin-option px-3.5 min-h-[46px] text-sm font-extrabold${selected === t.id ? ' is-selected' : ''}`}
+                  >
+                    {t.title}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          ) : null}
           <div>
-            <SectionLabel>Atau tulis sendiri</SectionLabel>
+            <SectionLabel>{templates.length ? 'Atau tulis sendiri' : 'Tulis aktivitasnya sendiri'}</SectionLabel>
             <input
               ref={titleRef}
               type="text"
