@@ -1,5 +1,5 @@
 import type { Activity, PlayDefaults, TodayPrefs } from './types'
-import { CATEGORIES, categoryFor } from '../data/activities'
+import { CATEGORIES, categoryFor, timeOfDayFor } from '../data/activities'
 import type { Category } from '../data/activities'
 import { matchMaterial } from './filter'
 
@@ -78,20 +78,29 @@ export const dailyList = ({ pool, playedIds = new Set(), offeredIds = [], isoNow
   return out
 }
 
+export type CircadianSlotKey = 'pagi' | 'siang_sore' | 'malam'
+
 interface DailyTopOpts extends RecommendOpts {
   activeKey?: string
+  slotKey?: CircadianSlotKey
 }
 
-export const dailyTopByCategory = ({ pool, playedIds = new Set(), offeredIds = [], isoNow, activeKey = '', preferEasy = true }: DailyTopOpts): Record<Category, Activity | null> => {
+export const dailyTopByCategory = ({ pool, playedIds = new Set(), offeredIds = [], isoNow, activeKey = '', slotKey, preferEasy = true }: DailyTopOpts): Record<Category, Activity | null> => {
   const out = {} as Record<Category, Activity | null>
   for (const category of CATEGORIES) {
-    const sub = pool.filter((a) => categoryFor(a) === category)
-    out[category] = dailyList({ pool: sub, playedIds, offeredIds, isoNow, activeKey: `${activeKey}|${category}`, count: 1, preferEasy })[0] ?? null
+    let sub = pool.filter((a) => categoryFor(a) === category)
+    if (slotKey) {
+      sub = [...sub].sort((a, b) => {
+        const aMatch = timeOfDayFor(a) === slotKey ? 0 : 1
+        const bMatch = timeOfDayFor(b) === slotKey ? 0 : 1
+        return aMatch - bMatch
+      })
+    }
+    const keyWithSlot = slotKey ? `${activeKey}|${category}|${slotKey}` : `${activeKey}|${category}`
+    out[category] = dailyList({ pool: sub, playedIds, offeredIds, isoNow, activeKey: keyWithSlot, count: 1, preferEasy })[0] ?? null
   }
   return out
 }
-
-export type CircadianSlotKey = 'pagi' | 'siang_sore' | 'malam'
 
 export const circadianSlotForHour = (hour: number): CircadianSlotKey => {
   if (hour < 12) return 'pagi'
@@ -104,19 +113,19 @@ export const CIRCADIAN_SLOT_META = {
     label: 'Pagi',
     category: 'belajar' as const,
     focus: 'Kognitif & Bahasa',
-    badge: '🌅 Pagi · Kognitif & Bahasa'
+    badge: 'Pagi · Kognitif & Bahasa'
   },
   siang_sore: {
     label: 'Siang/Sore',
     category: 'bermain' as const,
     focus: 'Motorik & Fisik',
-    badge: '☀️ Siang/Sore · Motorik & Fisik'
+    badge: 'Siang/Sore · Motorik & Fisik'
   },
   malam: {
     label: 'Malam',
     category: 'mandiri' as const,
     focus: 'Bonding & Karakter',
-    badge: '🌙 Malam · Karakter & Adab'
+    badge: 'Malam · Karakter & Adab'
   }
 } as const
 

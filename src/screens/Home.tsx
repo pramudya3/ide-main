@@ -4,7 +4,7 @@ import { Btn, Card } from '../components/Ui'
 import { BebasLayar, Buku, Cari, CentangBulatan, Chevron, Durasi, Kalender, Kamera, ParentChild, Tunas, WajahSedih } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, SKILL_META, eligibleActivities } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
-import { dailyTopByCategory, applyDefaults, jointPool, nextAlternative, circadianSlotForHour } from '../lib/recommend'
+import { dailyTopByCategory, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { compressPhoto } from '../lib/photo'
 import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, setDayPhoto, deleteDayPhoto } from '../store/store'
@@ -37,10 +37,10 @@ const todayPool = (isPro: boolean): { pool: Activity[]; relaxed: boolean; constr
   return { pool: out, relaxed, constrained: byDefaults }
 }
 
-const pickTodayTops = (isPro: boolean, activeKey: string): Record<string, Activity | null> => {
+const pickTodayTops = (isPro: boolean, activeKey: string, slotKey?: CircadianSlotKey): Record<string, Activity | null> => {
   const isoNow = isoToday()
   const { pool } = todayPool(isPro)
-  return dailyTopByCategory({ pool, playedIds: getPlayedIdsLast7Days(isoNow), offeredIds: getDailyOffers(isoNow), isoNow, activeKey })
+  return dailyTopByCategory({ pool, playedIds: getPlayedIdsLast7Days(isoNow), offeredIds: getDailyOffers(isoNow), isoNow, activeKey, slotKey })
 }
 
 export const greetingForHour = (h: number): string => {
@@ -77,6 +77,19 @@ export const Home = () => {
   const [sosOpen, setSosOpen] = useState(false)
   const children = useChildren()
   const active = useActiveChildren()
+  const [slot, setSlot] = useState<CircadianSlotKey>(() => circadianSlotForHour(new Date().getHours()))
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const nowSlot = circadianSlotForHour(new Date().getHours())
+      setSlot((prev) => (prev !== nowSlot ? nowSlot : prev))
+    }, 60000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const activeKey = active.map((c) => c.id).sort().join(',')
+  const overrideKey = 'home_override_idea_' + isoToday() + '_' + activeKey
+
   const [overrideId, setOverrideId] = useState<string | null>(() => {
     try {
       const key = active.map((c) => c.id).sort().join(',')
@@ -85,9 +98,6 @@ export const Home = () => {
       return null
     }
   })
-
-  const activeKey = active.map((c) => c.id).sort().join(',')
-  const overrideKey = 'home_override_idea_' + isoToday() + '_' + activeKey
 
   useEffect(() => {
     try {
@@ -189,7 +199,7 @@ export const Home = () => {
   const activeOverride = overrideId && overrideId !== lastPlayedId ? overrideId : null
   const activeIds = active.map((c) => c.id)
   const listKey = [...activeIds].sort().join(',')
-  const tops = pickTodayTops(isPro, listKey)
+  const tops = pickTodayTops(isPro, listKey, slot)
   const overrideActivity = activeOverride ? (ACTIVITIES.find((a) => a.id === activeOverride) ?? null) : null
   const featured = overrideActivity ?? tops.bermain
   const todayRecords = getHistoryFor(activeIds).filter((r) => r.date === isoNow)
@@ -203,8 +213,7 @@ export const Home = () => {
   }
 
   const doneCount = (['bermain', 'belajar', 'mandiri'] as const).filter(isCategoryDone).length
-  const currentHour = new Date().getHours()
-  const currentSlot = circadianSlotForHour(currentHour)
+  const currentSlot = slot
   const ageBuckets = active.map((c) => childBucket(c, isoNow)).filter((b): b is Bucket => !!b)
   const ageLine = [...new Set(ageBuckets.map((b) => bucketLabel(b)))].join(', ')
   const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)

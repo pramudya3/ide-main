@@ -77,6 +77,13 @@ describe('dailyTopByCategory', () => {
     expect(r.belajar).toBeNull()
     expect(r.mandiri).toBeNull()
   })
+  it('menghasilkan aktivitas bermain yang berbeda dan dinamis antara pagi dan siang', () => {
+    const rPagi = dailyTopByCategory({ pool: ALL, isoNow: '2026-09-29', activeKey: 'c1', slotKey: 'pagi' })
+    const rSiang = dailyTopByCategory({ pool: ALL, isoNow: '2026-09-29', activeKey: 'c1', slotKey: 'siang_sore' })
+    expect(rPagi.bermain).not.toBeNull()
+    expect(rSiang.bermain).not.toBeNull()
+    expect(rPagi.bermain!.id).not.toBe(rSiang.bermain!.id)
+  })
 })
 
 describe('nextAlternative', () => {
