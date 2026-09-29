@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
-import { Btn, Card, ConfirmModal, PageHeader, SectionLabel } from '../components/Ui'
+import { ConfirmModal } from '../components/Ui'
 import { ParentChild, Pengaturan, Semangat } from '../components/icons'
 import { ACTIVITIES } from '../data/activities'
 import { bucketLabel, bucketForMonths, monthsBetween } from '../lib/child'
@@ -265,80 +265,90 @@ export const Profile = () => {
 
   return (
     <AppShell active="profil">
-      <PageHeader
-        title="Profil"
-        rightElement={
-          hasSupabase && user ? (
-            (user.user_metadata?.avatar_url || user.user_metadata?.picture) ? (
-              <img
-                src={user.user_metadata.avatar_url || user.user_metadata.picture}
-                alt={user.email || 'Avatar'}
-                className="w-10 h-10 rounded-full border border-border-subtle object-cover"
-              />
-            ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-sm font-black">
-                {user.email?.slice(0, 1).toUpperCase() || 'B'}
-              </div>
-            )
-          ) : null
-        }
-      />
+      <header className="mb-4 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-lav/70" aria-hidden="true">
+            <Pengaturan className="h-7 w-7 text-ink" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-xs font-black uppercase tracking-wide text-ink/50">Pengaturan Akun</p>
+            <h1 className="truncate text-xl font-black text-ink">Profil</h1>
+          </div>
+        </div>
+        {hasSupabase && user ? (
+          (user.user_metadata?.avatar_url || user.user_metadata?.picture) ? (
+            <img
+              src={user.user_metadata.avatar_url || user.user_metadata.picture}
+              alt={user.email || 'Avatar'}
+              className="w-11 h-11 rounded-2xl border border-border-subtle object-cover shrink-0"
+            />
+          ) : (
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-candy-yellow text-base font-black">
+              {user.email?.slice(0, 1).toUpperCase() || 'B'}
+            </div>
+          )
+        ) : (
+          <span className="rounded-full border border-border-subtle bg-white px-3 py-1.5 text-xs font-black text-ink shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+            {children.length} anak
+          </span>
+        )}
+      </header>
 
       {msg ? (
         <div
-          className={`card mb-4 p-3.5 text-xs font-black card-enter ${
+          className={`card mb-4 p-4 text-xs font-black card-enter ${
             msgOk ? 'bg-candy-mint/40 border-pine/15 text-pine-deep' : 'bg-candy-pink/30 text-ink'
           }`}
         >
           <span className="flex items-center justify-between gap-2">
-          <span>{msg}</span>
-          <button type="button" onClick={() => setMsg('')} aria-label="Tutup pesan" className="flex min-h-[44px] min-w-[44px] items-center justify-center text-sm font-black px-1">
-            ✕
-          </button>
+            <span>{msg}</span>
+            <button type="button" onClick={() => setMsg('')} aria-label="Tutup pesan" className="flex min-h-[44px] min-w-[44px] items-center justify-center text-sm font-black px-1">
+              ✕
+            </button>
           </span>
         </div>
       ) : null}
 
       {storageError ? (
-        <div className="card mb-4 p-3.5 text-xs font-black bg-candy-pink/30 text-ink">
+        <div className="card mb-4 p-4 text-xs font-black bg-candy-pink/30 text-ink">
           {storageError}
         </div>
       ) : null}
 
       {user && outboxCount > 0 ? (
-        <div className="card mb-4 p-3.5 text-xs font-black bg-candy-yellow/40 text-ink">
+        <div className="card mb-4 p-4 text-xs font-black bg-candy-yellow/40 text-ink">
           {outboxCount} perubahan menunggu sinkronisasi. Data tetap tersimpan di perangkat.
         </div>
       ) : null}
 
       {user && localImportAvailable ? (
-        <div className="card mb-4 p-4 bg-candy-mint/40">
+        <div className="card mb-4 p-5 bg-candy-mint/40">
           <p className="font-black text-sm text-ink">Ada data anak di perangkat ini</p>
           <p className="text-xs font-bold text-ink/60 mt-1 leading-relaxed">Masukkan data lokal ke akun ini agar bisa dicadangkan di perangkat lain?</p>
           <div className="flex gap-2 mt-3">
-            <Btn color="mint" className="flex-1 min-h-[44px] text-xs" onClick={() => void handleImportLocal()}>
+            <button type="button" className="btn btn-mint flex-1 min-h-[44px] text-xs" onClick={() => void handleImportLocal()}>
               Masukkan
-            </Btn>
-            <Btn color="white" className="flex-1 min-h-[44px] text-xs" onClick={() => setLocalImportAvailable(false)}>
+            </button>
+            <button type="button" className="btn btn-white flex-1 min-h-[44px] text-xs" onClick={() => setLocalImportAvailable(false)}>
               Nanti
-            </Btn>
+            </button>
           </div>
         </div>
       ) : null}
 
       {/* Google Account Card - Hanya tampil jika user sudah masuk */}
       {hasSupabase && user ? (
-        <div className="card mb-4 p-4">
+        <div className="card mb-4 p-5">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-3">
               {(user.user_metadata?.avatar_url || user.user_metadata?.picture) ? (
                 <img
                   src={user.user_metadata.avatar_url || user.user_metadata.picture}
                   alt={user.email || 'Avatar'}
-                  className="w-10 h-10 rounded-full border border-border-subtle object-cover"
+                  className="w-12 h-12 rounded-2xl border border-border-subtle object-cover"
                 />
               ) : (
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-sm font-black">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-candy-yellow text-base font-black">
                   {user.email?.slice(0, 1).toUpperCase() || 'B'}
                 </div>
               )}
@@ -354,7 +364,7 @@ export const Profile = () => {
             <button
               type="button"
               onClick={onLogout}
-              className="checkin-option px-3 min-h-[44px] text-xs font-extrabold rounded-xl shrink-0"
+              className="checkin-option px-3.5 min-h-[44px] text-xs font-extrabold rounded-2xl shrink-0"
             >
               Keluar
             </button>
@@ -362,11 +372,11 @@ export const Profile = () => {
         </div>
       ) : null}
 
-      <div className="card mb-4 p-4">
+      <div className="card mb-4 p-5">
         <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-yellow/40">
-              <Semangat className="h-7 w-7" />
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-yellow/40">
+              <Semangat className="h-8 w-8" />
             </div>
             <div className="min-w-0">
               <p className="font-black text-base text-ink leading-snug">
@@ -378,7 +388,7 @@ export const Profile = () => {
             </div>
           </div>
           {isPro ? (
-            <span className="shrink-0 rounded-full border border-pine/15 bg-candy-mint/40 px-3 py-1 text-xs font-black text-pine-deep">
+            <span className="shrink-0 rounded-full border border-pine/15 bg-candy-mint/40 px-3 py-1.5 text-xs font-black text-pine-deep">
               AKTIF
             </span>
           ) : (
@@ -386,7 +396,7 @@ export const Profile = () => {
               type="button"
               onClick={handleBuyPro}
               disabled={loginLoading}
-              className="btn btn-yellow text-xs px-3.5 min-h-[44px] shrink-0 disabled:opacity-75"
+              className="btn btn-yellow text-xs px-4 min-h-[44px] shrink-0 disabled:opacity-75"
             >
               {loginLoading ? 'Menghubungkan...' : hasSupabase && !user ? 'Masuk & Beli Pro' : 'Beli Pro'}
             </button>
@@ -394,7 +404,7 @@ export const Profile = () => {
         </div>
 
         {hasSupabase && !user && cachedAccount ? (
-          <div className="mt-3 rounded-2xl border border-border-subtle bg-paper px-3 py-3">
+          <div className="mt-3.5 rounded-2xl border border-border-subtle bg-paper p-3.5">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-sm font-black">
                 {cachedAccount.email?.slice(0, 1).toUpperCase() || 'B'}
@@ -415,7 +425,7 @@ export const Profile = () => {
         ) : null}
 
         {!isPro && hasSupabase && !user ? (
-          <div className="mt-2.5 pt-2.5 border-t border-border-subtle">
+          <div className="mt-3 pt-3 border-t border-border-subtle">
             <p className="text-xs font-bold text-ink/60 leading-relaxed">
               Untuk mengaktifkan fitur Pro dan menyimpan riwayat bermain selamanya, silakan masuk terlebih dahulu dengan akun Google Anda.
             </p>
@@ -423,14 +433,17 @@ export const Profile = () => {
         ) : null}
       </div>
 
-      <Card>
-        <div className="flex items-center justify-between mb-2 gap-2">
-          <SectionLabel>Anak</SectionLabel>
+      <div className="card mb-4 p-5">
+        <div className="flex items-center justify-between pb-3 mb-3 border-b-2 border-border-subtle gap-2">
+          <div>
+            <p className="text-xs font-black uppercase tracking-wide text-ink/50">Profil Anak</p>
+            <h2 className="text-lg font-black text-ink">Data Si Kecil</h2>
+          </div>
           {children.length > 0 ? (
             <button
               type="button"
               onClick={openCreateModal}
-              className="rounded-full border border-ink/15 bg-candy-yellow/40 px-3 py-1 text-xs font-black text-ink min-h-[44px]"
+              className="btn btn-yellow text-xs px-3.5 min-h-[40px]"
             >
               + Tambah
             </button>
@@ -439,63 +452,82 @@ export const Profile = () => {
 
         {children.length === 0 ? (
           <div className="text-center py-6">
-            <span className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-2xl border border-ink/10 bg-candy-sky">
-              <ParentChild className="h-8 w-8" />
+            <span className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-ink/10 bg-candy-sky/70">
+              <ParentChild className="h-8 w-8 text-ink" />
             </span>
             <p className="text-base font-black text-ink">Belum ada profil si kecil</p>
             <p className="text-xs font-bold text-ink/60 mt-1 mb-4 leading-relaxed">
               Tambahkan data anak agar ide bermain bisa disesuaikan dengan usianya.
             </p>
-            <Btn color="yellow" full onClick={openCreateModal}>
+            <button
+              type="button"
+              className="btn btn-yellow w-full min-h-[48px] text-sm"
+              onClick={openCreateModal}
+            >
               Tambah Anak
-            </Btn>
+            </button>
           </div>
         ) : (
           <>
-            <ul className="mt-2 space-y-2.5">
+            <ul className="space-y-3">
               {children.map((c) => {
                 const line = defaultsLine(c)
                 return (
-                  <li key={c.id} className="rounded-2xl border border-border-subtle bg-white p-3">
+                  <li key={c.id} className="rounded-2xl border-2 border-ink/10 bg-paper p-3.5">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-lg font-black">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-candy-yellow text-lg font-black">
                         {c.name[0]?.toUpperCase() ?? '?'}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-base font-black leading-tight text-ink truncate">{c.name}</p>
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <p className="text-base font-black leading-tight text-ink truncate">{c.name}</p>
+                          {active.some((a) => a.id === c.id) ? (
+                            <span className="rounded-full bg-candy-lime/60 border border-ink/10 px-2 py-0.5 text-[10px] font-black text-ink">
+                              Ikut main
+                            </span>
+                          ) : null}
+                        </div>
                         <p className="text-xs font-bold text-ink/60 mt-0.5">
                           {c.birthDate ? `Umur ${monthsBetween(c.birthDate, isoToday())} bulan` : bucketLabel(c.bucket)}
                           {active.some((a) => a.id === c.id) ? ' · Ikut main' : ''}
                         </p>
-                        {line ? <p className="mt-0.5 text-xs font-bold text-ink/50">Bawaan: {line}</p> : null}
+                        {line ? <p className="mt-1 text-xs font-bold text-ink/50">Bawaan: {line}</p> : null}
                         {line ? <p className="text-xs font-bold text-ink/50">Ide harian disaring sesuai bawaan ini.</p> : null}
                       </div>
                     </div>
-                    <div className="mt-2.5 flex gap-2">
-                      <Btn color="white" className="flex-1 min-h-[44px] text-sm" onClick={() => openEditModal(c)}>
+                    <div className="mt-3 flex gap-2">
+                      <button
+                        type="button"
+                        className="checkin-option flex-1 min-h-[44px] text-xs font-extrabold rounded-xl"
+                        onClick={() => openEditModal(c)}
+                      >
                         Ubah
-                      </Btn>
-                      <Btn
-                        color="white"
-                        className="px-3 min-h-[44px] text-sm text-ink/70"
+                      </button>
+                      <button
+                        type="button"
+                        className="checkin-option px-3.5 min-h-[44px] text-xs font-extrabold text-ink/70 rounded-xl"
                         onClick={() => onRemove(c.id, c.name)}
                       >
                         Hapus
-                      </Btn>
+                      </button>
                     </div>
                   </li>
                 )
               })}
             </ul>
-            <Btn color="white" full className="mt-3 min-h-[48px] text-sm" onClick={openCreateModal}>
-              Tambah anak
-            </Btn>
+            <button
+              type="button"
+              className="btn btn-white w-full mt-3 min-h-[48px] text-xs"
+              onClick={openCreateModal}
+            >
+              + Tambah anak
+            </button>
           </>
         )}
-      </Card>
+      </div>
 
       <div
-        className="mt-4 cursor-pointer"
+        className="card mb-4 p-5 cursor-pointer hover:border-ink transition-colors"
         role="button"
         tabIndex={0}
         onClick={() => setInstallOpen(true)}
@@ -503,23 +535,28 @@ export const Profile = () => {
           if (e.key === 'Enter' || e.key === ' ') setInstallOpen(true)
         }}
       >
-        <Card>
-          <p className="flex items-center gap-3 text-base font-black text-ink">
-            <Pengaturan className="h-11 w-11 shrink-0" />
-            <span>Pasang Aplikasi di HP</span>
-          </p>
-          <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink/60">
-            Buka cepat tanpa browser dan bisa dimainkan offline kapan saja.
-          </p>
-          <p className="mt-1.5 text-xs font-black text-pine-deep">
-            Cara pasang aplikasi di HP ›
-          </p>
-        </Card>
+        <div className="flex items-center gap-3">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-mint/60">
+            <Pengaturan className="h-7 w-7 text-ink" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-base font-black text-ink">Pasang Aplikasi di HP</h2>
+            <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/60">
+              Buka cepat tanpa browser dan bisa dimainkan offline kapan saja.
+            </p>
+          </div>
+        </div>
+        <p className="mt-2 text-xs font-black text-pine-deep flex items-center gap-1">
+          Cara pasang aplikasi di HP ›
+        </p>
       </div>
 
-      <Card className="mt-4">
-        <SectionLabel>Data dan Privasi</SectionLabel>
-        <p className="mt-1.5 text-sm font-bold leading-relaxed text-ink/60">
+      <div className="card mb-4 p-5">
+        <div className="pb-3 mb-3 border-b-2 border-border-subtle">
+          <p className="text-xs font-black uppercase tracking-wide text-ink/50">Keamanan</p>
+          <h2 className="text-lg font-black text-ink">Data dan Privasi</h2>
+        </div>
+        <p className="text-xs font-bold leading-relaxed text-ink/60">
           Data tersimpan di perangkat ini{hasSupabase && user ? ' dan otomatis dicadangkan ke akun Google Bunda saat online' : ''}.
         </p>
         {consent ? (
@@ -527,34 +564,38 @@ export const Profile = () => {
             Persetujuan privasi v{consent.v} · {consent.at.slice(0, 10)}
           </p>
         ) : null}
-        <details className="group mt-3 rounded-2xl border border-border-subtle bg-paper px-3">
-          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-2 py-2 text-sm font-extrabold text-ink/70 [&::-webkit-details-marker]:hidden">
+        <details className="group mt-3 rounded-2xl border border-border-subtle bg-paper px-3.5">
+          <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-2 py-2 text-xs font-extrabold text-ink/70 [&::-webkit-details-marker]:hidden">
             <span>Opsi lanjutan: hapus data</span>
             <span aria-hidden="true" className="text-ink/40 transition-transform group-open:rotate-90">›</span>
           </summary>
-          <div className="pb-3">
+          <div className="pb-3.5 pt-1">
             <div className="flex gap-2">
-              <Btn color="white" className="flex-1 min-h-[44px] text-sm text-ink/70" onClick={onDeleteLocal}>
+              <button
+                type="button"
+                className="btn btn-white flex-1 min-h-[44px] text-xs text-ink/70"
+                onClick={onDeleteLocal}
+              >
                 Hapus data perangkat
-              </Btn>
+              </button>
             </div>
             {hasSupabase && user ? (
               <button
                 type="button"
                 onClick={onDeleteCloud}
-                className="mt-2 w-full min-h-[44px] rounded-xl text-sm font-bold text-ink/70 underline"
+                className="mt-2 w-full min-h-[44px] rounded-xl text-xs font-bold text-ink/70 underline"
               >
                 Hapus data cloud permanen
               </button>
             ) : null}
           </div>
         </details>
-        <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold">
-          <a href="#/privasi" className="underline text-ink/70">Kebijakan Privasi</a>
-          <a href="#/syarat" className="underline text-ink/70">Syarat dan Ketentuan</a>
-          <a href={`mailto:${DATA_CONTACT_EMAIL}`} className="underline text-ink/70">Hubungi {DATA_CONTACT_EMAIL}</a>
+        <div className="mt-3 pt-3 border-t border-border-subtle flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold">
+          <a href="#/privasi" className="underline text-ink/70 hover:text-ink">Kebijakan Privasi</a>
+          <a href="#/syarat" className="underline text-ink/70 hover:text-ink">Syarat dan Ketentuan</a>
+          <a href={`mailto:${DATA_CONTACT_EMAIL}`} className="underline text-ink/70 hover:text-ink">Hubungi {DATA_CONTACT_EMAIL}</a>
         </div>
-      </Card>
+      </div>
 
       <p className="mt-6 text-xs font-bold text-ink/50 leading-relaxed">
         Data tersimpan di perangkat (bisa offline) dan otomatis tersinkronisasi ke akun Google Anda saat terhubung internet.

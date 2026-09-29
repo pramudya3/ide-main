@@ -6,7 +6,7 @@ import { filterActivities } from '../lib/filter'
 import { bucketLabel, BUCKETS } from '../lib/child'
 import type { Activity, Bucket } from '../lib/types'
 
-import { Cari, Chevron, Gembok } from '../components/icons'
+import { Cari, Gembok } from '../components/icons'
 import { isActivityFree } from '../lib/pro'
 import { useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
@@ -15,7 +15,7 @@ const Pill = ({ selected, onClick, label }: { selected: boolean; onClick: () => 
   <button
     type="button"
     onClick={onClick}
-    className={`checkin-option px-3.5 py-2 min-h-[44px] rounded-xl text-sm font-extrabold${selected ? ' is-selected' : ''}`}
+    className={`checkin-option px-3.5 py-1.5 min-h-[40px] rounded-xl text-xs font-extrabold${selected ? ' is-selected' : ''}`}
   >
     {label}
   </button>
@@ -29,7 +29,7 @@ const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; 
     return (
       <div
         onClick={onLockedClick}
-        className="rounded-2xl border border-border-subtle bg-white px-3 py-3 flex items-center gap-3 card-enter cursor-pointer"
+        className="rounded-2xl border border-border-subtle bg-white p-3 flex items-center gap-3 card-enter cursor-pointer hover:border-ink/20 transition-colors shadow-[0_2px_8px_rgba(0,0,0,0.03)]"
       >
         <div className={`flex items-center justify-center w-14 h-14 rounded-2xl ${meta.tile} border border-ink/10 shrink-0 relative`}>
           <span className="emoji-kid text-3xl opacity-40 blur-[0.5px]">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
@@ -38,18 +38,19 @@ const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; 
           </div>
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2">
-            <p className="truncate text-sm font-black text-ink leading-snug">{a.title}</p>
-            <span className="shrink-0 px-2 py-0.5 rounded-full bg-candy-yellow border border-ink/15 text-[10px] font-black uppercase text-ink">
+          <div className="flex items-center gap-1.5">
+            <span className={`text-[11px] font-black ${meta.text}`}>{meta.label}</span>
+            <span className="px-1.5 py-0.2 rounded-full bg-candy-yellow border border-ink/15 text-[10px] font-black uppercase text-ink">
               PRO
             </span>
           </div>
-          <p className="text-xs font-bold text-ink/60 mt-0.5">
+          <p className="truncate text-sm font-black text-ink leading-snug">{a.title}</p>
+          <p className="text-xs font-bold text-ink/60 mt-0.5 truncate">
             {a.durationMin} mnt · {ENERGY_META[a.energy]?.label ?? a.energy}
           </p>
         </div>
-        <span className="rounded-full bg-candy-yellow px-2.5 py-1 text-xs font-black text-ink shrink-0">
-          Buka
+        <span className="btn btn-yellow min-h-[40px] px-3 text-xs shrink-0 font-extrabold inline-flex items-center gap-1">
+          <Gembok className="w-3.5 h-3.5" /> Buka
         </span>
       </div>
     )
@@ -58,7 +59,7 @@ const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; 
   return (
     <a
       href={`#/activity/${a.id}`}
-      className="rounded-2xl border border-border-subtle bg-white px-3 py-3 flex items-center gap-3 card-enter"
+      className="rounded-2xl border border-border-subtle bg-white p-3 flex items-center gap-3 card-enter hover:border-ink/20 transition-colors shadow-[0_2px_8px_rgba(0,0,0,0.03)]"
     >
       <div className={`flex items-center justify-center w-14 h-14 rounded-2xl ${meta.tile} border border-ink/10 shrink-0`}>
         <span className="emoji-kid text-3xl drop-shadow-sm">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
@@ -66,18 +67,20 @@ const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; 
       <div className="flex-1 min-w-0">
         <p className={`text-[11px] font-black ${meta.text}`}>{meta.label}</p>
         <p className="truncate text-sm font-black text-ink leading-snug">{a.title}</p>
-        <p className="text-xs font-bold text-ink/60 mt-0.5">
+        <p className="text-xs font-bold text-ink/60 mt-0.5 truncate">
           {a.durationMin} mnt · {ENERGY_META[a.energy]?.label ?? a.energy}
         </p>
-        <div className="mt-1.5 flex flex-wrap gap-1">
+        <div className="mt-1 flex flex-wrap gap-1">
           {a.skills.slice(0, 2).map((s) => (
-            <span key={s} className="chip text-[11px] py-0.5 px-2">
+            <span key={s} className="chip text-[10px] py-0.5 px-2">
               {SKILL_META[s]?.label ?? s}
             </span>
           ))}
         </div>
       </div>
-      <Chevron className="w-4 h-4 text-ink/35 shrink-0" flip />
+      <span className="btn btn-peach min-h-[40px] px-3.5 text-xs font-extrabold shrink-0 inline-flex items-center">
+        Mulai
+      </span>
     </a>
   )
 }
@@ -191,13 +194,23 @@ export const Library = () => {
 
   return (
     <AppShell active="library">
-      <header className="mb-4">
-        <h1 className="text-2xl font-black text-ink tracking-tight leading-tight">Cari aktivitas</h1>
-        <p className="text-xs font-bold text-ink/50 mt-1 leading-relaxed">Telusuri seluruh {ACTIVITIES.length} ide bermain di rumah.</p>
+      <header className="mb-4 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-sky/70" aria-hidden="true">
+            <Cari className="h-7 w-7 text-ink" />
+          </span>
+          <div className="min-w-0">
+            <p className="text-xs font-black uppercase tracking-wide text-ink/50">Koleksi Ide Main</p>
+            <h1 className="truncate text-xl font-black text-ink">Cari aktivitas</h1>
+          </div>
+        </div>
+        <span className="rounded-full border border-border-subtle bg-white px-3 py-1.5 text-xs font-black text-ink shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+          {ACTIVITIES.length} ide
+        </span>
       </header>
 
       <div className="relative mb-3">
-        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ink/50">
           <Cari className="h-5 w-5" />
         </div>
         <input
@@ -205,14 +218,14 @@ export const Library = () => {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Cari ide bermain... (cth: bola, tepuk, kardus)"
-          className="input pl-10 pr-10"
+          className="input pl-10 pr-10 rounded-2xl border-2 border-ink shadow-[0_2px_0_0_#2D2A26]"
         />
         {searchQuery ? (
           <button
             type="button"
             onClick={() => setSearchQuery('')}
             aria-label="Hapus pencarian"
-            className="absolute inset-y-0 right-0 pr-2 flex items-center justify-center w-11 min-h-[44px] text-sm font-black text-ink/40"
+            className="absolute inset-y-0 right-0 pr-3 flex items-center justify-center w-11 min-h-[44px] text-sm font-black text-ink/40"
           >
             ✕
           </button>
@@ -223,11 +236,11 @@ export const Library = () => {
         <button
           type="button"
           onClick={() => setShowFilters((prev) => !prev)}
-          className={`checkin-option px-4 min-h-[48px] text-sm font-extrabold${showFilters || activeFilterCount > 0 ? ' is-selected' : ''}`}
+          className={`checkin-option px-4 min-h-[44px] rounded-2xl text-xs font-extrabold flex items-center gap-1.5${showFilters || activeFilterCount > 0 ? ' is-selected' : ''}`}
         >
           <span>{showFilters ? 'Tutup Filter' : 'Filter Kategori'}</span>
           {activeFilterCount > 0 ? (
-            <span className="ml-1.5 w-5 h-5 rounded-full bg-ink text-white flex items-center justify-center text-xs font-black">
+            <span className="ml-1 w-5 h-5 rounded-full bg-ink text-white flex items-center justify-center text-[10px] font-black">
               {activeFilterCount}
             </span>
           ) : null}
@@ -244,8 +257,21 @@ export const Library = () => {
         ) : null}
       </div>
 
-      <div className={`${showFilters ? 'block' : 'hidden'} card p-4 mb-4 card-enter`}>
+      <div className={`${showFilters ? 'block' : 'hidden'} card p-5 mb-4 card-enter`}>
         <div className="space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b-2 border-border-subtle">
+            <p className="text-sm font-black text-ink">Pilihan Filter Sesuai Kebutuhan</p>
+            {activeFilterCount > 0 ? (
+              <button
+                type="button"
+                onClick={reset}
+                className="text-xs font-extrabold text-ink/60 underline"
+              >
+                Reset
+              </button>
+            ) : null}
+          </div>
+
           <div>
             <SectionLabel>Usia</SectionLabel>
             <div className="flex flex-wrap gap-2 mt-1.5">
