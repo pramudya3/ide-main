@@ -280,7 +280,6 @@ export const pullCloudData = async (userId: string): Promise<CloudData | null> =
     client.from('play_history').select('*').eq('user_id', userId).order('played_at', { ascending: true }),
     client.from('profiles').select('is_pro').eq('id', userId).maybeSingle()
   ])
-  if (childrenResult.error || historyResult.error || profileResult.error) return null
   const childRows = (Array.isArray(childrenResult.data) ? childrenResult.data : []) as Record<string, unknown>[]
   const historyRows = (Array.isArray(historyResult.data) ? historyResult.data : []) as Record<string, unknown>[]
   const tombstones = childRows

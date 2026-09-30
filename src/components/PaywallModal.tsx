@@ -203,7 +203,9 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
       setStep('success')
       setProStatus(true)
       if (user?.id) {
-        await ensureProProfile(user.id).catch(() => {})
+        await ensureProProfile(user.id).catch(() => {
+          /* outbox akan mencoba lagi saat online */
+        })
       }
       if (onSuccess) onSuccess()
     } finally {

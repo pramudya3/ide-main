@@ -7,8 +7,9 @@ import {
   supabase,
   withTimeout
 } from '../lib/supabase'
-import { LOCAL_WORKSPACE, getWorkspaceDataAvailable, setWorkspace, storeReady } from './store'
+import { LOCAL_WORKSPACE, getIsPro, getWorkspaceDataAvailable, setWorkspace, storeReady } from './store'
 import { setSyncUser } from './sync'
+import { syncProFromCloud } from '../lib/proSync'
 import { navigate } from '../router/useHashRoute'
 
 export interface CachedAccount {
@@ -104,6 +105,7 @@ const handleAuthUser = async (user: User | null, event: string): Promise<void> =
       await activateWorkspace(user.id)
     }
     setSyncUser(user.id)
+    void syncProFromCloud(user.id, getIsPro())
     try {
       if (sessionStorage.getItem('open_paywall_after_login') === 'true' && !location.hash.startsWith('#/profil')) {
         navigate('#/profil')

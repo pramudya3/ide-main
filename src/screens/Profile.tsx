@@ -5,6 +5,7 @@ import { ParentChild, Pengaturan, Semangat } from '../components/icons'
 import { allLibraryActivities } from '../lib/filter'
 import { bucketLabel, bucketForMonths, monthsBetween } from '../lib/child'
 import { canAddChild } from '../lib/pro'
+import { syncProFromCloud } from '../lib/proSync'
 import { DURATIONS, HOME_ITEMS } from '../components/ChildDefaults'
 import { ChildModal } from '../components/ChildModal'
 import type { Child } from '../lib/types'
@@ -235,6 +236,10 @@ export const Profile = () => {
       if (!isPro) setPaywallOpen(true)
     }
   }, [user, isPro])
+
+  useEffect(() => {
+    void syncProFromCloud(user?.id, isPro)
+  }, [user?.id, isPro])
 
   useEffect(() => {
     if (!user) {
