@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Activity } from './Activity'
-import { addChild, storeReady, resetStore } from '../store/store'
+import { addChild, setProStatus, storeReady, resetStore } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 
 beforeEach(async () => {
@@ -43,7 +43,15 @@ describe('Activity', () => {
     expect(host.textContent).toContain('Buka Akses Pro Sekarang')
   })
 
+  it('aktivitas bank terkunci untuk pengguna gratis seperti aktivitas PRO lain', () => {
+    const host = renderScreen(<Activity id="bank-belajar-6-9-01" />)
+    expect(host.textContent).toContain('Aktivitas Khusus Versi Pro')
+    expect(host.textContent).toContain('Buka Akses Pro Sekarang')
+    expect(host.textContent).not.toContain('Cara melakukan')
+  })
+
   it('menampilkan detail aktivitas bank belajar dengan tema dan tombol selesai belajar', () => {
+    setProStatus(true)
     location.hash = '#/activity/bank-belajar-6-9-01'
     const host = renderScreen(<Activity id="bank-belajar-6-9-01" />)
     expect(host.textContent).toContain('Sapa dengan nama')
@@ -57,6 +65,7 @@ describe('Activity', () => {
   })
 
   it('menampilkan detail aktivitas bank mandiri dengan tombol selesai & catat', () => {
+    setProStatus(true)
     location.hash = '#/activity/bank-mandiri-18-24-01'
     const host = renderScreen(<Activity id="bank-mandiri-18-24-01" />)
     expect(host.textContent).toContain('Malam · Kemandirian')

@@ -55,20 +55,15 @@ export const DailyIdeaCard = ({ cat, idea, index, onBrowse }: DailyIdeaCardProps
         >
           <span
             aria-hidden="true"
-            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset ring-ink/20 ${meta.tile}`}
+            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl ring-1 ring-inset ring-ink/20 ${meta.tile}`}
           >
-            <TileIcon className="h-8 w-8" />
+            {idea.emoji ?? <TileIcon className="h-8 w-8" />}
           </span>
           <span className="min-w-0 flex-1">
             <span data-judul-ide className="block text-base font-black leading-snug text-ink line-clamp-2">
               {idea.title}
             </span>
             <span className="mt-1 flex items-center gap-1.5 text-xs font-bold leading-tight text-ink/80">
-              {idea.emoji ? (
-                <span aria-hidden="true" className="shrink-0 text-sm leading-none">
-                  {idea.emoji}
-                </span>
-              ) : null}
               <span className="truncate">{idea.meta}</span>
             </span>
           </span>

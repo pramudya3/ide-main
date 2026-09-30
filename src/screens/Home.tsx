@@ -6,13 +6,28 @@ import { ChildRail } from '../components/ChildRail'
 import { CentangBulatan, Chevron, Kamera, ParentChild, WajahSedih } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, SKILL_META, eligibleActivities, type Category } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
-import { dailyTopByCategory, dailyBankTop, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
+import { dailyTopByCategory, dailyBankTop, dailyList, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
+import { favoriteList, leastPlayedSkill, recordsInWeek, suggestBalanced, tipsFor, weeklySkills } from '../lib/homeInsights'
+import { recordEmoji, recordTitle, shortDateLabel } from '../lib/journal'
+import { SKILL_DETAILS } from '../data/skillsGuide'
 import { bankForBucket, findBankActivity, type BankActivity } from '../data/bankActivities'
-import type { Activity, Bucket } from '../lib/types'
+import { bankEmoji } from '../data/bankEmoji'
+import { allLibraryActivities } from '../lib/filter'
+import type { Activity, Bucket, PlayRecord } from '../lib/types'
 import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId, addChild } from '../store/store'
-import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
-import { useActiveChildren, useChildren, useHistory, useIsPro } from '../store/useStore'
+import { isActivityFree, PRO_PRICE_LABEL, canAddChild } from '../lib/pro'
+import { useActiveChildren, useChildren, useHistory, useIsPro, useJournalNotes } from '../store/useStore'
 import { MomenFoto } from '../components/MomenFoto'
+import {
+  AktivitasFavorit,
+  AreaStimulasi,
+  CobaMingguIni,
+  MomenBerarti,
+  QuoteTumbuh,
+  RekomendasiLain,
+  TipsBunda,
+  skillLabel
+} from '../components/HomeSections'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
@@ -148,6 +163,15 @@ export const Home = () => {
   const [childModalOpen, setChildModalOpen] = useState(false)
   const [photoChildId, setPhotoChildId] = useState<string | null>(null)
   const photoOwner = photoChildId ?? active[0]?.id ?? ''
+  const ownerNotes = useJournalNotes(photoOwner)
+
+  const tryAddChild = () => {
+    if (!canAddChild(children.length, isPro)) {
+      setPaywallOpen(true)
+      return
+    }
+    setChildModalOpen(true)
+  }
 
   const handleSaveChild = (data: {
     name: string
@@ -157,6 +181,11 @@ export const Home = () => {
   }) => {
     const bucket = bucketForMonths(monthsBetween(data.birthDate, dateIso))
     if (!bucket) return
+    if (!canAddChild(children.length, isPro)) {
+      setChildModalOpen(false)
+      setPaywallOpen(true)
+      return
+    }
     addChild({
       name: data.name,
       birthDate: data.birthDate,
@@ -178,7 +207,7 @@ export const Home = () => {
           <p className="text-xs font-bold text-ink/60 mt-1 mb-4">
             Tambahkan profil anak untuk mendapatkan rekomendasi bermain harian.
           </p>
-          <Btn color="yellow" full onClick={() => setChildModalOpen(true)}>
+          <Btn color="yellow" full onClick={tryAddChild}>
             Tambah Anak
           </Btn>
         </Card>
@@ -230,6 +259,8 @@ export const Home = () => {
     mandiri: todayBank('mandiri')
   }
 
+  const libraryTotal = allLibraryActivities().length
+
   const dailyIdeas: Record<Category, DailyIdea | null> = {
     bermain: featured
       ? {
@@ -245,6 +276,7 @@ export const Home = () => {
           href: `#/activity/${bankTops.belajar.id}`,
           title: bankTops.belajar.title,
           meta: bankTops.belajar.guide,
+          emoji: bankEmoji(bankTops.belajar.id),
           done: doneIds.has(bankTops.belajar.id)
         }
       : null,
@@ -253,6 +285,7 @@ export const Home = () => {
           href: `#/activity/${bankTops.mandiri.id}`,
           title: bankTops.mandiri.title,
           meta: bankTops.mandiri.guide,
+          emoji: bankEmoji(bankTops.mandiri.id),
           done: doneIds.has(bankTops.mandiri.id)
         }
       : null
@@ -270,6 +303,68 @@ export const Home = () => {
       sessionStorage.setItem('library_category_preset', cat)
     } catch {}
   }
+
+  const allRecords = getHistoryFor(activeIds)
+  const weekScoped = recordsInWeek(allRecords, isoNow)
+  const playedIds = getPlayedIdsLast7Days(isoNow)
+  const offeredIds = getDailyOffers(isoNow)
+  const shownTodayIds = new Set(
+    [featured?.id, bankTops.belajar?.id, bankTops.mandiri?.id].filter((id): id is string => !!id)
+  )
+  const { pool: fullPool } = todayPool(isPro, dateIso)
+  const lainPool = fullPool.filter((a) => !shownTodayIds.has(a.id))
+  const lainList = dailyList({
+    pool: lainPool.length ? lainPool : fullPool.filter((a) => !shownTodayIds.has(a.id)),
+    playedIds,
+    offeredIds,
+    isoNow,
+    activeKey: `${listKey}|lainnya`,
+    count: 5
+  })
+  const rekomendasiLain = lainList.slice(0, 3).map((a) => ({
+    href: `#/activity/${a.id}`,
+    title: a.title,
+    meta: `${a.durationMin} menit · ${skillLabel(a.skills[0])}`,
+    emoji: ACTIVITY_EMOJI[a.id] ?? '🧸'
+  }))
+
+  const weekSkills = weeklySkills(allRecords, isoNow, 5)
+  const weekSkillTotal = weekSkills.reduce((sum, s) => sum + s.count, 0)
+  const areaItems = weekSkills.map((s) => ({
+    key: s.key,
+    label: s.label,
+    count: s.count,
+    pct: weekSkillTotal ? Math.max(5, Math.round((s.count / weekSkillTotal) * 100)) : 0,
+    emoji: SKILL_DETAILS[s.key]?.emoji ?? '⭐'
+  }))
+  const weekCounts: Record<string, number> = {}
+  for (const s of weekSkills) weekCounts[s.key] = s.count
+  const topSkill = weekSkills[0]?.key ?? null
+  const lowSkill = leastPlayedSkill(fullPool, weekCounts)
+  const saran = lowSkill ? suggestBalanced(fullPool, shownTodayIds, weekCounts) : null
+
+  const weekNoteCandidates: Array<{ date: string; text: string }> = []
+  for (const note of ownerNotes) {
+    if (note.text.trim()) weekNoteCandidates.push({ date: note.date, text: note.text.trim() })
+  }
+  for (const record of weekScoped) {
+    if (record.note?.trim()) weekNoteCandidates.push({ date: record.date, text: record.note.trim() })
+  }
+  weekNoteCandidates.sort((a, b) => b.date.localeCompare(a.date))
+  const momen = weekNoteCandidates[0] ?? null
+
+  const favorit = favoriteList(allRecords, 3).map((fav) => {
+    const probe: Pick<PlayRecord, 'date' | 'activityId'> = { date: isoNow, activityId: fav.activityId }
+    return {
+      href: ACTIVITIES.some((a) => a.id === fav.activityId) || findBankActivity(fav.activityId) ? `#/activity/${fav.activityId}` : null,
+      title: recordTitle(probe as PlayRecord),
+      count: fav.count,
+      emoji: recordEmoji(probe as PlayRecord)
+    }
+  })
+
+  const namaDepan = active[0]?.name ?? 'si kecil'
+  const tipBunda = tipsFor(photoOwner, isoNow)
 
   return (
     <AppShell active="home" hideSos>
@@ -313,7 +408,7 @@ export const Home = () => {
         activeIds={active.map((c) => c.id)}
         isoNow={dateIso}
         onToggle={toggleActiveId}
-        onAdd={() => setChildModalOpen(true)}
+        onAdd={tryAddChild}
       />
 
       <div id="idea-slot" className="mt-4">
@@ -385,6 +480,29 @@ export const Home = () => {
         </a>
       </div>
 
+      <RekomendasiLain name={namaDepan} items={rekomendasiLain} />
+
+      <AreaStimulasi items={areaItems} childName={namaDepan} />
+
+      <CobaMingguIni
+        childName={namaDepan}
+        topLabel={topSkill ? skillLabel(topSkill).toLowerCase() : 'gerak'}
+        lowLabel={lowSkill ? skillLabel(lowSkill).toLowerCase() : 'bahasa'}
+        href={saran ? `#/activity/${saran.id}` : null}
+        title={saran ? saran.title : null}
+      />
+
+      <MomenBerarti
+        text={momen ? momen.text.slice(0, 140) : null}
+        date={momen ? shortDateLabel(momen.date) : null}
+      />
+
+      <AktivitasFavorit name={namaDepan} items={favorit} />
+
+      <TipsBunda tip={tipBunda} />
+
+      <QuoteTumbuh />
+
       <section data-testid="momen-hari-ini" aria-label="Momen hari ini" className="card card-enter border-border-subtle bg-white p-4 mt-4">
         <div className="flex items-center gap-2">
           <Kamera className="h-7 w-7 shrink-0" />
@@ -443,7 +561,7 @@ export const Home = () => {
             <span className="rounded-full border border-ink/10 bg-white px-2 py-0.5 text-xs font-black uppercase tracking-wider text-ink">
               PRO {PRO_PRICE_LABEL}
             </span>
-            <p className="mt-1 text-sm font-black text-ink">Buka Seluruh {ACTIVITIES.length} Ide Bermain</p>
+            <p className="mt-1 text-sm font-black text-ink">Buka Seluruh {libraryTotal} Ide Bermain</p>
             <p className="mt-0.5 text-xs font-bold text-ink/65">Sekali beli aktif selamanya tanpa langganan.</p>
           </div>
           <button

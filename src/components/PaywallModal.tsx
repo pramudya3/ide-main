@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { ACTIVITIES } from '../data/activities'
 import { ensureProProfile, recordPaymentSuccess } from '../lib/supabase'
 import { isValidVoucher } from '../lib/voucher'
 import { navigate } from '../router/useHashRoute'
@@ -8,7 +7,8 @@ import { useAuth } from '../store/useAuth'
 import { useIsPro } from '../store/useStore'
 import { Google } from './icons/Google'
 import { useEscapeKey } from './useEscapeKey'
-import { PRO_PRICE, PRO_PRICE_LABEL, formatRupiah } from '../lib/pro'
+import { PRO_PRICE, PRO_PRICE_LABEL, PRO_ANCHOR_LABEL, formatRupiah } from '../lib/pro'
+import { allLibraryActivities } from '../lib/filter'
 
 interface PaywallModalProps {
   open: boolean
@@ -263,31 +263,31 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
               AKSES LENGKAP PRO
             </span>
             <h3 className="text-xl font-black text-ink mt-2">Buka Seluruh Ide Bermain</h3>
-            <p className="mt-1 text-sm font-bold text-ink/70">
-              Stimulasi batita pakai bahan di rumah tanpa repot dan tanpa screen time.
+            <p className="mt-1 text-sm font-bold text-ink/75">
+              Teman main harian untuk anak 6 bulan – 5 tahun, pakai benda yang sudah ada di rumah.
             </p>
 
             <div className="mt-4 text-left space-y-2.5 bg-paper/60 p-3.5 rounded-2xl border border-border-subtle text-xs font-extrabold text-ink/80">
               <div className="flex items-center gap-2">
                 <span className="text-base">🔓</span>
-                <span>Buka {ACTIVITIES.length} ide bermain</span>
+                <span>Buka {allLibraryActivities().length} ide bermain (525 Bermain + 700 Bank Belajar & Kemandirian)</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-base">📦</span>
-                <span>Filter bahan di rumah (kardus, sendok, kain)</span>
+                <span className="text-base">🔍</span>
+                <span>Semua hasil pencarian & filter terbuka tanpa gembok</span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-base">📱</span>
-                <span>100% offline, tanpa iklan, bebas langganan</span>
+                <span className="text-base">👨‍👩‍👧</span>
+                <span>Profil anak tanpa batas + main bersama kakak-adik</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-base">♾️</span>
-                <span>Sekali bayar aktif selamanya</span>
+                <span>Sekali bayar aktif selamanya, tanpa langganan</span>
               </div>
             </div>
 
             <div className="mt-4 flex items-center justify-center gap-2.5">
-              <span className="text-base font-bold text-ink/40 line-through">Rp 100.000</span>
+              <span className="text-base font-bold text-ink/40 line-through">{PRO_ANCHOR_LABEL}</span>
               <span className="text-2xl font-black text-ink">{PRO_PRICE_LABEL}</span>
             </div>
 
@@ -393,6 +393,9 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
               >
                 Nanti saja, coba versi gratis dulu
               </button>
+              <p className="mt-3 text-[11px] font-bold leading-relaxed text-ink/75">
+                Harga ini sekali bayar, aktif untuk semua anak di keluarga.
+              </p>
             </div>
           </div>
         )}
@@ -506,8 +509,8 @@ export const PaywallModal = ({ open, onClose, onSuccess }: PaywallModalProps) =>
             <h3 className="text-xl font-black text-ink">Alhamdulillah, Versi Pro Aktif!</h3>
             <p className="mt-2 text-sm font-bold text-ink/75 leading-relaxed">
               {voucherApplied
-                ? `Kode voucher valid. Seluruh ${ACTIVITIES.length} ide bermain dan fitur pencarian lengkap sudah terbuka selamanya.`
-                : `Pembayaran terverifikasi otomatis. Seluruh ${ACTIVITIES.length} ide bermain dan fitur pencarian lengkap sudah terbuka selamanya.`}
+                ? `Kode voucher valid. Seluruh ${allLibraryActivities().length} ide bermain sudah terbuka selamanya, termasuk semua hasil pencarian dan profil anak tanpa batas.`
+                : `Pembayaran terverifikasi otomatis. Seluruh ${allLibraryActivities().length} ide bermain sudah terbuka selamanya, termasuk semua hasil pencarian dan profil anak tanpa batas.`}
             </p>
             <button
               type="button"

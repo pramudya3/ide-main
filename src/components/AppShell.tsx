@@ -36,6 +36,7 @@ export const AppShell = ({
 }: {
   active: RouteName
   hideNav?: boolean
+  /** Beranda punya kartu SOS sendiri di dalam konten, jadi tombol mengambarnya dimatikan agar tidak dobel. */
   hideSos?: boolean
   fullHeight?: boolean
   children: ReactNode
@@ -48,7 +49,7 @@ export const AppShell = ({
         {children}
       </main>
 
-      {!hideNav && !hideSos ? (
+      {!hideNav && !hideSos && active === 'home' ? (
         <div className="fixed bottom-24 inset-x-4 z-30 max-w-md mx-auto pointer-events-none flex justify-end">
           <button
             type="button"

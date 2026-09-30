@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest'
-import { renderScreen } from './test/render'
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { cleanupScreens, renderScreen } from './test/render'
 import App from './app'
 
 const scrollMock = vi.fn()
@@ -13,6 +13,10 @@ beforeEach(async () => {
   await storeReady
   await resetStore()
   addChild({ name: 'Raka', bucket: '9-12' })
+})
+
+afterEach(() => {
+  cleanupScreens()
 })
 
 describe('scroll saat pindah rute', () => {

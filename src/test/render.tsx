@@ -1,5 +1,5 @@
 import { act } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, type Root } from 'react-dom/client'
 import type { ReactElement } from 'react'
 
 declare global {
@@ -8,13 +8,23 @@ declare global {
 
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 
+const mountedRoots: Root[] = []
+
 export const renderScreen = (el: ReactElement): HTMLElement => {
   const host = document.createElement('div')
   document.body.appendChild(host)
   act(() => {
-    createRoot(host).render(el)
+    const root = createRoot(host)
+    mountedRoots.push(root)
+    root.render(el)
   })
   return host
+}
+
+export const cleanupScreens = (): void => {
+  act(() => {
+    for (const root of mountedRoots.splice(0)) root.unmount()
+  })
 }
 
 export const typeInto = (input: HTMLInputElement | HTMLTextAreaElement, value: string): void => {

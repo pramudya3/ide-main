@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Profile } from './Profile'
-import { addChild, storeReady, resetStore, getChildren } from '../store/store'
+import { addChild, setProStatus, storeReady, resetStore, getChildren } from '../store/store'
+import { allLibraryActivities } from '../lib/filter'
 import { clickOn, renderScreen, submitForm, typeInto, changeDatePicker } from '../test/render'
 
 beforeEach(async () => {
@@ -15,7 +16,15 @@ describe('Profile', () => {
   it('menampilkan status keanggotaan uji coba dan tombol beli pro', () => {
     const host = renderScreen(<Profile />)
     expect(host.textContent).toContain('Versi Uji Coba (Gratis)')
+    expect(host.textContent).toContain('12 ide pembuka gratis')
     expect(host.textContent).toContain('Beli Pro')
+  })
+
+  it('pengguna pro melihat jumlah seluruh ide yang terbuka', () => {
+    setProStatus(true)
+    const host = renderScreen(<Profile />)
+    expect(host.textContent).toContain('Versi Pro Aktif')
+    expect(host.textContent).toContain(`Semua ${allLibraryActivities().length} ide bermain terbuka`)
   })
 
   it('menampilkan seksi data dan privasi dengan tautan hukum', () => {
@@ -77,6 +86,7 @@ describe('Profile', () => {
   })
 
   it('bisa membuka modal tambah anak dan menambahkan anak baru', () => {
+    setProStatus(true)
     const host = renderScreen(<Profile />)
     const tambahBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('+ Tambah'))
     expect(tambahBtn).not.toBeUndefined()
@@ -95,6 +105,40 @@ describe('Profile', () => {
     expect(getChildren().some((c) => c.name === 'Dinda')).toBe(true)
     expect(host.textContent).toContain('Dinda')
     expect(host.textContent).toContain('Profil si kecil berhasil ditambahkan.')
+  })
+
+  it('pengguna gratis langsung melihat paywall saat menekan tambah anak kedua', () => {
+    const host = renderScreen(<Profile />)
+    const tambahBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('+ Tambah'))
+    expect(tambahBtn).not.toBeUndefined()
+    clickOn(tambahBtn!)
+
+    expect(host.querySelector('#child-modal-name')).toBeNull()
+    expect(host.textContent).toContain('Buka Seluruh Ide Bermain')
+    expect(getChildren()).toHaveLength(1)
+  })
+
+  it('hanya ada satu tombol tambah saat sudah punya anak', () => {
+    const host = renderScreen(<Profile />)
+    const tambahBtns = [...host.querySelectorAll('button')].filter((b) =>
+      (b.textContent || '').trim().startsWith('+ Tambah')
+    )
+    expect(tambahBtns).toHaveLength(1)
+  })
+
+  it('pengguna PRO bisa menyimpan anak kedua lewat form', () => {
+    setProStatus(true)
+    const host = renderScreen(<Profile />)
+    const tambahBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('+ Tambah'))
+    expect(tambahBtn).not.toBeUndefined()
+    clickOn(tambahBtn!)
+
+    typeInto(host.querySelector('#child-modal-name') as HTMLInputElement, 'Dinda')
+    changeDatePicker(host, 'child-modal-birthdate', '2025-08-01')
+    submitForm(host.querySelector('form')!)
+
+    expect(getChildren()).toHaveLength(2)
+    expect(getChildren().some((c) => c.name === 'Dinda')).toBe(true)
   })
 
   it('bisa membuka modal edit anak dan mengubah nama', () => {

@@ -25,7 +25,7 @@ const midtransApiPlugin = (): Plugin => ({
         req.on('end', async () => {
           try {
             const orderId = `IDEMAIN-${Date.now()}-${Math.floor(Math.random() * 1000)}`
-            const grossAmount = Number(env.VITE_PRO_PRICE) || 25000
+            const grossAmount = Number(env.VITE_PRO_PRICE) || 49000
 
             // Coba panggil Core API v2/charge terlebih dahulu
             let qrUrl: string | null = null

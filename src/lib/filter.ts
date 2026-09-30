@@ -1,5 +1,44 @@
 import type { Activity, Bucket } from './types'
-import { categoryFor, type Category } from '../data/activities'
+import { ACTIVITIES, categoryFor, type Category } from '../data/activities'
+import { BANK_ACTIVITIES, type BankActivity } from '../data/bankActivities'
+
+const BANK_MATERIALS: Record<BankActivity['category'], string[]> = {
+  belajar: ['buku', 'gambar'],
+  mandiri: ['benda', 'perawatan']
+}
+
+const toActivity = (bank: BankActivity): Activity => ({
+  id: bank.id,
+  title: bank.title,
+  ageBuckets: bank.buckets,
+  durationMin: 5,
+  energy: 'calm',
+  location: 'indoor',
+  materials: BANK_MATERIALS[bank.category],
+  prep: 'none',
+  steps: bank.steps?.length ? bank.steps : [bank.guide],
+  parentScript: bank.script ?? [],
+  skills: [bank.category === 'belajar' ? 'bahasa' : 'kemandirian'],
+  ifNotInterested: [],
+  variation: ''
+})
+
+const bankAsActivities: Activity[] = BANK_ACTIVITIES.map(toActivity)
+
+const categoryOverrides = new Map<string, Category>(
+  BANK_ACTIVITIES.map((bank) => [bank.id, bank.category])
+)
+
+export const libraryCategoryOf = (activity: Activity): Category =>
+  categoryOverrides.get(activity.id) ?? categoryFor(activity)
+
+export const allLibraryActivities = (): Activity[] => [...ACTIVITIES, ...bankAsActivities]
+
+export const libraryCategoryCounts = (): Record<Category, number> => {
+  const counts = { bermain: 0, belajar: 0, mandiri: 0 } as Record<Category, number>
+  for (const activity of allLibraryActivities()) counts[libraryCategoryOf(activity)] += 1
+  return counts
+}
 
 export const matchMaterial = (activity: Activity, material: string): boolean => {
   if (!material) return true
@@ -22,7 +61,7 @@ interface FilterOpts {
 export const filterActivities = (activities: Activity[], { searchQuery, bucket, duration, maxDuration, energy, skill, material, category }: FilterOpts = {}): Activity[] => {
   const query = searchQuery?.trim().toLowerCase()
   return activities.filter((a) => {
-    if (category && categoryFor(a) !== category) return false
+    if (category && libraryCategoryOf(a) !== category) return false
     if (bucket && !a.ageBuckets.includes(bucket)) return false
     if (duration && a.durationMin !== duration) return false
     if (maxDuration && a.durationMin > maxDuration) return false

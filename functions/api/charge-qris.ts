@@ -8,7 +8,7 @@ export const onRequestPost = async (context: { env: Env; request: Request }) => 
   try {
     const serverKey = context.env.MIDTRANS_SERVER_KEY || ''
     const isProd = context.env.MIDTRANS_IS_PRODUCTION === 'true'
-    const grossAmount = Number(context.env.VITE_PRO_PRICE) || 25000
+    const grossAmount = Number(context.env.VITE_PRO_PRICE) || 49000
 
     if (!serverKey) {
       return new Response(

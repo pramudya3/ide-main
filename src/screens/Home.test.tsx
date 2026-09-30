@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Home, greetingForHour } from './Home'
 import { addChild, storeReady, resetStore, updateChild, getChildren, getHistory, isoToday, setDayPhoto, setProStatus, getChild } from '../store/store'
-import { clickOn, renderScreen } from '../test/render'
+import { clickOn, renderScreen, typeInto, submitForm, changeDatePicker } from '../test/render'
 beforeEach(async () => {
   document.body.innerHTML = ''
   sessionStorage.clear()
@@ -53,6 +53,21 @@ describe('Home', () => {
     const judul = host.querySelector('[data-idea-open] [data-judul-ide]')!
     expect(judul.className).toContain('line-clamp-2')
     expect(judul.className).not.toContain('truncate')
+  })
+
+  it('beranda tidak lagi menampilkan kartu Cerita Minggu Ini', async () => {
+    const { addPlayRecord } = await import('../store/store')
+    addPlayRecord('masuk-keluar', { category: 'bermain', mood: 'tertarik' })
+    const host = renderScreen(<Home />)
+    expect(host.querySelector('[data-testid="ringkas-minggu"]')).toBeNull()
+    expect(host.textContent).not.toContain('Cerita Minggu Ini')
+  })
+
+  it('beranda tetap membuka aktivitas hari ini tanpa perlu digulir lewat kartu ringkasan', () => {
+    const host = renderScreen(<Home />)
+    const slot = host.querySelector('#idea-slot')!
+    expect(slot.textContent).toContain('Aktivitas Hari Ini')
+    expect(host.textContent).not.toContain('Belum ada main yang tercatat')
   })
 
   it('tidak ada tombol Ide lain pada dasbor', () => {
@@ -198,6 +213,27 @@ describe('Home', () => {
     expect(host.textContent).toContain('Tambah Profil Anak')
     expect(host.querySelector('#child-modal-name')).not.toBeNull()
   })
+
+  it('pengguna gratis langsung melihat paywall saat menambah anak kedua dari beranda', () => {
+    const host = renderScreen(<Home />)
+    clickOn(host.querySelector('[data-tambah-anak]')!)
+
+    expect(host.querySelector('#child-modal-name')).toBeNull()
+    expect(host.textContent).toContain('Buka Seluruh Ide Bermain')
+    expect(getChildren()).toHaveLength(1)
+  })
+
+  it('pengguna PRO bisa menyimpan anak kedua dari beranda', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    clickOn(host.querySelector('[data-tambah-anak]')!)
+    typeInto(host.querySelector('#child-modal-name') as HTMLInputElement, 'Dinda')
+    changeDatePicker(host, 'child-modal-birthdate', '2025-08-01')
+    submitForm(host.querySelector('form')!)
+
+    expect(getChildren()).toHaveLength(2)
+    expect(getChildren().some((c) => c.name === 'Dinda')).toBe(true)
+  })
 })
 
 describe('siapa yang main', () => {
@@ -240,6 +276,7 @@ describe('siapa yang main', () => {
   })
 
   it('kartu tambah anak membuka modal profil dari beranda', () => {
+    setProStatus(true)
     const host = renderScreen(<Home />)
     clickOn(host.querySelector('[data-tambah-anak]')!)
     expect(host.textContent).toContain('Tambah Profil Anak')
@@ -448,6 +485,50 @@ describe('dasbor 3 kategori', () => {
     const unit = host.querySelector('[data-testid="daily-unit"]')!
     expect(host.textContent).not.toContain('Waktu Sekarang')
     expect(unit.querySelector('.bg-candy-yellow')).toBeNull()
+  })
+})
+
+describe('beranda wireframe', () => {
+  it('menampilkan rekomendasi lainnya dengan tautan aktivitas', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    const section = host.querySelector('[data-testid="rekomendasi-lain"]')!
+    expect(section.textContent).toContain('Rekomendasi Lainnya')
+    expect(section.querySelector('a[href^="#/activity/"]')).not.toBeNull()
+  })
+
+  it('area stimulasi jujur saat minggu kosong', () => {
+    const host = renderScreen(<Home />)
+    const section = host.querySelector('[data-testid="area-stimulasi"]')!
+    expect(section.textContent).toContain('Area yang Sering Distimulasi')
+    expect(section.textContent).toContain('akan terlihat setelah ada main yang tercatat')
+  })
+
+  it('area stimulasi terisi dari riwayat nyata', async () => {
+    const { addPlayRecord } = await import('../store/store')
+    addPlayRecord('bola-masuk-keranjang', { category: 'bermain', mood: 'tertarik' })
+    const host = renderScreen(<Home />)
+    const section = host.querySelector('[data-testid="area-stimulasi"]')!
+    expect(section.textContent).toContain('%')
+  })
+
+  it('saran penyeimbang, momen, favorit, tips, dan kutipan tampil', async () => {
+    const { addPlayRecord } = await import('../store/store')
+    addPlayRecord('bola-masuk-keranjang', { category: 'bermain', mood: 'tertarik', note: 'Senang sekali' })
+    addPlayRecord('bola-masuk-keranjang', { category: 'bermain', mood: 'tertarik' })
+    const host = renderScreen(<Home />)
+    expect(host.querySelector('[data-testid="coba-minggu-ini"]')!.textContent).toContain('Bisa dicoba minggu ini')
+    expect(host.querySelector('[data-testid="momen-berarti"]')!.textContent).toContain('Senang sekali')
+    const favorit = host.querySelector('[data-testid="aktivitas-favorit"]')!
+    expect(favorit.textContent).toContain('Favorit')
+    expect(favorit.textContent).toContain('Dimainkan 2×')
+    expect(host.querySelector('[data-testid="tips-bunda"]')!.textContent).toContain('Tips untuk Bunda')
+    expect(host.querySelector('[data-testid="quote-tumbuh"]')!.textContent).toContain('waktu berkualitas bersama')
+  })
+
+  it('favorit jujur saat belum ada pengulangan', () => {
+    const host = renderScreen(<Home />)
+    expect(host.querySelector('[data-testid="aktivitas-favorit"]')!.textContent).toContain('akan terlihat setelah')
   })
 })
 

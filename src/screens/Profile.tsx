@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { ConfirmModal } from '../components/Ui'
 import { ParentChild, Pengaturan, Semangat } from '../components/icons'
-import { ACTIVITIES } from '../data/activities'
+import { allLibraryActivities } from '../lib/filter'
 import { bucketLabel, bucketForMonths, monthsBetween } from '../lib/child'
+import { canAddChild } from '../lib/pro'
 import { DURATIONS, HOME_ITEMS } from '../components/ChildDefaults'
 import { ChildModal } from '../components/ChildModal'
 import type { Child } from '../lib/types'
@@ -57,6 +58,10 @@ export const Profile = () => {
   }
 
   const openCreateModal = () => {
+    if (!canAddChild(children.length, isPro)) {
+      setPaywallOpen(true)
+      return
+    }
     setEditingChild(null)
     setChildModalOpen(true)
   }
@@ -88,6 +93,12 @@ export const Profile = () => {
       })
       showMsg('Profil si kecil berhasil diperbarui.', true)
     } else {
+      if (!canAddChild(children.length, isPro)) {
+        setChildModalOpen(false)
+        setEditingChild(null)
+        setPaywallOpen(true)
+        return
+      }
       addChild({
         name: data.name,
         birthDate: data.birthDate,
@@ -383,7 +394,7 @@ export const Profile = () => {
                 {isPro ? 'Versi Pro Aktif' : 'Versi Uji Coba (Gratis)'}
               </p>
               <p className="text-xs font-bold text-ink/60 mt-0.5">
-                {isPro ? `Semua ${ACTIVITIES.length} ide bermain terbuka` : 'Terbuka 2 ide bermain tiap umur'}
+                {isPro ? `Semua ${allLibraryActivities().length} ide bermain terbuka` : '12 ide pembuka gratis + 3 ide harian'}
               </p>
             </div>
           </div>
@@ -515,13 +526,6 @@ export const Profile = () => {
                 )
               })}
             </ul>
-            <button
-              type="button"
-              className="btn btn-white w-full mt-3 min-h-[48px] text-xs"
-              onClick={openCreateModal}
-            >
-              + Tambah anak
-            </button>
           </>
         )}
       </div>

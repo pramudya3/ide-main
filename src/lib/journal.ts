@@ -1,5 +1,6 @@
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, categoryFor } from '../data/activities'
 import { findBankActivity } from '../data/bankActivities'
+import { bankEmoji } from '../data/bankEmoji'
 import { localIso } from './child'
 import type { DayPhoto, JournalNote, PlayRecord } from './types'
 
@@ -108,11 +109,15 @@ export const recordTitle = (record: PlayRecord): string => {
   return findBankActivity(record.activityId)?.title ?? record.title ?? 'Aktivitas'
 }
 
+const MANUAL_PREFIX = 'manual:'
+
+export const isManualRecord = (record: PlayRecord): boolean =>
+  record.activityId.startsWith(MANUAL_PREFIX) || record.source === 'manual'
+
 export const recordEmoji = (record: PlayRecord): string => {
   const found = ACTIVITIES.find((a) => a.id === record.activityId)
   if (found) return ACTIVITY_EMOJI[found.id] ?? '🧸'
-  const bank = findBankActivity(record.activityId)
-  if (bank) return bank.category === 'belajar' ? '📚' : '🌱'
+  if (findBankActivity(record.activityId)) return bankEmoji(record.activityId)
   return '🧸'
 }
 export const recordCategory = (record: PlayRecord): 'bermain' | 'belajar' | 'mandiri' => {

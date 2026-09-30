@@ -4,6 +4,7 @@ import { BebasLayar, Chevron, DalamRumah, Durasi, LuarRumah, MainSekarang } from
 import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, ENERGY_META, SKILL_META, categoryFor } from '../data/activities'
 import { findBankActivity } from '../data/bankActivities'
 import { bucketLabel, childBucket } from '../lib/child'
+import { allLibraryActivities } from '../lib/filter'
 import { navigate } from '../router/useHashRoute'
 import { addPlayRecord, isoToday, setLastPlayedId } from '../store/store'
 import { useActiveChildren, useIsPro } from '../store/useStore'
@@ -48,7 +49,7 @@ export const Activity = ({ id }: { id: string }) => {
     variation: ''
   } : null)
 
-  const isFree = bankActivity ? true : (activity ? isActivityFree(activity.id, isPro) : true)
+  const isFree = activity ? isActivityFree(activity.id, isPro) : bankActivity ? isActivityFree(bankActivity.id, isPro) : true
   const now = isoToday()
   const activeBuckets = activeChildren
     .map((c) => childBucket(c, now))
@@ -205,7 +206,7 @@ export const Activity = ({ id }: { id: string }) => {
           </div>
           <h2 className="text-base font-black text-ink">Aktivitas Khusus Versi Pro</h2>
           <p className="mt-1 text-sm font-bold text-ink/60 leading-relaxed">
-            Buka cara bermain lengkap, panduan bicara orang tua, dan {ACTIVITIES.length} ide bermain lainnya cuma {PRO_PRICE_LABEL} sekali bayar.
+            Buka cara bermain lengkap, panduan bicara orang tua, dan {allLibraryActivities().length} ide bermain lainnya cuma {PRO_PRICE_LABEL} sekali bayar.
           </p>
           <button
             type="button"

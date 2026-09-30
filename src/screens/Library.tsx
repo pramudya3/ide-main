@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { SectionLabel } from '../components/Ui'
-import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORIES, CATEGORY_META, ENERGY_META, SKILL_META, categoryFor } from '../data/activities'
+import { ACTIVITY_EMOJI, CATEGORIES, CATEGORY_META, ENERGY_META, SKILL_META } from '../data/activities'
+import { bankEmoji } from '../data/bankEmoji'
 import type { Category } from '../data/activities'
-import { filterActivities } from '../lib/filter'
+import { allLibraryActivities, filterActivities, libraryCategoryOf } from '../lib/filter'
 import { bucketLabel, BUCKETS } from '../lib/child'
 import type { Activity, Bucket } from '../lib/types'
 
@@ -24,7 +25,7 @@ const Pill = ({ selected, onClick, label }: { selected: boolean; onClick: () => 
 
 const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; onLockedClick: () => void }) => {
   const free = isActivityFree(a.id, isPro)
-  const meta = CATEGORY_META[categoryFor(a)]
+  const meta = CATEGORY_META[libraryCategoryOf(a)]
 
   if (!free) {
     return (
@@ -33,7 +34,7 @@ const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; 
         className="rounded-2xl border border-border-subtle bg-white p-3 flex items-center gap-3 card-enter cursor-pointer hover:border-ink/20 transition-colors shadow-[0_2px_8px_rgba(0,0,0,0.03)]"
       >
         <div className={`flex items-center justify-center w-14 h-14 rounded-2xl ${meta.tile} border border-ink/10 shrink-0 relative`}>
-          <span className="emoji-kid text-3xl opacity-40 blur-[0.5px]">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
+          <span className="emoji-kid text-3xl opacity-40 blur-[0.5px]">{ACTIVITY_EMOJI[a.id] ?? bankEmoji(a.id)}</span>
           <div className="absolute inset-0 flex items-center justify-center">
             <Gembok className="w-5 h-5 text-ink drop-shadow-sm" />
           </div>
@@ -63,7 +64,7 @@ const ResultCard = ({ a, isPro, onLockedClick }: { a: Activity; isPro: boolean; 
       className="rounded-2xl border border-border-subtle bg-white p-3 flex items-center gap-3 card-enter hover:border-ink/20 transition-colors shadow-[0_2px_8px_rgba(0,0,0,0.03)]"
     >
       <div className={`flex items-center justify-center w-14 h-14 rounded-2xl ${meta.tile} border border-ink/10 shrink-0`}>
-        <span className="emoji-kid text-3xl drop-shadow-sm">{ACTIVITY_EMOJI[a.id] ?? '🧸'}</span>
+        <span className="emoji-kid text-3xl drop-shadow-sm">{ACTIVITY_EMOJI[a.id] ?? bankEmoji(a.id)}</span>
       </div>
       <div className="flex-1 min-w-0">
         <p className={`text-[11px] font-black ${meta.text}`}>{meta.label}</p>
@@ -150,7 +151,9 @@ export const Library = () => {
     cachedFilters.category = category
   }, [searchQuery, showFilters, bucket, material, duration, energy, focus, category])
 
-  const rawList = filterActivities(ACTIVITIES, {
+  const libraryPool = allLibraryActivities()
+
+  const rawList = filterActivities(libraryPool, {
     searchQuery: searchQuery || undefined,
     bucket: bucket || undefined,
     skill: focus || undefined,
@@ -173,7 +176,7 @@ export const Library = () => {
     setVisible(PAGE_SIZE)
   }, [searchQuery, bucket, material, duration, energy, focus, category])
 
-  const baseList = filterActivities(ACTIVITIES, {
+  const baseList = filterActivities(libraryPool, {
     searchQuery: searchQuery || undefined,
     bucket: bucket || undefined,
     material: material || undefined,
@@ -219,7 +222,7 @@ export const Library = () => {
           </div>
         </div>
         <span className="rounded-full border border-border-subtle bg-white px-3 py-1.5 text-xs font-black text-ink shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-          {ACTIVITIES.length} ide
+          {libraryPool.length} ide
         </span>
       </header>
 

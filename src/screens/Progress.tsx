@@ -16,6 +16,7 @@ import {
   MainSekarang,
   ParentChild,
   Plus,
+  ShareIos as Bagikan,
   Tunas
 } from '../components/icons'
 import { SKILL_DETAILS } from '../data/skillsGuide'
@@ -42,6 +43,8 @@ import {
   stampLabel,
   weekOf
 } from '../lib/journal'
+import { rekapMingguan } from '../lib/laporan'
+import { shareText } from './share'
 import type { Bucket, Child, PlayRecord } from '../lib/types'
 import { addJournalNote, deleteJournalNote, isoToday, setMilestoneCheck } from '../store/store'
 import {
@@ -521,7 +524,8 @@ const PerkembanganTab = ({
   onToggleAllMilestones,
   entries,
   onAddNote,
-  onDeleteNote
+  onDeleteNote,
+  onShareWeek
 }: {
   child: Child
   ageLine: string
@@ -547,6 +551,7 @@ const PerkembanganTab = ({
   entries: ReturnType<typeof journalEntries>
   onAddNote: () => void
   onDeleteNote: (id: string) => void
+  onShareWeek: () => void
 }) => {
   const stats = [
     { key: 'aktivitas', value: monthCount, label: 'aktivitas', Icon: MainSekarang },
@@ -575,6 +580,20 @@ const PerkembanganTab = ({
             </li>
           ))}
         </ul>
+        <div className="border-t border-white px-4 py-3">
+          <button
+            type="button"
+            data-testid="bagikan-cerita"
+            onClick={onShareWeek}
+            className="btn btn-white flex min-h-[48px] w-full items-center justify-center gap-2 text-sm"
+          >
+            <Bagikan className="h-5 w-5 shrink-0" />
+            Bagikan Cerita Minggu Ini
+          </button>
+          <p className="mt-2 text-center text-[11px] font-bold leading-snug text-ink/75">
+            Ringkasan main dan cerita Bunda minggu ini, untuk mengevaluasi tumbuh kembang si kecil.
+          </p>
+        </div>
       </section>
 
       <section className="card card-enter-2 mt-3 p-4" aria-label="Area yang distimulasi">
@@ -885,7 +904,7 @@ export const Progress = () => {
   }
 
   return (
-    <AppShell active="progress" hideSos>
+    <AppShell active="progress">
       <header>
         <div className="flex min-w-0 items-center gap-2.5">
           <span
@@ -1003,6 +1022,9 @@ export const Progress = () => {
               setNoteOpen(true)
             }}
             onDeleteNote={(id) => deleteJournalNote(child.id, id)}
+            onShareWeek={() =>
+              shareText(rekapMingguan(child.name, week, ownRecords, notes), 'Cerita Main Minggu Ini')
+            }
           />
         )}
       </div>

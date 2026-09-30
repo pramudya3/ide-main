@@ -355,8 +355,20 @@ describe('tab perkembangan', () => {
     realClock()
   })
 
-  it('Hal yang Mulai Terlihat memakai kalimat positif dan tetap menyebut bukan diagnosis', () => {
+  it('blok cerita mingguan dibingkai sebagai evaluasi, bukan ajakan kirim ke grup', () => {
+    clock('2026-09-30')
+    addPlayRecord('masuk-keluar')
+
     const host = renderScreen(<Progress />)
+    clickOn(host.querySelector('[data-testid="tab-perkembangan"]')!)
+
+    expect(host.querySelector('[data-testid="bagikan-cerita"]')).not.toBeNull()
+    expect(host.textContent).toContain('untuk mengevaluasi tumbuh kembang si kecil')
+    expect(host.textContent).not.toContain('grup keluarga')
+    realClock()
+  })
+
+  it('Hal yang Mulai Terlihat memakai kalimat positif dan tetap menyebut bukan diagnosis', () => {    const host = renderScreen(<Progress />)
     act(() => {
       setMilestoneCheck(getChild()?.id ?? '', 'm1218-berjalan', true)
     })

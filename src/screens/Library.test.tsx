@@ -2,7 +2,8 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { Library, resetLibraryFilters } from './Library'
 import { addChild, storeReady, resetStore } from '../store/store'
 import { ACTIVITIES } from '../data/activities'
-import { filterActivities } from '../lib/filter'
+import { filterActivities, allLibraryActivities } from '../lib/filter'
+import { BANK_ACTIVITIES } from '../data/bankActivities'
 import { clickOn, renderScreen, typeInto } from '../test/render'
 
 beforeEach(async () => {
@@ -37,9 +38,22 @@ describe('Library', () => {
     sessionStorage.setItem('library_category_preset', 'mandiri')
     const host = renderScreen(<Library />)
     const total = Number(host.textContent!.match(/(\d+) aktivitas/)![1])
-    const all = filterActivities(ACTIVITIES, { bucket: '9-12', category: 'mandiri' })
+    const all = filterActivities(allLibraryActivities(), { bucket: '9-12', category: 'mandiri' })
     expect(total).toBe(all.length)
     expect(host.querySelector('.bg-ink')?.textContent).toBe('2')
+  })
+
+  it('koleksi mencakup bank belajar dan kemandirian', () => {
+    const host = renderScreen(<Library />)
+    expect(host.textContent).toMatch(/1[.,]?225 aktivitas/)
+  })
+
+  it('filter kategori kemandirian menyaring bank yang sesuai', () => {
+    sessionStorage.setItem('library_category_preset', 'mandiri')
+    const host = renderScreen(<Library />)
+    const total = Number(host.textContent!.match(/(\d+) aktivitas/)![1])
+    const bankMandiri = BANK_ACTIVITIES.filter((b) => b.category === 'mandiri').length
+    expect(total).toBeGreaterThan(bankMandiri - 1)
   })
 
   it('reset mengembalikan kategori ke semua', () => {
