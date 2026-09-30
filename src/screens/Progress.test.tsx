@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { act } from 'react'
 import { Progress } from './Progress'
-import { addChild, storeReady, resetStore, addPlayRecord, setDayPhoto } from '../store/store'
+import { addChild, storeReady, resetStore, addPlayRecord, setDayPhoto, getChild, setActiveIds, setMilestoneCheck } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 
 beforeEach(async () => {
@@ -129,7 +129,7 @@ describe('Progress screen', () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-09-22T10:00:00.000Z'))
 
-    setDayPhoto('2026-09-22', { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
+    setDayPhoto(getChild()?.id ?? '', '2026-09-22', { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
 
     const host = renderScreen(<Progress />)
     const img = host.querySelector('[data-testid="journal-photo"] img') as HTMLImageElement | null
@@ -201,5 +201,55 @@ describe('Progress screen', () => {
     const first = host.querySelector('[data-testid="milestone-list"] button')!
     clickOn(first)
     expect(first.textContent).toContain('✓')
+  })
+
+  it('dua anak aktif punya kartu tonggak terpisah sesuai umurnya', () => {
+    const raka = getChild()!
+    const ardi = addChild({ name: 'Ardi', bucket: '36-48' })
+    setActiveIds([raka.id, ardi.id])
+
+    const host = renderScreen(<Progress />)
+    clickOn(host.querySelector('[data-testid="tab-perkembangan"]')!)
+
+    const rakaCard = host.querySelector(`[data-milestone-child="${raka.id}"]`)
+    const ardiCard = host.querySelector(`[data-milestone-child="${ardi.id}"]`)
+    expect(rakaCard?.textContent).toContain('Raka')
+    expect(ardiCard?.textContent).toContain('Ardi')
+    expect(rakaCard?.textContent).toContain('12–18')
+    expect(ardiCard?.textContent).toContain('3–4')
+  })
+
+  it('centang tonggak di satu anak tidak mencentang di anak lain seusia', () => {
+    const raka = getChild()!
+    const nara = addChild({ name: 'Nara', bucket: '12-18' })
+    setActiveIds([raka.id, nara.id])
+    setMilestoneCheck(raka.id, 'm1218-berjalan', true)
+
+    const host = renderScreen(<Progress />)
+    clickOn(host.querySelector('[data-testid="tab-perkembangan"]')!)
+
+    const rakaCard = host.querySelector(`[data-milestone-child="${raka.id}"]`)!
+    const naraCard = host.querySelector(`[data-milestone-child="${nara.id}"]`)!
+    expect(rakaCard.textContent).toContain('Berjalan sendiri beberapa langkah')
+    expect(naraCard.textContent).toContain('Berjalan sendiri beberapa langkah')
+    expect(rakaCard.querySelector('.is-selected')).not.toBeNull()
+    expect(naraCard.querySelector('.is-selected')).toBeNull()
+  })
+
+  it('foto tiap anak tampil terpisah beserta namanya', () => {
+    const raka = getChild()!
+    const ardi = addChild({ name: 'Ardi', bucket: '36-48' })
+    setActiveIds([raka.id, ardi.id])
+    setDayPhoto(raka.id, '2026-09-30', { dataUrl: 'data:image/jpeg;base64,RAKA', caption: 'Raka di taman' })
+    setDayPhoto(ardi.id, '2026-09-30', { dataUrl: 'data:image/jpeg;base64,ARDI', caption: 'Ardi di baskom' })
+
+    const host = renderScreen(<Progress />)
+
+    const photos = [...host.querySelectorAll('[data-testid="journal-photo"]')]
+    expect(photos).toHaveLength(2)
+    expect(host.textContent).toContain('Raka di taman')
+    expect(host.textContent).toContain('Ardi di baskom')
+    expect(host.textContent).toContain('Raka')
+    expect(host.textContent).toContain('Ardi')
   })
 })

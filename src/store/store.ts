@@ -56,8 +56,8 @@ interface State {
   consent: { v: number; at: string } | null
   outbox: SyncOperation[]
   tombstones: ChildTombstone[]
-  photos: Record<string, DayPhoto>
-  milestones: Record<string, string>
+  photos: Record<string, Record<string, DayPhoto>>
+  milestones: Record<string, Record<string, string>>
   storageError: string | null
 }
 
@@ -226,16 +226,32 @@ const readState = async (workspace: string): Promise<State> => {
   const consent = consentValueTyped?.v === PRIVACY_VERSION ? { v: PRIVACY_VERSION, at: String(consentValueTyped.at) } : null
   const outbox = Array.isArray(outboxValue) ? outboxValue.filter(isSyncOperation) : []
   const tombstones = Array.isArray(tombstonesValue) ? tombstonesValue.filter(isTombstone) : []
-  const milestones: Record<string, string> = {}
+  const legacyMilestones: Record<string, string> = {}
+  const legacyPhotos: Record<string, DayPhoto> = {}
+  const milestones: Record<string, Record<string, string>> = {}
   if (milestonesValue && typeof milestonesValue === 'object') {
-    for (const [id, date] of Object.entries(milestonesValue as Record<string, unknown>)) {
-      if (typeof date === 'string') milestones[id] = date
+    for (const [key, value] of Object.entries(milestonesValue as Record<string, unknown>)) {
+      if (typeof value === 'string') legacyMilestones[key] = value
+      else if (value && typeof value === 'object') {
+        const scoped: Record<string, string> = {}
+        for (const [id, date] of Object.entries(value as Record<string, unknown>)) {
+          if (typeof date === 'string') scoped[id] = date
+        }
+        milestones[key] = scoped
+      }
     }
   }
-  const photos: Record<string, DayPhoto> = {}
+  const photos: Record<string, Record<string, DayPhoto>> = {}
   if (photosValue && typeof photosValue === 'object') {
-    for (const [date, photo] of Object.entries(photosValue as Record<string, unknown>)) {
-      if (isDayPhoto(photo)) photos[date] = { ...photo, updatedAt: photo.updatedAt ?? `${date}T12:00:00.000Z` }
+    for (const [key, value] of Object.entries(photosValue as Record<string, unknown>)) {
+      if (isDayPhoto(value)) legacyPhotos[key] = { ...value, updatedAt: value.updatedAt ?? `${key}T12:00:00.000Z` }
+      else if (value && typeof value === 'object') {
+        const scoped: Record<string, DayPhoto> = {}
+        for (const [date, photo] of Object.entries(value as Record<string, unknown>)) {
+          if (isDayPhoto(photo)) scoped[date] = { ...photo, updatedAt: photo.updatedAt ?? `${date}T12:00:00.000Z` }
+        }
+        photos[key] = scoped
+      }
     }
   }
 
@@ -276,6 +292,16 @@ const readState = async (workspace: string): Promise<State> => {
   activeIds = activeIds.filter((id) => children.some((child) => child.id === id))
   if (!activeIds.length && children.length) activeIds = [children[0].id]
   history = withChildIds(history, children[0]?.id ?? null)
+
+  const legacyOwner = children[0]?.id
+  if (legacyOwner) {
+    if (Object.keys(legacyMilestones).length) {
+      milestones[legacyOwner] = { ...milestones[legacyOwner], ...legacyMilestones }
+    }
+    if (Object.keys(legacyPhotos).length) {
+      photos[legacyOwner] = { ...photos[legacyOwner], ...legacyPhotos }
+    }
+  }
 
   return {
     children,
@@ -726,50 +752,58 @@ export const setLastPlayedId = (id: string): void => {
   commit()
 }
 
-export const getDayPhoto = (date: string): DayPhoto | null => state.photos[date] ?? null
+export const getDayPhoto = (childId: string, date: string): DayPhoto | null => state.photos[childId]?.[date] ?? null
 
 const PHOTO_RETENTION_DAYS = 90
 
-const prunePhotos = (photos: Record<string, DayPhoto>, isoNow: string): Record<string, DayPhoto> => {
+const prunePhotos = (photos: Record<string, Record<string, DayPhoto>>, isoNow: string): Record<string, Record<string, DayPhoto>> => {
   const cutoff = localIso(new Date(new Date(isoNow).getTime() - PHOTO_RETENTION_DAYS * 86400000))
-  const out: Record<string, DayPhoto> = {}
-  for (const [date, photo] of Object.entries(photos)) {
-    if (date >= cutoff) out[date] = photo
+  const out: Record<string, Record<string, DayPhoto>> = {}
+  for (const [childId, byDate] of Object.entries(photos)) {
+    const kept: Record<string, DayPhoto> = {}
+    for (const [date, photo] of Object.entries(byDate)) {
+      if (date >= cutoff) kept[date] = photo
+    }
+    out[childId] = kept
   }
   return out
 }
 
-export const setDayPhoto = (date: string, patch: { dataUrl?: string; caption?: string }): void => {
+export const setDayPhoto = (childId: string, date: string, patch: { dataUrl?: string; caption?: string }): void => {
   if (patch.dataUrl !== undefined && !patch.dataUrl.startsWith('data:image/')) {
     throw new Error('Format foto tidak didukung.')
   }
-  const prev = state.photos[date]
+  const prev = state.photos[childId]?.[date]
   const dataUrl = patch.dataUrl ?? prev?.dataUrl
   if (!dataUrl) throw new Error('Foto belum ada.')
   const caption = (patch.caption !== undefined ? patch.caption : prev?.caption ?? '').trim().slice(0, 140)
   const next: DayPhoto = { dataUrl, updatedAt: nowIso() }
   if (caption) next.caption = caption
-  state = { ...state, photos: prunePhotos({ ...state.photos, [date]: next }, isoToday()) }
+  const scoped: Record<string, Record<string, DayPhoto>> = {
+    ...state.photos,
+    [childId]: { ...state.photos[childId], [date]: next }
+  }
+  state = { ...state, photos: prunePhotos(scoped, isoToday()) }
   schedulePersist()
   commit()
 }
 
-export const deleteDayPhoto = (date: string): void => {
-  if (!state.photos[date]) return
-  const photos = { ...state.photos }
-  delete photos[date]
-  state = { ...state, photos }
+export const deleteDayPhoto = (childId: string, date: string): void => {
+  if (!state.photos[childId]?.[date]) return
+  const byDate = { ...state.photos[childId] }
+  delete byDate[date]
+  state = { ...state, photos: { ...state.photos, [childId]: byDate } }
   schedulePersist()
   commit()
 }
 
-export const getMilestoneChecks = (): Record<string, string> => ({ ...state.milestones })
+export const getMilestoneChecks = (childId: string): Record<string, string> => ({ ...state.milestones[childId] })
 
-export const setMilestoneCheck = (id: string, done: boolean): void => {
-  const milestones = { ...state.milestones }
-  if (done) milestones[id] = isoToday()
-  else delete milestones[id]
-  state = { ...state, milestones }
+export const setMilestoneCheck = (childId: string, id: string, done: boolean): void => {
+  const scoped = { ...state.milestones[childId] }
+  if (done) scoped[id] = isoToday()
+  else delete scoped[id]
+  state = { ...state, milestones: { ...state.milestones, [childId]: scoped } }
   schedulePersist()
   commit()
 }

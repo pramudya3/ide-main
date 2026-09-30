@@ -144,7 +144,9 @@ export const Home = () => {
   const [childModalOpen, setChildModalOpen] = useState(false)
   const [manualOpen, setManualOpen] = useState<{ open: boolean; category: Category | null }>({ open: false, category: null })
   const homeIso = dateIso
-  const photo = useDayPhoto(homeIso)
+  const [photoChildId, setPhotoChildId] = useState<string | null>(null)
+  const photoOwner = photoChildId ?? active[0]?.id ?? ''
+  const photo = useDayPhoto(photoOwner, homeIso)
   const [captionDraft, setCaptionDraft] = useState(photo?.caption ?? '')
   const [photoError, setPhotoError] = useState('')
 
@@ -276,7 +278,7 @@ export const Home = () => {
     const reader = new FileReader()
     reader.onload = () => {
       void compressPhoto(String(reader.result ?? ''))
-        .then((dataUrl) => setDayPhoto(isoNow, { dataUrl }))
+        .then((dataUrl) => setDayPhoto(photoOwner, isoNow, { dataUrl }))
         .catch(() => setPhotoError('Foto tidak bisa dibaca. Coba foto lain ya, Bunda.'))
     }
     reader.onerror = () => setPhotoError('Foto tidak bisa dibaca. Coba foto lain ya, Bunda.')
@@ -285,7 +287,7 @@ export const Home = () => {
 
   const saveCaption = () => {
     if (!photo) return
-    setDayPhoto(isoNow, { caption: captionDraft })
+    setDayPhoto(photoOwner, isoNow, { caption: captionDraft })
   }
 
   return (
@@ -412,6 +414,31 @@ export const Home = () => {
             <span aria-hidden="true">›</span>
           </a>
         </div>
+        {children.length > 1 ? (
+          <div className="mt-2.5 mb-1">
+            <p className="text-xs font-black uppercase tracking-wide text-ink/50 mb-1.5">Momen siapa?</p>
+            <div className="flex flex-wrap gap-2">
+              {children.map((c) => {
+                const on = c.id === photoOwner
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    data-photo-child={c.id}
+                    onClick={() => {
+                      setPhotoChildId(c.id)
+                      setCaptionDraft('')
+                      setPhotoError('')
+                    }}
+                    className={`checkin-option px-3 min-h-[44px] text-sm font-extrabold${on ? ' is-selected' : ''}`}
+                  >
+                    {c.name}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+        ) : null}
         {photo ? (
           <div className="mt-2.5">
             <img
@@ -439,7 +466,7 @@ export const Home = () => {
                 Ganti foto
                 <input type="file" accept="image/*" data-photo-input hidden onChange={(e) => onPhotoFile(e.target.files?.[0])} />
               </label>
-              <button type="button" data-del-photo onClick={() => deleteDayPhoto(isoNow)} className="checkin-option min-h-[44px] px-4 text-sm font-extrabold">
+              <button type="button" data-del-photo onClick={() => deleteDayPhoto(photoOwner, isoNow)} className="checkin-option min-h-[44px] px-4 text-sm font-extrabold">
                 Hapus
               </button>
             </div>

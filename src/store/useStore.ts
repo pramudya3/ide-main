@@ -50,14 +50,14 @@ export const useLastPlayedId = (): string | null => {
   return getLastPlayedId()
 }
 
-export const useDayPhoto = (date: string): DayPhoto | null => {
+export const useDayPhoto = (childId: string, date: string): DayPhoto | null => {
   useSyncExternalStore(subscribe, getVersion)
-  return getDayPhoto(date)
+  return getDayPhoto(childId, date)
 }
 
-export const useMilestoneChecks = (): Record<string, string> => {
+export const useMilestoneChecks = (childId: string): Record<string, string> => {
   useSyncExternalStore(subscribe, getVersion)
-  return getMilestoneChecks()
+  return getMilestoneChecks(childId)
 }
 
 export const useIsPro = (): boolean => {

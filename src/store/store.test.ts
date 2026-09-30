@@ -458,28 +458,51 @@ describe('consent', () => {
 
 describe('tonggak perkembangan', () => {
   it('mencentang dan menghapus centang tonggak', () => {
-    expect(getMilestoneChecks()).toEqual({})
-    setMilestoneCheck('m69-duduk', true)
-    expect(getMilestoneChecks()['m69-duduk']).toBeDefined()
-    setMilestoneCheck('m69-duduk', false)
-    expect(getMilestoneChecks()['m69-duduk']).toBeUndefined()
+    const raka = addChild({ name: 'Raka', bucket: '12-18' })
+    expect(getMilestoneChecks(raka.id)).toEqual({})
+    setMilestoneCheck(raka.id, 'm69-duduk', true)
+    expect(getMilestoneChecks(raka.id)['m69-duduk']).toBeDefined()
+    setMilestoneCheck(raka.id, 'm69-duduk', false)
+    expect(getMilestoneChecks(raka.id)['m69-duduk']).toBeUndefined()
+  })
+
+  it('centang tonggak tidak bocor ke anak lain', () => {
+    const raka = addChild({ name: 'Raka', bucket: '12-18' })
+    const ardi = addChild({ name: 'Ardi', bucket: '36-48' })
+    setMilestoneCheck(raka.id, 'm1218-berjalan', true)
+    expect(getMilestoneChecks(raka.id)['m1218-berjalan']).toBeDefined()
+    expect(getMilestoneChecks(ardi.id)['m1218-berjalan']).toBeUndefined()
   })
 })
 
 describe('foto harian', () => {
   it('simpan, baca, ubah caption, dan hapus foto per tanggal', () => {
-    expect(getDayPhoto('2026-09-28')).toBeNull()
-    setDayPhoto('2026-09-28', { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
-    expect(getDayPhoto('2026-09-28')).toMatchObject({ caption: 'Main pagi ini' })
-    setDayPhoto('2026-09-28', { caption: 'Main bersama adik' })
-    const kept = getDayPhoto('2026-09-28')
+    const raka = addChild({ name: 'Raka', bucket: '12-18' })
+    expect(getDayPhoto(raka.id, '2026-09-28')).toBeNull()
+    setDayPhoto(raka.id, '2026-09-28', { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
+    expect(getDayPhoto(raka.id, '2026-09-28')).toMatchObject({ caption: 'Main pagi ini' })
+    setDayPhoto(raka.id, '2026-09-28', { caption: 'Main bersama adik' })
+    const kept = getDayPhoto(raka.id, '2026-09-28')
     expect(kept?.caption).toBe('Main bersama adik')
     expect(kept?.dataUrl).toBe('data:image/jpeg;base64,AAA')
-    deleteDayPhoto('2026-09-28')
-    expect(getDayPhoto('2026-09-28')).toBeNull()
+    deleteDayPhoto(raka.id, '2026-09-28')
+    expect(getDayPhoto(raka.id, '2026-09-28')).toBeNull()
   })
+
+  it('foto satu anak tidak menimpa foto anak lain di tanggal sama', () => {
+    const raka = addChild({ name: 'Raka', bucket: '12-18' })
+    const ardi = addChild({ name: 'Ardi', bucket: '36-48' })
+    setDayPhoto(raka.id, '2026-09-28', { dataUrl: 'data:image/jpeg;base64,RAKA', caption: 'Raka di taman' })
+    setDayPhoto(ardi.id, '2026-09-28', { dataUrl: 'data:image/jpeg;base64,ARDI', caption: 'Ardi di baskom' })
+    expect(getDayPhoto(raka.id, '2026-09-28')).toMatchObject({ dataUrl: 'data:image/jpeg;base64,RAKA' })
+    expect(getDayPhoto(ardi.id, '2026-09-28')).toMatchObject({ dataUrl: 'data:image/jpeg;base64,ARDI' })
+    deleteDayPhoto(raka.id, '2026-09-28')
+    expect(getDayPhoto(ardi.id, '2026-09-28')).not.toBeNull()
+  })
+
   it('menolak dataUrl bukan gambar', () => {
-    expect(() => setDayPhoto('2026-09-28', { dataUrl: 'bukan-gambar' })).toThrow()
-    expect(getDayPhoto('2026-09-28')).toBeNull()
+    const raka = addChild({ name: 'Raka', bucket: '12-18' })
+    expect(() => setDayPhoto(raka.id, '2026-09-28', { dataUrl: 'bukan-gambar' })).toThrow()
+    expect(getDayPhoto(raka.id, '2026-09-28')).toBeNull()
   })
 })

@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { Home, greetingForHour } from './Home'
-import { addChild, storeReady, resetStore, updateChild, getChildren, getHistory, isoToday, setDayPhoto, setProStatus } from '../store/store'
+import { addChild, storeReady, resetStore, updateChild, getChildren, getHistory, isoToday, setDayPhoto, setProStatus, getChild } from '../store/store'
 import { clickOn, renderScreen } from '../test/render'
 beforeEach(async () => {
   document.body.innerHTML = ''
@@ -348,7 +348,7 @@ describe('dasbor 3 kategori', () => {
   })
 
   it('foto tersimpan tampil sebagai thumbnail', () => {
-    setDayPhoto(isoToday(), { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
+    setDayPhoto(getChild()?.id ?? '', isoToday(), { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
     const host = renderScreen(<Home />)
     const img = host.querySelector('[data-testid="momen-hari-ini"] img') as HTMLImageElement | null
     expect(img?.src).toContain('data:image/jpeg;base64,AAA')

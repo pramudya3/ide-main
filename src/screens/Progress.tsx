@@ -5,6 +5,7 @@ import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, categoryFor } from '../data/
 import { findBankActivity } from '../data/bankActivities'
 import { milestonesForBucket } from '../data/milestones'
 import { bucketLabel, childBucket } from '../lib/child'
+import type { Child } from '../lib/types'
 import { countSkillPlays } from '../lib/skillStats'
 import { getMonthlyPlayRecords, getPlayRecordsByDate, getPlayedDatesInRange, getWeekDays, getWeeklyPlayRecords, isoToday, setMilestoneCheck } from '../store/store'
 import { moodDisplay } from '../lib/mood'
@@ -109,6 +110,56 @@ const WeekStrip = ({
   </div>
 )
 
+const DayPhotoItem = ({ child, date, showName }: { child: Child; date: string; showName: boolean }) => {
+  const photo = useDayPhoto(child.id, date)
+  if (!photo) return null
+  return (
+    <div data-testid="journal-photo" data-photo-child={child.id} className="mt-3 mb-3">
+      {showName ? (
+        <p className="mb-1.5 text-xs font-black uppercase tracking-wide text-ink/50">{child.name}</p>
+      ) : null}
+      <img
+        src={photo.dataUrl}
+        alt={photo.caption ? `Momen ${child.name}: ${photo.caption}` : `Momen ${child.name}`}
+        className="w-full max-h-56 object-cover rounded-2xl border border-border-subtle"
+      />
+      {photo.caption ? <p className="mt-1.5 text-xs font-bold text-ink/70">{photo.caption}</p> : null}
+    </div>
+  )
+}
+
+const MilestoneCard = ({ child, isoNow }: { child: Child; isoNow: string }) => {
+  const checks = useMilestoneChecks(child.id)
+  const bucket = childBucket(child, isoNow) ?? child.bucket
+  return (
+    <div className="card mb-4 p-4" data-milestone-child={child.id}>
+      <h2 className="text-base font-black text-ink">
+        Tonggak {child.name} · {bucketLabel(bucket)}
+      </h2>
+      <ul data-testid="milestone-list" className="mt-3 space-y-2">
+        {milestonesForBucket(bucket).map((m) => {
+          const done = checks[m.id] !== undefined
+          return (
+            <li key={m.id}>
+              <button
+                type="button"
+                onClick={() => setMilestoneCheck(child.id, m.id, !done)}
+                className={`checkin-option w-full min-h-[48px] rounded-2xl px-3.5 py-2 text-left text-sm font-extrabold flex items-center gap-2.5${done ? ' is-selected' : ''}`}
+              >
+                <span className={`w-6 h-6 shrink-0 rounded-full border-2 border-ink flex items-center justify-center text-xs font-black ${done ? 'bg-candy-mint' : 'bg-white'}`}>
+                  {done ? '✓' : ''}
+                </span>
+                <span className="flex-1">{m.text}</span>
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="mt-3 text-xs font-bold text-ink/60 leading-relaxed">Bukan penilaian dokter. Bila ada yang dikhawatirkan, konsultasikan ke dokter anak ya, Bunda.</p>
+    </div>
+  )
+}
+
 export const Progress = () => {
   const [tab, setTab] = useState<'aktivitas' | 'perkembangan'>('aktivitas')
   const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
@@ -125,8 +176,6 @@ export const Progress = () => {
   const pct = Math.min(100, Math.round((count / 30) * 100))
   const lastPlayed = ACTIVITIES.find((a) => a.id === lastPlayedId) ?? null
   const focus = countSkillPlays(monthlyRecords)
-  const milestoneBucket = childBucket(activeChildren[0], isoNow) ?? activeChildren[0]?.bucket ?? '12-18'
-  const milestoneChecks = useMilestoneChecks()
 
   const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)
   const [weekOffset, setWeekOffset] = useState(0)
@@ -167,7 +216,6 @@ export const Progress = () => {
       const emoji = bank ? (bank.category === 'belajar' ? '📚' : '🌱') : '🧸'
       return { key: id, title: rec?.title ?? bank?.title ?? id, sub: CATEGORY_META[cat].label, emoji, meta: CATEGORY_META[cat], href: bank ? `#/activity/${id}` : null }
     })
-  const selectedPhoto = useDayPhoto(selectedDate)
   const isToday = selectedDate === isoNow
 
   return (
@@ -229,16 +277,9 @@ export const Progress = () => {
                 {dailyIds.length} aktivitas selesai
               </span>
             </div>
-            {selectedPhoto ? (
-              <div data-testid="journal-photo" className="mt-3 mb-3">
-                <img
-                  src={selectedPhoto.dataUrl}
-                  alt={selectedPhoto.caption ? `Momen: ${selectedPhoto.caption}` : 'Momen hari ini'}
-                  className="w-full max-h-56 object-cover rounded-2xl border border-border-subtle"
-                />
-                {selectedPhoto.caption ? <p className="mt-1.5 text-xs font-bold text-ink/70">{selectedPhoto.caption}</p> : null}
-              </div>
-            ) : null}
+            {activeChildren.map((child) => (
+              <DayPhotoItem key={child.id} child={child} date={selectedDate} showName={activeChildren.length > 1} />
+            ))}
             {dailyItems.length ? (
               <ul className="space-y-2.5">
                 {dailyItems.map((a) => (
@@ -334,29 +375,13 @@ export const Progress = () => {
           </div>
 
           <div className="card mb-4 p-4">
-            <h2 className="text-base font-black text-ink">Tonggak {bucketLabel(milestoneBucket)}</h2>
+            <h2 className="text-base font-black text-ink">Tonggak perkembangan</h2>
             <p className="mt-1 text-xs font-bold text-ink/60 leading-relaxed">Setiap anak berbeda kecepatannya. Centang yang sudah terlihat, ini stimulasi bukan target wajib.</p>
-            <ul data-testid="milestone-list" className="mt-3 space-y-2">
-              {milestonesForBucket(milestoneBucket).map((m) => {
-                const done = milestoneChecks[m.id] !== undefined
-                return (
-                  <li key={m.id}>
-                    <button
-                      type="button"
-                      onClick={() => setMilestoneCheck(m.id, !done)}
-                      className={`checkin-option w-full min-h-[48px] rounded-2xl px-3.5 py-2 text-left text-sm font-extrabold flex items-center gap-2.5${done ? ' is-selected' : ''}`}
-                    >
-                      <span className={`w-6 h-6 shrink-0 rounded-full border-2 border-ink flex items-center justify-center text-xs font-black ${done ? 'bg-candy-mint' : 'bg-white'}`}>
-                        {done ? '✓' : ''}
-                      </span>
-                      <span className="flex-1">{m.text}</span>
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-            <p className="mt-3 text-xs font-bold text-ink/60 leading-relaxed">Bukan penilaian dokter. Bila ada yang dikhawatirkan, konsultasikan ke dokter anak ya, Bunda.</p>
           </div>
+
+          {activeChildren.map((child) => (
+            <MilestoneCard key={child.id} child={child} isoNow={isoNow} />
+          ))}
 
           <div className="card p-4">
             <div className="flex items-center justify-between mb-3 gap-2">
