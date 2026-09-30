@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Field, SectionLabel } from './Ui'
 import { DatePicker } from './DatePicker'
@@ -20,13 +20,26 @@ interface ChildModalProps {
   }) => void
 }
 
+const DEFAULT_DURATION = '10'
+
+const toItemList = (value: unknown): string[] => (Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string') : [])
+
 export const ChildModal = ({ open, child, onClose, onSave }: ChildModalProps) => {
   const [name, setName] = useState(child?.name ?? '')
   const [birthDate, setBirthDate] = useState(child?.birthDate ?? '')
-  const [duration, setDuration] = useState(child?.defaultDuration ?? '10')
-  const [items, setItems] = useState<string[]>(child?.items ?? [])
+  const [duration, setDuration] = useState(child?.defaultDuration ?? DEFAULT_DURATION)
+  const [items, setItems] = useState<string[]>(toItemList(child?.items))
   const [error, setError] = useState('')
   useEscapeKey(open, onClose)
+
+  useEffect(() => {
+    if (!open) return
+    setName(child?.name ?? '')
+    setBirthDate(child?.birthDate ?? '')
+    setDuration(child?.defaultDuration ?? DEFAULT_DURATION)
+    setItems(toItemList(child?.items))
+    setError('')
+  }, [open, child])
 
   if (!open) return null
 

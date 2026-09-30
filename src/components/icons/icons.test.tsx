@@ -36,6 +36,7 @@ import {
   Gembok,
   ShareIos,
   Chevron,
+  Plus,
   BebasLayar
 } from './index'
 
@@ -75,6 +76,7 @@ const icons = {
   Gembok,
   ShareIos,
   Chevron,
+  Plus,
   BebasLayar
 }
 

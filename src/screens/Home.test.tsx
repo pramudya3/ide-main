@@ -194,6 +194,7 @@ describe('siapa yang main', () => {
     const section = host.querySelector('[data-testid="siapa-yang-main"]')!
     expect(section.textContent).toContain('Siapa yang main?')
     expect(section.textContent).toContain('Raka')
+    expect(section.textContent).toContain('9–12 bulan')
   })
 
   it('section ini satu-satunya tempat nama anak di beranda', () => {
@@ -206,24 +207,30 @@ describe('siapa yang main', () => {
   it('anak tunggal tampil sebagai status, bukan tombol yang tidak melakukan apa pun', () => {
     const host = renderScreen(<Home />)
     const section = host.querySelector('[data-testid="siapa-yang-main"]')!
-    expect(section.querySelectorAll('button')).toHaveLength(0)
-    const chip = section.querySelector('[data-child]')!
-    expect(chip.tagName).toBe('SPAN')
-    expect(chip.className).toContain('is-selected')
+    expect(section.querySelectorAll('button[data-child]')).toHaveLength(0)
+    const card = section.querySelector('[data-child]')!
+    expect(card.tagName).toBe('DIV')
+    expect(card.className).toContain('is-selected')
   })
 
   it('dua anak memakai tombol pilihan yang bisa digantian', () => {
     addChild({ name: 'Dinda', bucket: '6-9' })
     const host = renderScreen(<Home />)
     const section = host.querySelector('[data-testid="siapa-yang-main"]')!
-    const buttons = [...section.querySelectorAll('button')]
+    const buttons = [...section.querySelectorAll('button[data-child]')]
     expect(buttons).toHaveLength(2)
-    const raka = buttons.find((b) => b.textContent === 'Raka')!
-    const dinda = buttons.find((b) => b.textContent === 'Dinda')!
-    expect(raka.className).toContain('is-selected')
-    expect(dinda.className).not.toContain('is-selected')
+    const raka = buttons.find((b) => b.textContent?.includes('Raka'))!
+    const dinda = buttons.find((b) => b.textContent?.includes('Dinda'))!
+    expect(raka.getAttribute('aria-pressed')).toBe('true')
+    expect(dinda.getAttribute('aria-pressed')).toBe('false')
     clickOn(dinda)
     expect(host.textContent).toContain('Main bersama')
+  })
+
+  it('kartu tambah anak membuka modal profil dari beranda', () => {
+    const host = renderScreen(<Home />)
+    clickOn(host.querySelector('[data-tambah-anak]')!)
+    expect(host.textContent).toContain('Tambah Profil Anak')
   })
 })
 
@@ -446,10 +453,11 @@ describe('greetingForHour', () => {
   })
 })
 
-describe('main bersama', () => {  it('memilih dua anak menampilkan badge bersama', () => {
+describe('main bersama', () => {
+  it('memilih dua anak menampilkan badge bersama', () => {
     addChild({ name: 'Dinda', bucket: '6-9' })
     const host = renderScreen(<Home />)
-    const dinda = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Dinda')
+    const dinda = [...host.querySelectorAll('button[data-child]')].find((b) => b.textContent?.includes('Dinda'))
     clickOn(dinda!)
     expect(host.textContent).toContain('Raka & Dinda')
     expect(host.textContent).toContain('Main bersama')
@@ -459,7 +467,7 @@ describe('main bersama', () => {  it('memilih dua anak menampilkan badge bersama
     addChild({ name: 'Kecil', bucket: '6-9' })
     addChild({ name: 'Besar', bucket: '18-24' })
     const host = renderScreen(<Home />)
-    const byName = (n: string) => [...host.querySelectorAll('button')].find((b) => b.textContent === n)!
+    const byName = (n: string) => [...host.querySelectorAll('button[data-child]')].find((b) => b.textContent?.startsWith(n))!
     clickOn(byName('Kecil'))
     clickOn(byName('Raka'))
     clickOn(byName('Besar'))
@@ -480,7 +488,7 @@ describe('main bersama', () => {  it('memilih dua anak menampilkan badge bersama
     const host = renderScreen(<Home />)
     const shown = () => host.querySelector('#idea-slot [data-idea-open="bermain"]')?.getAttribute('href')
     expect(shown()).toBe('#/activity/masuk-keluar')
-    const dinda = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Dinda')!
+    const dinda = [...host.querySelectorAll('button[data-child]')].find((b) => b.textContent?.includes('Dinda'))!
     clickOn(dinda)
     expect(shown()).not.toBe('#/activity/masuk-keluar')
   })
@@ -488,7 +496,7 @@ describe('main bersama', () => {  it('memilih dua anak menampilkan badge bersama
   it('seleksi anak tunggal tersimpan persisten dan memfilter data mingguan dengan benar', () => {
     addChild({ name: 'Dinda', bucket: '6-9' })
     let host = renderScreen(<Home />)
-    const byName = (n: string) => [...host.querySelectorAll('button')].find((b) => b.textContent === n)!
+    const byName = (n: string) => [...host.querySelectorAll('button[data-child]')].find((b) => b.textContent?.startsWith(n))!
 
     clickOn(byName('Dinda'))
     clickOn(byName('Raka'))

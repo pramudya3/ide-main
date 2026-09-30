@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card } from '../components/Ui'
 import { DailyIdeaCard, type DailyIdea } from '../components/DailyIdeaCard'
+import { ChildRail } from '../components/ChildRail'
 import { CentangBulatan, Chevron, Kamera, ParentChild, WajahSedih } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, SKILL_META, eligibleActivities, type Category } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
@@ -324,35 +325,15 @@ export const Home = () => {
         </div>
       </section>
 
-      <div data-testid="siapa-yang-main" className="mt-4 mb-2.5">
-        <p className="text-xs font-black uppercase tracking-wide text-ink/75 mb-2">Siapa yang main?</p>
-        <div className="flex flex-wrap gap-2">
-          {children.map((c) => {
-            const on = active.some((a) => a.id === c.id)
-            const chip = `checkin-option px-3.5 min-h-[46px] text-sm font-extrabold${on ? ' is-selected' : ''}`
-            if (children.length === 1) {
-              return (
-                <span key={c.id} data-child={c.id} className={`${chip} cursor-default active:scale-100`}>
-                  {c.name}
-                </span>
-              )
-            }
-            return (
-              <button
-                key={c.id}
-                type="button"
-                data-child={c.id}
-                onClick={() => toggleActiveId(c.id)}
-                className={chip}
-              >
-                {c.name}
-              </button>
-            )
-          })}
-        </div>
-      </div>
+      <ChildRail
+        profiles={children}
+        activeIds={active.map((c) => c.id)}
+        isoNow={dateIso}
+        onToggle={toggleActiveId}
+        onAdd={() => setChildModalOpen(true)}
+      />
 
-      <div id="idea-slot" className="mt-3">
+      <div id="idea-slot" className="mt-4">
         {active.length > 1 ? (
           <p className="mb-2.5 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black">
             Main bersama: {active.map((a) => a.name).join(' & ')}
@@ -522,6 +503,12 @@ export const Home = () => {
         open={manualOpen.open}
         category={manualOpen.category}
         onClose={() => setManualOpen({ open: false, category: null })}
+      />
+      <ChildModal
+        open={childModalOpen}
+        child={null}
+        onClose={() => setChildModalOpen(false)}
+        onSave={handleSaveChild}
       />
     </AppShell>
   )
