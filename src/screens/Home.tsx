@@ -7,7 +7,7 @@ import { ACTIVITIES, ACTIVITY_EMOJI, SKILL_META, eligibleActivities, type Catego
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyTopByCategory, dailyBankTop, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
 import { bankForBucket, findBankActivity, type BankActivity } from '../data/bankActivities'
-import type { Activity, Bucket, Child } from '../lib/types'
+import type { Activity, Bucket } from '../lib/types'
 import { compressPhoto } from '../lib/photo'
 import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId, addChild, setDayPhoto, deleteDayPhoto } from '../store/store'
 import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
@@ -53,12 +53,6 @@ export const greetingForHour = (h: number): string => {
   if (h < 15) return 'Selamat siang'
   if (h < 18) return 'Selamat sore'
   return 'Selamat malam'
-}
-
-const namesLine = (active: Child[], dateIso: string): string => {
-  const names = active.map((c) => c.name).join(' & ')
-  const ages = active.map((c) => (c.birthDate ? `${monthsBetween(c.birthDate, dateIso)} bulan` : bucketLabel(c.bucket)))
-  return `${names} · Umur ${[...new Set(ages)].join(', ')}`
 }
 
 const dateLine = (iso: string): string =>
@@ -322,39 +316,41 @@ export const Home = () => {
               <p className="mt-0.5 text-xs font-bold leading-snug text-ink/75">{dateLine(dateIso)}</p>
             </div>
           </div>
-          <div className="mt-3.5 max-w-[62%]">
+          <div className="mt-4 max-w-[62%]">
             <h1 className="text-2xl font-black leading-[1.15] tracking-tight text-balance text-ink">
               Stimulasi apa hari ini?
             </h1>
-            <p className="mt-1.5 text-xs font-bold leading-relaxed text-ink/75">
-              Aktivitas untuk si kecil
-              <span className="block text-pretty">{namesLine(active, dateIso)}</span>
-            </p>
           </div>
         </div>
       </section>
 
-      {children.length > 1 ? (
-        <div className="mt-3 mb-3">
-          <p className="text-xs font-black uppercase tracking-wide text-ink/60 mb-2">Siapa yang main?</p>
-          <div className="flex flex-wrap gap-2">
-            {children.map((c) => {
-              const on = active.some((a) => a.id === c.id)
+      <div data-testid="siapa-yang-main" className="mt-4 mb-2.5">
+        <p className="text-xs font-black uppercase tracking-wide text-ink/75 mb-2">Siapa yang main?</p>
+        <div className="flex flex-wrap gap-2">
+          {children.map((c) => {
+            const on = active.some((a) => a.id === c.id)
+            const chip = `checkin-option px-3.5 min-h-[46px] text-sm font-extrabold${on ? ' is-selected' : ''}`
+            if (children.length === 1) {
               return (
-                <button
-                  key={c.id}
-                  type="button"
-                  data-child={c.id}
-                  onClick={() => toggleActiveId(c.id)}
-                  className={`checkin-option px-3.5 min-h-[46px] text-sm font-extrabold${on ? ' is-selected' : ''}`}
-                >
+                <span key={c.id} data-child={c.id} className={`${chip} cursor-default active:scale-100`}>
                   {c.name}
-                </button>
+                </span>
               )
-            })}
-          </div>
+            }
+            return (
+              <button
+                key={c.id}
+                type="button"
+                data-child={c.id}
+                onClick={() => toggleActiveId(c.id)}
+                className={chip}
+              >
+                {c.name}
+              </button>
+            )
+          })}
         </div>
-      ) : null}
+      </div>
 
       <div id="idea-slot" className="mt-3">
         {active.length > 1 ? (
