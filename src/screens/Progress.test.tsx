@@ -214,13 +214,48 @@ describe('tab aktivitas', () => {
     expect(link?.getAttribute('href')).toBe('#/activity/masuk-keluar')
   })
 
-  it('kondisi kosong menawarkan Cari Ide Aktivitas dan tips, tanpa Riwayat', () => {
+  it('kondisi kosong hari ini menawarkan Cari Ide Aktivitas, foto, dan tips, tanpa Riwayat', () => {
     const host = renderScreen(<Progress />)
     expect(host.querySelector('[data-testid="jurnal-kosong"]')).not.toBeNull()
     expect(host.querySelector('[data-cari-ide]')?.textContent).toContain('Cari Ide Aktivitas')
+    expect(host.querySelector('[data-tambah-foto]')).not.toBeNull()
     expect(host.textContent).toContain('Tips untuk Bunda')
     expect(host.textContent).toContain('0 aktivitas selesai')
     expect(host.querySelector('[aria-label="Riwayat sebelumnya"]')).toBeNull()
+  })
+
+  it('hari lampau yang kosong tidak Magnet ke Cari Ide Aktivitas, tapi foto tetap bisa diisi', () => {
+    clock('2026-09-30')
+    const host = renderScreen(<Progress />)
+    clickOn(host.querySelector('[data-date="2026-09-28"]')!)
+
+    const plate = host.querySelector('[data-testid="jurnal-hari"]')!
+    expect(plate.textContent).toContain('Senin, 28 Sep')
+    expect(plate.textContent).toContain('Belum ada catatan')
+    expect(plate.textContent).toContain('Tidak ada aktivitas yang tercatat pada tanggal ini.')
+    expect(host.querySelector('[data-cari-ide]')).toBeNull()
+    expect(host.querySelector('[data-cari-ide-lain]')).toBeNull()
+    expect(host.querySelector('[data-tambah-foto]')).not.toBeNull()
+    expect(plate.textContent).toContain('Tips untuk Bunda')
+    realClock()
+  })
+
+  it('hari ini yang kosong tetap Magnet ke Cari Ide Aktivitas dan punya baris cari ide', () => {
+    const host = renderScreen(<Progress />)
+    expect(host.querySelector('[data-cari-ide]')).not.toBeNull()
+    const baris = host.querySelector('[data-cari-ide-lain]')
+    expect(baris?.textContent).toContain('Cari ide dari Koleksi')
+    expect(baris?.getAttribute('class')).toContain('min-h-[48px]')
+  })
+
+  it('hari yang sudah punya aktivitas memakai pil mint dan baris cari ide lain', () => {
+    addPlayRecord('masuk-keluar')
+    const host = renderScreen(<Progress />)
+    const pil = host.querySelector('[data-pil="ada"]')!
+    expect(pil.className).toContain('bg-candy-mint')
+    expect(host.querySelector('[data-pil="kosong"]')).toBeNull()
+    expect(host.querySelector('[data-tambah-foto]')).not.toBeNull()
+    expect(host.querySelector('[data-cari-ide-lain]')?.textContent).toContain('Cari ide lain')
   })
 
   it('Riwayat menampilkan 3 hari lalu semua saat lihat semua, dan memilihnya menggeser isi hari', () => {
@@ -245,15 +280,33 @@ describe('tab aktivitas', () => {
     realClock()
   })
 
-  it('foto hari terpilih tampil beserta caption', () => {
+  it('foto hari terpilih tampil beserta caption, dan tetap tampil saat hari kosong', () => {
     clock('2026-09-22')
     setDayPhoto(getChild()?.id ?? '', '2026-09-22', { dataUrl: 'data:image/jpeg;base64,AAA', caption: 'Main pagi ini' })
     addPlayRecord('masuk-keluar')
 
     const host = renderScreen(<Progress />)
-    const img = host.querySelector('[data-testid="journal-photo"] img') as HTMLImageElement | null
+    const img = host.querySelector('[data-testid="momen-foto"]') as HTMLImageElement | null
     expect(img?.src).toContain('data:image/jpeg;base64,AAA')
-    expect(host.textContent).toContain('Main pagi ini')
+    expect(host.querySelector('[data-caption-input]')?.getAttribute('value')).toBe('Main pagi ini')
+
+    clickOn(host.querySelector('[data-date="2026-09-21"]')!)
+    expect(host.querySelector('[data-testid="momen-foto"]')).toBeNull()
+    expect(host.querySelector('[data-tambah-foto]')).not.toBeNull()
+    realClock()
+  })
+
+  it('foto milik anak lain tidak bocor ke jurnal anak yang sedang dibaca', () => {
+    clock('2026-09-22')
+    const lain = addChild({ name: 'Naya', bucket: '36-48' })
+    setDayPhoto(lain.id, '2026-09-22', { dataUrl: 'data:image/jpeg;base64,NYA' })
+    addPlayRecord('masuk-keluar')
+
+    const host = renderScreen(<Progress />)
+    expect(host.querySelector('[data-testid="momen-foto"]')).toBeNull()
+
+    clickOn(host.querySelector(`[data-child="${lain.id}"]`)!)
+    expect(host.querySelector('[data-testid="momen-foto"]')?.getAttribute('src')).toContain('NYA')
     realClock()
   })
 })

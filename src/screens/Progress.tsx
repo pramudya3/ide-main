@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AppShell } from '../components/AppShell'
 import { JurnalChildPicker } from '../components/JurnalChildPicker'
+import { MomenFoto } from '../components/MomenFoto'
 import { MonthStrip } from '../components/MonthStrip'
 import { BottomSheet } from '../components/BottomSheet'
 import { SkillInfoModal } from '../components/SkillInfoModal'
@@ -30,7 +31,6 @@ import {
   logsByDate,
   logsForMonth,
   logsInRange,
-  longDateLabel,
   monthKey,
   monthRangeLabel,
   monthStart,
@@ -39,13 +39,13 @@ import {
   recordMeta,
   recordTitle,
   recordsFor,
+  stampLabel,
   weekOf
 } from '../lib/journal'
 import type { Bucket, Child, PlayRecord } from '../lib/types'
 import { addJournalNote, deleteJournalNote, isoToday, setMilestoneCheck } from '../store/store'
 import {
   useChildren,
-  useDayPhoto,
   useDayPhotos,
   useHistory,
   useJournalNotes,
@@ -159,28 +159,34 @@ const ActivityRow = ({ record }: { record: PlayRecord }) => {
   const note = record.note?.trim() ?? ''
   const body = (
     <>
-      <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-ink/10 text-3xl ${meta.tile}`}>
+      <span
+        className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-3xl ring-1 ring-inset ring-ink/20 ${meta.tile}`}
+      >
         <span className="emoji-kid">{recordEmoji(record)}</span>
       </span>
       <span className="min-w-0 flex-1">
         <span className={`block text-[11px] font-black leading-tight ${meta.text}`}>{meta.label}</span>
-        <span data-judul-jurnal className="mt-0.5 block text-sm font-black leading-snug text-ink line-clamp-2">
+        <span data-judul-jurnal className="mt-0.5 block text-base font-black leading-snug text-ink line-clamp-2">
           {recordTitle(record)}
         </span>
-        <span className="mt-0.5 block truncate text-xs font-bold text-ink/75">
+        <span className="mt-1 block truncate text-xs font-bold text-ink/80">
           {mood ? `${mood} · ` : ''}Selesai
         </span>
         {note ? <span className="mt-0.5 block truncate text-xs font-bold text-ink/75">{note}</span> : null}
       </span>
-      {href ? <Chevron className="h-5 w-5 shrink-0 text-ink/40" flip aria-hidden="true" /> : null}
+      {href ? (
+        <span aria-hidden="true" className="shrink-0 text-ink/45">
+          <Chevron className="h-5 w-5" flip />
+        </span>
+      ) : null}
     </>
   )
-  if (!href) return <li className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white p-2.5">{body}</li>
+  if (!href) return <li className="flex items-center gap-3 px-3.5 py-3">{body}</li>
   return (
     <li>
       <a
         href={href}
-        className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white p-2.5 transition-colors hover:border-ink/25"
+        className="flex min-h-[68px] items-center gap-3 px-3.5 py-3 transition-colors hover:bg-paper"
       >
         {body}
       </a>
@@ -188,54 +194,132 @@ const ActivityRow = ({ record }: { record: PlayRecord }) => {
   )
 }
 
-const EmptyDay = ({ childName, tip, onBrowse }: { childName: string; tip: string; onBrowse: () => void }) => (
-  <>
-    <div data-testid="jurnal-kosong" className="overflow-hidden rounded-3xl border border-border-subtle bg-white">
-      <div className="bg-cream-soft px-4 pt-4">
-        <img
-          src="/img/beranda-sapaan.webp"
-          alt=""
-          width={768}
-          height={512}
-          decoding="async"
-          className="mx-auto h-40 w-full object-cover object-[50%_62%]"
-        />
-      </div>
-      <div className="px-4 pb-4 text-center">
-        <h3 className="text-lg font-black leading-tight text-ink">Belum ada aktivitas hari ini</h3>
-        <p className="mx-auto mt-1.5 max-w-[32ch] text-sm font-bold leading-relaxed text-ink/75">
-          Yuk, pilih ide aktivitas dan mulai bermain bersama {childName} sekarang juga!
-        </p>
+const EmptyDay = ({
+  childName,
+  tip,
+  onBrowse,
+  isToday
+}: {
+  childName: string
+  tip: string
+  onBrowse: () => void
+  isToday: boolean
+}) => (
+  <div data-testid="jurnal-kosong">
+    <div className="bg-cream-soft">
+      <img
+        src="/img/jurnal-kosong.webp"
+        alt=""
+        width={760}
+        height={453}
+        decoding="async"
+        className={`mx-auto w-auto ${isToday ? 'h-[210px]' : 'h-[150px]'}`}
+      />
+    </div>
+    <div className="px-4 pb-4 pt-3.5">
+      <h3 className="text-center text-lg font-black leading-tight text-ink">
+        {isToday ? 'Belum ada aktivitas hari ini' : 'Belum ada catatan'}
+      </h3>
+      <p className="mx-auto mt-1.5 max-w-[30ch] text-center text-sm font-bold leading-relaxed text-ink/80">
+        {isToday
+          ? `Pilih satu ide saja, lalu mainlah bersama ${childName}. 5–10 menit sudah cukup.`
+          : 'Tidak ada aktivitas yang tercatat pada tanggal ini.'}
+      </p>
+      {isToday ? (
         <button type="button" data-cari-ide onClick={onBrowse} className="btn btn-yellow btn-full mt-4 min-h-[52px]">
           <Cari className="h-5 w-5 shrink-0" />
           Cari Ide Aktivitas
         </button>
-      </div>
+      ) : null}
     </div>
-    <div className="mt-3 flex items-start gap-3 rounded-3xl border border-border-subtle bg-sage-soft p-4">
-      <Tunas className="h-7 w-7 shrink-0" aria-hidden="true" />
+    <div className="flex items-start gap-2.5 border-t border-border-subtle bg-sage-soft px-4 py-3.5">
+      <Tunas className="h-6 w-6 shrink-0" aria-hidden="true" />
       <div className="min-w-0">
-        <h3 className="text-sm font-black text-ink">Tips untuk Bunda</h3>
-        <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/80">{tip}</p>
+        <h3 className="text-xs font-black uppercase tracking-wide text-ink/75">Tips untuk Bunda</h3>
+        <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/85">{tip}</p>
       </div>
     </div>
-  </>
+  </div>
 )
 
-const DayPhoto = ({ child, date }: { child: Child; date: string }) => {
-  const photo = useDayPhoto(child.id, date)
-  if (!photo) return null
+const DayPlate = ({
+  child,
+  date,
+  isToday,
+  dayRecords,
+  tip,
+  onBrowse,
+  onPickIdea
+}: {
+  child: Child
+  date: string
+  isToday: boolean
+  dayRecords: PlayRecord[]
+  tip: string
+  onBrowse: () => void
+  onPickIdea: () => void
+}) => {
+  const done = dayRecords.length > 0
   return (
-    <figure data-testid="journal-photo" className="mt-3 overflow-hidden rounded-2xl border border-border-subtle">
-      <img
-        src={photo.dataUrl}
-        alt={photo.caption ? `Momen ${child.name}: ${photo.caption}` : `Momen ${child.name}`}
-        className="max-h-56 w-full object-cover"
-      />
-      {photo.caption ? (
-        <figcaption className="bg-paper px-3 py-2 text-xs font-bold text-ink/80">{photo.caption}</figcaption>
-      ) : null}
-    </figure>
+    <section data-testid="jurnal-hari" className="card-enter overflow-hidden rounded-3xl bg-sage-soft">
+      <div className="flex items-start justify-between gap-3 px-4 pb-3 pt-3.5">
+        <div className="min-w-0">
+          <h2 className="text-lg font-black leading-tight text-ink">{isToday ? 'Hari Ini' : stampLabel(date)}</h2>
+          <p className="mt-0.5 text-xs font-bold text-ink/75">
+            {done ? 'Aktivitas yang diselesaikan' : isToday ? 'Belum ada yang tercatat' : 'Tidak ada catatan'}
+          </p>
+        </div>
+        <span
+          data-pil={done ? 'ada' : 'kosong'}
+          className={`shrink-0 rounded-full border-2 px-2.5 py-0.5 text-xs font-black leading-tight ${
+            done ? 'border-ink bg-candy-mint text-ink' : 'border-ink/20 bg-white/70 text-ink/75'
+          }`}
+        >
+          {dayRecords.length} aktivitas selesai
+        </span>
+      </div>
+
+      <div className="border-t border-white bg-white">
+        {done ? (
+          <ul className="divide-y divide-border-subtle">
+            {dayRecords.map((record, index) => (
+              <ActivityRow key={record.id ?? `${record.activityId}-${index}`} record={record} />
+            ))}
+          </ul>
+        ) : (
+          <EmptyDay childName={child.name} tip={tip} onBrowse={onBrowse} isToday={isToday} />
+        )}
+
+        <div className="border-t border-border-subtle">
+          <MomenFoto
+            childId={child.id}
+            iso={date}
+            photoAlt={`Momen ${child.name}`}
+            saveTone="white"
+            className="px-3.5 py-3"
+          />
+        </div>
+
+        {isToday ? (
+          <div className="border-t border-border-subtle">
+            <button
+              type="button"
+              data-cari-ide-lain
+              onClick={onPickIdea}
+              className="flex min-h-[48px] w-full items-center gap-2.5 px-4 text-sm font-extrabold text-ink transition-colors active:bg-paper"
+            >
+              <span aria-hidden="true" className="shrink-0">
+                <Cari className="h-6 w-6" />
+              </span>
+              <span className="min-w-0 flex-1 truncate">{done ? 'Cari ide lain' : 'Cari ide dari Koleksi'}</span>
+              <span aria-hidden="true" className="shrink-0 text-pine-deep">
+                <Chevron className="h-4 w-4" flip />
+              </span>
+            </button>
+          </div>
+        ) : null}
+      </div>
+    </section>
   )
 }
 
@@ -267,34 +351,15 @@ const AktivitasTab = ({
   weekCount: number
 }) => (
   <div>
-    <div className="card card-enter p-4">
-      <div className="flex items-start justify-between gap-3 border-b border-border-subtle pb-3">
-        <div className="min-w-0">
-          <h2 className="text-lg font-black leading-tight text-ink">{isToday ? 'Hari Ini' : longDateLabel(date)}</h2>
-          <p className="mt-0.5 text-xs font-bold text-ink/75">
-            {isToday ? 'Aktivitas yang diselesaikan hari ini' : 'Catatan pada tanggal ini'}
-          </p>
-        </div>
-        <span className="shrink-0 rounded-full border-2 border-ink bg-candy-mint px-2.5 py-0.5 text-xs font-black text-ink">
-          {dayRecords.length} aktivitas selesai
-        </span>
-      </div>
-
-      {dayRecords.length ? (
-        <>
-          <ul className="mt-3 space-y-2.5">
-            {dayRecords.map((record, index) => (
-              <ActivityRow key={record.id ?? `${record.activityId}-${index}`} record={record} />
-            ))}
-          </ul>
-          <DayPhoto child={child} date={date} />
-        </>
-      ) : (
-        <div className="mt-3">
-          <EmptyDay childName={child.name} tip={tip} onBrowse={onBrowse} />
-        </div>
-      )}
-    </div>
+    <DayPlate
+      child={child}
+      date={date}
+      isToday={isToday}
+      dayRecords={dayRecords}
+      tip={tip}
+      onBrowse={onBrowse}
+      onPickIdea={onBrowse}
+    />
 
     {historyLogs.length ? (
       <section className="card card-enter-2 mt-3 p-4" aria-label="Riwayat sebelumnya">
@@ -319,10 +384,10 @@ const AktivitasTab = ({
                 type="button"
                 data-riwayat={log.date}
                 onClick={() => onSelectDate(log.date)}
-                className="flex w-full items-center gap-3 rounded-2xl border border-border-subtle bg-white p-3 text-left transition-colors hover:border-ink/25"
+                className="flex min-h-[56px] w-full items-center gap-3 rounded-2xl border border-border-subtle bg-white p-3 text-left transition-colors hover:border-ink/25"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-black leading-snug text-ink">{longDateLabel(log.date)}</span>
+                  <span className="block text-sm font-black leading-snug text-ink">{stampLabel(log.date)}</span>
                   <span className="mt-0.5 block text-xs font-bold text-ink/75">
                     {log.count} aktivitas · {log.minutes} menit
                   </span>

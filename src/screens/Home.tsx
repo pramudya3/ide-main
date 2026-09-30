@@ -9,10 +9,10 @@ import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyTopByCategory, dailyBankTop, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
 import { bankForBucket, findBankActivity, type BankActivity } from '../data/bankActivities'
 import type { Activity, Bucket } from '../lib/types'
-import { compressPhoto } from '../lib/photo'
-import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId, addChild, setDayPhoto, deleteDayPhoto } from '../store/store'
+import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId, addChild } from '../store/store'
 import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
-import { useActiveChildren, useChildren, useDayPhoto, useHistory, useIsPro } from '../store/useStore'
+import { useActiveChildren, useChildren, useHistory, useIsPro } from '../store/useStore'
+import { MomenFoto } from '../components/MomenFoto'
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
@@ -74,13 +74,18 @@ export const Home = () => {
   const [dateIso, setDateIso] = useState<string>(() => isoToday())
 
   useEffect(() => {
+    let mounted = true
     const timer = setInterval(() => {
+      if (!mounted || typeof window === 'undefined') return
       const nowSlot = circadianSlotForHour(new Date().getHours())
       setSlot((prev) => (prev !== nowSlot ? nowSlot : prev))
       const nowDate = isoToday()
       setDateIso((prev) => (prev !== nowDate ? nowDate : prev))
     }, 60000)
-    return () => clearInterval(timer)
+    return () => {
+      mounted = false
+      clearInterval(timer)
+    }
   }, [])
 
   const activeKey = active.map((c) => c.id).sort().join(',')
@@ -141,12 +146,8 @@ export const Home = () => {
   }, [isPro])
 
   const [childModalOpen, setChildModalOpen] = useState(false)
-  const homeIso = dateIso
   const [photoChildId, setPhotoChildId] = useState<string | null>(null)
   const photoOwner = photoChildId ?? active[0]?.id ?? ''
-  const photo = useDayPhoto(photoOwner, homeIso)
-  const [captionDraft, setCaptionDraft] = useState(photo?.caption ?? '')
-  const [photoError, setPhotoError] = useState('')
 
   const handleSaveChild = (data: {
     name: string
@@ -268,24 +269,6 @@ export const Home = () => {
     try {
       sessionStorage.setItem('library_category_preset', cat)
     } catch {}
-  }
-
-  const onPhotoFile = (file: File | undefined) => {
-    if (!file) return
-    setPhotoError('')
-    const reader = new FileReader()
-    reader.onload = () => {
-      void compressPhoto(String(reader.result ?? ''))
-        .then((dataUrl) => setDayPhoto(photoOwner, isoNow, { dataUrl }))
-        .catch(() => setPhotoError('Foto tidak bisa dibaca. Coba foto lain ya, Bunda.'))
-    }
-    reader.onerror = () => setPhotoError('Foto tidak bisa dibaca. Coba foto lain ya, Bunda.')
-    reader.readAsDataURL(file)
-  }
-
-  const saveCaption = () => {
-    if (!photo) return
-    setDayPhoto(photoOwner, isoNow, { caption: captionDraft })
   }
 
   return (
@@ -422,11 +405,7 @@ export const Home = () => {
                     key={c.id}
                     type="button"
                     data-photo-child={c.id}
-                    onClick={() => {
-                      setPhotoChildId(c.id)
-                      setCaptionDraft('')
-                      setPhotoError('')
-                    }}
+                    onClick={() => setPhotoChildId(c.id)}
                     className={`checkin-option px-3 min-h-[44px] text-sm font-extrabold${on ? ' is-selected' : ''}`}
                   >
                     {c.name}
@@ -436,48 +415,12 @@ export const Home = () => {
             </div>
           </div>
         ) : null}
-        {photo ? (
-          <div className="mt-2.5">
-            <img
-              src={photo.dataUrl}
-              alt={photo.caption ? `Momen hari ini: ${photo.caption}` : 'Momen hari ini'}
-              className="w-full max-h-64 object-cover rounded-2xl border border-border-subtle"
-            />
-            {photo.caption ? <p className="mt-2 text-sm font-bold text-ink/80">{photo.caption}</p> : null}
-            <div className="mt-2.5 flex gap-2">
-              <input
-                type="text"
-                data-caption-input
-                value={captionDraft}
-                onChange={(e) => setCaptionDraft(e.target.value)}
-                placeholder="Tulis caption singkat..."
-                maxLength={140}
-                className="input flex-1"
-              />
-              <button type="button" data-save-caption onClick={saveCaption} className="btn btn-yellow min-h-[44px] px-4 text-sm shrink-0">
-                Simpan
-              </button>
-            </div>
-            <div className="mt-2 flex gap-2">
-              <label className="checkin-option flex-1 text-center min-h-[44px] text-sm font-extrabold flex items-center justify-center cursor-pointer">
-                Ganti foto
-                <input type="file" accept="image/*" data-photo-input hidden onChange={(e) => onPhotoFile(e.target.files?.[0])} />
-              </label>
-              <button type="button" data-del-photo onClick={() => deleteDayPhoto(photoOwner, isoNow)} className="checkin-option min-h-[44px] px-4 text-sm font-extrabold">
-                Hapus
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="mt-2.5">
-            <label className="flex min-h-[88px] cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl border-2 border-dashed border-ink/25 bg-paper px-4 text-ink/60">
-              <span className="text-xl font-black" aria-hidden="true">+</span>
-              <span className="text-sm font-black">Tambah foto</span>
-              <input type="file" accept="image/*" data-photo-input hidden onChange={(e) => onPhotoFile(e.target.files?.[0])} />
-            </label>
-            {photoError ? <p className="mt-2 rounded-2xl border border-ink/15 bg-candy-pink/30 px-3 py-2 text-xs font-black text-ink">{photoError}</p> : null}
-          </div>
-        )}
+        <MomenFoto
+          childId={photoOwner}
+          iso={isoNow}
+          photoAlt="Momen hari ini"
+          className="mt-2.5"
+        />
         <p className="mt-2.5 text-xs font-bold text-ink/50">Abadikan momen kecil hari ini</p>
       </section>
 

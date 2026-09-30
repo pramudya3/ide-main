@@ -52,6 +52,13 @@ export const shortDateLabel = (iso: string): string => {
   return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short' }).format(new Date(y, m - 1, d))
 }
 
+export const stampLabel = (iso: string): string => {
+  const [y, m, d] = parts(iso)
+  return new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'short' }).format(
+    new Date(y, m - 1, d)
+  )
+}
+
 export const dayMonthLabel = (iso: string): { day: string; month: string } => {
   const [y, m, d] = parts(iso)
   return {
