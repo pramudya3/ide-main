@@ -9,6 +9,11 @@ export const bucketLabel = (bucket: Bucket): string => {
   return `${bucket.replace('-', '–')} bulan`
 }
 
+export const localIso = (d: Date): string =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+export const isoToday = (): string => localIso(new Date())
+
 export const monthsBetween = (birthISO: string, nowISO: string): number => {
   const [by, bm, bd] = birthISO.split('-').map(Number)
   const [ny, nm, nd] = nowISO.split('-').map(Number)

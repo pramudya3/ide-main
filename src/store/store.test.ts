@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { describe, it, expect, beforeEach, vi } from 'vitest'
 import {
   getChild, getChildren, getActiveChildren, getActiveIds, setActiveIds, toggleActiveId,
   addChild, removeChild, updateChild, addPlayRecord, updatePlayRecordFeedback, getHistory, getLastPlayedId, setLastPlayedId,
@@ -13,11 +13,51 @@ import {
   acknowledgeSyncOperation, flushStore, getLocalDataAvailable, getOutbox, getOutboxCount,
   getTombstones, getWorkspaceId, importLocalData, setWorkspace, LOCAL_WORKSPACE
 } from './store'
+import { localIso } from '../lib/child'
 
-const ISO = (d: Date): string => d.toISOString().slice(0, 10)
+const ISO = (d: Date): string => localIso(d)
 
 beforeEach(async () => {
   await resetStore()
+})
+
+describe('tanggal lokal', () => {
+  it('isoToday memakai tanggal lokal, bukan UTC', () => {
+    vi.useFakeTimers()
+    try {
+      for (const utc of [
+        '2026-09-29T17:00:00.000Z',
+        '2026-09-29T17:30:00.000Z',
+        '2026-09-29T23:59:59.999Z',
+        '2026-12-31T17:00:00.000Z',
+        '2026-01-01T17:00:00.000Z'
+      ]) {
+        vi.setSystemTime(new Date(utc))
+        const d = new Date()
+        expect(isoToday()).toBe(localIso(d))
+        expect(isoToday()).not.toBe(d.toISOString().slice(0, 10))
+      }
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('sepanjang WIB jam 00-06 tanggal sudah berganti, bukan masih kemarin', () => {
+    vi.useFakeTimers()
+    try {
+      // 2026-09-30 01:00 WIB = 2026-09-29 18:00 UTC
+      vi.setSystemTime(new Date('2026-09-29T18:00:00.000Z'))
+      const hariIni = new Date()
+      const offsetMenit = -hariIni.getTimezoneOffset()
+      const jamLokal = Math.floor((hariIni.getUTCHours() * 60 + hariIni.getUTCMinutes() + offsetMenit) / 60) % 24
+      if (jamLokal >= 0 && jamLokal < 7) {
+        expect(isoToday()).not.toBe('2026-09-29')
+        expect(isoToday()).toBe('2026-09-30')
+      }
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })
 
 describe('children', () => {

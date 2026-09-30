@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Child, ChildTombstone, CloudData, PlayRecord } from './types'
+import { isoToday } from './child'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || ''
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY || ''
@@ -195,7 +196,7 @@ const childFromRow = (row: Record<string, unknown>): Child => ({
 const historyFromRow = (row: Record<string, unknown>): PlayRecord => ({
   id: String(row.id),
   createdAt: row.played_at ? String(row.played_at) : undefined,
-  date: row.played_at ? String(row.played_at).slice(0, 10) : new Date().toISOString().slice(0, 10),
+  date: row.played_at ? String(row.played_at).slice(0, 10) : isoToday(),
   activityId: String(row.activity_id),
   childId: row.child_id === 'default' ? undefined : String(row.child_id),
   mood: row.notes ? String(row.notes) : undefined,

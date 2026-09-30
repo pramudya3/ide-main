@@ -1,4 +1,4 @@
-import { BUCKETS, newChildId } from '../lib/child'
+import { BUCKETS, isoToday, localIso, newChildId } from '../lib/child'
 import { PRIVACY_VERSION } from '../data/legal'
 import type {
   Bucket,
@@ -91,9 +91,9 @@ const requestPersistentStorage = (): void => {
   void navigator.storage.persist().catch(() => {})
 }
 
-export const isoToday = (): string => new Date().toISOString().slice(0, 10)
-
 const nowIso = (): string => new Date().toISOString()
+
+export { isoToday, localIso }
 
 const storageKey = (key: string, workspace = workspaceId): string => {
   if (workspace === LOCAL_WORKSPACE) return key
@@ -643,7 +643,7 @@ export const getPlayedIdsLast7Days = (isoNow: string = isoToday(), ids: string[]
   const last7 = new Set<string>()
   const now = new Date(isoNow)
   for (let offset = 0; offset < 7; offset += 1) {
-    last7.add(new Date(now.getTime() - offset * 86400000).toISOString().slice(0, 10))
+    last7.add(localIso(new Date(now.getTime() - offset * 86400000)))
   }
   const set = new Set(ids)
   return new Set(state.history.filter((record) => last7.has(record.date) && (!record.childId || set.has(record.childId))).map((record) => record.activityId))
@@ -731,7 +731,7 @@ export const getDayPhoto = (date: string): DayPhoto | null => state.photos[date]
 const PHOTO_RETENTION_DAYS = 90
 
 const prunePhotos = (photos: Record<string, DayPhoto>, isoNow: string): Record<string, DayPhoto> => {
-  const cutoff = new Date(new Date(isoNow).getTime() - PHOTO_RETENTION_DAYS * 86400000).toISOString().slice(0, 10)
+  const cutoff = localIso(new Date(new Date(isoNow).getTime() - PHOTO_RETENTION_DAYS * 86400000))
   const out: Record<string, DayPhoto> = {}
   for (const [date, photo] of Object.entries(photos)) {
     if (date >= cutoff) out[date] = photo
