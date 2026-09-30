@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Bola, Buku, Cari, CentangBulatan, Chevron, Kertas, ParentChild } from './icons'
+import { Bola, Buku, Cari, Chevron, Kertas, ParentChild } from './icons'
 import type { IconProps } from './icons'
 import { CATEGORY_META, type Category } from '../data/activities'
 import { CIRCADIAN_SLOT_META, type CircadianSlotKey } from '../lib/recommend'
@@ -28,14 +28,12 @@ interface DailyIdeaCardProps {
   cat: Category
   idea: DailyIdea | null
   slot: CircadianSlotKey
-  bucket: string
   index: number
-  onDone: () => void
   onBrowse: () => void
   onManual: () => void
 }
 
-export const DailyIdeaCard = ({ cat, idea, slot, bucket, index, onDone, onBrowse, onManual }: DailyIdeaCardProps) => {
+export const DailyIdeaCard = ({ cat, idea, slot, index, onBrowse, onManual }: DailyIdeaCardProps) => {
   const TileIcon = TILE_ICON[cat]
   const slotLabel = CIRCADIAN_SLOT_META[SLOT_OF_CATEGORY[cat]].badge
   const isNow = slot === SLOT_OF_CATEGORY[cat]
@@ -96,25 +94,6 @@ export const DailyIdeaCard = ({ cat, idea, slot, bucket, index, onDone, onBrowse
       )}
 
       <div className="mt-1 border-t border-border-subtle">
-        {idea?.done ? (
-          <p className="flex min-h-[44px] items-center gap-2.5 px-3.5 text-sm font-black text-pine-deep">
-            <span aria-hidden="true" className="shrink-0">
-              <CentangBulatan className="h-6 w-6" />
-            </span>
-            Sudah selesai hari ini
-          </p>
-        ) : idea ? (
-          <button
-            type="button"
-            data-check={cat}
-            onClick={onDone}
-            className="flex min-h-[44px] w-full items-center gap-2.5 px-3.5 text-left text-sm font-extrabold text-ink transition-colors active:bg-cream-soft"
-          >
-            <span aria-hidden="true" className="h-6 w-6 shrink-0 rounded-full border-[1.5px] border-ink/30 bg-white" />
-            Tandai selesai
-          </button>
-        ) : null}
-
         <a
           href="#/library"
           data-cari-ide={cat}
@@ -125,7 +104,6 @@ export const DailyIdeaCard = ({ cat, idea, slot, bucket, index, onDone, onBrowse
             <Cari className="h-6 w-6" />
           </span>
           <span className="min-w-0 flex-1 truncate">Cari ide lain</span>
-          <span className="shrink-0 text-xs font-bold text-ink/75">{bucket}</span>
           <span aria-hidden="true" className="shrink-0 text-pine-deep">
             <Chevron className="h-4 w-4" flip />
           </span>

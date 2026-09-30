@@ -141,7 +141,7 @@ Palet krem hangat dengan aksen permen yang hemat; kuning madu hanya untuk momen 
 **Character:** Bulat, tebal, dan ramah. Hierarki dibawa oleh bobot (700–900), bukan lompatan ukuran.
 
 ### Hierarchy
-- **Display** (900, 24px / 1.5rem, line-height 1.2): judul halaman seperti Main apa hari ini.
+- **Display** (900, 24px / 1.5rem, line-height 1.2): judul halaman seperti "Stimulasi apa hari ini?" di kartu sapaan.
 - **Headline** (900, 18px / 1.125rem, line-height 1.3): judul kartu dan seksi penting.
 - **Title** (800, 16px / 1rem, line-height 1.4): judul baris aktivitas dan tombol besar.
 - **Body** (700, 14px / 0.875rem, line-height 1.5): penjelasan, meta durasi, dan isi kartu.
@@ -154,7 +154,9 @@ Palet krem hangat dengan aksen permen yang hemat; kuning madu hanya untuk momen 
 
 Satu kolom terpusat (max-w-md / 448px, margin auto) di atas latar krem. Isi dibungkus px-4 (16px), pt-4 (16px), pb-32 (128px) agar tidak tertutup navigasi mengambang. Irama tumpukan: header rapat, plat judul hari ini, tiga kartu ide kategori, kartu mingguan, kartu Pro. Di dalam kartu: padding 20px (p-5), jarak antar baris 12px (space-y-3), jarak tombol 10px (gap-2.5). Di layar lebar kolom tetap sempit dan terpusat; tidak ada multi-kolom.
 
-**Plat judul, bukan kartu.** Judul "Aktivitas Hari Ini" beserta chip usia dan bar progres duduk di bidang polos `bg-sage-soft` dengan sudut 24px tanpa border dan tanpa bayangan. Tiga kartu kategori lalu menjadi saudara sejajar di bawahnya dengan jarak 10px (space-y-2.5). Kartu di dalam kartu dilarang: plat memberi identitas kelompok, kartu memberi isi.
+**Plat judul, bukan kartu.** Judul "Aktivitas Hari Ini" beserta chip usia dan baris status naik/selesai duduk di bidang polos `bg-sage-soft` dengan sudut 24px tanpa border dan tanpa bayangan. Tiga kartu kategori lalu menjadi saudara sejajar di bawahnya dengan jarak 10px (space-y-2.5). Kartu di dalam kartu dilarang: plat memberi identitas kelompok, kartu memberi isi.
+
+**Hitungan selesai pakai titik, bukan bilah.** Baris status plat memisahkan "n dari 3 aktivitas selesai" di kiri dan tiga titik 14px di kanan: terisi `bg-pine` (#0F766E, warna yang sama dengan lencana centang di header plat), kosong `bg-ink/15`, jarak 8px. Baris pembatas `border-white` tetap memisahkan header dari status. Bilah progres dilarang di sini: bentuknya sudah terbaca sekilas, dan isinya sudah tercetus di teks hitungannya.
 
 ## Elevation & Depth
 
@@ -205,8 +207,8 @@ Unit berulang Beranda, satu untuk Bermain, satu untuk Belajar, satu untuk Kemand
 
 - **Lapis 1 — slot waktu:** label 12px bobot 900 tracking lebar, tinta 75% (kontras 4.6:1), mis. "Pagi · Belajar". Di kanan, slot lencana tinggi tetap 20px yang memuat pil "Waktu Sekarang" (kuning madu, border tinta 15%, teks 12px bobot 900) hanya pada kartu yang cocok dengan jam sekarang, sehingga tinggi ketiga header sama persis dan Kuning Jarang tetap berlaku.
 - **Lapis 2 — ide hari ini:** satu tautan setinggi minimal 68px. Ubin 56px sudut 16px dengan warna kategori memuat ikon SVG kategori (Bola / Buku / ParentChild, viewBox 100×100 agar bobot visual seragam). Judul 16px bobot 900 dengan truncate; baris meta 12px bobot 700 tinta 80% (5.7:1) ber-token emoji aktivitas untuk ide dari dataset dan ber-token teks panduan (guide) untuk ide bank. Kanan: pil status 12px bobot 900 — persik "Mulai" atau mint "Selesai" — lalu chevron 16px tinta 45%.
-- **Lapis 3 — aksi:** strip berbatas `border-top border-border-subtle` berisi tiga kontrol setinggi 44px dengan ikon 24px dan teks 14px: "Tandai selesai" (lingkaran kosong 24px berborder tinta 30%), "Cari ide lain" (kualifikasi usia di kanan + chevron pinus), "Catat aktivitas lain". Ketiga kategori punya ketiga kontrol; Playing pun punya catat aktivitas lain, jadi ManualModal menerima kategori `bermain`.
-- **Kosong dan selesai:** tanpa ide, kartu menampilkan satu kalimat tenang dan tetap membuka dua aksi sekunder. Setelah dicentang, kontrol centang diganti kalimat "Sudah selesai hari ini" setinggi sama (44px) plus ikon centang pinus, sehingga kartu tidak bergeser.
+- **Lapis 3 — aksi:** strip berbatas `border-top border-border-subtle` berisi kontrol setinggi 44px dengan ikon 24px dan teks 14px: "Tandai selesai" (lingkaran kosong 24px berborder tinta 30%), "Cari ide lain" (chevron pinus), "Catat aktivitas lain". Tidak ada kualifikasi usia di baris ini — usianya sudah tercetak di chip plat dan di sapaan, jadi mengulangnya di tiap kartu hanya menambah derau. Ketiga kategori punya ketiga kontrol; Playing pun punya catat aktivitas lain, jadi ManualModal menerima kategori `bermain`.
+- **Kosong dan selesai:** tanpa ide, kartu menampilkan satu kalimat tenang dan tetap membuka dua aksi sekunder. Setelah dicentang, kontrol "Tandai selesai" hilang seluruhnya (bukan diganti kalimat lain), jadi kartu yang selesai hanya punya dua baris aksi; statusnya dibaca dari pil "Selesai" pada ide dan dari titik n/3 di plat, bukan dari baris yang mengulanginya.
 - **Gerakan:** ketiga kartu masuk berurutan dengan `animation-delay` 0/70/140ms di atas `card-enter`; yang lain di halaman memakai `card-enter` polos. `prefers-reduced-motion` mennolkan delay.
 
 ### Baris Aktivitas Harian (Legacy)

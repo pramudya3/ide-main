@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card } from '../components/Ui'
 import { DailyIdeaCard } from '../components/DailyIdeaCard'
-import { CentangBulatan, Chevron, Kalender, Kamera, ParentChild, Tunas, WajahSedih } from '../components/icons'
+import { CentangBulatan, Chevron, Kamera, ParentChild, WajahSedih } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, SKILL_META, eligibleActivities, type Category } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyTopByCategory, dailyBankTop, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
 import { bankForBucket, findBankActivity, type BankActivity } from '../data/bankActivities'
 import type { Activity, Bucket, Child } from '../lib/types'
 import { compressPhoto } from '../lib/photo'
-import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedDatesInRange, getPlayedIdsLast7Days, getWeekDays, getWeeklyPlayRecords, isoToday, pushDailyOffer, toggleActiveId, addChild, addPlayRecord, setDayPhoto, deleteDayPhoto } from '../store/store'
+import { getActiveChildren, getDailyOffers, getHistoryFor, getLastPlayedId, getPlayedIdsLast7Days, isoToday, pushDailyOffer, toggleActiveId, addChild, setDayPhoto, deleteDayPhoto } from '../store/store'
 import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
 import { useActiveChildren, useChildren, useDayPhoto, useHistory, useIsPro } from '../store/useStore'
 import { PaywallModal } from '../components/PaywallModal'
@@ -19,10 +19,10 @@ import { ManualModal } from '../components/ManualModal'
 import { SosModal } from '../components/SosModal'
 import { bucketForMonths } from '../lib/child'
 
-const todayPool = (isPro: boolean): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
+const todayPool = (isPro: boolean, dateIso: string): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
   const active = getActiveChildren()
   if (!active.length) return { pool: [], relaxed: false, constrained: false }
-  const iso = isoToday()
+  const iso = dateIso
   const buckets = active.map((c) => childBucket(c, iso)).filter((b): b is Bucket => !!b)
   if (!buckets.length) return { pool: [], relaxed: false, constrained: false }
   const { pool: joint, relaxed } = jointPool(buckets.map((b) => eligibleActivities(b)))
@@ -40,9 +40,9 @@ const todayPool = (isPro: boolean): { pool: Activity[]; relaxed: boolean; constr
   return { pool: out, relaxed, constrained: byDefaults }
 }
 
-const pickTodayTops = (isPro: boolean, activeKey: string, slotKey?: CircadianSlotKey): Record<string, Activity | null> => {
-  const isoNow = isoToday()
-  const { pool } = todayPool(isPro)
+const pickTodayTops = (isPro: boolean, activeKey: string, dateIso: string, slotKey?: CircadianSlotKey): Record<string, Activity | null> => {
+  const isoNow = dateIso
+  const { pool } = todayPool(isPro, dateIso)
   return dailyTopByCategory({ pool, playedIds: getPlayedIdsLast7Days(isoNow), offeredIds: getDailyOffers(isoNow), isoNow, activeKey, slotKey })
 }
 
@@ -53,9 +53,9 @@ export const greetingForHour = (h: number): string => {
   return 'Selamat malam'
 }
 
-const namesLine = (active: Child[]): string => {
+const namesLine = (active: Child[], dateIso: string): string => {
   const names = active.map((c) => c.name).join(' & ')
-  const ages = active.map((c) => (c.birthDate ? `${monthsBetween(c.birthDate, isoToday())} bulan` : bucketLabel(c.bucket)))
+  const ages = active.map((c) => (c.birthDate ? `${monthsBetween(c.birthDate, dateIso)} bulan` : bucketLabel(c.bucket)))
   return `${names} · Umur ${[...new Set(ages)].join(', ')}`
 }
 
@@ -75,22 +75,25 @@ export const Home = () => {
   const children = useChildren()
   const active = useActiveChildren()
   const [slot, setSlot] = useState<CircadianSlotKey>(() => circadianSlotForHour(new Date().getHours()))
+  const [dateIso, setDateIso] = useState<string>(() => isoToday())
 
   useEffect(() => {
     const timer = setInterval(() => {
       const nowSlot = circadianSlotForHour(new Date().getHours())
       setSlot((prev) => (prev !== nowSlot ? nowSlot : prev))
+      const nowDate = isoToday()
+      setDateIso((prev) => (prev !== nowDate ? nowDate : prev))
     }, 60000)
     return () => clearInterval(timer)
   }, [])
 
   const activeKey = active.map((c) => c.id).sort().join(',')
-  const overrideKey = 'home_override_idea_' + isoToday() + '_' + activeKey
+  const overrideKey = 'home_override_idea_' + dateIso + '_' + activeKey
 
   const [overrideId, setOverrideId] = useState<string | null>(() => {
     try {
       const key = active.map((c) => c.id).sort().join(',')
-      return sessionStorage.getItem('home_override_idea_' + isoToday() + '_' + key)
+      return sessionStorage.getItem('home_override_idea_' + dateIso + '_' + key)
     } catch {
       return null
     }
@@ -115,8 +118,8 @@ export const Home = () => {
       const pickNext = sessionStorage.getItem('pick_next_play_idea')
       if (pickNext === 'true') {
         sessionStorage.removeItem('pick_next_play_idea')
-        const iso = isoToday()
-        const { pool: p } = todayPool(isPro)
+        const iso = dateIso
+        const { pool: p } = todayPool(isPro, dateIso)
         if (p.length) {
           const lastPlayed = getLastPlayedId()
           const next =
@@ -143,7 +146,7 @@ export const Home = () => {
 
   const [childModalOpen, setChildModalOpen] = useState(false)
   const [manualOpen, setManualOpen] = useState<{ open: boolean; category: Category | null }>({ open: false, category: null })
-  const homeIso = isoToday()
+  const homeIso = dateIso
   const photo = useDayPhoto(homeIso)
   const [captionDraft, setCaptionDraft] = useState(photo?.caption ?? '')
   const [photoError, setPhotoError] = useState('')
@@ -154,7 +157,7 @@ export const Home = () => {
     defaultDuration?: string
     items?: string[]
   }) => {
-    const bucket = bucketForMonths(monthsBetween(data.birthDate, isoToday()))
+    const bucket = bucketForMonths(monthsBetween(data.birthDate, dateIso))
     if (!bucket) return
     addChild({
       name: data.name,
@@ -191,13 +194,13 @@ export const Home = () => {
     )
   }
 
-  const isoNow = isoToday()
-  const { relaxed, constrained: byDefaults } = todayPool(isPro)
+  const isoNow = dateIso
+  const { relaxed, constrained: byDefaults } = todayPool(isPro, dateIso)
   const lastPlayedId = getLastPlayedId()
   const activeOverride = overrideId && overrideId !== lastPlayedId ? overrideId : null
   const activeIds = active.map((c) => c.id)
   const listKey = [...activeIds].sort().join(',')
-  const tops = pickTodayTops(isPro, listKey, slot)
+  const tops = pickTodayTops(isPro, listKey, dateIso, slot)
   const overrideActivity = activeOverride ? (ACTIVITIES.find((a) => a.id === activeOverride) ?? null) : null
   const featured = overrideActivity ?? tops.bermain
   const todayRecords = getHistoryFor(activeIds).filter((r) => r.date === isoNow)
@@ -213,18 +216,7 @@ export const Home = () => {
   const currentSlot = slot
   const ageBuckets = active.map((c) => childBucket(c, isoNow)).filter((b): b is Bucket => !!b)
   const ageLine = [...new Set(ageBuckets.map((b) => bucketLabel(b)))].join(', ')
-  const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)
-  const weeklyMinutes = weeklyRecords.reduce((total, r) => {
-    const act = ACTIVITIES.find((a) => a.id === r.activityId)
-    return total + (act?.durationMin ?? 5)
-  }, 0)
-  const weekDays = getWeekDays(isoNow)
-  const playedDates = getPlayedDatesInRange(weekDays[0].iso, weekDays[6].iso, activeIds)
 
-  const checkActivity = (cat: 'bermain' | 'belajar' | 'mandiri', actId: string) => {
-    if (doneIds.has(actId)) return
-    addPlayRecord(actId, { source: 'ide', category: cat })
-  }
 
   const bankBucket = childBucket(active[0], isoNow) ?? active[0].bucket
   const bankPlayed = getPlayedIdsLast7Days(isoNow)
@@ -241,11 +233,6 @@ export const Home = () => {
     mandiri: todayBank('mandiri')
   }
 
-  const checkBank = (cat: 'belajar' | 'mandiri', bank: BankActivity) => {
-    if (doneIds.has(bank.id)) return
-    addPlayRecord(bank.id, { source: 'bank', category: cat, title: bank.title })
-  }
-
   const presetLibraryBucket = () => {
     try {
       sessionStorage.setItem('library_bucket_preset', bankBucket)
@@ -257,11 +244,6 @@ export const Home = () => {
     try {
       sessionStorage.setItem('library_category_preset', cat)
     } catch {}
-  }
-
-  const checkFeatured = () => {
-    if (!featured || doneIds.has(featured.id)) return
-    checkActivity('bermain', featured.id)
   }
 
   const onPhotoFile = (file: File | undefined) => {
@@ -284,49 +266,47 @@ export const Home = () => {
 
   return (
     <AppShell active="home" hideSos>
-      <header className="flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-candy-yellow text-lg font-black"
-        >
-          {(active[0]?.name ?? 'B').charAt(0).toUpperCase()}
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="truncate text-base font-black text-ink">
-            {greetingForHour(new Date().getHours())}, Bunda!
-          </p>
-          <p className="mt-0.5 text-xs font-bold text-ink/50">{dateLine(isoToday())}</p>
+      <section
+        data-testid="greeting-card"
+        className="relative mt-1 overflow-hidden rounded-3xl border border-border-subtle bg-cream-soft px-4 py-4"
+        style={{
+          backgroundImage: 'url(/img/beranda-sapaan.webp)',
+          backgroundSize: '58% auto',
+          backgroundPosition: 'right center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        <div className="relative z-10">
+          <div className="flex items-center gap-3">
+            <img
+              src="/img/logo.webp"
+              alt="Logo Ide Main"
+              className="h-11 w-11 shrink-0 rounded-2xl border border-border-subtle bg-white object-cover"
+              decoding="async"
+              width={192}
+              height={192}
+            />
+            <div className="min-w-0 flex-1">
+              <p className="text-base font-black leading-tight text-ink">
+                {greetingForHour(new Date().getHours())}, Bunda!
+              </p>
+              <p className="mt-0.5 text-xs font-bold leading-snug text-ink/75">{dateLine(dateIso)}</p>
+            </div>
+          </div>
+          <div className="mt-3.5 max-w-[62%]">
+            <h1 className="text-2xl font-black leading-[1.15] tracking-tight text-balance text-ink">
+              Stimulasi apa hari ini?
+            </h1>
+            <p className="mt-1.5 text-xs font-bold leading-relaxed text-ink/75">
+              Aktivitas untuk si kecil
+              <span className="block text-pretty">{namesLine(active, dateIso)}</span>
+            </p>
+          </div>
         </div>
-        <img
-          src="/img/logo.webp"
-          alt="Logo Ide Main"
-          className="w-11 h-11 rounded-2xl border border-border-subtle object-cover shrink-0 bg-white"
-          decoding="async"
-          width={192}
-          height={192}
-        />
-      </header>
-
-      <section className="relative mt-2 overflow-hidden rounded-3xl border border-border-subtle bg-gradient-to-br from-candy-sky/25 via-candy-lav/15 to-candy-peach/20 p-5">
-        <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-candy-yellow/30" aria-hidden="true" />
-        <div className="absolute -left-4 -bottom-4 h-16 w-16 rounded-full bg-candy-mint/30" aria-hidden="true" />
-        <div className="relative z-10 max-w-[62%]">
-          <h1 className="text-2xl font-black text-ink tracking-tight leading-tight">Main apa hari ini?</h1>
-          <p className="text-xs font-bold text-ink/60 mt-1.5 leading-relaxed">Aktivitas untuk si kecil · {namesLine(active)}</p>
-        </div>
-        <img
-          data-testid="hero-ilustrasi"
-          src="/img/beranda-ibu-anak.webp"
-          alt="Ibu bermain susun balok bersama si kecil"
-          className="absolute right-2 bottom-0 w-32 rounded-t-2xl rounded-br-3xl object-cover"
-          decoding="async"
-          width={576}
-          height={384}
-        />
       </section>
 
       {children.length > 1 ? (
-        <div className="mt-1 mb-3">
+        <div className="mt-3 mb-3">
           <p className="text-xs font-black uppercase tracking-wide text-ink/60 mb-2">Siapa yang main?</p>
           <div className="flex flex-wrap gap-2">
             {children.map((c) => {
@@ -347,7 +327,7 @@ export const Home = () => {
         </div>
       ) : null}
 
-      <div id="idea-slot" className="mt-1">
+      <div id="idea-slot" className="mt-3">
         {active.length > 1 ? (
           <p className="mb-2.5 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black">
             Main bersama: {active.map((a) => a.name).join(' & ')}
@@ -378,15 +358,18 @@ export const Home = () => {
             data-testid="daily-progress"
             role="img"
             aria-label={`${doneCount} dari 3 aktivitas selesai`}
-            className="mt-3 flex items-center gap-2.5 border-t border-white pt-2.5"
+            className="mt-3 flex items-center justify-between gap-2.5 border-t border-white pt-2.5"
           >
-            <p className="shrink-0 text-xs font-black text-ink/80">{doneCount} dari 3 aktivitas selesai</p>
-            <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-white/90" aria-hidden="true">
-              <div
-                className="h-full rounded-full bg-pine transition-all"
-                style={{ width: `${Math.min(100, (doneCount / 3) * 100)}%` }}
-              />
-            </div>
+            <p className="min-w-0 truncate text-xs font-black text-ink/80">{doneCount} dari 3 aktivitas selesai</p>
+            <span className="flex shrink-0 items-center gap-2" aria-hidden="true">
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  data-titik={i}
+                  className={`h-3.5 w-3.5 rounded-full transition-colors ${i < doneCount ? 'bg-pine' : 'bg-ink/15'}`}
+                />
+              ))}
+            </span>
           </div>
         </div>
 
@@ -395,7 +378,6 @@ export const Home = () => {
             cat="bermain"
             index={0}
             slot={currentSlot}
-            bucket={bucketLabel(bankBucket)}
             idea={
               featured
                 ? {
@@ -407,7 +389,6 @@ export const Home = () => {
                   }
                 : null
             }
-            onDone={checkFeatured}
             onBrowse={() => presetLibraryCategory('bermain')}
             onManual={() => setManualOpen({ open: true, category: 'bermain' })}
           />
@@ -420,7 +401,6 @@ export const Home = () => {
                 cat={cat}
                 index={i + 1}
                 slot={currentSlot}
-                bucket={bucketLabel(bankBucket)}
                 idea={
                   bank
                     ? {
@@ -431,9 +411,6 @@ export const Home = () => {
                       }
                     : null
                 }
-                onDone={() => {
-                  if (bank) checkBank(cat, bank)
-                }}
                 onBrowse={() => presetLibraryCategory(cat)}
                 onManual={() => setManualOpen({ open: true, category: cat })}
               />
@@ -502,39 +479,6 @@ export const Home = () => {
           </div>
         )}
         <p className="mt-2.5 text-xs font-bold text-ink/50">Abadikan momen kecil hari ini</p>
-      </section>
-
-      <section aria-label="Minggu ini" className="card card-enter border-border-subtle bg-candy-lav/25 p-4 mt-4">
-        <div className="flex items-center gap-2">
-          <Kalender className="h-7 w-7 shrink-0" />
-          <p className="flex-1 text-base font-black text-ink">Minggu Ini</p>
-          <span className="rounded-full border border-border-subtle bg-white px-2.5 py-1 text-xs font-black text-ink/75">
-            Konsisten itu hebat!
-          </span>
-        </div>
-        <div className="mt-3 flex items-center gap-3">
-          <Tunas className="h-12 w-12 shrink-0" />
-          <div className="min-w-0">
-            <p className="text-lg font-black text-ink leading-none">{weeklyRecords.length}×</p>
-            <p className="mt-1 text-xs font-bold text-ink/75">Bermain</p>
-          </div>
-          <span className="h-10 w-px bg-ink/10 shrink-0" aria-hidden="true" />
-          <div className="min-w-0 flex-1">
-            <p className="text-lg font-black text-ink leading-none">{weeklyMinutes} <span className="text-sm">menit</span></p>
-            <p className="mt-1 text-xs font-bold text-ink/75">Bersama</p>
-          </div>
-        </div>
-        <div className="mt-3 flex items-center justify-between" role="img" aria-label={`${playedDates.size} dari 7 hari bermain minggu ini`}>
-          {weekDays.map((d) => {
-            const done = playedDates.has(d.iso)
-            return (
-              <span key={d.iso} className="flex flex-col items-center gap-1">
-                <span className={`h-3.5 w-3.5 rounded-full ${done ? 'bg-pine' : 'bg-ink/15'}`} aria-hidden="true" />
-                <span className="text-xs font-black text-ink/75">{d.dayName.charAt(0)}</span>
-              </span>
-            )
-          })}
-        </div>
       </section>
 
       <button
