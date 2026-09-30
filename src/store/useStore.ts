@@ -8,7 +8,9 @@ import {
   getIsPro,
   getLastPlayedId,
   getDayPhoto,
+  getDayPhotos,
   getMilestoneChecks,
+  getJournalNotes,
   getTodayPrefs,
   getOutboxCount,
   getStorageError,
@@ -16,7 +18,7 @@ import {
   storeReady,
   subscribe
 } from './store'
-import type { Child, DayPhoto, PlayRecord, TodayPrefs } from '../lib/types'
+import type { Child, DayPhoto, JournalNote, PlayRecord, TodayPrefs } from '../lib/types'
 
 export { storeReady }
 
@@ -58,6 +60,16 @@ export const useDayPhoto = (childId: string, date: string): DayPhoto | null => {
 export const useMilestoneChecks = (childId: string): Record<string, string> => {
   useSyncExternalStore(subscribe, getVersion)
   return getMilestoneChecks(childId)
+}
+
+export const useJournalNotes = (childId: string): JournalNote[] => {
+  useSyncExternalStore(subscribe, getVersion)
+  return getJournalNotes(childId)
+}
+
+export const useDayPhotos = (childId: string): Record<string, DayPhoto> => {
+  useSyncExternalStore(subscribe, getVersion)
+  return getDayPhotos(childId)
 }
 
 export const useIsPro = (): boolean => {

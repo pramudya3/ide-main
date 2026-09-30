@@ -6,6 +6,7 @@ import {
   getPlayRecordsByDate, getPlayedActivityIdsByDate, getPlayedDatesInRange,
   getDayPhoto, setDayPhoto, deleteDayPhoto,
   getMilestoneChecks, setMilestoneCheck,
+  getJournalNotes, addJournalNote, deleteJournalNote,
   getDailyOffers, pushDailyOffer,
   getTodayPrefs, setTodayPrefs, initStore, resetStore,
   getIsPro, setProStatus, replaceLocalFromCloud, isoToday,
@@ -504,5 +505,53 @@ describe('foto harian', () => {
     const raka = addChild({ name: 'Raka', bucket: '12-18' })
     expect(() => setDayPhoto(raka.id, '2026-09-28', { dataUrl: 'bukan-gambar' })).toThrow()
     expect(getDayPhoto(raka.id, '2026-09-28')).toBeNull()
+  })
+})
+
+describe('catatan jurnal', () => {
+  it('menambah catatan per anak, urut dari yang terbaru', () => {
+    const raka = addChild({ name: 'Raka', bucket: '12-18' })
+    addJournalNote(raka.id, 'Mulai belajar melambai', '2026-09-20')
+    addJournalNote(raka.id, 'Suka bola', '2026-09-28')
+
+    const notes = getJournalNotes(raka.id)
+    expect(notes).toHaveLength(2)
+    expect(notes[0].text).toBe('Suka bola')
+    expect(notes[0].date).toBe('2026-09-28')
+  })
+
+  it('memotong spasi, membatasi 300 karakter, dan menolak catatan kosong', () => {
+    const raka = addChild({ name: 'Raka', bucket: '12-18' })
+    expect(addJournalNote(raka.id, '   ')).toBeNull()
+    expect(getJournalNotes(raka.id)).toHaveLength(0)
+
+    addJournalNote(raka.id, `  ${'a'.repeat(400)}  `)
+    expect(getJournalNotes(raka.id)[0].text).toHaveLength(300)
+  })
+
+  it('catatan milik anak tidak bocor ke anak lain dan tidak bisa dihapus silang', () => {
+    const raka = addChild({ name: 'Raka', bucket: '12-18' })
+    const ardi = addChild({ name: 'Ardi', bucket: '36-48' })
+    const note = addJournalNote(raka.id, 'Catatan Raka', '2026-09-20')!
+
+    expect(getJournalNotes(ardi.id)).toHaveLength(0)
+    deleteJournalNote(ardi.id, note.id)
+    expect(getJournalNotes(raka.id)).toHaveLength(1)
+  })
+
+  it('menghapus catatan mengosongkan tempatnya, bukan gagal diam-diam', () => {
+    const raka = addChild({ name: 'Raka', bucket: '12-18' })
+    const note = addJournalNote(raka.id, 'Catatan', '2026-09-20')!
+    deleteJournalNote(raka.id, note.id)
+    deleteJournalNote(raka.id, note.id)
+    expect(getJournalNotes(raka.id)).toHaveLength(0)
+  })
+
+  it('catatan ikut terhapus saat anak dihapus', () => {
+    const raka = addChild({ name: 'Raka', bucket: '12-18' })
+    addJournalNote(raka.id, 'Catatan Raka', '2026-09-20')
+    removeChild(raka.id)
+    addChild({ name: 'Baru', bucket: '12-18' })
+    expect(getJournalNotes(raka.id)).toHaveLength(0)
   })
 })

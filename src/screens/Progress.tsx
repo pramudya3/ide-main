@@ -1,428 +1,988 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AppShell } from '../components/AppShell'
-import { Cari, Chevron, Tunas } from '../components/icons'
-import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, categoryFor } from '../data/activities'
-import { findBankActivity } from '../data/bankActivities'
-import { milestonesForBucket } from '../data/milestones'
-import { bucketLabel, childBucket } from '../lib/child'
-import type { Child } from '../lib/types'
-import { countSkillPlays } from '../lib/skillStats'
-import { getMonthlyPlayRecords, getPlayRecordsByDate, getPlayedDatesInRange, getWeekDays, getWeeklyPlayRecords, isoToday, setMilestoneCheck } from '../store/store'
-import { moodDisplay } from '../lib/mood'
-import { useActiveChildren, useChild, useDayPhoto, useHistory, useLastPlayedId, useMilestoneChecks } from '../store/useStore'
-import { shareActivity } from './share'
+import { JurnalChildPicker } from '../components/JurnalChildPicker'
+import { MonthStrip } from '../components/MonthStrip'
+import { BottomSheet } from '../components/BottomSheet'
 import { SkillInfoModal } from '../components/SkillInfoModal'
+import {
+  Balok,
+  Buku,
+  Cari,
+  Centang,
+  Chevron,
+  Durasi,
+  Kalender,
+  MainSekarang,
+  ParentChild,
+  Plus,
+  Tunas
+} from '../components/icons'
+import { SKILL_DETAILS } from '../data/skillsGuide'
+import { ACTIVITIES } from '../data/activities'
+import { AREA_FILTERS, areaMeta } from '../data/areas'
+import { milestonesForBucket, type Milestone } from '../data/milestones'
+import { bucketLabel, childBucket } from '../lib/child'
+import { countSkillPlays } from '../lib/skillStats'
+import { moodDisplay } from '../lib/mood'
+import {
+  dayMonthLabel,
+  journalEntries,
+  logsByDate,
+  logsForMonth,
+  logsInRange,
+  longDateLabel,
+  monthKey,
+  monthRangeLabel,
+  monthStart,
+  positiveSeen,
+  recordEmoji,
+  recordMeta,
+  recordTitle,
+  recordsFor,
+  weekOf
+} from '../lib/journal'
+import type { Bucket, Child, PlayRecord } from '../lib/types'
+import { addJournalNote, deleteJournalNote, isoToday, setMilestoneCheck } from '../store/store'
+import {
+  useChildren,
+  useDayPhoto,
+  useDayPhotos,
+  useHistory,
+  useJournalNotes,
+  useMilestoneChecks
+} from '../store/useStore'
 
-const stageFor = (count: number): { emoji: string; label: string } => {
-  if (count >= 30) return { emoji: '🌸', label: 'Taman Mekar' }
-  if (count >= 14) return { emoji: '🌳', label: 'Taman Rindang' }
-  if (count >= 7) return { emoji: '🌿', label: 'Taman Tumbuh' }
-  return { emoji: '🌱', label: 'Taman Benih' }
+const TABS = [
+  { key: 'aktivitas', label: 'Aktivitas' },
+  { key: 'perkembangan', label: 'Perkembangan' }
+] as const
+
+type TabKey = (typeof TABS)[number]['key']
+
+const SELECTED_KEY = 'jurnal_anak_terpilih'
+
+const TIP_SET = [
+  'Cukup 1–3 aktivitas sehari, sesuai suasana dan kondisi si kecil.',
+  'Ulangi permainan yang disukai. Pengulangan yang sama justru membuat si kecil lebih nyaman.',
+  'Catat satu hal kecil saja setiap hari — itu yang paling berguna untuk dilihat kembali.',
+  'Kalau si kecil tidak tertarik, tidak apa-apa. Hari lain masih banyak.'
+]
+
+const tipsFor = (childId: string, iso: string): string => {
+  let seed = 0
+  const key = `${childId}|${iso}`
+  for (let index = 0; index < key.length; index += 1) seed = (seed * 31 + key.charCodeAt(index)) % 9973
+  return TIP_SET[seed % TIP_SET.length]
 }
 
-const monthLabel = (iso: string): string => {
-  const [y, m] = iso.split('-').map(Number)
-  return new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric' }).format(new Date(y, m - 1, 1))
+const readSelected = (): string => {
+  try {
+    return sessionStorage.getItem(SELECTED_KEY) ?? ''
+  } catch {
+    return ''
+  }
 }
 
-const dateAria = (iso: string): string => {
-  const d = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)))
-  return `Pilih tanggal ${new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }).format(d)}`
+const writeSelected = (id: string): void => {
+  try {
+    sessionStorage.setItem(SELECTED_KEY, id)
+  } catch {
+    /* penyimpanan tidak tersedia, pilihan berlaku selama layar terbuka */
+  }
 }
 
-const addDaysIso = (iso: string, delta: number): string => {
-  const d = new Date(Number(iso.slice(0, 4)), Number(iso.slice(5, 7)) - 1, Number(iso.slice(8, 10)))
-  d.setDate(d.getDate() + delta)
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+const setBucket = (iso: string, key: string): void => {
+  try {
+    sessionStorage.setItem(key, iso)
+  } catch {
+    /* abaikan, Koleksi tetap terbuka tanpa preset */
+  }
 }
 
-interface WeekDay {
-  dayName: string
-  iso: string
-}
-
-const WeekStrip = ({
-  week,
-  selectedDate,
-  playedDates,
-  isoNow,
-  onSelect,
-  onPrev,
-  onNext,
-  nextDisabled
+const SectionHead = ({
+  icon,
+  title,
+  caption,
+  action
 }: {
-  week: WeekDay[]
-  selectedDate: string
-  playedDates: Set<string>
-  isoNow: string
-  onSelect: (iso: string) => void
-  onPrev: () => void
-  onNext: () => void
-  nextDisabled: boolean
+  icon: ReactNode
+  title: string
+  caption: string
+  action?: { label: string; onClick: () => void; testId?: string }
 }) => (
-  <div className="card p-4 mb-4">
-    <div className="flex items-center gap-1">
+  <div className="flex items-start gap-2.5">
+    <span className="mt-0.5 shrink-0" aria-hidden="true">
+      {icon}
+    </span>
+    <div className="min-w-0 flex-1">
+      <h2 className="text-base font-black leading-tight text-ink">{title}</h2>
+      <p className="mt-0.5 text-xs font-bold leading-snug text-ink/75">{caption}</p>
+    </div>
+    {action ? (
       <button
         type="button"
-        aria-label="Minggu sebelumnya"
-        onClick={onPrev}
-        className="checkin-option w-11 min-h-[44px] rounded-xl p-0 shrink-0 flex items-center justify-center"
+        data-testid={action.testId}
+        onClick={action.onClick}
+        className="flex min-h-[44px] shrink-0 items-center gap-0.5 text-xs font-black text-pine-deep"
       >
-        <Chevron className="w-[22px] h-[22px]" />
+        {action.label}
+        <Chevron className="h-3.5 w-3.5" flip aria-hidden="true" />
       </button>
-      <p className="flex-1 text-center text-sm font-black text-ink">{monthLabel(week[0].iso)}</p>
-      <button
-        type="button"
-        aria-label="Minggu berikutnya"
-        onClick={onNext}
-        disabled={nextDisabled}
-        className="checkin-option w-11 min-h-[44px] rounded-xl p-0 shrink-0 disabled:opacity-40 flex items-center justify-center"
-      >
-        <Chevron className="w-[22px] h-[22px]" flip />
-      </button>
-    </div>
-    <div data-testid="journal-date-strip" className="flex flex-1 items-center justify-between pt-2 tabular-nums">
-      {week.map((d) => {
-        const isDone = playedDates.has(d.iso)
-        const selected = d.iso === selectedDate
-        const future = d.iso > isoNow
-        return (
-          <button
-            key={d.iso}
-            type="button"
-            data-date={d.iso}
-            data-done={isDone}
-            disabled={future}
-            aria-current={selected ? 'date' : undefined}
-            aria-label={dateAria(d.iso)}
-            onClick={() => onSelect(d.iso)}
-            className={`rounded-2xl px-1 py-1 min-h-[44px] shrink-0 min-w-[44px] disabled:opacity-40${isDone ? ' bg-candy-mint' : ''}`}
-          >
-            <span className="flex flex-col items-center gap-1.5">
-              <span className="text-[10px] font-bold text-ink/70">{d.dayName}</span>
-              <span
-                className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-black ${
-                  selected ? 'bg-pine text-white' : isDone ? 'text-ink' : 'text-ink/70'
-                }`}
-              >
-                {d.iso.slice(8, 10).replace(/^0/, '')}
-              </span>
-            </span>
-          </button>
-        )
-      })}
-    </div>
+    ) : null}
   </div>
 )
 
-const DayPhotoItem = ({ child, date, showName }: { child: Child; date: string; showName: boolean }) => {
+const QuietLink = ({
+  label,
+  onClick,
+  testId
+}: {
+  label: string
+  onClick: () => void
+  testId?: string
+}) => (
+  <button
+    type="button"
+    data-testid={testId}
+    onClick={onClick}
+    className="flex min-h-[44px] w-full items-center justify-center gap-1 text-xs font-black text-pine-deep"
+  >
+    {label}
+    <Chevron className="h-3.5 w-3.5" flip aria-hidden="true" />
+  </button>
+)
+
+const ActivityRow = ({ record }: { record: PlayRecord }) => {
+  const meta = recordMeta(record)
+  const href = ACTIVITIES.some((a) => a.id === record.activityId) ? `#/activity/${record.activityId}` : null
+  const mood = moodDisplay(record.mood)
+  const note = record.note?.trim() ?? ''
+  const body = (
+    <>
+      <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl border border-ink/10 text-3xl ${meta.tile}`}>
+        <span className="emoji-kid">{recordEmoji(record)}</span>
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={`block text-[11px] font-black leading-tight ${meta.text}`}>{meta.label}</span>
+        <span data-judul-jurnal className="mt-0.5 block text-sm font-black leading-snug text-ink line-clamp-2">
+          {recordTitle(record)}
+        </span>
+        <span className="mt-0.5 block truncate text-xs font-bold text-ink/75">
+          {mood ? `${mood} · ` : ''}Selesai
+        </span>
+        {note ? <span className="mt-0.5 block truncate text-xs font-bold text-ink/75">{note}</span> : null}
+      </span>
+      {href ? <Chevron className="h-5 w-5 shrink-0 text-ink/40" flip aria-hidden="true" /> : null}
+    </>
+  )
+  if (!href) return <li className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white p-2.5">{body}</li>
+  return (
+    <li>
+      <a
+        href={href}
+        className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white p-2.5 transition-colors hover:border-ink/25"
+      >
+        {body}
+      </a>
+    </li>
+  )
+}
+
+const EmptyDay = ({ childName, tip, onBrowse }: { childName: string; tip: string; onBrowse: () => void }) => (
+  <>
+    <div data-testid="jurnal-kosong" className="overflow-hidden rounded-3xl border border-border-subtle bg-white">
+      <div className="bg-cream-soft px-4 pt-4">
+        <img
+          src="/img/beranda-sapaan.webp"
+          alt=""
+          width={768}
+          height={512}
+          decoding="async"
+          className="mx-auto h-40 w-full object-cover object-[50%_62%]"
+        />
+      </div>
+      <div className="px-4 pb-4 text-center">
+        <h3 className="text-lg font-black leading-tight text-ink">Belum ada aktivitas hari ini</h3>
+        <p className="mx-auto mt-1.5 max-w-[32ch] text-sm font-bold leading-relaxed text-ink/75">
+          Yuk, pilih ide aktivitas dan mulai bermain bersama {childName} sekarang juga!
+        </p>
+        <button type="button" data-cari-ide onClick={onBrowse} className="btn btn-yellow btn-full mt-4 min-h-[52px]">
+          <Cari className="h-5 w-5 shrink-0" />
+          Cari Ide Aktivitas
+        </button>
+      </div>
+    </div>
+    <div className="mt-3 flex items-start gap-3 rounded-3xl border border-border-subtle bg-sage-soft p-4">
+      <Tunas className="h-7 w-7 shrink-0" aria-hidden="true" />
+      <div className="min-w-0">
+        <h3 className="text-sm font-black text-ink">Tips untuk Bunda</h3>
+        <p className="mt-0.5 text-xs font-bold leading-relaxed text-ink/80">{tip}</p>
+      </div>
+    </div>
+  </>
+)
+
+const DayPhoto = ({ child, date }: { child: Child; date: string }) => {
   const photo = useDayPhoto(child.id, date)
   if (!photo) return null
   return (
-    <div data-testid="journal-photo" data-photo-child={child.id} className="mt-3 mb-3">
-      {showName ? (
-        <p className="mb-1.5 text-xs font-black uppercase tracking-wide text-ink/50">{child.name}</p>
-      ) : null}
+    <figure data-testid="journal-photo" className="mt-3 overflow-hidden rounded-2xl border border-border-subtle">
       <img
         src={photo.dataUrl}
         alt={photo.caption ? `Momen ${child.name}: ${photo.caption}` : `Momen ${child.name}`}
-        className="w-full max-h-56 object-cover rounded-2xl border border-border-subtle"
+        className="max-h-56 w-full object-cover"
       />
-      {photo.caption ? <p className="mt-1.5 text-xs font-bold text-ink/70">{photo.caption}</p> : null}
+      {photo.caption ? (
+        <figcaption className="bg-paper px-3 py-2 text-xs font-bold text-ink/80">{photo.caption}</figcaption>
+      ) : null}
+    </figure>
+  )
+}
+
+const AktivitasTab = ({
+  child,
+  date,
+  isToday,
+  dayRecords,
+  historyLogs,
+  hasMoreHistory,
+  expandedHistory,
+  onBrowse,
+  tip,
+  onSelectDate,
+  onToggleHistory,
+  weekCount
+}: {
+  child: Child
+  date: string
+  isToday: boolean
+  dayRecords: PlayRecord[]
+  historyLogs: ReturnType<typeof logsForMonth>
+  hasMoreHistory: boolean
+  expandedHistory: boolean
+  onBrowse: () => void
+  tip: string
+  onSelectDate: (iso: string) => void
+  onToggleHistory: () => void
+  weekCount: number
+}) => (
+  <div>
+    <div className="card card-enter p-4">
+      <div className="flex items-start justify-between gap-3 border-b border-border-subtle pb-3">
+        <div className="min-w-0">
+          <h2 className="text-lg font-black leading-tight text-ink">{isToday ? 'Hari Ini' : longDateLabel(date)}</h2>
+          <p className="mt-0.5 text-xs font-bold text-ink/75">
+            {isToday ? 'Aktivitas yang diselesaikan hari ini' : 'Catatan pada tanggal ini'}
+          </p>
+        </div>
+        <span className="shrink-0 rounded-full border-2 border-ink bg-candy-mint px-2.5 py-0.5 text-xs font-black text-ink">
+          {dayRecords.length} aktivitas selesai
+        </span>
+      </div>
+
+      {dayRecords.length ? (
+        <>
+          <ul className="mt-3 space-y-2.5">
+            {dayRecords.map((record, index) => (
+              <ActivityRow key={record.id ?? `${record.activityId}-${index}`} record={record} />
+            ))}
+          </ul>
+          <DayPhoto child={child} date={date} />
+        </>
+      ) : (
+        <div className="mt-3">
+          <EmptyDay childName={child.name} tip={tip} onBrowse={onBrowse} />
+        </div>
+      )}
+    </div>
+
+    {historyLogs.length ? (
+      <section className="card card-enter-2 mt-3 p-4" aria-label="Riwayat sebelumnya">
+        <SectionHead
+          icon={<Kalender className="h-7 w-7" />}
+          title="Riwayat Sebelumnya"
+          caption={weekCount ? `${weekCount} aktivitas minggu ini` : 'Catatan hari-hari sebelumnya'}
+          action={
+            hasMoreHistory
+              ? {
+                  label: expandedHistory ? 'Ringkas' : 'Lihat semua',
+                  onClick: onToggleHistory,
+                  testId: 'lihat-semua-riwayat'
+                }
+              : undefined
+          }
+        />
+        <ul className="mt-3 space-y-2.5">
+          {historyLogs.map((log) => (
+            <li key={log.date}>
+              <button
+                type="button"
+                data-riwayat={log.date}
+                onClick={() => onSelectDate(log.date)}
+                className="flex w-full items-center gap-3 rounded-2xl border border-border-subtle bg-white p-3 text-left transition-colors hover:border-ink/25"
+              >
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm font-black leading-snug text-ink">{longDateLabel(log.date)}</span>
+                  <span className="mt-0.5 block text-xs font-bold text-ink/75">
+                    {log.count} aktivitas · {log.minutes} menit
+                  </span>
+                </span>
+                <span className="flex shrink-0 -space-x-1" aria-hidden="true">
+                  {log.emojis.slice(0, 3).map((emoji, index) => (
+                    <span
+                      key={`${emoji}-${index}`}
+                      className="grid h-8 w-8 place-items-center rounded-full border border-border-subtle bg-paper text-base"
+                    >
+                      {emoji}
+                    </span>
+                  ))}
+                </span>
+                <Chevron className="h-5 w-5 shrink-0 text-ink/40" flip aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : null}
+  </div>
+)
+
+const MilestoneRow = ({
+  milestone,
+  done,
+  onToggle,
+  onSkill
+}: {
+  milestone: Milestone
+  done: boolean
+  onToggle: () => void
+  onSkill: () => void
+}) => {
+  const area = areaMeta(milestone.skill)
+  return (
+    <div className="flex items-center gap-2 rounded-2xl border border-border-subtle bg-white p-2.5">
+      <button
+        type="button"
+        data-toggle-tonggak={milestone.id}
+        onClick={onToggle}
+        className="flex min-h-[44px] min-w-0 flex-1 items-center gap-2.5 text-left"
+      >
+        <span
+          aria-hidden="true"
+          className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border-2 border-ink ${done ? 'bg-pine' : 'bg-white'}`}
+        >
+          {done ? <Centang className="h-3.5 w-3.5 text-white" /> : null}
+        </span>
+        <span className={`min-w-0 flex-1 text-xs font-bold leading-snug ${done ? 'text-ink' : 'text-ink/80'}`}>
+          {milestone.text}
+        </span>
+      </button>
+      <button
+        type="button"
+        data-area-tonggak={milestone.skill}
+        onClick={onSkill}
+        className={`shrink-0 rounded-full border border-ink/10 px-2 py-0.5 text-[11px] font-extrabold ${area.field} ${area.text}`}
+      >
+        {area.short}
+      </button>
     </div>
   )
 }
 
-const MilestoneCard = ({ child, isoNow }: { child: Child; isoNow: string }) => {
-  const checks = useMilestoneChecks(child.id)
-  const bucket = childBucket(child, isoNow) ?? child.bucket
+const FilterRail = ({ value, onChange }: { value: string; onChange: (key: string) => void }) => {
+  const railRef = useRef<HTMLDivElement>(null)
+  const [edge, setEdge] = useState({ awal: true, ujung: false })
+
+  useEffect(() => {
+    const node = railRef.current
+    if (!node) return
+    const measure = () => {
+      const max = Math.max(0, node.scrollWidth - node.clientWidth)
+      setEdge({ awal: node.scrollLeft <= 1, ujung: max < 2 || node.scrollLeft >= max - 1 })
+    }
+    measure()
+    node.addEventListener('scroll', measure, { passive: true })
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure)
+    observer?.observe(node)
+    return () => {
+      node.removeEventListener('scroll', measure)
+      observer?.disconnect()
+    }
+  }, [])
+
   return (
-    <div className="card mb-4 p-4" data-milestone-child={child.id}>
-      <h2 className="text-base font-black text-ink">
-        Tonggak {child.name} · {bucketLabel(bucket)}
-      </h2>
-      <ul data-testid="milestone-list" className="mt-3 space-y-2">
-        {milestonesForBucket(bucket).map((m) => {
-          const done = checks[m.id] !== undefined
-          return (
-            <li key={m.id}>
-              <button
-                type="button"
-                onClick={() => setMilestoneCheck(child.id, m.id, !done)}
-                className={`checkin-option w-full min-h-[48px] rounded-2xl px-3.5 py-2 text-left text-sm font-extrabold flex items-center gap-2.5${done ? ' is-selected' : ''}`}
-              >
-                <span className={`w-6 h-6 shrink-0 rounded-full border-2 border-ink flex items-center justify-center text-xs font-black ${done ? 'bg-candy-mint' : 'bg-white'}`}>
-                  {done ? '✓' : ''}
-                </span>
-                <span className="flex-1">{m.text}</span>
-              </button>
+    <div ref={railRef} data-awal={String(edge.awal)} data-ujung={String(edge.ujung)} className="filter-rail -mx-4 mt-3 overflow-x-auto px-4">
+      <div role="group" aria-label="Saring menurut area" className="flex w-max gap-1.5 pb-1">
+        {AREA_FILTERS.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            data-filter={item.key}
+            aria-pressed={value === item.key}
+            onClick={() => onChange(item.key)}
+            className={`chip min-h-[36px] shrink-0 px-3 text-xs font-extrabold transition-colors ${
+              value === item.key ? 'border-ink bg-white font-black shadow-[0_2px_0_0_var(--color-ink)]' : ''
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const PerkembanganTab = ({
+  child,
+  ageLine,
+  monthIso,
+  monthCount,
+  monthMinutes,
+  activeDays,
+  skills,
+  skillMax,
+  onSkill,
+  seen,
+  next,
+  allSeen,
+  onToggleAllSeen,
+  filterKey,
+  onFilter,
+  milestones,
+  totalMilestones,
+  checks,
+  expandedMilestones,
+  onToggleMilestone,
+  onToggleAllMilestones,
+  entries,
+  onAddNote,
+  onDeleteNote
+}: {
+  child: Child
+  ageLine: string
+  monthIso: string
+  monthCount: number
+  monthMinutes: number
+  activeDays: number
+  skills: ReturnType<typeof countSkillPlays>
+  skillMax: number
+  onSkill: (key: string) => void
+  seen: Milestone[]
+  next: Milestone[]
+  allSeen: boolean
+  onToggleAllSeen: () => void
+  filterKey: string
+  onFilter: (key: string) => void
+  milestones: Milestone[]
+  totalMilestones: number
+  checks: Record<string, string>
+  expandedMilestones: boolean
+  onToggleMilestone: (id: string) => void
+  onToggleAllMilestones: () => void
+  entries: ReturnType<typeof journalEntries>
+  onAddNote: () => void
+  onDeleteNote: (id: string) => void
+}) => {
+  const stats = [
+    { key: 'aktivitas', value: monthCount, label: 'aktivitas', Icon: MainSekarang },
+    { key: 'menit', value: monthMinutes, label: 'menit bermain', Icon: Durasi },
+    { key: 'hari', value: activeDays, label: 'hari aktif', Icon: Kalender }
+  ]
+
+  return (
+    <div>
+      <section data-testid="ringkasan-bulan" className="card-enter-1 mt-3 overflow-hidden rounded-3xl bg-sage-soft">
+        <div className="flex items-center gap-2.5 px-4 pb-2.5 pt-3.5">
+          <span aria-hidden="true" className="shrink-0">
+            <Kalender className="h-7 w-7" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-base font-black leading-tight text-ink">Ringkasan Bulan Ini</h2>
+            <p className="mt-0.5 text-xs font-bold text-ink/75">Periode {monthRangeLabel(monthIso)}</p>
+          </div>
+        </div>
+        <ul className="grid grid-cols-3 border-t border-white">
+          {stats.map(({ key, value, label, Icon }) => (
+            <li key={key} className="border-r border-white px-2 py-3 text-center last:border-r-0">
+              <Icon className="mx-auto mb-1 h-5 w-5" aria-hidden="true" />
+              <p className="text-2xl font-black leading-none text-ink tabular-nums">{value}</p>
+              <p className="mt-1 text-[11px] font-bold leading-tight text-ink/75">{label}</p>
             </li>
-          )
-        })}
-      </ul>
-      <p className="mt-3 text-xs font-bold text-ink/60 leading-relaxed">Bukan penilaian dokter. Bila ada yang dikhawatirkan, konsultasikan ke dokter anak ya, Bunda.</p>
+          ))}
+        </ul>
+      </section>
+
+      <section className="card card-enter-2 mt-3 p-4" aria-label="Area yang distimulasi">
+        <SectionHead
+          icon={<Buku className="h-7 w-7" />}
+          title="Area yang Distimulasi"
+          caption="Jumlah aktivitas per area bulan ini. Ketuk satu area untuk penjelasan."
+        />
+        {skills.length ? (
+          <ul className="mt-3 space-y-2.5">
+            {skills.map((skill) => {
+              const area = areaMeta(skill.key)
+              return (
+                <li key={skill.key}>
+                  <button
+                    type="button"
+                    data-area={skill.key}
+                    onClick={() => onSkill(skill.key)}
+                    className="flex w-full items-center gap-2.5 text-left"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-ink/10 text-base ${area.field}`}
+                    >
+                      {SKILL_DETAILS[skill.key]?.emoji ?? '⭐'}
+                    </span>
+                    <span className="w-[5.25rem] shrink-0 truncate text-xs font-extrabold text-ink">{area.label}</span>
+                    <span className="area-bar min-w-0 flex-1">
+                      <span style={{ width: `${Math.max(8, Math.round((skill.count / skillMax) * 100))}%` }} />
+                    </span>
+                    <span className="w-9 shrink-0 text-right text-xs font-black text-ink tabular-nums">{skill.count}×</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className="mt-3 rounded-2xl border border-dashed border-ink/20 px-3 py-3 text-xs font-bold leading-relaxed text-ink/75">
+            Area yang distimulasi akan terlihat setelah {child.name} menyelesaikan beberapa aktivitas bulan ini.
+          </p>
+        )}
+      </section>
+
+      <section className="card card-enter-3 mt-3 p-4" aria-label="Hal yang mulai terlihat">
+        <SectionHead
+          icon={<Balok className="h-7 w-7" />}
+          title="Hal yang Mulai Terlihat"
+          caption="Berdasarkan catatan dan observasi Bunda"
+          action={
+            seen.length > 3
+              ? {
+                  label: allSeen ? 'Ringkas' : 'Lihat semua',
+                  onClick: onToggleAllSeen,
+                  testId: 'lihat-semua-terlihat'
+                }
+              : undefined
+          }
+        />
+        {seen.length || next.length ? (
+          <ul className="mt-3 space-y-2">
+            {(allSeen ? seen : seen.slice(0, 3)).map((milestone) => (
+              <li key={milestone.id} data-terlihat className="flex items-start gap-2.5">
+                <span className="mt-px shrink-0" aria-hidden="true">
+                  <Centang className="h-4 w-4 text-pine" />
+                </span>
+                <span className="text-xs font-bold leading-relaxed text-ink">{positiveSeen(milestone.text)}</span>
+              </li>
+            ))}
+            {next.slice(0, 1).map((milestone) => (
+              <li key={milestone.id} data-terlihat className="flex items-start gap-2.5">
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded-full border-2 border-dashed border-ink/30"
+                />
+                <span className="text-xs font-bold leading-relaxed text-ink/75">{milestone.text}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 rounded-2xl border border-dashed border-ink/20 px-3 py-3 text-xs font-bold leading-relaxed text-ink/75">
+            Belum ada tonggak untuk usia {ageLine}. Tandai yang sudah terlihat, ya.
+          </p>
+        )}
+        <p className="mt-3 text-[11px] font-bold leading-relaxed text-ink/75">
+          Bukan penilaian dokter. Bila ada yang dikhawatirkan, konsultasikan ke dokter anak ya, Bunda.
+        </p>
+      </section>
+
+      <section data-testid="tonggak-perkembangan" className="card card-enter-4 mt-3 p-4" aria-label="Tonggak perkembangan">
+        <div className="flex items-center gap-2.5">
+          <span aria-hidden="true" className="shrink-0">
+            <Tunas className="h-7 w-7" />
+          </span>
+          <h2 className="text-base font-black leading-tight text-ink">Tonggak Perkembangan</h2>
+        </div>
+        <p className="mt-1.5 flex items-start justify-between gap-2.5">
+          <span className="text-xs font-bold leading-relaxed text-ink/75">
+            Tandai yang sudah terlihat. Ini stimulasi, bukan target wajib.
+          </span>
+          <span className="chip shrink-0 whitespace-nowrap">{ageLine}</span>
+        </p>
+
+        <FilterRail value={filterKey} onChange={onFilter} />
+
+        {milestones.length ? (
+          <ul data-testid="milestone-list" className="mt-2 space-y-2">
+            {milestones.map((milestone) => (
+              <li key={milestone.id} data-tonggak={milestone.id}>
+                <MilestoneRow
+                  milestone={milestone}
+                  done={checks[milestone.id] !== undefined}
+                  onToggle={() => onToggleMilestone(milestone.id)}
+                  onSkill={() => onSkill(milestone.skill)}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-3 rounded-2xl border border-dashed border-ink/20 px-3 py-3 text-xs font-bold text-ink/75">
+            Belum ada tonggak di area ini untuk usia {ageLine}.
+          </p>
+        )}
+
+        {totalMilestones > milestones.length || expandedMilestones ? (
+          <QuietLink
+            label={expandedMilestones ? 'Ringkas lagi' : `Lihat semua tonggak (${totalMilestones})`}
+            onClick={onToggleAllMilestones}
+            testId="lihat-semua-tonggak"
+          />
+        ) : null}
+      </section>
+
+      <section className="card card-enter-4 mt-3 p-4" aria-label="Jurnal Bunda">
+        <div className="flex items-start gap-2.5">
+          <span aria-hidden="true" className="mt-0.5 shrink-0">
+            <Buku className="h-7 w-7" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-base font-black leading-tight text-ink">Jurnal Bunda</h2>
+            <p className="mt-0.5 text-xs font-bold leading-snug text-ink/75">
+              Perjalanan, momen, dan hal menarik yang kamu lihat.
+            </p>
+          </div>
+          <button
+            type="button"
+            data-tambah-catatan
+            onClick={onAddNote}
+            className="checkin-option flex min-h-[40px] shrink-0 items-center gap-1 rounded-xl px-3 text-xs font-extrabold"
+          >
+            <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Catat
+          </button>
+        </div>
+
+        {entries.length ? (
+          <ul className="linimasa mt-4 space-y-2.5">
+            {entries.slice(0, 8).map((entry) => {
+              const stamp = dayMonthLabel(entry.date)
+              return (
+                <li key={entry.key} data-kind={entry.kind} data-jurnal-entry>
+                  <div className="flex items-center gap-2">
+                    <span className="w-12 shrink-0 text-center">
+                      <span className="block text-base font-black leading-none text-ink tabular-nums">
+                        {stamp.day}
+                      </span>
+                      <span className="mt-0.5 block text-[11px] font-bold leading-none text-ink/75">
+                        {stamp.month}
+                      </span>
+                    </span>
+                    <div className="min-w-0 flex-1 rounded-2xl border border-border-subtle bg-white px-3 py-2.5">
+                      <p className="text-xs font-bold leading-relaxed text-ink">{entry.text}</p>
+                      <div className="mt-1.5 flex items-center gap-2">
+                        <span className="chip px-2 py-0 text-[11px] font-extrabold">
+                          {entry.kind === 'catatan' ? 'Catatan' : 'Momen'}
+                        </span>
+                        {entry.deletable ? (
+                          <button
+                            type="button"
+                            data-hapus-catatan={entry.key}
+                            onClick={() => onDeleteNote(entry.key)}
+                            className="ml-auto text-[11px] font-black text-ink/75 underline underline-offset-2"
+                          >
+                            Hapus
+                          </button>
+                        ) : null}
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className="mt-3 rounded-2xl border border-dashed border-ink/20 px-3 py-3 text-xs font-bold leading-relaxed text-ink/75">
+            Belum ada catatan untuk {child.name}. Tulis satu hal kecil yang kamu lihat hari ini.
+          </p>
+        )}
+      </section>
     </div>
   )
 }
 
 export const Progress = () => {
-  const [tab, setTab] = useState<'aktivitas' | 'perkembangan'>('aktivitas')
-  const [selectedSkill, setSelectedSkill] = useState<string | null>(null)
-  const child = useChild()
-  const activeChildren = useActiveChildren()
-  const lastPlayedId = useLastPlayedId()
-  useHistory()
-  const activeIds = activeChildren.map((c) => c.id)
   const isoNow = isoToday()
+  const profiles = useChildren()
+  const history = useHistory()
+  const [tab, setTab] = useState<TabKey>('aktivitas')
+  const [childId, setChildId] = useState(readSelected)
   const [selectedDate, setSelectedDate] = useState(isoNow)
-  const monthlyRecords = getMonthlyPlayRecords(isoNow, activeIds)
-  const count = monthlyRecords.length
-  const stage = stageFor(count)
-  const pct = Math.min(100, Math.round((count / 30) * 100))
-  const lastPlayed = ACTIVITIES.find((a) => a.id === lastPlayedId) ?? null
-  const focus = countSkillPlays(monthlyRecords)
+  const [monthIso, setMonthIso] = useState(() => monthStart(isoNow))
+  const [skillKey, setSkillKey] = useState<string | null>(null)
+  const [areaFilter, setAreaFilter] = useState('semua')
+  const [allMilestones, setAllMilestones] = useState(false)
+  const [allSeen, setAllSeen] = useState(false)
+  const [allHistory, setAllHistory] = useState(false)
+  const [noteOpen, setNoteOpen] = useState(false)
+  const [noteDraft, setNoteDraft] = useState('')
 
-  const weeklyRecords = getWeeklyPlayRecords(isoNow, activeIds)
-  const [weekOffset, setWeekOffset] = useState(0)
-  const stripWeek = getWeekDays(addDaysIso(isoNow, weekOffset * 7))
-  const playedStripDates = getPlayedDatesInRange(stripWeek[0].iso, stripWeek[stripWeek.length - 1].iso, activeIds)
-  const weeklyMinutes = weeklyRecords.reduce((total, r) => {
-    const act = ACTIVITIES.find((a) => a.id === r.activityId)
-    return total + (act?.durationMin ?? 5)
-  }, 0)
-  const weeklyFocus = (() => {
-    const counts = new Map<string, number>()
-    for (const r of weeklyRecords) {
-      const c = r.category ?? (ACTIVITIES.find((x) => x.id === r.activityId) ? categoryFor(ACTIVITIES.find((x) => x.id === r.activityId)!) : null)
-      if (!c) continue
-      counts.set(c, (counts.get(c) ?? 0) + 1)
-    }
-    return [...counts.entries()]
-      .map(([key, count]) => ({ key, label: CATEGORY_META[key as keyof typeof CATEGORY_META].label, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 3)
-  })()
+  useEffect(() => {
+    if (!profiles.length || profiles.some((child) => child.id === childId)) return
+    setChildId(profiles[0].id)
+  }, [profiles, childId])
 
-  const dailyRecords = getPlayRecordsByDate(selectedDate, activeIds)
-  const dailyIds = [...new Set(dailyRecords.map((r) => r.activityId))]
-  const dailyNotes = new Map<string, string>()
-  const dailyMoods = new Map<string, string>()
-  for (const r of dailyRecords) {
-    if (r.note && !dailyNotes.has(r.activityId)) dailyNotes.set(r.activityId, r.note)
-    if (r.mood && !dailyMoods.has(r.activityId)) dailyMoods.set(r.activityId, moodDisplay(r.mood))
-  }
-  const dailyItems = dailyIds
-    .map((id) => {
-      const found = ACTIVITIES.find((a) => a.id === id)
-      if (found) return { key: id, title: found.title, sub: `${found.durationMin} menit`, emoji: ACTIVITY_EMOJI[id] ?? '🧸', meta: CATEGORY_META[categoryFor(found)], href: `#/activity/${id}` }
-      const bank = findBankActivity(id)
-      const rec = dailyRecords.find((r) => r.activityId === id)
-      const cat = rec?.category ?? bank?.category ?? 'bermain'
-      const emoji = bank ? (bank.category === 'belajar' ? '📚' : '🌱') : '🧸'
-      return { key: id, title: rec?.title ?? bank?.title ?? id, sub: CATEGORY_META[cat].label, emoji, meta: CATEGORY_META[cat], href: bank ? `#/activity/${id}` : null }
-    })
+  const child = useMemo(() => profiles.find((c) => c.id === childId) ?? profiles[0] ?? null, [profiles, childId])
+  const bucket: Bucket = child ? childBucket(child, isoNow) ?? child.bucket : '24-36'
+  const ageLine = child ? bucketLabel(bucket) : ''
+
+  const ownRecords = useMemo(() => (child ? recordsFor(history, child.id) : []), [history, child])
+  const allLogs = useMemo(() => logsByDate(ownRecords), [ownRecords])
+  const monthLogs = useMemo(() => logsForMonth(allLogs, monthIso), [allLogs, monthIso])
+  const notes = useJournalNotes(child?.id ?? '')
+  const photos = useDayPhotos(child?.id ?? '')
+  const checks = useMilestoneChecks(child?.id ?? '')
+
+  const week = useMemo(() => weekOf(selectedDate), [selectedDate])
+  const weekLogs = useMemo(
+    () => logsInRange(allLogs, week[0].iso, week[week.length - 1].iso),
+    [allLogs, week]
+  )
+  const playedDates = useMemo(() => new Set(monthLogs.map((log) => log.date)), [monthLogs])
+
+  const dayLog = useMemo(() => allLogs.find((log) => log.date === selectedDate) ?? null, [allLogs, selectedDate])
+  const previousLogs = useMemo(() => allLogs.filter((log) => log.date < selectedDate), [allLogs, selectedDate])
+  const shownHistory = allHistory ? previousLogs.slice(0, 12) : previousLogs.slice(0, 3)
+
+  const monthCount = monthLogs.reduce((total, log) => total + log.count, 0)
+  const monthMinutes = monthLogs.reduce((total, log) => total + log.minutes, 0)
+
+  const skills = useMemo(
+    () => countSkillPlays(ownRecords.filter((record) => monthKey(record.date) === monthKey(monthIso))),
+    [ownRecords, monthIso]
+  )
+  const topSkills = skills.slice(0, 6)
+
+  const milestones = useMemo(() => milestonesForBucket(bucket), [bucket])
+  const seen = useMemo(
+    () => milestones.filter((m) => checks[m.id] !== undefined).sort((a, b) => (checks[b.id] ?? '').localeCompare(checks[a.id] ?? '')),
+    [milestones, checks]
+  )
+  const next = useMemo(() => milestones.filter((m) => checks[m.id] === undefined), [milestones, checks])
+
+  const filter = AREA_FILTERS.find((item) => item.key === areaFilter) ?? AREA_FILTERS[0]
+  const filteredMilestones = useMemo(
+    () => (filter.match.length ? milestones.filter((m) => filter.match.includes(m.skill)) : milestones),
+    [milestones, filter]
+  )
+  const shownMilestones = allMilestones ? filteredMilestones : filteredMilestones.slice(0, 5)
+
+  const entries = useMemo(() => journalEntries(child?.id ?? '', notes, photos), [child?.id, notes, photos])
+
   const isToday = selectedDate === isoNow
+  const tip = child ? tipsFor(child.id, selectedDate) : TIP_SET[0]
+
+  const goToDate = (iso: string) => {
+    setSelectedDate(iso)
+    setMonthIso(monthStart(iso))
+  }
+
+  const browse = () => {
+    if (child) setBucket(bucket, 'library_bucket_preset')
+    location.hash = '#/library'
+  }
+
+  const saveNote = () => {
+    if (!child || !noteDraft.trim()) return
+    addJournalNote(child.id, noteDraft, selectedDate)
+    setNoteDraft('')
+    setNoteOpen(false)
+  }
+
+  if (!child) {
+    return (
+      <AppShell active="progress">
+        <div className="card mt-8 py-8 text-center">
+          <span className="mx-auto mb-2 flex h-14 w-14 items-center justify-center rounded-3xl border border-ink/10 bg-candy-sky">
+            <ParentChild className="h-8 w-8" />
+          </span>
+          <p className="text-lg font-black text-ink">Belum ada profil anak.</p>
+          <p className="mx-auto mt-1 max-w-[30ch] text-xs font-bold leading-relaxed text-ink/75">
+            Tambahkan profil anak dulu supaya jurnal dan perkembangannya bisa dibaca.
+          </p>
+          <a href="#/profil" className="btn btn-yellow mt-4">
+            Kelola Profil Anak
+          </a>
+        </div>
+      </AppShell>
+    )
+  }
 
   return (
-    <AppShell active="progress">
-      <header className="mb-4 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 min-w-0">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-lime/70" aria-hidden="true">
+    <AppShell active="progress" hideSos>
+      <header>
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-lime/70"
+            aria-hidden="true"
+          >
             <Tunas className="h-7 w-7 text-ink" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-black uppercase tracking-wide text-ink/50">Jurnal & Progres</p>
+            <p className="text-xs font-black uppercase tracking-wide text-ink/75">Jurnal &amp; Progres</p>
             <h1 className="truncate text-xl font-black text-ink">Catatan Bermain</h1>
           </div>
         </div>
-        <span className="rounded-full border border-border-subtle bg-white px-3 py-1.5 text-xs font-black text-ink shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
-          {child?.name ?? 'Si kecil'}
-        </span>
       </header>
 
-      <WeekStrip
-        week={stripWeek}
-        selectedDate={selectedDate}
-        playedDates={playedStripDates}
+      <JurnalChildPicker
+        profiles={profiles}
+        selectedId={child.id}
         isoNow={isoNow}
-        onSelect={setSelectedDate}
-        onPrev={() => setWeekOffset((o) => o - 1)}
-        onNext={() => setWeekOffset((o) => Math.min(0, o + 1))}
-        nextDisabled={weekOffset >= 0}
+        onSelect={(id) => {
+          setChildId(id)
+          writeSelected(id)
+          setAreaFilter('semua')
+          setAllMilestones(false)
+          setAllSeen(false)
+        }}
+        onManage={() => {
+          location.hash = '#/profil'
+        }}
       />
 
-      <div className="mb-4 grid grid-cols-2 gap-2">
-        <button
-          type="button"
-          data-testid="tab-aktivitas"
-          onClick={() => setTab('aktivitas')}
-          className={`checkin-option min-h-[48px] rounded-2xl text-sm font-extrabold${tab === 'aktivitas' ? ' is-selected' : ''}`}
-        >
-          Aktivitas
-        </button>
-        <button
-          type="button"
-          data-testid="tab-perkembangan"
-          onClick={() => setTab('perkembangan')}
-          className={`checkin-option min-h-[48px] rounded-2xl text-sm font-extrabold${tab === 'perkembangan' ? ' is-selected' : ''}`}
-        >
-          Perkembangan
-        </button>
+      <div className="tabswitch mt-4" role="tablist" aria-label="Tampilan jurnal">
+        <span className="tabswitch-thumb" data-at={tab === 'perkembangan' ? '1' : '0'} aria-hidden="true" />
+        {TABS.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            role="tab"
+            id={`tab-${item.key}`}
+            data-testid={`tab-${item.key}`}
+            aria-selected={tab === item.key}
+            aria-controls="jurnal-panel"
+            tabIndex={tab === item.key ? 0 : -1}
+            onClick={() => setTab(item.key)}
+            onKeyDown={(event) => {
+              if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+              event.preventDefault()
+              const next = tab === 'aktivitas' ? 'perkembangan' : 'aktivitas'
+              setTab(next)
+              document.getElementById(`tab-${next}`)?.focus()
+            }}
+            className="tabswitch-btn"
+          >
+            {item.label}
+          </button>
+        ))}
       </div>
 
-      {tab === 'aktivitas' ? (
-        <div>
-          <div className="card p-5 mb-4">
-            <div className="flex items-center justify-between pb-3 border-b-2 border-border-subtle mb-3">
-              <div>
-                <h2 className="text-base font-black text-ink">{isToday ? 'Hari Ini' : `Tanggal ${selectedDate}`}</h2>
-                <p className="text-xs font-bold text-ink/60">{isToday ? 'Aktivitas yang diselesaikan hari ini' : 'Catatan pada tanggal ini'}</p>
-              </div>
-              <span className="rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black text-ink">
-                {dailyIds.length} aktivitas selesai
-              </span>
-            </div>
-            {activeChildren.map((child) => (
-              <DayPhotoItem key={child.id} child={child} date={selectedDate} showName={activeChildren.length > 1} />
-            ))}
-            {dailyItems.length ? (
-              <ul className="space-y-2.5">
-                {dailyItems.map((a) => (
-                  <li key={a.key} className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white p-3 hover:border-ink/20 transition-colors shadow-[0_2px_8px_rgba(0,0,0,0.03)]">
-                    <span className={`flex items-center justify-center w-14 h-14 rounded-2xl ${a.meta.tile} border border-ink/10 shrink-0 text-3xl`}>
-                      <span className="emoji-kid">{a.emoji}</span>
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <p className={`text-[11px] font-black ${a.meta.text}`}>{a.meta.label}</p>
-                      <p data-judul-jurnal className="text-sm font-black text-ink leading-snug line-clamp-2">
-                        {a.title}
-                      </p>
-                      <p className="text-xs font-bold text-ink/60 mt-0.5 truncate">{a.sub} · Selesai{dailyMoods.get(a.key) ? ` · ${dailyMoods.get(a.key)}` : ''}</p>
-                      {dailyNotes.get(a.key) ? <p className="mt-0.5 truncate text-xs font-bold text-ink/60">{dailyNotes.get(a.key)}</p> : null}
-                    </div>
-                    {a.href ? (
-                      <a href={a.href} className="btn btn-peach min-h-[40px] px-3.5 text-xs font-extrabold shrink-0 inline-flex items-center">
-                        Lihat
-                      </a>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-paper px-3.5 py-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-ink/10 bg-candy-sky">
-                  <Cari className="h-7 w-7" />
-                </span>
-                <p className="text-xs font-bold text-ink/60 leading-relaxed">Belum ada aktivitas tercatat hari ini.</p>
-              </div>
-            )}
+      <MonthStrip
+        monthIso={monthIso}
+        selectedDate={selectedDate}
+        playedDates={playedDates}
+        isoNow={isoNow}
+        onSelect={goToDate}
+        onMonthChange={(iso) => {
+          const [y, m] = [Number(iso.slice(0, 4)), Number(iso.slice(5, 7))]
+          const d = Number(selectedDate.slice(8, 10))
+          const lastDay = new Date(y, m, 0).getDate()
+          goToDate(`${y}-${String(m).padStart(2, '0')}-${String(Math.min(d, lastDay)).padStart(2, '0')}`)
+        }}
+      />
+
+      <div id="jurnal-panel" role="tabpanel" aria-labelledby={`tab-${tab}`} className="mt-4">
+        {tab === 'aktivitas' ? (
+          <AktivitasTab
+            child={child}
+            date={selectedDate}
+            isToday={isToday}
+            dayRecords={dayLog?.records ?? []}
+            historyLogs={shownHistory}
+            hasMoreHistory={previousLogs.length > shownHistory.length}
+            expandedHistory={allHistory}
+            onBrowse={browse}
+            tip={tip}
+            onSelectDate={goToDate}
+            onToggleHistory={() => setAllHistory((value) => !value)}
+            weekCount={weekLogs.reduce((total, log) => total + log.count, 0)}
+          />
+        ) : (
+          <PerkembanganTab
+            child={child}
+            ageLine={ageLine}
+            monthIso={monthIso}
+            monthCount={monthCount}
+            monthMinutes={monthMinutes}
+            activeDays={monthLogs.length}
+            skills={topSkills}
+            skillMax={skills[0]?.count ?? 1}
+            onSkill={setSkillKey}
+            seen={seen}
+            next={next}
+            allSeen={allSeen}
+            onToggleAllSeen={() => setAllSeen((value) => !value)}
+            filterKey={areaFilter}
+            onFilter={setAreaFilter}
+            milestones={shownMilestones}
+            totalMilestones={filteredMilestones.length}
+            checks={checks}
+            expandedMilestones={allMilestones}
+            onToggleMilestone={(id) => setMilestoneCheck(child.id, id, checks[id] === undefined)}
+            onToggleAllMilestones={() => setAllMilestones((value) => !value)}
+            entries={entries}
+            onAddNote={() => {
+              setNoteDraft('')
+              setNoteOpen(true)
+            }}
+            onDeleteNote={(id) => deleteJournalNote(child.id, id)}
+          />
+        )}
+      </div>
+
+      <SkillInfoModal skillKey={skillKey} onClose={() => setSkillKey(null)} />
+
+      <BottomSheet
+        open={noteOpen}
+        title="Catatan untuk Jurnal"
+        onClose={() => setNoteOpen(false)}
+        footer={
+          <div className="flex gap-2.5 pb-1">
+            <button
+              type="button"
+              onClick={() => setNoteOpen(false)}
+              className="checkin-option min-h-[48px] flex-1 rounded-2xl text-sm font-extrabold"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              data-simpan-catatan
+              onClick={saveNote}
+              disabled={!noteDraft.trim()}
+              className="btn btn-yellow min-h-[48px] flex-1 rounded-2xl text-sm font-black disabled:opacity-50"
+            >
+              Simpan
+            </button>
           </div>
-
-          <div className="card p-5">
-            <div className="flex items-center justify-between pb-3 border-b-2 border-border-subtle mb-3">
-              <div>
-                <h2 className="text-base font-black text-ink">Ringkasan Minggu Ini</h2>
-                <p className="text-xs font-bold text-ink/60">{weeklyRecords.length}x bermain · {weeklyMinutes} menit</p>
-              </div>
-              <span className="rounded-full bg-candy-sky/60 border border-ink/15 px-2.5 py-0.5 text-xs font-black text-ink">
-                {weeklyRecords.length}x main
-              </span>
-            </div>
-            {weeklyFocus.length ? (
-              <ul className="mt-2 space-y-1.5">
-                {weeklyFocus.map((s) => (
-                  <li key={s.key} className="flex items-center justify-between text-xs font-bold text-ink/80 py-1 border-b border-border-subtle/60 last:border-b-0">
-                    <span>{s.label}</span>
-                    <span className="chip text-[11px] py-0.5 px-2.5 font-extrabold">{s.count}x</span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-xs font-bold text-ink/60">Mainkan aktivitas pertama minggu ini yuk.</p>
-            )}
-          </div>
-        </div>
-      ) : (
-        <div>
-          {lastPlayed ? (
-            <div className="card mb-4 p-4 flex items-center justify-between gap-3 card-enter">
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-ink/50">Baru selesai dimainkan:</p>
-                <p className="text-sm font-black text-ink leading-snug mt-0.5 truncate">{lastPlayed.title}</p>
-              </div>
-              <button
-                type="button"
-                className="checkin-option px-3 py-1.5 min-h-[44px] text-xs font-extrabold rounded-xl shrink-0"
-                onClick={() => shareActivity(lastPlayed)}
-              >
-                Bagikan
-              </button>
-            </div>
-          ) : null}
-
-          <div className="card mb-4 p-4 flex items-center justify-between gap-3">
-            <span className="text-xs font-black text-ink">Minggu ini</span>
-            <span className="text-xs font-bold text-ink/60">
-              {weeklyRecords.length}x bermain · {weeklyMinutes} menit
-            </span>
-          </div>
-
-          <div className="card mb-4 p-4 text-center">
-            <p className="text-xs font-black uppercase tracking-wide text-ink/50 mb-2">Taman Bermain</p>
-            <div className="my-2 flex justify-center items-center gap-2 h-20">
-              <Tunas className="h-12 w-12" />
-              <span className="text-5xl filter drop-shadow" aria-hidden="true">{stage.emoji}</span>
-            </div>
-            <p className="rounded-full border border-pine/15 bg-candy-mint/40 inline-block px-3 py-1 text-sm font-black text-pine-deep mt-1">
-              {count} aktivitas selesai
-            </p>
-            <p className="text-xs font-bold text-ink/60 mt-2 leading-relaxed">
-              {pct >= 100 ? 'Bulan ini luar biasa subur!' : 'Semangat terus menemani si kecil tumbuh mekar!'}
-            </p>
-          </div>
-
-          <div className="card mb-4 p-4">
-            <h2 className="text-base font-black text-ink">Tonggak perkembangan</h2>
-            <p className="mt-1 text-xs font-bold text-ink/60 leading-relaxed">Setiap anak berbeda kecepatannya. Centang yang sudah terlihat, ini stimulasi bukan target wajib.</p>
-          </div>
-
-          {activeChildren.map((child) => (
-            <MilestoneCard key={child.id} child={child} isoNow={isoNow} />
-          ))}
-
-          <div className="card p-4">
-            <div className="flex items-center justify-between mb-3 gap-2">
-              <h2 className="text-base font-black text-ink">Yang sudah dieksplorasi</h2>
-              <span className="text-[11px] font-bold text-ink/50">Ketuk untuk detail</span>
-            </div>
-            {focus.length ? (
-              <ul className="space-y-1">
-                {focus.map((s) => (
-                  <li key={s.key}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedSkill(s.key)}
-                      className="w-full flex items-center justify-between gap-2 text-xs font-bold p-2 rounded-2xl text-left cursor-pointer"
-                    >
-                      <span className="flex items-center gap-2 text-ink/80">
-                        <span className="w-2 h-2 rounded-full bg-candy-yellow border border-ink/15 shrink-0"></span>
-                        <span>{s.label}</span>
-                      </span>
-                      <span className="chip">
-                        {s.count}x
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-xs font-bold text-ink/60">Belum ada aktivitas tercatat bulan ini.</p>
-            )}
-          </div>
-
-          <SkillInfoModal skillKey={selectedSkill} onClose={() => setSelectedSkill(null)} />
-        </div>
-      )}
+        }
+      >
+        <p className="text-xs font-bold leading-relaxed text-ink/75">
+          Tulis hal kecil yang kamu lihat hari ini. Tanggalnya mengikuti tanggal yang sedang dibuka.
+        </p>
+        <textarea
+          data-note-input
+          value={noteDraft}
+          onChange={(event) => setNoteDraft(event.target.value)}
+          maxLength={300}
+          rows={5}
+          placeholder={`mis. ${child.name} mulai meniru bunyi kucing, meong!`}
+          className="input mt-3 min-h-[120px] w-full resize-none leading-relaxed"
+        />
+        <p className="mt-1 text-right text-[11px] font-bold text-ink/75 tabular-nums">{noteDraft.length}/300</p>
+      </BottomSheet>
     </AppShell>
   )
 }

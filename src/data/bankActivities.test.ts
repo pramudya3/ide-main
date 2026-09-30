@@ -23,10 +23,10 @@ describe('BANK_ACTIVITIES', () => {
       expect(a.buckets.length).toBeGreaterThan(0)
     }
   })
-  it('semua butir punya langkah dan kalimat', () => {
+  it('semua butir punya langkah dan kalimat komunikasi orang tua', () => {
     for (const a of BANK_ACTIVITIES) {
       expect(a.steps?.length ?? 0, a.id).toBeGreaterThanOrEqual(3)
-      expect(a.script?.length ?? 0, a.id).toBeGreaterThanOrEqual(2)
+      expect(a.script?.length ?? 0, a.id).toBeGreaterThanOrEqual(3)
     }
   })
   it('lolos standar tauhid, diksi, dan tanpa musik', () => {

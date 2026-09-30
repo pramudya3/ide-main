@@ -58,6 +58,14 @@ export interface DayPhoto {
   updatedAt: string
 }
 
+export interface JournalNote {
+  id: string
+  childId: string
+  date: string
+  text: string
+  createdAt: string
+}
+
 export interface ChildTombstone {
   id: string
   deletedAt: string

@@ -222,6 +222,155 @@
   .card-rail:hover::-webkit-scrollbar-thumb { background: rgb(45 42 38 / 0.32); }
   .card-rail::-webkit-scrollbar-thumb:hover { background: rgb(45 42 38 / 0.4); }
 
+  /* Pemilih anak di Jurnal: 읽는 상태, bukan memutuskan — mint, bukan kuning. */
+  .child-card.is-active {
+    background: var(--color-candy-mint);
+    border-color: var(--color-ink);
+    box-shadow: 0 2px 0 0 var(--color-ink);
+  }
+  .child-card-others { flex: 0 0 auto; width: 8.5rem; }
+  .child-more-card { flex: 0 0 auto; width: 6rem; }
+
+  /* Tab view: satu kuning per layar, meluncur. */
+  .tabswitch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 1.25rem;
+    border: 1.5px solid var(--color-border-subtle);
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  }
+  .tabswitch-thumb {
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: 0.25rem;
+    width: calc(50% - 0.25rem);
+    border-radius: 1rem;
+    border: 1.5px solid var(--color-ink);
+    background: var(--color-candy-yellow);
+    box-shadow: 0 2px 0 0 var(--color-ink);
+    transform: translateX(0);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .tabswitch-thumb[data-at='1'] { transform: translateX(calc(100% + 0.25rem)); }
+  .tabswitch-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: 0.75rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .tabswitch-btn[aria-selected='true'] { font-weight: 900; }
+  .tabswitch-btn[aria-selected='false'] { color: rgb(45 42 38 / 0.6); }
+
+  /* Hari kalender: angka tidak pernah geser, titik pine menandai ada aktivitas. */
+  .kalan-cell {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    min-height: 46px;
+    padding-top: 0.25rem;
+    border-radius: 1rem;
+    transition: background-color 120ms ease;
+    touch-action: manipulation;
+    cursor: pointer;
+  }
+  .kalan-cell:disabled { cursor: default; }
+  .kalan-angka {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: rgb(45 42 38 / 0.75);
+    transition: background-color 120ms ease, color 120ms ease;
+  }
+  /* Hari bulan lain tetap kontras penuh; batas bulan dibaca dari rentang minggu. */
+  .kalan-cell[data-luar='true'] .kalan-angka { font-weight: 700; }
+  .kalan-cell[aria-current='date'] .kalan-angka {
+    background: var(--color-pine);
+    color: #fff;
+    font-weight: 900;
+  }
+  .kalan-cell[aria-current='date'][data-luar='true'] .kalan-angka { color: #fff; }
+  .kalan-cell:disabled .kalan-angka { color: rgb(45 42 38 / 0.4); }
+  .kalan-titik {
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 9999px;
+    background: var(--color-pine);
+  }
+  .kalan-cell:disabled .kalan-titik { background: rgb(45 42 38 / 0.18); }
+
+  /* Baris area yang distimulasi: satu warna, panjang yang bicara. */
+  .area-bar { height: 0.5rem; border-radius: 9999px; background: var(--color-paper); }
+  .area-bar > span { display: block; height: 100%; border-radius: 9999px; background: var(--color-pine); }
+
+  /* Garis waktu Jurnal Bunda. */
+  .linimasa { position: relative; padding-left: 3.5rem; }
+  .linimasa::before {
+    content: '';
+    position: absolute;
+    left: 1.3125rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 1.5px;
+    background: var(--color-border-subtle);
+  }
+  .linimasa > li { position: relative; }
+  .linimasa > li::before {
+    content: '';
+    position: absolute;
+    left: -2.375rem;
+    top: 1.25rem;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 9999px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-candy-yellow);
+  }
+  .linimasa > li[data-kind='momen']::before { background: var(--color-candy-sky); }
+  .linimasa > li[data-kind='catatan']::before { background: var(--color-candy-mint); }
+
+  /* Rel horizontal yang menyiratkan masih ada isi di kanan. */
+  .filter-rail {
+    -webkit-mask-image: linear-gradient(to right, var(--color-ink) calc(100% - 1.5rem), transparent);
+    mask-image: linear-gradient(to right, var(--color-ink) calc(100% - 1.5rem), transparent);
+  }
+  .filter-rail[data-ujung='true'] {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .filter-rail[data-awal='false'] {
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--color-ink) 1.5rem, var(--color-ink) calc(100% - 1.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, var(--color-ink) 1.5rem, var(--color-ink) calc(100% - 1.5rem), transparent);
+  }
+  .filter-rail[data-awal='false'][data-ujung='true'] {
+    -webkit-mask-image: linear-gradient(to right, transparent, var(--color-ink) 1.5rem);
+    mask-image: linear-gradient(to right, transparent, var(--color-ink) 1.5rem);
+  }
+
   .input {
     width: 100%;
     border-radius: 1rem;
@@ -246,6 +395,20 @@
 }
 .card-enter {
   animation: card-in 300ms ease-out both;
+}
+.card-enter-1 { animation: card-in 300ms ease-out 0ms both; }
+.card-enter-2 { animation: card-in 300ms ease-out 70ms both; }
+.card-enter-3 { animation: card-in 300ms ease-out 140ms both; }
+.card-enter-4 { animation: card-in 300ms ease-out 210ms both; }
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.sheet-enter { animation: sheet-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tabswitch-thumb { transition: none; }
 }
 
 @keyframes kid-sway {

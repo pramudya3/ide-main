@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { MILESTONES } from './milestones'
+import { AREA_META } from './areas'
 import type { Bucket } from '../lib/types'
 import { BUCKETS } from '../lib/child'
 
@@ -15,6 +16,19 @@ describe('MILESTONES', () => {
     for (const m of MILESTONES) {
       expect(m.text.trim().length).toBeGreaterThan(0)
     }
+  })
+  it('setiap tonggak punya area yang dikenal dan tiap area punya tonggak di tiap kelompok usia', () => {
+    for (const m of MILESTONES) {
+      expect(AREA_META[m.skill], m.id).toBeDefined()
+    }
+    for (const area of Object.keys(AREA_META)) {
+      const buckets = new Set(MILESTONES.filter((m) => m.skill === area).map((m) => m.bucket))
+      expect(buckets.size, `area ${area} tidak punya tonggak`).toBeGreaterThan(0)
+    }
+  })
+  it('tidak memaksa area yang belum relevan di usia sangat muda', () => {
+    const areasOf = (bucket: Bucket) => new Set(MILESTONES.filter((m) => m.bucket === bucket).map((m) => m.skill))
+    expect(areasOf('6-9').has('kemandirian')).toBe(false)
   })
   it('lolos standar bahasa dan tanpa klaim diagnosis', () => {
     for (const m of MILESTONES) {

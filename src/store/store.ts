@@ -6,6 +6,7 @@ import type {
   ChildTombstone,
   CloudData,
   DayPhoto,
+  JournalNote,
   PlayRecord,
   SyncOperation,
   TodayPrefs
@@ -28,6 +29,7 @@ const OUTBOX_KEY = 'hima:outbox'
 const TOMBSTONES_KEY = 'hima:tombstones'
 const PHOTOS_KEY = 'hima:photos'
 const MILESTONES_KEY = 'hima:milestones'
+const JOURNAL_KEY = 'hima:journalNotes'
 
 const STATE_KEYS = [
   CHILD_KEY,
@@ -42,7 +44,8 @@ const STATE_KEYS = [
   OUTBOX_KEY,
   TOMBSTONES_KEY,
   PHOTOS_KEY,
-  MILESTONES_KEY
+  MILESTONES_KEY,
+  JOURNAL_KEY
 ]
 
 interface State {
@@ -58,6 +61,7 @@ interface State {
   tombstones: ChildTombstone[]
   photos: Record<string, Record<string, DayPhoto>>
   milestones: Record<string, Record<string, string>>
+  journal: JournalNote[]
   storageError: string | null
 }
 
@@ -74,6 +78,7 @@ const emptyState = (): State => ({
   tombstones: [],
   photos: {},
   milestones: {},
+  journal: [],
   storageError: null
 })
 
@@ -162,6 +167,18 @@ const isDayPhoto = (value: unknown): value is DayPhoto => {
   )
 }
 
+const isJournalNote = (value: unknown): value is JournalNote => {
+  if (!value || typeof value !== 'object') return false
+  const note = value as { id?: unknown; childId?: unknown; date?: unknown; text?: unknown; createdAt?: unknown }
+  return (
+    typeof note.id === 'string' &&
+    typeof note.childId === 'string' &&
+    typeof note.date === 'string' &&
+    typeof note.text === 'string' &&
+    typeof note.createdAt === 'string'
+  )
+}
+
 const isSyncOperation = (value: unknown): value is SyncOperation => {
   if (!value || typeof value !== 'object') return false
   const operation = value as { id?: unknown; type?: unknown; child?: unknown; updatedAt?: unknown; childId?: unknown; deletedAt?: unknown; record?: unknown; isPro?: unknown }
@@ -200,7 +217,7 @@ const timestamp = (value: string | undefined): number => {
 }
 
 const readState = async (workspace: string): Promise<State> => {
-  const [childrenValue, activeValue, historyValue, dailyValue, prefsValue, lastPlayedValue, proValue, consentValue, outboxValue, tombstonesValue, photosValue, milestonesValue] =
+  const [childrenValue, activeValue, historyValue, dailyValue, prefsValue, lastPlayedValue, proValue, consentValue, outboxValue, tombstonesValue, photosValue, milestonesValue, journalValue] =
     await Promise.all([
       idbGet(storageKey(CHILDREN_KEY, workspace)),
       idbGet(storageKey(ACTIVE_KEY, workspace)),
@@ -213,7 +230,8 @@ const readState = async (workspace: string): Promise<State> => {
       idbGet(storageKey(OUTBOX_KEY, workspace)),
       idbGet(storageKey(TOMBSTONES_KEY, workspace)),
       idbGet(storageKey(PHOTOS_KEY, workspace)),
-      idbGet(storageKey(MILESTONES_KEY, workspace))
+      idbGet(storageKey(MILESTONES_KEY, workspace)),
+      idbGet(storageKey(JOURNAL_KEY, workspace))
     ])
 
   let children = Array.isArray(childrenValue) ? childrenValue.filter(isChild) : []
@@ -226,6 +244,7 @@ const readState = async (workspace: string): Promise<State> => {
   const consent = consentValueTyped?.v === PRIVACY_VERSION ? { v: PRIVACY_VERSION, at: String(consentValueTyped.at) } : null
   const outbox = Array.isArray(outboxValue) ? outboxValue.filter(isSyncOperation) : []
   const tombstones = Array.isArray(tombstonesValue) ? tombstonesValue.filter(isTombstone) : []
+  const journal = Array.isArray(journalValue) ? journalValue.filter(isJournalNote) : []
   const legacyMilestones: Record<string, string> = {}
   const legacyPhotos: Record<string, DayPhoto> = {}
   const milestones: Record<string, Record<string, string>> = {}
@@ -316,6 +335,7 @@ const readState = async (workspace: string): Promise<State> => {
     tombstones,
     photos,
     milestones,
+    journal: journal.filter((note) => children.some((child) => child.id === note.childId)),
     storageError: null
   }
 }
@@ -332,7 +352,8 @@ const stateEntries = (snapshot: State, workspace: string): Array<[string, unknow
   [storageKey(OUTBOX_KEY, workspace), snapshot.outbox],
   [storageKey(TOMBSTONES_KEY, workspace), snapshot.tombstones],
   [storageKey(PHOTOS_KEY, workspace), snapshot.photos],
-  [storageKey(MILESTONES_KEY, workspace), snapshot.milestones]
+  [storageKey(MILESTONES_KEY, workspace), snapshot.milestones],
+  [storageKey(JOURNAL_KEY, workspace), snapshot.journal]
 ]
 
 const commit = (): void => {
@@ -586,7 +607,8 @@ export const removeChild = (id: string): void => {
   if (!activeIds.length && children.length) activeIds = [children[0].id]
   const deletedAt = nowIso()
   const tombstones = [...state.tombstones.filter((tombstone) => tombstone.id !== id), { id, deletedAt }]
-  state = { ...state, children, activeIds, history, tombstones }
+  const journal = state.journal.filter((note) => note.childId !== id)
+  state = { ...state, children, activeIds, history, tombstones, journal }
   enqueue({ id: newChildId(), type: 'delete-child', childId: id, deletedAt })
   schedulePersist()
   commit()
@@ -754,6 +776,8 @@ export const setLastPlayedId = (id: string): void => {
 
 export const getDayPhoto = (childId: string, date: string): DayPhoto | null => state.photos[childId]?.[date] ?? null
 
+export const getDayPhotos = (childId: string): Record<string, DayPhoto> => ({ ...(state.photos[childId] ?? {}) })
+
 const PHOTO_RETENTION_DAYS = 90
 
 const prunePhotos = (photos: Record<string, Record<string, DayPhoto>>, isoNow: string): Record<string, Record<string, DayPhoto>> => {
@@ -808,8 +832,31 @@ export const setMilestoneCheck = (childId: string, id: string, done: boolean): v
   commit()
 }
 
-export const getIsPro = (): boolean => state.isPro
+const NOTE_MAX_LENGTH = 300
 
+export const getJournalNotes = (childId: string): JournalNote[] =>
+  state.journal
+    .filter((note) => note.childId === childId)
+    .sort((a, b) => (a.date === b.date ? b.createdAt.localeCompare(a.createdAt) : b.date.localeCompare(a.date)))
+
+export const addJournalNote = (childId: string, text: string, date: string = isoToday()): JournalNote | null => {
+  const trimmed = text.trim().slice(0, NOTE_MAX_LENGTH)
+  if (!trimmed || !childId) return null
+  const note: JournalNote = { id: newChildId(), childId, date, text: trimmed, createdAt: nowIso() }
+  state = { ...state, journal: [...state.journal, note] }
+  schedulePersist()
+  commit()
+  return note
+}
+
+export const deleteJournalNote = (childId: string, id: string): void => {
+  if (!state.journal.some((note) => note.id === id && note.childId === childId)) return
+  state = { ...state, journal: state.journal.filter((note) => note.id !== id || note.childId !== childId) }
+  schedulePersist()
+  commit()
+}
+
+export const getIsPro = (): boolean => state.isPro
 export const setProStatus = (isPro: boolean): void => {
   state = { ...state, isPro }
   if (isPro) enqueue({ id: newChildId(), type: 'set-pro', isPro: true })

@@ -62,9 +62,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mencoba mendorong sendiri."
       ],
       "parentScript": [
-          "Kamu dorong!",
-          "Kardusnya jalan!",
-          "Ayo, dorong lagi."
+          "Bismillah, siap? Kamu dorong!",
+          "Wah, kardusnya jalan maju!",
+          "Ayo, dorong lagi pakai dua tangan kuatmu.",
+          "Hebat, kakimu makin kokoh melangkah!"
       ],
       "skills": [
           "motorik-kasar",
@@ -97,9 +98,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak mencari pasangannya yang sama, bilang \"Mana yang sama?\""
       ],
       "parentScript": [
-          "Ini kaus kaki merah.",
-          "Mana yang sama?",
-          "Ketemu! Sama!"
+          "Lihat, ini kaus kaki warna cerah.",
+          "Bisa bantu Bunda cari pasangannya yang sama?",
+          "Ketemu! Dua-duanya sama, cocok!",
+          "Pintar sekali matamu meneliti bentuk dan warna."
       ],
       "skills": [
           "sebab-akibat",
@@ -135,9 +137,10 @@ export const ACTIVITIES: Activity[] = [
           "Tutup lagi, biarkan menunggu, lalu buka kembali."
       ],
       "parentScript": [
-          "Ciluk... baa!",
-          "Berapa lama wajah Ibu hilang?",
-          "Ada Ibu! Hehe!"
+          "Di mana Bunda? Ciluk... baa!",
+          "Ada Bunda di balik kain halus!",
+          "Sekarang giliranmu sembunyi ya.",
+          "Tertawa riang bersamamu berkah terindah!"
       ],
       "skills": [
           "sosial-emosional",
@@ -172,9 +175,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil menumpuk ulang atau meruntuhkan sendiri."
       ],
       "parentScript": [
-          "Susun ya, satu di atas.",
-          "Tinggi sekali!",
-          "Jatuh! Ayo bikin lagi."
+          "Kita susun ya, satu gelas di atas gelas lain.",
+          "Tinggi sekali menaranya!",
+          "Klotak! Jatuh pelan, tidak apa-apa.",
+          "Ayo kita bangun lagi menara yang lebih tinggi!"
       ],
       "skills": [
           "motorik-halus",
@@ -210,9 +214,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mencoba melempar atau memasukkan."
       ],
       "parentScript": [
-          "Lempar bolanya!",
-          "Masuk! Hore!",
-          "Hampir! Coba lagi."
+          "Pegang bolanya, arahkan ke keranjang.",
+          "Satu, dua, lempar! Masuk! Hore!",
+          "Hampir kena! Coba lagi pelan-pelan.",
+          "Fokus matamu makin hebat membidik sasaran."
       ],
       "skills": [
           "motorik-kasar",
@@ -245,9 +250,10 @@ export const ACTIVITIES: Activity[] = [
           "Ulangi dengan ritme yang berbeda."
       ],
       "parentScript": [
-          "Plak, plak, plak.",
-          "Tepuk lagi!",
-          "Sekarang pelan... ayo, ikut!"
+          "Tepuk telapak tangan: prok, prok, prok.",
+          "Buka tangan lebar-lebar, tepuk lagi!",
+          "Sekarang tepuk pelan... lalu cepat!",
+          "Senyum manismu bikin suasana makin gembira."
       ],
       "skills": [
           "sosial-emosional",
@@ -282,9 +288,10 @@ export const ACTIVITIES: Activity[] = [
           "Sentuh hidungnya lalu hidungmu di cermin sambil menyebut nama."
       ],
       "parentScript": [
-          "Ini hidung Raka, ini hidung Ibu.",
-          "Halo, Raka di cermin!",
-          "Tersenyum dong!"
+          "Lihat di cermin, siapa anak manis di sana?",
+          "Ini hidung Bunda, ini hidung mungilmu.",
+          "Tersenyum lebar yuk, halo anak pintar!",
+          "Maha Indah yang menciptakan wajah rupawanmu."
       ],
       "skills": [
           "sosial-emosional",
@@ -319,9 +326,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan ia merobek sendiri, awasi agar tidak dimakan."
       ],
       "parentScript": [
-          "Robek!",
-          "Berbunyi, kan!",
-          "Sekarang kamu coba."
+          "Pegang ujungnya dengan dua jemari, lalu krek!",
+          "Kertasnya berbunyi garing saat disobek!",
+          "Sekarang giliranmu coba merobek bagian ini.",
+          "Jari jemarimu makin terampil dan lincah."
       ],
       "skills": [
           "motorik-halus",
@@ -358,9 +366,10 @@ export const ACTIVITIES: Activity[] = [
           "Amati gelembung dan air yang berpindah."
       ],
       "parentScript": [
-          "Plung!",
-          "Bolanya basah.",
-          "Coba lebih keras, ya?"
+          "Plung! Bolanya tercelup ke dalam air suam.",
+          "Lihat percikan airnya, terasa segar di kulit.",
+          "Airnya tenang... sekarang sentuh pelan.",
+          "Eksplorasi sensorik bikin kamu makin penasaran."
       ],
       "skills": [
           "sensorik",
@@ -395,9 +404,10 @@ export const ACTIVITIES: Activity[] = [
           "Dorong kembali ke arahmu atau biarkan ia mengejar."
       ],
       "parentScript": [
-          "Ini bolanya untuk kamu.",
-          "Ayo dorong kembali.",
-          "Bagus, Raka!"
+          "Bunda dorong bolanya menggelinding ke kamu ya.",
+          "Tangkap bolanya dengan dua tangan!",
+          "Ayo dorong kembali ke Bunda, bergantian.",
+          "Kerja sama kita berdua kompak sekali!"
       ],
       "skills": [
           "motorik-kasar",
@@ -433,9 +443,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil membuka dan menutup sendiri."
       ],
       "parentScript": [
-          "Buka!",
-          "Di dalam ada apa?",
-          "Tutup lagi, ya."
+          "Tarik tutupnya perlahan: satu, dua, buka!",
+          "Wah, di dalam kotak ada kejutan apa ya?",
+          "Sekarang kita pasang lagi tutupnya sampai pas.",
+          "Kamu tekun sekali mencari tahu isi di dalamnya."
       ],
       "skills": [
           "motorik-halus",
@@ -471,9 +482,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan ia membalas atau hanya mendengarkan."
       ],
       "parentScript": [
-          "Halo, halo!",
-          "Kamu dengar suara Ibu?",
-          "Ayo, bilang halo!"
+          "Halo, halo! Suara Bunda terdengar dari gelas?",
+          "Dekatkan gelasnya ke telingamu pelan-pelan.",
+          "Sekarang giliranmu bicara: katakan halo!",
+          "Seru sekali ya mengobrol lewat telepon kaleng."
       ],
       "skills": [
           "bahasa",
@@ -508,9 +520,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil melanjutkan sendiri."
       ],
       "parentScript": [
-          "Ini bola, taruh di sini.",
-          "Ini balok, taruh di sini.",
-          "Mana yang bola?"
+          "Ini benda yang bundar, kumpulkan di kotak ini.",
+          "Ini benda yang kotak, letakkan di wadah satunya.",
+          "Mana lagi yang bentuknya mirip? Coba cari!",
+          "Pintar sekali membedakan kelompok bentuknya."
       ],
       "skills": [
           "sebab-akibat",
@@ -546,9 +559,10 @@ export const ACTIVITIES: Activity[] = [
           "Bantu si kecil saat melewati, lalu ulangi."
       ],
       "parentScript": [
-          "Rendah! Merangkak dulu.",
-          "Lewat! Pintar sekali.",
-          "Sekali lagi, yuk!"
+          "Ada rintangan tali rendah di depanmu!",
+          "Tundukkan kepala, merangkak perlahan di bawahnya.",
+          "Berhasil lewat! Lincah sekali gerakanmu.",
+          "Tubuhmu makin tangkas dan pemberani!"
       ],
       "skills": [
           "motorik-kasar",
@@ -583,9 +597,10 @@ export const ACTIVITIES: Activity[] = [
           "Ajak si kecil menarik sendiri dan mengikut."
       ],
       "parentScript": [
-          "Kereta jalan!",
-          "Tarik, tarik!",
-          "Waduh, cepat sekali!"
+          "Kereta kain siap meluncur membawa boneka!",
+          "Pegang ujung kainnya, tarik maju perlahan.",
+          "Tarik, tarik... wah meluncur mulus di lantai!",
+          "Tenagamu kuat dan seimbang saat menarik."
       ],
       "skills": [
           "motorik-kasar",
@@ -620,9 +635,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil mengisi dan mengosongkan sendiri."
       ],
       "parentScript": [
-          "Masuk!",
-          "Satu lagi!",
-          "Kamu bisa, coba sendiri."
+          "Pegang satu benda kecil dengan ujung jari telunjuk dan jempol.",
+          "Arahkan ke mulut botol... cemplung, masuk!",
+          "Coba masukkan satu lagi sampai penuh.",
+          "Latihan pincer grasp yang sangat teliti!"
       ],
       "skills": [
           "motorik-halus",
@@ -654,9 +670,10 @@ export const ACTIVITIES: Activity[] = [
           "Ulangi hingga menemukan irama yang nyaman."
       ],
       "parentScript": [
-          "Tik-tik-tik, hujan kecil.",
-          "Coba pelan-pelan dulu.",
-          "Sekarang cepat! Hore!"
+          "Tik-tik-tik, bunyi rintik hujan pelan di telapak.",
+          "Sekarang rintiknya makin lebat: tepuk lebih cepat!",
+          "Hujannya reda... tenang dan hening kembali.",
+          "Irama gerakan tanganmu serasi sekali."
       ],
       "skills": [
           "bahasa",
@@ -693,9 +710,10 @@ export const ACTIVITIES: Activity[] = [
           "Biarkan si kecil menggerakkan tubuh untuk berbunyi."
       ],
       "parentScript": [
-          "Kreyeng!",
-          "Bunyi lagi, yuk!",
-          "Raka bisa sekali!"
+          "Goyangkan tanganmu pelan: kerincing!",
+          "Dengar bunyi gemerincing yang riang.",
+          "Ayo goyang tangan kanan, lalu tangan kiri.",
+          "Telingamu peka sekali menangkap sumber suara."
       ],
       "skills": [
           "sensorik",
@@ -730,9 +748,10 @@ export const ACTIVITIES: Activity[] = [
           "Sebutkan nama warnanya satu per satu."
       ],
       "parentScript": [
-          "Ini merah.",
-          "Sekarang biru!",
-          "Ayo, lihat ke sini."
+          "Lihat mainan ini, warnanya cerah sekali.",
+          "Ini warna merah, yang ini warna kuning terang.",
+          "Matamu mengikuti arah gerak mainannya ke kiri dan kanan.",
+          "Dunia penuh warna indah ciptaan Tuhan."
       ],
       "skills": [
           "sensorik",
@@ -766,9 +785,10 @@ export const ACTIVITIES: Activity[] = [
           "Puji saat ia berhasil menjangkau."
       ],
       "parentScript": [
-          "Ambil mainannya!",
-          "Hampir! Ayo!",
-          "Hei, berhasil!"
+          "Lihat mainan favoritmu ada di depan sana!",
+          "Ayo merangkak pelan-pelan, dorong dengan lututmu.",
+          "Hampir sampai... sedikit lagi terjangkau tangamu!",
+          "Alhamdulillah, tekadmu luar biasa pantang menyerah!"
       ],
       "skills": [
           "motorik-kasar",
