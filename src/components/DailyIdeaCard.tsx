@@ -27,43 +27,32 @@ export interface DailyIdea {
 interface DailyIdeaCardProps {
   cat: Category
   idea: DailyIdea | null
-  slot: CircadianSlotKey
   index: number
   onBrowse: () => void
   onManual: () => void
 }
 
-export const DailyIdeaCard = ({ cat, idea, slot, index, onBrowse, onManual }: DailyIdeaCardProps) => {
+export const DailyIdeaCard = ({ cat, idea, index, onBrowse, onManual }: DailyIdeaCardProps) => {
   const TileIcon = TILE_ICON[cat]
-  const slotLabel = CIRCADIAN_SLOT_META[SLOT_OF_CATEGORY[cat]].badge
-  const isNow = slot === SLOT_OF_CATEGORY[cat]
+  const slot = CIRCADIAN_SLOT_META[SLOT_OF_CATEGORY[cat]]
 
   return (
     <section
       data-testid={`daily-cat-${cat}`}
-      className="card card-enter overflow-hidden p-0"
+      className="card-enter border-t border-white pb-1 pt-2.5 first:border-t-0"
       style={{ animationDelay: `${index * 70}ms` }}
     >
-      <header className="flex min-h-[38px] items-center justify-between gap-2 px-3.5 pt-2.5">
-        <span className="min-w-0 truncate text-xs font-black tracking-wide text-ink/75">{slotLabel}</span>
-        <span className="flex h-5 shrink-0 items-center">
-          {isNow ? (
-            <span className="rounded-full border border-ink/15 bg-candy-yellow px-2 py-1 text-xs font-black leading-none text-ink">
-              Waktu Sekarang
-            </span>
-          ) : null}
-        </span>
-      </header>
+      <h3 className="truncate px-3.5 text-xs font-black tracking-wide text-ink/75">{slot.badge}</h3>
 
       {idea ? (
         <a
           href={idea.href}
           data-idea-open={cat}
-          className="flex min-h-[68px] items-center gap-2.5 px-3.5 py-2 transition-colors active:bg-cream-soft"
+          className="flex min-h-[68px] items-center gap-2.5 px-3.5 py-2 transition-colors active:bg-white/50"
         >
           <span
             aria-hidden="true"
-            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${CATEGORY_META[cat].tile}`}
+            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset ring-ink/10 ${CATEGORY_META[cat].tile}`}
           >
             <TileIcon className="h-8 w-8" />
           </span>
@@ -79,7 +68,7 @@ export const DailyIdeaCard = ({ cat, idea, slot, index, onBrowse, onManual }: Da
             </span>
           </span>
           <span
-            className={`shrink-0 rounded-full px-2 py-1 text-xs font-black leading-none ${
+            className={`shrink-0 rounded-full border border-ink/10 px-2 py-1 text-xs font-black leading-none ${
               idea.done ? 'bg-candy-mint text-pine-deep' : 'bg-candy-peach text-ink'
             }`}
           >
@@ -90,15 +79,17 @@ export const DailyIdeaCard = ({ cat, idea, slot, index, onBrowse, onManual }: Da
           </span>
         </a>
       ) : (
-        <p className="px-3.5 pb-3 pt-1 text-xs font-bold text-ink/80">Belum ada saran untuk slot waktu ini hari ini.</p>
+        <p className="px-3.5 pb-3 pt-1.5 text-xs font-bold text-ink/80">
+          Belum ada saran untuk waktu {slot.label.toLowerCase()} hari ini.
+        </p>
       )}
 
-      <div className="mt-1 border-t border-border-subtle">
+      <div className="mt-1 border-t border-white/70">
         <a
           href="#/library"
           data-cari-ide={cat}
           onClick={onBrowse}
-          className="flex min-h-[44px] items-center gap-2.5 px-3.5 text-sm font-extrabold text-ink transition-colors active:bg-cream-soft"
+          className="flex min-h-[44px] items-center gap-2.5 px-3.5 text-sm font-extrabold text-ink transition-colors active:bg-white/50"
         >
           <span aria-hidden="true" className="shrink-0">
             <Cari className="h-6 w-6" />
@@ -113,7 +104,7 @@ export const DailyIdeaCard = ({ cat, idea, slot, index, onBrowse, onManual }: Da
           type="button"
           data-catat-lain={cat}
           onClick={onManual}
-          className="flex min-h-[44px] w-full items-center gap-2.5 px-3.5 text-left text-sm font-extrabold text-ink transition-colors active:bg-cream-soft"
+          className="flex min-h-[44px] w-full items-center gap-2.5 px-3.5 text-left text-sm font-extrabold text-ink transition-colors active:bg-white/50"
         >
           <span aria-hidden="true" className="shrink-0">
             <Kertas className="h-6 w-6" />

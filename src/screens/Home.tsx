@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { Btn, Card } from '../components/Ui'
-import { DailyIdeaCard } from '../components/DailyIdeaCard'
+import { DailyIdeaCard, type DailyIdea } from '../components/DailyIdeaCard'
 import { CentangBulatan, Chevron, Kamera, ParentChild, WajahSedih } from '../components/icons'
 import { ACTIVITIES, ACTIVITY_EMOJI, SKILL_META, eligibleActivities, type Category } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
@@ -18,6 +18,8 @@ import { ChildModal } from '../components/ChildModal'
 import { ManualModal } from '../components/ManualModal'
 import { SosModal } from '../components/SosModal'
 import { bucketForMonths } from '../lib/child'
+
+const SLOT_ORDER: Category[] = ['belajar', 'bermain', 'mandiri']
 
 const todayPool = (isPro: boolean, dateIso: string): { pool: Activity[]; relaxed: boolean; constrained: boolean } => {
   const active = getActiveChildren()
@@ -213,7 +215,6 @@ export const Home = () => {
   }
 
   const doneCount = (['bermain', 'belajar', 'mandiri'] as const).filter(isCategoryDone).length
-  const currentSlot = slot
   const ageBuckets = active.map((c) => childBucket(c, isoNow)).filter((b): b is Bucket => !!b)
   const ageLine = [...new Set(ageBuckets.map((b) => bucketLabel(b)))].join(', ')
 
@@ -231,6 +232,34 @@ export const Home = () => {
   const bankTops: Record<'belajar' | 'mandiri', BankActivity | null> = {
     belajar: todayBank('belajar'),
     mandiri: todayBank('mandiri')
+  }
+
+  const dailyIdeas: Record<Category, DailyIdea | null> = {
+    bermain: featured
+      ? {
+          href: `#/activity/${featured.id}`,
+          title: featured.title,
+          meta: metaLine(featured),
+          emoji: ACTIVITY_EMOJI[featured.id],
+          done: doneIds.has(featured.id)
+        }
+      : null,
+    belajar: bankTops.belajar
+      ? {
+          href: `#/activity/${bankTops.belajar.id}`,
+          title: bankTops.belajar.title,
+          meta: bankTops.belajar.guide,
+          done: doneIds.has(bankTops.belajar.id)
+        }
+      : null,
+    mandiri: bankTops.mandiri
+      ? {
+          href: `#/activity/${bankTops.mandiri.id}`,
+          title: bankTops.mandiri.title,
+          meta: bankTops.mandiri.guide,
+          done: doneIds.has(bankTops.mandiri.id)
+        }
+      : null
   }
 
   const presetLibraryBucket = () => {
@@ -339,83 +368,53 @@ export const Home = () => {
           </p>
         ) : null}
 
-        <div className="rounded-3xl bg-sage-soft px-4 py-3.5">
-          <div className="flex items-start gap-3">
-            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white">
-              <CentangBulatan className="h-6 w-6" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <h2 className="text-base font-black leading-tight text-ink">Aktivitas Hari Ini</h2>
-              {ageLine || byDefaults ? (
-                <div className="mt-1.5 flex flex-wrap gap-1.5">
-                  {ageLine ? <span className="chip">{ageLine}</span> : null}
-                  {byDefaults ? <span className="chip bg-candy-lime">Sesuai bawaan si kecil</span> : null}
-                </div>
-              ) : null}
+        <div data-testid="daily-unit" className="overflow-hidden rounded-3xl bg-sage-soft">
+          <div className="px-4 pt-3.5">
+            <div className="flex items-start gap-3">
+              <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white">
+                <CentangBulatan className="h-6 w-6" />
+              </span>
+              <div className="min-w-0 flex-1">
+                <h2 className="text-base font-black leading-tight text-ink">Aktivitas Hari Ini</h2>
+                {ageLine || byDefaults ? (
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {ageLine ? <span className="chip">{ageLine}</span> : null}
+                    {byDefaults ? <span className="chip bg-candy-lime">Sesuai bawaan si kecil</span> : null}
+                  </div>
+                ) : null}
+              </div>
+            </div>
+            <div
+              data-testid="daily-progress"
+              role="img"
+              aria-label={`${doneCount} dari 3 aktivitas selesai`}
+              className="mt-3 flex items-center justify-between gap-2.5 border-t border-white pt-2.5"
+            >
+              <p className="min-w-0 truncate text-xs font-black text-ink/80">{doneCount} dari 3 aktivitas selesai</p>
+              <span className="flex shrink-0 items-center gap-2" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <span
+                    key={i}
+                    data-titik={i}
+                    className={`h-3.5 w-3.5 rounded-full transition-colors ${i < doneCount ? 'bg-pine' : 'bg-ink/15'}`}
+                  />
+                ))}
+              </span>
             </div>
           </div>
-          <div
-            data-testid="daily-progress"
-            role="img"
-            aria-label={`${doneCount} dari 3 aktivitas selesai`}
-            className="mt-3 flex items-center justify-between gap-2.5 border-t border-white pt-2.5"
-          >
-            <p className="min-w-0 truncate text-xs font-black text-ink/80">{doneCount} dari 3 aktivitas selesai</p>
-            <span className="flex shrink-0 items-center gap-2" aria-hidden="true">
-              {[0, 1, 2].map((i) => (
-                <span
-                  key={i}
-                  data-titik={i}
-                  className={`h-3.5 w-3.5 rounded-full transition-colors ${i < doneCount ? 'bg-pine' : 'bg-ink/15'}`}
-                />
-              ))}
-            </span>
-          </div>
-        </div>
 
-        <div className="mt-2.5 space-y-2.5">
-          <DailyIdeaCard
-            cat="bermain"
-            index={0}
-            slot={currentSlot}
-            idea={
-              featured
-                ? {
-                    href: `#/activity/${featured.id}`,
-                    title: featured.title,
-                    meta: metaLine(featured),
-                    emoji: ACTIVITY_EMOJI[featured.id],
-                    done: doneIds.has(featured.id)
-                  }
-                : null
-            }
-            onBrowse={() => presetLibraryCategory('bermain')}
-            onManual={() => setManualOpen({ open: true, category: 'bermain' })}
-          />
-
-          {(['belajar', 'mandiri'] as const).map((cat, i) => {
-            const bank = bankTops[cat]
-            return (
+          <div className="mt-3 pb-2">
+            {SLOT_ORDER.map((cat, i) => (
               <DailyIdeaCard
                 key={cat}
                 cat={cat}
-                index={i + 1}
-                slot={currentSlot}
-                idea={
-                  bank
-                    ? {
-                        href: `#/activity/${bank.id}`,
-                        title: bank.title,
-                        meta: bank.guide,
-                        done: doneIds.has(bank.id)
-                      }
-                    : null
-                }
+                index={i}
+                idea={dailyIdeas[cat]}
                 onBrowse={() => presetLibraryCategory(cat)}
                 onManual={() => setManualOpen({ open: true, category: cat })}
               />
-            )
-          })}
+            ))}
+          </div>
         </div>
 
         <a

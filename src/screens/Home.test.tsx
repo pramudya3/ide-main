@@ -155,14 +155,16 @@ describe('Home', () => {
     expect(card.contains(judul[0])).toBe(true)
   })
 
-  it('kartu sapaan memuat konteks anak di bawah judul hari ini', () => {
+  it('kartu sapaan hanya memuat sapaan, tanggal, dan judul hari ini', () => {
     const host = renderScreen(<Home />)
     const card = host.querySelector('[data-testid="greeting-card"]') as HTMLElement
     expect(card.textContent).toContain(greetingForHour(new Date().getHours()))
     expect(card.textContent).toContain(', Bunda!')
-    expect(card.textContent).toContain('Aktivitas untuk si kecil')
-    expect(card.textContent).toContain('Raka · Umur')
+    expect(card.textContent).toContain('Stimulasi apa hari ini?')
     expect(card.textContent?.match(/Stimulasi apa hari ini\?/g)).toHaveLength(1)
+    expect(card.textContent).not.toContain('Aktivitas untuk si kecil')
+    expect(card.textContent).not.toContain('Umur')
+    expect(card.textContent).not.toContain('Raka')
   })
 
   it('kartu sapaan memakai logo dan tidak lagi memakai avatar inisial', () => {
@@ -183,6 +185,45 @@ describe('Home', () => {
     clickOn(tambahBtn!)
     expect(host.textContent).toContain('Tambah Profil Anak')
     expect(host.querySelector('#child-modal-name')).not.toBeNull()
+  })
+})
+
+describe('siapa yang main', () => {
+  it('tetap muncul saat hanya ada satu anak', () => {
+    const host = renderScreen(<Home />)
+    const section = host.querySelector('[data-testid="siapa-yang-main"]')!
+    expect(section.textContent).toContain('Siapa yang main?')
+    expect(section.textContent).toContain('Raka')
+  })
+
+  it('section ini satu-satunya tempat nama anak di beranda', () => {
+    const host = renderScreen(<Home />)
+    const card = host.querySelector('[data-testid="greeting-card"]')!
+    expect(card.textContent).not.toContain('Raka')
+    expect(host.querySelectorAll('[data-testid="siapa-yang-main"]')).toHaveLength(1)
+  })
+
+  it('anak tunggal tampil sebagai status, bukan tombol yang tidak melakukan apa pun', () => {
+    const host = renderScreen(<Home />)
+    const section = host.querySelector('[data-testid="siapa-yang-main"]')!
+    expect(section.querySelectorAll('button')).toHaveLength(0)
+    const chip = section.querySelector('[data-child]')!
+    expect(chip.tagName).toBe('SPAN')
+    expect(chip.className).toContain('is-selected')
+  })
+
+  it('dua anak memakai tombol pilihan yang bisa digantian', () => {
+    addChild({ name: 'Dinda', bucket: '6-9' })
+    const host = renderScreen(<Home />)
+    const section = host.querySelector('[data-testid="siapa-yang-main"]')!
+    const buttons = [...section.querySelectorAll('button')]
+    expect(buttons).toHaveLength(2)
+    const raka = buttons.find((b) => b.textContent === 'Raka')!
+    const dinda = buttons.find((b) => b.textContent === 'Dinda')!
+    expect(raka.className).toContain('is-selected')
+    expect(dinda.className).not.toContain('is-selected')
+    clickOn(dinda)
+    expect(host.textContent).toContain('Main bersama')
   })
 })
 
@@ -257,13 +298,13 @@ describe('dasbor 3 kategori', () => {
     expect(sessionStorage.getItem('library_category_preset')).toBe('bermain')
   })
 
-  it('tiga kartu kategori punya anatomi kontrol yang sama persis', () => {
+  it('tiga sub bagian punya anatomi kontrol yang sama persis', () => {
     const host = renderScreen(<Home />)
     const mask = (s: string | null) => (s ?? '').replace(/bermain|belajar|kemandirian|\bmain\b/gi, 'KAT')
     const shape = (cat: string) => {
       const row = host.querySelector(`[data-testid="daily-cat-${cat}"]`)!
       return {
-        slot: mask(row.querySelector('header > span')?.textContent?.trim() ?? ''),
+        slot: mask(row.querySelector('h3')?.textContent?.trim() ?? ''),
         idea: row.querySelectorAll('[data-idea-open]').length,
         controls: [...row.querySelectorAll('[data-cari-ide], [data-catat-lain]')].map((el) =>
           mask(el.textContent?.trim() ?? '')
@@ -274,11 +315,12 @@ describe('dasbor 3 kategori', () => {
       }
     }
     const bermain = shape('bermain')
-    expect(bermain.slot).toBe('Siang/Sore · KAT')
+    expect(bermain.slot).toBe('Direkomendasikan siang/sore · KAT')
     for (const cat of ['belajar', 'mandiri']) {
       const lain = shape(cat)
       expect(lain.idea).toBe(bermain.idea)
       expect(lain.slot.endsWith(' · KAT')).toBe(true)
+      expect(lain.slot.startsWith('Direkomendasikan ')).toBe(true)
       expect(lain.labels).toEqual(['browse', 'manual'])
       expect(lain.controls).toEqual(bermain.controls)
     }
@@ -319,12 +361,41 @@ describe('dasbor 3 kategori', () => {
     expect(host.textContent).not.toContain('Bebas Screen Time')
     expect(host.textContent).not.toContain('Hebat sekali, Bunda! Seluruh aktivitas')
   })
-  it('menampilkan tag sirkadian pada setiap kartu kategori', () => {
+  it('menampilkan label waktu rekomendasi pada setiap sub bagian', () => {
     setProStatus(true)
     const host = renderScreen(<Home />)
-    expect(host.textContent).toContain('Pagi · Belajar')
-    expect(host.textContent).toContain('Siang/Sore · Bermain')
-    expect(host.textContent).toContain('Malam · Kemandirian')
+    expect(host.textContent).toContain('Direkomendasikan pagi · Belajar')
+    expect(host.textContent).toContain('Direkomendasikan siang/sore · Bermain')
+    expect(host.textContent).toContain('Direkomendasikan malam · Kemandirian')
+    expect(host.textContent).not.toContain('Pagi · Belajar')
+  })
+
+  it('plat dan tiga sub bagian menyatu dalam satu blok hijau', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    const unit = host.querySelector('[data-testid="daily-unit"]')!
+    expect(unit.className).toContain('bg-sage-soft')
+    expect(unit.className).toContain('overflow-hidden')
+    expect(unit.querySelector('h2')?.textContent).toBe('Aktivitas Hari Ini')
+
+    const cats = [...unit.querySelectorAll('[data-testid^="daily-cat-"]')].map((el) =>
+      (el.getAttribute('data-testid') ?? '').replace('daily-cat-', '')
+    )
+    expect(cats).toEqual(['belajar', 'bermain', 'mandiri'])
+    for (const cat of cats) {
+      const sub = unit.querySelector(`[data-testid="daily-cat-${cat}"]`)!
+      expect(sub.className).not.toContain('bg-white')
+      expect(sub.className).toContain('border-white')
+      expect(sub.className.includes('rounded-3xl')).toBe(false)
+    }
+  })
+
+  it('tidak ada pil kuning Waktu Sekarang di dalam blok', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    const unit = host.querySelector('[data-testid="daily-unit"]')!
+    expect(host.textContent).not.toContain('Waktu Sekarang')
+    expect(unit.querySelector('.bg-candy-yellow')).toBeNull()
   })
 })
 
@@ -369,7 +440,7 @@ describe('main bersama', () => {  it('memilih dua anak menampilkan badge bersama
     const rakaId = getChildren()[0].id
     sessionStorage.setItem(`home_override_idea_${isoToday()}_${rakaId}`, 'masuk-keluar')
     const host = renderScreen(<Home />)
-    const shown = () => host.querySelector('#idea-slot a[href^="#/activity/"]')?.getAttribute('href')
+    const shown = () => host.querySelector('#idea-slot [data-idea-open="bermain"]')?.getAttribute('href')
     expect(shown()).toBe('#/activity/masuk-keluar')
     const dinda = [...host.querySelectorAll('button')].find((b) => b.textContent === 'Dinda')!
     clickOn(dinda)

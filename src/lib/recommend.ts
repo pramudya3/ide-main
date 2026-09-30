@@ -114,19 +114,19 @@ export const CIRCADIAN_SLOT_META = {
     label: 'Pagi',
     category: 'belajar' as const,
     focus: 'Belajar',
-    badge: 'Pagi · Belajar'
+    badge: 'Direkomendasikan pagi · Belajar'
   },
   siang_sore: {
     label: 'Siang/Sore',
     category: 'bermain' as const,
     focus: 'Bermain',
-    badge: 'Siang/Sore · Bermain'
+    badge: 'Direkomendasikan siang/sore · Bermain'
   },
   malam: {
     label: 'Malam',
     category: 'mandiri' as const,
     focus: 'Kemandirian',
-    badge: 'Malam · Kemandirian'
+    badge: 'Direkomendasikan malam · Kemandirian'
   }
 } as const
 
