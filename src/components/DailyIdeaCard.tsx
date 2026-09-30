@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { Bola, Buku, Cari, Chevron, Kertas, ParentChild } from './icons'
+import { Bola, Buku, Cari, Chevron, ParentChild } from './icons'
 import type { IconProps } from './icons'
 import { CATEGORY_META, type Category } from '../data/activities'
 import { CIRCADIAN_SLOT_META, type CircadianSlotKey } from '../lib/recommend'
@@ -29,10 +29,9 @@ interface DailyIdeaCardProps {
   idea: DailyIdea | null
   index: number
   onBrowse: () => void
-  onManual: () => void
 }
 
-export const DailyIdeaCard = ({ cat, idea, index, onBrowse, onManual }: DailyIdeaCardProps) => {
+export const DailyIdeaCard = ({ cat, idea, index, onBrowse }: DailyIdeaCardProps) => {
   const TileIcon = TILE_ICON[cat]
   const meta = CATEGORY_META[cat]
   const slot = CIRCADIAN_SLOT_META[SLOT_OF_CATEGORY[cat]]
@@ -61,7 +60,9 @@ export const DailyIdeaCard = ({ cat, idea, index, onBrowse, onManual }: DailyIde
             <TileIcon className="h-8 w-8" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-base font-black leading-snug text-ink">{idea.title}</span>
+            <span data-judul-ide className="block text-base font-black leading-snug text-ink line-clamp-2">
+              {idea.title}
+            </span>
             <span className="mt-1 flex items-center gap-1.5 text-xs font-bold leading-tight text-ink/80">
               {idea.emoji ? (
                 <span aria-hidden="true" className="shrink-0 text-sm leading-none">
@@ -104,18 +105,6 @@ export const DailyIdeaCard = ({ cat, idea, index, onBrowse, onManual }: DailyIde
             <Chevron className="h-4 w-4" flip />
           </span>
         </a>
-
-        <button
-          type="button"
-          data-catat-lain={cat}
-          onClick={onManual}
-          className="flex min-h-[44px] w-full items-center gap-2.5 px-3.5 text-left text-sm font-extrabold text-ink transition-colors active:bg-white/50"
-        >
-          <span aria-hidden="true" className="shrink-0">
-            <Kertas className="h-6 w-6" />
-          </span>
-          <span className="min-w-0 flex-1 truncate">Catat aktivitas lain</span>
-        </button>
       </div>
     </section>
   )

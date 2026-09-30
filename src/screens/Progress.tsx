@@ -91,16 +91,21 @@ const WeekStrip = ({
             key={d.iso}
             type="button"
             data-date={d.iso}
+            data-done={isDone}
             disabled={future}
             aria-current={selected ? 'date' : undefined}
             aria-label={dateAria(d.iso)}
             onClick={() => onSelect(d.iso)}
-            className="rounded-2xl px-1 py-1 min-h-[44px] shrink-0 min-w-[44px] disabled:opacity-40"
+            className={`rounded-2xl px-1 py-1 min-h-[44px] shrink-0 min-w-[44px] disabled:opacity-40${isDone ? ' bg-candy-mint' : ''}`}
           >
             <span className="flex flex-col items-center gap-1.5">
               <span className="text-[10px] font-bold text-ink/70">{d.dayName}</span>
-              <span className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-black ${selected ? 'bg-pine text-white' : isDone ? 'bg-candy-mint text-ink' : 'text-ink/70'}`}>
-                {selected || !isDone ? d.iso.slice(8, 10).replace(/^0/, '') : '✓'}
+              <span
+                className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-black ${
+                  selected ? 'bg-pine text-white' : isDone ? 'text-ink' : 'text-ink/70'
+                }`}
+              >
+                {d.iso.slice(8, 10).replace(/^0/, '')}
               </span>
             </span>
           </button>
@@ -289,7 +294,9 @@ export const Progress = () => {
                     </span>
                     <div className="flex-1 min-w-0">
                       <p className={`text-[11px] font-black ${a.meta.text}`}>{a.meta.label}</p>
-                      <p className="text-sm font-black text-ink leading-snug truncate">{a.title}</p>
+                      <p data-judul-jurnal className="text-sm font-black text-ink leading-snug line-clamp-2">
+                        {a.title}
+                      </p>
                       <p className="text-xs font-bold text-ink/60 mt-0.5 truncate">{a.sub} · Selesai{dailyMoods.get(a.key) ? ` · ${dailyMoods.get(a.key)}` : ''}</p>
                       {dailyNotes.get(a.key) ? <p className="mt-0.5 truncate text-xs font-bold text-ink/60">{dailyNotes.get(a.key)}</p> : null}
                     </div>

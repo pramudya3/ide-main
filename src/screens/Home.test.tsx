@@ -34,13 +34,25 @@ describe('Home', () => {
     expect(sessionStorage.getItem('library_category_preset')).toBe('mandiri')
   })
 
-  it('tombol catat aktivitas lain membuka modal manual sesuai kategori', () => {
+  it('beranda tidak lagi punya baris catat aktivitas lain', () => {
     const host = renderScreen(<Home />)
-    expect(host.textContent).toContain('Catat aktivitas lain')
-    clickOn(host.querySelector('[data-catat-lain="belajar"]')!)
-    expect(host.textContent).toContain('Tambah Aktivitas')
-    expect(host.textContent).toContain('Membaca buku')
-    expect(host.textContent).not.toContain('Merapikan mainan')
+    expect(host.textContent).not.toContain('Catat aktivitas lain')
+    expect(host.querySelector('[data-catat-lain]')).toBeNull()
+    expect(host.textContent).not.toContain('Tambah Aktivitas')
+  })
+
+  it('kategori tetap punya aksi cari ide lain setelah catat manual dihapus', () => {
+    const host = renderScreen(<Home />)
+    for (const cat of ['bermain', 'belajar', 'mandiri']) {
+      expect(host.querySelector(`[data-cari-ide="${cat}"]`)).not.toBeNull()
+    }
+  })
+
+  it('judul activity pada kartu boleh dua baris', () => {
+    const host = renderScreen(<Home />)
+    const judul = host.querySelector('[data-idea-open] [data-judul-ide]')!
+    expect(judul.className).toContain('line-clamp-2')
+    expect(judul.className).not.toContain('truncate')
   })
 
   it('tidak ada tombol Ide lain pada dasbor', () => {
@@ -104,7 +116,7 @@ describe('Home', () => {
     expect(host.textContent).not.toContain('Sudah selesai hari ini')
     expect(kartu.querySelector('[data-check]')).toBeNull()
     expect(kartu.querySelector('[data-cari-ide="belajar"]')).not.toBeNull()
-    expect(kartu.querySelector('[data-catat-lain="belajar"]')).not.toBeNull()
+    expect(kartu.querySelector('[data-catat-lain]')).toBeNull()
   })
 
   it('baris cari ide lain tidak menampilkan range umur', () => {
@@ -277,12 +289,12 @@ describe('dasbor 3 kategori', () => {
     expect(row.querySelector('[data-manual-open]')).toBeNull()
     expect(host.textContent).not.toContain('Catatanmu')
   })
-  it('entri manual tetap bisa dicatat ulang lewat tombol catat aktivitas lain', async () => {
+  it('entri manual lama tidak muncul lagi dan tidak bisa dicatat ulang dari beranda', async () => {
     const { addPlayRecord } = await import('../store/store')
     addPlayRecord('manual:belajar-membaca-buku', { source: 'manual', category: 'belajar', title: 'Membaca buku' })
     const host = renderScreen(<Home />)
-    clickOn(host.querySelector('[data-catat-lain="belajar"]')!)
-    expect(host.textContent).toContain('Tambah Aktivitas')
+    expect(host.textContent).not.toContain('Catat aktivitas lain')
+    expect(host.querySelector('[data-catat-lain]')).toBeNull()
   })
 
   it('kontrol tandai selesai tidak muncul walau kategori punya entri manual', async () => {
@@ -313,12 +325,8 @@ describe('dasbor 3 kategori', () => {
       return {
         slot: mask(row.querySelector('h3')?.textContent?.trim() ?? ''),
         idea: row.querySelectorAll('[data-idea-open]').length,
-        controls: [...row.querySelectorAll('[data-cari-ide], [data-catat-lain]')].map((el) =>
-          mask(el.textContent?.trim() ?? '')
-        ),
-        labels: [...row.querySelectorAll('[data-cari-ide], [data-catat-lain]')].map((el) =>
-          el.getAttribute('data-cari-ide') !== null ? 'browse' : 'manual'
-        )
+        controls: [...row.querySelectorAll('[data-cari-ide]')].map((el) => mask(el.textContent?.trim() ?? '')),
+        labels: [...row.querySelectorAll('[data-cari-ide]')].map(() => 'browse')
       }
     }
     const bermain = shape('bermain')
@@ -328,13 +336,12 @@ describe('dasbor 3 kategori', () => {
       expect(lain.idea).toBe(bermain.idea)
       expect(lain.slot.endsWith(' · KAT')).toBe(true)
       expect(lain.slot.startsWith('Direkomendasikan ')).toBe(true)
-      expect(lain.labels).toEqual(['browse', 'manual'])
+      expect(lain.labels).toEqual(['browse'])
       expect(lain.controls).toEqual(bermain.controls)
     }
     expect(bermain.controls[0]).toContain('Cari ide lain')
-    expect(bermain.controls[1]).toContain('Catat aktivitas lain')
     expect(host.querySelectorAll('[data-cari-ide]')).toHaveLength(3)
-    expect(host.querySelectorAll('[data-catat-lain]')).toHaveLength(3)
+    expect(host.querySelectorAll('[data-catat-lain]')).toHaveLength(0)
     expect(host.querySelectorAll('[data-check]')).toHaveLength(0)
   })
 

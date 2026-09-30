@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { Done } from './Done';
 import { Home } from './Home';
 import { getHistory, addChild, addPlayRecord, storeReady, resetStore, isoToday, setProStatus } from '../store/store';
-import { clickOn, renderScreen } from '../test/render';
+import { clickOn, renderScreen, typeInto } from '../test/render';
 
 beforeEach(async () => {
   document.body.innerHTML = '';
@@ -16,6 +16,36 @@ describe('Done', () => {
     const host = renderScreen(<Done id="masuk-keluar" />);
     expect(host.textContent).toContain('Selesai bermain!');
     expect(host.textContent).toContain('Simpan catatan');
+  });
+
+  it('catatan orang tua tersimpan dan bersifat opsional', () => {
+    const host = renderScreen(<Done id="masuk-keluar" />);
+    const catatan = host.querySelector<HTMLTextAreaElement>('#done-note')!;
+    expect(catatan).not.toBeNull();
+    typeInto(catatan, 'Suka menyusun balok sendiri hari ini');
+    clickOn(host.querySelector('[data-mood="tertarik"]')!);
+    const saveBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Simpan catatan'));
+    clickOn(saveBtn!);
+    expect(getHistory()[0].note).toBe('Suka menyusun balok sendiri hari ini');
+    expect(getHistory()[0].mood).toBe('tertarik');
+  });
+
+  it('catatan kosong tidak menghalangi penyimpanan', () => {
+    const host = renderScreen(<Done id="masuk-keluar" />);
+    clickOn(host.querySelector('[data-mood="biasa"]')!);
+    const saveBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Simpan catatan'));
+    clickOn(saveBtn!);
+    const rec = getHistory()[0];
+    expect(rec.mood).toBe('biasa');
+    expect(rec.note ?? '').toBe('');
+  });
+
+  it('lewati catatan tetap menyimpan catatan yang diketik', () => {
+    const host = renderScreen(<Done id="masuk-keluar" />);
+    typeInto(host.querySelector<HTMLTextAreaElement>('#done-note')!, 'Masuk pelan-pelan hari ini');
+    const skipBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Lewati'));
+    clickOn(skipBtn!);
+    expect(getHistory()[0].note).toBe('Masuk pelan-pelan hari ini');
   });
 
   it('id tak dikenal tidak render apa-apa', () => {

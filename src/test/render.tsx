@@ -17,8 +17,9 @@ export const renderScreen = (el: ReactElement): HTMLElement => {
   return host
 }
 
-export const typeInto = (input: HTMLInputElement, value: string): void => {
-  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set
+export const typeInto = (input: HTMLInputElement | HTMLTextAreaElement, value: string): void => {
+  const proto = input instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype
+  const setter = Object.getOwnPropertyDescriptor(proto, 'value')?.set
   act(() => {
     if (setter) setter.call(input, value)
     else input.value = value

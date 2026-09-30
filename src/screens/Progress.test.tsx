@@ -28,12 +28,13 @@ describe('Progress screen', () => {
     const selBtn = host.querySelector('[data-date="2026-09-22"]')
     const kamBtn = host.querySelector('[data-date="2026-09-24"]')
 
-    expect(senBtn?.textContent).not.toContain('✓')
-    expect(kamBtn?.textContent).not.toContain('✓')
+    expect(senBtn?.textContent).toContain('21')
+    expect(kamBtn?.textContent).toContain('24')
     expect(selBtn?.getAttribute('aria-current')).toBe('date')
+    expect(selBtn?.textContent).toContain('22')
 
     clickOn(senBtn!)
-    expect(selBtn?.textContent).toContain('✓')
+    expect(selBtn?.textContent).toContain('22')
 
     vi.useRealTimers()
   })
@@ -53,7 +54,7 @@ describe('Progress screen', () => {
     const selBtn = host.querySelector('[data-date="2026-09-22"]')
     expect(selBtn?.getAttribute('aria-current')).toBe('date')
     clickOn(host.querySelector('[data-date="2026-09-21"]')!)
-    expect(selBtn?.textContent).toContain('✓')
+    expect(selBtn?.textContent).toContain('22')
 
     vi.useRealTimers()
   })
@@ -164,6 +165,37 @@ describe('Progress screen', () => {
       expect(btn.className).toContain('p-0')
       expect(btn.querySelector('svg')).not.toBeNull()
     }
+  })
+
+  it('tanggal yang punya progres tetap menampilkan angka, tidak centang', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-09-28T10:00:00.000Z'))
+
+    addPlayRecord('masuk-keluar')
+    const host = renderScreen(<Progress />)
+    clickOn(host.querySelector('[data-date="2026-09-28"]')!)
+
+    const strip = host.querySelector('[data-testid="journal-date-strip"]')!
+    for (const btn of [...strip.querySelectorAll('[data-date]')]) {
+      const teks = btn.textContent ?? ''
+      expect(teks).not.toContain('✓')
+      expect(teks).toMatch(/\d/)
+    }
+    const punya = host.querySelector('[data-date="2026-09-28"]')!
+    expect(punya.textContent).toContain('28')
+    expect(punya.className).toContain('bg-candy-mint')
+
+    vi.useRealTimers()
+  })
+
+  it('judul aktivitas di jurnal boleh dua baris', () => {
+    addPlayRecord('masuk-keluar')
+    const host = renderScreen(<Progress />)
+    clickOn(host.querySelector('[data-testid="tab-aktivitas"]')!)
+    const judul = host.querySelector('[data-judul-jurnal]')
+    expect(judul).not.toBeNull()
+    expect(judul!.className).toContain('line-clamp-2')
+    expect(judul!.className).not.toContain('truncate')
   })
 
   it('tab perkembangan memakai penanggal yang sama dan bisa pindah minggu', () => {

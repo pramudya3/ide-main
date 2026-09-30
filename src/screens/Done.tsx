@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AppShell } from '../components/AppShell'
 import { ACTIVITIES, ACTIVITY_EMOJI } from '../data/activities'
 import { findBankActivity } from '../data/bankActivities'
@@ -24,6 +24,7 @@ const BEHAVIORS = [
 export const Done = ({ id }: { id: string }) => {
   const [mood, setMood] = useState<string | null>(null)
   const [behaviors, setBehaviors] = useState<string[]>([])
+  const noteRef = useRef<HTMLTextAreaElement>(null)
 
   const bank = findBankActivity(id)
   const activity = ACTIVITIES.find((a) => a.id === id) ?? (bank ? {
@@ -44,9 +45,11 @@ export const Done = ({ id }: { id: string }) => {
     try {
       autoRecorded = sessionStorage.getItem('auto_recorded_play') === `${activity.id}|${isoToday()}`
     } catch {}
+    const note = noteRef.current?.value.trim() ?? ''
     const payload = {
       ...(bank ? { source: 'bank' as const, category: bank.category, title: bank.title } : {}),
-      ...(extras ?? {})
+      ...(extras ?? {}),
+      ...(note ? { note } : {})
     }
     if (autoRecorded) {
       try {
@@ -128,6 +131,18 @@ export const Done = ({ id }: { id: string }) => {
               </button>
             ))}
           </div>
+        </div>
+
+        <div className="mt-5">
+          <p className="text-xs font-black uppercase tracking-wide text-ink/50 mb-2">Catatan untukmu · opsional</p>
+          <textarea
+            ref={noteRef}
+            id="done-note"
+            rows={3}
+            maxLength={280}
+            placeholder="Misalnya: petugas balok duluan, lalu excited minta main lagi..."
+            className="input"
+          />
         </div>
 
         <div className="mt-6 flex flex-col gap-2.5">

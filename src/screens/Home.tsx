@@ -16,7 +16,6 @@ import { useActiveChildren, useChildren, useDayPhoto, useHistory, useIsPro } fro
 import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
-import { ManualModal } from '../components/ManualModal'
 import { SosModal } from '../components/SosModal'
 import { bucketForMonths } from '../lib/child'
 
@@ -142,7 +141,6 @@ export const Home = () => {
   }, [isPro])
 
   const [childModalOpen, setChildModalOpen] = useState(false)
-  const [manualOpen, setManualOpen] = useState<{ open: boolean; category: Category | null }>({ open: false, category: null })
   const homeIso = dateIso
   const [photoChildId, setPhotoChildId] = useState<string | null>(null)
   const photoOwner = photoChildId ?? active[0]?.id ?? ''
@@ -390,7 +388,6 @@ export const Home = () => {
                 index={i}
                 idea={dailyIdeas[cat]}
                 onBrowse={() => presetLibraryCategory(cat)}
-                onManual={() => setManualOpen({ open: true, category: cat })}
               />
             ))}
           </div>
@@ -526,11 +523,6 @@ export const Home = () => {
         onClose={() => setInstallOpen(false)}
       />
       <SosModal open={sosOpen} onClose={() => setSosOpen(false)} />
-      <ManualModal
-        open={manualOpen.open}
-        category={manualOpen.category}
-        onClose={() => setManualOpen({ open: false, category: null })}
-      />
       <ChildModal
         open={childModalOpen}
         child={null}
