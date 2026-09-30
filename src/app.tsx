@@ -44,6 +44,10 @@ export default function App() {
     if (next) replace(`#/${next}`)
   }, [ready, authLoading, child, route])
 
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
+  }, [route.name, route.id])
+
   if (!ready || authLoading) {
     return (
       <AppShell active={tabFor(route.name)} hideNav={route.name === 'onboarding'}>
