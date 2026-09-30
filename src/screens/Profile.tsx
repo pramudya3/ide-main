@@ -399,7 +399,7 @@ export const Profile = () => {
                 {isPro ? 'Versi Pro Aktif' : 'Versi Uji Coba (Gratis)'}
               </p>
               <p className="text-xs font-bold text-ink/60 mt-0.5">
-                {isPro ? `Semua ${allLibraryActivities().length} ide bermain terbuka` : '12 ide pembuka gratis + 3 ide harian'}
+                {isPro ? `Semua ${allLibraryActivities().length} ide bermain terbuka` : '12 ide pembuka gratis, siap hari ini'}
               </p>
             </div>
           </div>

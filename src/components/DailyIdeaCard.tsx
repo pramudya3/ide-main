@@ -81,7 +81,7 @@ export const DailyIdeaCard = ({ cat, idea, index, onBrowse }: DailyIdeaCardProps
         </a>
       ) : (
         <p className="px-3.5 pb-3 pt-1.5 text-xs font-bold text-ink/80">
-          Belum ada saran untuk waktu {slot.label.toLowerCase()} hari ini.
+          Aktifkan paket PRO untuk ide {slot.label.toLowerCase()} hari ini.
         </p>
       )}
 
