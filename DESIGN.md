@@ -44,6 +44,11 @@ typography:
     fontWeight: 800
     lineHeight: 1.4
     letterSpacing: "0.04em"
+  micro:
+    fontFamily: "Nunito, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.6875rem"
+    fontWeight: 800
+    lineHeight: 1.4
 rounded:
   sm: "16px"
   md: "20px"
@@ -139,6 +144,10 @@ Tiga warna dasar yang sama diturunkan menjadi versi sangat pucat untuk bidang su
 ### Named Rules (optional, powerful)
 **The Kuning Jarang Rule.** Kuning madu dipakai untuk ≤1 sorotan per layar (CTA utama atau status terpilih). Jangan jadikan latar besar.
 
+**The Baca-atau-Pilih Rule.** Kuning menandai keputusan ("pilih ini, lalu mulai"); mint soft + centang pine menandai sedang membaca ("ini yang sedang kamu baca"). Rel anak di Beranda memutuskan siapa yang main — kuning. Pemilih anak di Jurnal hanya memilih catatan siapa yang sedang dibaca — mint soft, centang pine, tanpa kuning. Satu layar tidak pernah memakai kuning untuk dua tugas berbeda.
+
+**The Garis Waktu Datar Rule.** Tanggal sudah tercetak di layar pada plat dan strip kalender. Jurnal Bunda tidak boleh mengulang tanggal itu sebagai kolom tersendiri — cukup satu cap `dd Mmm` di tepi kiri garis waktu, dan sisanya untuk isi catatan.
+
 ## Typography
 
 **Display Font:** Nunito (dengan ui-sans-serif, system-ui)
@@ -152,6 +161,7 @@ Tiga warna dasar yang sama diturunkan menjadi versi sangat pucat untuk bidang su
 - **Title** (800, 16px / 1rem, line-height 1.4): judul baris aktivitas dan tombol besar.
 - **Body** (700, 14px / 0.875rem, line-height 1.5): penjelasan, meta durasi, dan isi kartu.
 - **Label** (800, 12px / 0.75rem, huruf besar, tracking 0.04em): pil kategori, tanggal, dan label navigasi (navigasi 11px).
+- **Micro** (800, 11px / 0.6875rem): angka hari kalender, cap tanggal garis waktu, disclaimer, dan hitungan karakter. Ini anak label yang sah — jangan naikkan ke literal `text-[10px]`; pilih `text-[11px]`.
 
 ### Named Rules (optional)
 **The Bobot-Bukan-Ukuran Rule.** Bedakan peran teks lewat bobot dulu; naikkan ukuran hanya bila bobot 900 belum cukup.
@@ -223,6 +233,27 @@ Blok tunggal Beranda: judul "Aktivitas Hari Ini", chip usia, baris status naik/s
 - **Kosong dan selesai:** tanpa ide, sub bagian menampilkan satu kalimat tenang ("Belum ada saran untuk waktu {pagi|siang/sore|malam} hari ini.") dan tetap membuka dua aksi sekunder. Setelah dicentang, statusnya dibaca dari pil "Selesai" pada ide dan dari titik n/3 di kepala blok, bukan dari baris yang mengulanginya.
 - **Gerakan:** ketiga sub bagian masuk berurutan dengan `animation-delay` 0/70/140ms di atas `card-enter`; yang lain di halaman memakai `card-enter` polos. `prefers-reduced-motion` mennolkan delay.
 
+### Layar Jurnal (Tab "Jurnal", `src/screens/Progress.tsx`)
+Dua tampilan dalam satu dokumen: **Aktivitas** (yang terjadi, per hari) dan **Perkembangan** (apa yang terlihat, per bulan). Keduanya memakai satu kalender yang sama di atas, supaya tidak ada dua alat untuk hal yang sama.
+
+- **Urutan tetap:** kepala dokumen (lambang + "Jurnal & Progres" + "Catatan Bermain") → pemilih anak → sakelar tab → kalender → isi. Pemilih anak mendahului tab karena anak adalah subjek dokumen; tab mendahului kalender karena kalender dijelaskan oleh tab yang sedang aktif.
+- **Kepala dokumen adalah masthead, bukan eyebrow.** Label "Jurnal & Progres" bersama lambang di dalam satu blok menamai dokumen, bukan menghias judul. Jangan pecahkan label itu menjadi baris kecil yang melayang di atas `h1` sendirian.
+- **Pemilih anak (`JurnalChildPicker`) — tanpa avatar:** nama + usia saja, tidak ada gambar. Bentuk menyesuaikan jumlah anak — 1 anak: satu baris penuh dengan chevron kanan yang membuka sheet; 2 anak: dua kartu bersebelahan; 3–4 anak: rail horizontal; 5 anak ke atas: rail + ubin "Lainnya" ke sheet. Kartu rail wajib `flex: 0 0 auto; width: 8.5rem` — tanpa itu, `flex: 1 1 0` dari `.child-card` akan memampetkannya jadi inisial ("D.", "R.") dan rail tidak akan pernah tergulir. Semua kartu `role="radio"` di dalam `role="radiogroup"` dengan navigasi panah kiri/kanan/Home/End, karena ini benar-benar satu-pilih; `aria-pressed` milik rel Beranda yang memang banyak-pilih.
+- **Sheet "Pilih Anak" (`BottomSheet`)**: daftar radio satu kolom, terpilih pakai `is-selected` kuning + `CentangBulatan` pine; kaki sheet berisi "Kelola Profil Anak" yang menuju `#/profil` — bukan modal kedua di atas modal.
+- **Sakelar tab (`role="tablist"`)**: satu thumb kuning absolut yang meluncur 220ms `cubic-bezier(0.22,1,0.36,1)` antara dua tab; thumb itu satu-satunya kuning di layar. `prefers-reduced-motion` mematikan transisinya.
+- **Kalender (`MonthStrip`)**: judul bulan + rentang minggu ("28 Sep – 4 Okt") + baris nama hari + 7 sel. Rentang minggu wajib ada — judul bulan saja akan berdusta saat minggu itu melintasi batas bulan. Panah kiri/kanan menggeser **bulan** sekaligus menggeser tanggal terpilih ke hari yang sama di bulan itu (dijepit ke panjang bulan). Hari yang punya aktivitas dapat titik pine 4px; hari terpilih dapat cincin pine 32px berisi angka putih; hari yang belum datang nonaktif. Angka hari berbulan lain tetap `/75` penuh dan hanya turun ke bobot 700 — batas bulan dibaca dari rentang minggu, bukan dari menurunkan kontras.
+- **Tab Aktivitas**: plat "Hari Ini" (atau tanggal panjang bila bukan hari ini) + pil mint "N aktivitas selesai"; baris aktivitas (ubin kategori 56px, label kategori, judul dua baris, baris "mood · Selesai", baris catatan Bunda, chevron kanan). Baris tanpa halaman detail tetap tampil tetapi tanpa chevron — jangan menggambar chevron untuk tujuan yang tidak ada. Tanpa catatan: ilustrasi yang sudah ada di repo (`beranda-sapaan.webp`) di bidang `cream-soft`, judul, kalimat ajakan, CTA "Cari Ide Aktivitas" menuju `#/library` dengan preset bucket anak, lalu kartu "Tips untuk Bunda" (deterministik per anak dan tanggal). "Riwayat Sebelumnya" menampilkan 3 hari terakhir dengan "Lihat semua" (12) di kepala; setiap baris membuka tanggalnya.
+- **Tab Perkembangan**, lima seksi, satu irama masuk 0/70/140/210ms di atas `card-enter`:
+  1. **Ringkasan Bulan Ini** — plat `sage-soft` dengan tiga sel (aktivitas, menit bermain, hari aktif) dipisah garis putih, bukan tiga kartu. Semuanya angka data: `tabular-nums`, bukan angka display.
+  2. **Area yang Distimulasi** — satu bar pine per area, panjang proporsional terhadap area tertinggi, minimal 8% supaya yang kecil tetap terbaca. Warna hanya ada di ubin emoji 32px; bar tetap satu warna. Mengetuk baris membuka `SkillInfoModal`. Kosong: kalimat jujur, bukan angka nol palsu.
+  3. **Hal yang Mulai Terlihat** — tonggak yang sudah dicentang, ditulis ulang jadi kalimat positif ("Mulai berjalan sendiri beberapa langkah") dan **diurutkan tanggal centang terbaru lebih dulu**; satu langkah berikutnya memakai lingkaran putus-putus. "Lihat semua" hanya muncul di atas 3 item dan mengembangkan daftar ini sendiri, bukan daftar tonggak di bawahnya. Disclaimer "bukan penilaian dokter" selalu ada.
+  4. **Tonggak Perkembangan** — usia di kepala sebagai pil baca-saja (tidak ada `<select>` yang mengarang usia anak), lalu rel filter area yang bisa digeser dengan mask fade di kedua ujungnya selama masih ada isi. Tiap baris: lingkaran centang (pine = sudah), teks, dan pil area yang **membuka** `SkillInfoModal` — bukan chevron palsu. Setiap filter area wajib punya isi untuk setiap bucket usia; itu dijaga tes.
+  5. **Jurnal Bunda** — garis waktu vertikal: cap `dd Mmm` di kiri, garis hairline, simpul 10px (mint = catatan, biru langit = momen), isi di piring putih. "Catat" membuka sheet komposer (textarea 300 karakter + penghitung). Hanya entri yang bisa dihapus yang punya tombol Hapus; momen punya tautan ke foto.
+- **Jurnal Bunda tidak punya kolom tanggal sendiri** — tanggal sudah ada di kalender di atas. Cap hari di garis waktu adalah penanda, bukan header.
+- **Data jurnal** adalah irisan lokal seperti `hima:photos` dan `hima:milestones`: `hima:journalNotes`, per anak, tidak ikut backup cloud v2 dan tidak punya operasi outbox. Catatan dan momen (caption foto) keduanya jadi entri; catatan kegiatan pada `PlayRecord` **tidak** — sudah tampil di baris aktivitas, jadi mengulangnya di dua tempat hanya membuat orang tua membaca hal yang sama dua kali.
+- **Pilihan anak disimpan di `sessionStorage`** (`jurnal_anak_terpilih`) mengikuti preseden `library_bucket_preset`, bukan state produk: ini pilihan tampilan, bukan data.
+- **Tombol SOS Rewel tidak muncul di Jurnal.** Di layar ini tombol mengambang mendarat di atas CTA "Cari Ide Aktivitas". Beranda sudah punya kartu SOS Rewel sendiri di dalam konten, Jurnal tidak punya — jadi `hideSos` di sini.
+
 ### Baris Aktivitas Harian (Legacy)
 Bentuk lama — lencana nomor bulat 28px, ubin emoji 48px, judul 14px, tombol Mulai persik — sudah tidak berlaku; digantikan Satu Kesatuan Aktivitas Hari Ini di atas. Jangan dikembalikan.
 
@@ -239,7 +270,10 @@ Concrete visual guardrails grounded in the incumbent implementation or the user'
 - **Do** beri setiap unit berulang di Beranda anatomi yang sama persis — sub bagian yang satu punya aksi, yang lain punya juga; bedakan isi dan warna, bukan bentuk.
 - **Do** ambil warna field, tile, dan teks label dari `CATEGORY_META` satu kategori, supaya identitas warna sub bagian tidak bisa berbeda antar lapis.
 - **Do** jaga luminansi ketiga `*-soft` dalam rentang sempit (0.86–0.89) saat meninting ulang, supaya tidak ada section yang lebih berteriak.
-- **Do** naikkan opasitas teks sekunder minimal 75% di atas putih dan 70% di atas bidang berwarna, supaya kecil tetap di atas 4.5:1.
+- **Do** naikkan opasitas teks sekunder minimal 75% di atas putih dan 70% di atas bidang berwarna, supaya kecil tetap di atas 4.5:1. Opsi nonaktif dikecualikan (komponen tak aktif tidak wajib kontras), tapi jangan dipakai untuk teks yang masih dibaca.
+- **Do** beri satu kontrol satu tugas: membaca pakai mint, memutuskan pakai kuning (The Baca-atau-Pilih Rule).
+- **Do** gambar hanya kontrol yang punya tujuan: chevron, silang, plus, dan gear harus punya file. Kalau sebuah kontrol tidak punya tujuan, jangan gambar chevron palsu.
+- **Do** beri setiap filter/rel horizontal penanda bahwa masih ada isi di luar layar — mask fade di ujung yang masih tersembunyi, scrollbar, atau panah; jangan biarkan konten terpotong diam-diam.
 
 ### Don't:
 - **Don't** pakai teks Inggris di antarmuka.
@@ -248,3 +282,5 @@ Concrete visual guardrails grounded in the incumbent implementation or the user'
 - **Don't** samakan warna status dengan warna kategori di bidang yang sama (persik "Mulai" di atas bidang persik, lime di atas bidang lime); status selalu putih atau mint.
 - **Don't** tambah dependency untuk pola yang bisa ±40 baris stdlib.
 - **Don't** tulis storage langsung di screen; state hanya via `src/store/`.
+- **Don't** pakai literal `text-[10px]`; langkah terkecil yang sah adalah micro 11px (`text-[11px]`) dan label 12px (`text-xs`).
+- **Don't** turunkan kontras angka kalender untuk menandai bulan lain — pakai bobot, dan biarkan rentang minggu yang menjelaskan batasnya.

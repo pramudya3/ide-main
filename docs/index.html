@@ -4,24 +4,34 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Ide Main — 1.200+ Ide Bermain Anak Tanpa Gadget (6 Bulan – 5 Tahun)</title>
+    <title>Ide Main — Bingung Mau Main Apa dengan Si Kecil?</title>
+    <!--
+      HARGA: harga tunggal PRO. Kalau diubah, ubah di 4 tempat sekaligus:
+      1) <meta description> + og/twitter description
+      2) Kartu harga di section #paket
+      3) Tombol CTA "Beli Akses PRO"
+      4) FAQ pembayaran + harga coret (anchoring)
+      Aplikasi (src/lib/pro.ts + .env VITE_PRO_PRICE) harus IKUT sama, kalau tidak
+      landinggu orang lihat 49rb tapi pas bayar keluar 25rb = kebocoran konversi.
+    -->
     <meta
       name="description"
-      content="Lepaskan si kecil dari HP. 1.200+ ide stimulasi anak 6 bulan – 5 tahun cukup pakai benda di rumah. Tanpa layar untuk anak, 100% interaksi nyata, dan bisa offline. Standar resmi WHO & CDC."
+      content="Bingung mau main apa dengan si kecil? 1.200+ ide bermain, stimulus motorik, dan panduan bicara untuk anak 6 bulan – 5 tahun, memakai benda yang sudah ada di rumah. Tanpa beli mainan baru. Coba gratis tanpa daftar."
     />
     <!-- Open Graph / WhatsApp / Facebook Meta Tags -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://idemain.my.id/" />
-    <meta property="og:title" content="Ide Main — 1.200+ Ide Bermain Anak Tanpa Gadget (6 Bulan – 5 Tahun)" />
-    <meta property="og:description" content="Lepaskan si kecil dari HP. 1.200+ ide stimulasi anak pakai benda di rumah berstandar WHO & CDC. Sekali bayar Rp 25.000 seumur hidup." />
+    <meta property="og:title" content="Ide Main — Bingung Mau Main Apa dengan Si Kecil?" />
+    <meta property="og:description" content="Bingung mau main apa dengan si kecil? 1.200+ ide bermain & stimulus untuk anak 6 bulan – 5 tahun, pakai benda di rumah. Gratis tanpa daftar." />
     <meta property="og:image" content="https://idemain.my.id/fanpage-cover-1640x924.png" />
     <!-- Twitter Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ide Main — 1.200+ Ide Bermain Anak Tanpa Gadget" />
-    <meta name="twitter:description" content="Lepaskan si kecil dari HP. 1.200+ stimulasi tumbuh kembang anak 6 bulan – 5 tahun pakai benda di rumah berstandar WHO & CDC." />
+    <meta name="twitter:title" content="Ide Main — Bingung Mau Main Apa dengan Si Kecil?" />
+    <meta name="twitter:description" content="Bingung mau main apa dengan si kecil? 1.200+ ide bermain & stimulus untuk anak 6 bulan – 5 tahun, pakai benda di rumah. Gratis tanpa daftar." />
     <meta name="twitter:image" content="https://idemain.my.id/fanpage-cover-1640x924.png" />
-    <link rel="icon" href="favicon.ico" sizes="any" />
-    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+    <link rel="icon" href="favicon.png?v=2" type="image/png" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2" />
     <!-- Google Fonts: Nunito -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -261,7 +271,7 @@
   <body class="bg-background text-on-surface antialiased selection:bg-primary-container selection:text-on-surface">
     <!-- 1. NAVBAR -->
     <header
-      class="bg-surface sticky top-0 z-50 border-b-2 border-on-surface shadow-[0_3px_0_0_#1e1b17] backdrop-blur-md bg-surface/95"
+      class="bg-surface sticky top-0 z-50 border-b-2 border-on-surface neo-shadow-sm backdrop-blur-md bg-surface/95"
     >
       <div class="flex justify-between items-center w-full px-margin py-3 max-w-[1100px] mx-auto">
         <a
@@ -272,18 +282,16 @@
             alt="Logo Ide Main"
             class="w-9 h-9 rounded-xl bg-primary-container neo-border neo-shadow-sm object-contain p-0.5 transition-transform duration-200 group-hover:rotate-6 group-hover:scale-105"
             height="36"
-            src="img/logo.webp"
+            src="img/logo.png"
             width="36"
-            onerror="this.onerror=null; this.src='img/logo.png';"
           />
           <div class="flex items-center gap-2">
             <span class="leading-none text-[20px] group-hover:text-primary transition-colors">Ide Main</span>
           </div>
         </a>
         <nav class="hidden md:flex items-center gap-6 text-[14px] font-black text-on-surface">
-          <a class="hover:text-primary transition-colors" href="#kenapa-ide-main">Kenapa Ide Main?</a>
-          <a class="hover:text-primary transition-colors" href="#finder">Coba Ide Cepat</a>
-          <a class="hover:text-primary transition-colors" href="#pratinjau">Tampilan Aplikasi</a>
+          <a class="hover:text-primary transition-colors" href="#lihat-aplikasi">Lihat Aplikasi</a>
+          <a class="hover:text-primary transition-colors" href="#testimoni">Testimoni</a>
           <a class="hover:text-primary transition-colors" href="#paket">Paket PRO</a>
           <a class="hover:text-primary transition-colors" href="#faq">FAQ</a>
         </nav>
@@ -301,29 +309,34 @@
       </div>
     </header>
 
-    <!-- 2. HERO SECTION CONVERTING & VISUAL MOCKUP -->
+    <!-- 2. HERO -->
     <section
       class="relative pt-space-lg md:pt-space-xl pb-10 px-margin max-w-[1100px] mx-auto overflow-visible"
       id="atas"
     >
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <!-- Hero Copy -->
         <div class="lg:col-span-7 flex flex-col items-start gap-4 relative z-10">
           <div
-            class="inline-flex items-center gap-2 bg-secondary-container neo-border px-3.5 py-1.5 rounded-full neo-shadow-sm text-[12px] font-black hover:scale-102 transition-transform cursor-default"
+            class="inline-flex items-center gap-2 bg-secondary-container neo-border px-3.5 py-1.5 rounded-full neo-shadow-sm text-[12px] font-black"
           >
             <span class="w-2.5 h-2.5 rounded-full bg-error inline-block animate-ping"></span>
-            <span>Solusi Anak Bosan &amp; Tantrum • <mark class="inline-flex items-center rounded-full bg-primary-container neo-border neo-shadow-sm px-2 py-0.5 text-on-surface whitespace-nowrap -rotate-1">1.200+ Ide Main</mark></span>
+            <span>Teman main harian · 6 bulan – 5 tahun</span>
           </div>
           <h1
             class="text-headline-lg-mobile md:text-headline-lg font-black text-on-surface leading-tight tracking-tight"
           >
-            Lepaskan Si Kecil dari HP. 1.200+ Ide Main Seru Cuma Pakai Benda di Rumah.
+            Bingung Mau Main Apa dengan Si Kecil Hari Ini?
           </h1>
           <p class="text-body-md md:text-body-lg text-on-surface-variant font-medium leading-relaxed">
-            Bunda tak perlu lagi pusing kehabisan ide atau boros beli mainan baru. Dapatkan stimulasi motorik, bahasa, sensorik, dan kemandirian anak usia <strong>6 bulan hingga 5 tahun</strong> berstandar WHO &amp; CDC. Siap dalam 30 detik, 100% interaksi nyata di dunia nyata.
+            Teman main harian Bunda. Tiga ide siap tiap hari sesuai usia si kecil, memakai benda yang sudah ada di
+            rumah — lengkap dengan panduan kata, timer, dan jurnal.
           </p>
-          <!-- Dual CTA Buttons -->
+          <p
+            class="text-[15px] md:text-[16px] font-extrabold text-on-surface leading-relaxed max-w-[46ch] border-l-[3px] border-on-surface/30 pl-3"
+          >
+            Bukan sekedar daftar ide. Yang dibutuhkan cuma satu ide hari ini — dan catatan kecil yang
+            menunjukkan si kecil sedang tumbuh.
+          </p>
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1 w-full sm:w-auto">
             <a
               class="neo-btn shimmer-btn bg-primary-container text-on-surface neo-border rounded-2xl px-6 py-3.5 font-black text-[15px] neo-shadow flex items-center justify-center gap-2"
@@ -334,17 +347,7 @@
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </a>
-            <a
-              class="neo-btn bg-surface-container-lowest text-on-surface neo-border rounded-2xl px-5 py-3.5 font-black text-[15px] neo-shadow flex items-center justify-center gap-2"
-              href="#finder"
-            >
-              <span>Lihat Contoh Ide Main</span>
-              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 5v14M19 12l-7 7-7-7" />
-              </svg>
-            </a>
           </div>
-          <!-- Friction Killers / Trust Proofs -->
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[12px] sm:text-[13px] font-bold text-on-surface-variant pt-0.5">
             <span class="inline-flex items-center gap-1.5">
               <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
@@ -354,540 +357,162 @@
               <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
               <span>Bisa Akses Offline</span>
             </span>
-            <span class="inline-flex items-center gap-1.5">
-              <svg class="w-4 h-4 text-primary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
-              <span>Tanpa Kartu Kredit</span>
-            </span>
           </div>
         </div>
 
-        <!-- Hero Visual Mockup Phone -->
         <div class="lg:col-span-5 flex justify-center relative mt-6 lg:mt-0">
-          <!-- Floating Badge Atas -->
-          <div class="absolute -top-3 -right-2 bg-secondary-container neo-border rounded-2xl px-3 py-1.5 neo-shadow-sm z-20 -rotate-3 hidden sm:flex items-center gap-1.5 animate-bounce" style="animation-duration: 4s;">
-            <span class="text-base">🧸</span>
-            <span class="text-[12px] font-black text-on-surface">5 Jurnal Harian Siap</span>
-          </div>
-          <!-- Floating Badge Bawah -->
-          <div class="absolute -bottom-3 -left-3 bg-[#BAF0DD] neo-border rounded-2xl px-3 py-1.5 neo-shadow-sm z-20 rotate-2 hidden sm:flex items-center gap-1.5 animate-bounce" style="animation-duration: 5s;">
-            <span class="text-base">🌱</span>
-            <span class="text-[12px] font-black text-on-surface">100% Bebas Screen Time</span>
-          </div>
-
-          <!-- Smartphone Shell Frame -->
-          <div class="w-[280px] sm:w-[310px] bg-on-surface neo-border rounded-[38px] p-2.5 neo-shadow-lg relative">
-            <!-- Speaker & Notch -->
-            <div class="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-3.5 bg-on-surface rounded-full z-30 flex items-center justify-center">
-              <div class="w-2.5 h-2.5 rounded-full bg-[#3e3a34]"></div>
-            </div>
-            <!-- Screen Content View -->
-            <div class="bg-background rounded-[30px] overflow-hidden neo-border border-on-surface/30 relative">
-              <img
-                alt="Pratinjau Beranda Ide Main"
-                class="w-full aspect-[390/780] object-cover block"
-                src="screenshots/home.png"
-              />
-              <!-- Bottom Notification Pill -->
-              <div class="absolute bottom-2.5 left-2.5 right-2.5 bg-surface-container-lowest/95 backdrop-blur-sm neo-border rounded-xl p-2.5 neo-shadow-sm">
-                <div class="flex items-center gap-2">
-                  <span class="text-xl">✨</span>
-                  <div class="min-w-0">
-                    <p class="text-[11px] font-black text-on-surface truncate">Rekomendasi Hari Ini Siap!</p>
-                    <p class="text-[10px] font-bold text-on-surface-variant">Cuma butuh kardus &amp; air di rumah</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="w-[280px] sm:w-[310px] relative">
+            <img
+              alt="Tampilan beranda Ide Main: tiga ide bermain harian untuk anak, satu untuk Bermain, Belajar, dan Kemandirian"
+              class="w-full rounded-[24px] neo-border neo-shadow-lg block"
+              src="screenshots/home.webp"
+              width="390"
+              height="844"
+              loading="eager"
+            />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2.5 TRUST AUTHORITY PROOF BAR -->
-    <section class="py-6 px-margin max-w-[1100px] mx-auto border-y-2 border-on-surface bg-surface-container-lowest neo-shadow-sm rounded-2xl my-2">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-center">
-        <div class="p-2">
-          <div class="text-[26px] sm:text-[30px] font-black text-on-surface">1.200+</div>
-          <p class="text-[12px] sm:text-[13px] font-black text-on-surface-variant">Ide Main &amp; Jurnal Harian</p>
-        </div>
-        <div class="p-2">
-          <div class="text-[26px] sm:text-[30px] font-black text-on-surface">Rp 0</div>
-          <p class="text-[12px] sm:text-[13px] font-black text-on-surface-variant">Bahan Benda di Rumah</p>
-        </div>
-        <div class="p-2">
-          <div class="text-[26px] sm:text-[30px] font-black text-on-surface">0 Menit</div>
-          <p class="text-[12px] sm:text-[13px] font-black text-on-surface-variant">Screen Time Bagi Anak</p>
-        </div>
-        <div class="p-2">
-          <div class="text-[26px] sm:text-[30px] font-black text-on-surface">WHO &amp; CDC</div>
-          <p class="text-[12px] sm:text-[13px] font-black text-on-surface-variant">Standar Milestone Tumbuh Kembang</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. KENAPA PERLU IDE MAIN (EMPATI & SOLUSI MASALAH ORANG TUA) -->
-    <section class="py-10 px-margin max-w-[1100px] mx-auto" id="kenapa-ide-main">
-      <div class="max-w-2xl mx-auto mb-8 text-center">
-        <div class="inline-block bg-secondary-container px-3 py-0.5 rounded-full neo-border font-black text-[12px] mb-2 neo-shadow-sm">
-          Fakta Pengasuhan Anak
-        </div>
-        <h2 class="text-headline-md font-black text-on-surface">Mengapa Menemani Anak Bermain Terasa Begitu Berat?</h2>
-        <p class="text-[14px] text-on-surface-variant mt-1.5 font-medium">
-          Bunda tidak sendirian. 87% orang tua kehabisan ide dalam 10 menit pertama menemani anak.
-        </p>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <!-- Masalah 1 -->
-        <div class="neo-card-hover kenapa-card bg-surface-container-lowest neo-border rounded-2xl p-5 neo-shadow flex items-start gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-tertiary-container neo-border neo-shadow-sm flex items-center justify-center shrink-0 text-xl">
-            📱
-          </div>
-          <div class="flex-1">
-            <h3 class="font-black text-[16px] text-on-surface">Bunda Kehabisan Ide, Berujung Diberi HP</h3>
-            <p class="text-body-md text-on-surface-variant leading-relaxed mt-1">
-              Bukan karena ingin lepas tangan, tapi bingung mau main apa. Di Ide Main, Bunda mendapat <strong>5 rekomendasi harian otomatis</strong> yang siap dimainkan dalam 30 detik tanpa mikir panjang.
-            </p>
-          </div>
-        </div>
-        <!-- Masalah 2 -->
-        <div class="neo-card-hover kenapa-card bg-surface-container-lowest neo-border rounded-2xl p-5 neo-shadow flex items-start gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-primary-container neo-border neo-shadow-sm flex items-center justify-center shrink-0 text-xl">
-            🧸
-          </div>
-          <div class="flex-1">
-            <h3 class="font-black text-[16px] text-on-surface">Beli Mainan Mahal, Cuma Dimainkan 5 Menit</h3>
-            <p class="text-body-md text-on-surface-variant leading-relaxed mt-1">
-              Anak cepat bosan dengan mainan plastik berlampu. Justru <strong>kardus bekas, spons, baskom air, dan sendok</strong> di rumah memancing rasa ingin tahu dan imajinasi anak jauh lebih lama dan mendalam.
-            </p>
-          </div>
-        </div>
-        <!-- Masalah 3 -->
-        <div class="neo-card-hover kenapa-card bg-surface-container-lowest neo-border rounded-2xl p-5 neo-shadow flex items-start gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-secondary-container neo-border neo-shadow-sm flex items-center justify-center shrink-0 text-xl">
-            🗣️
-          </div>
-          <div class="flex-1">
-            <h3 class="font-black text-[16px] text-on-surface">Cemas Terlambat Bicara (Speech Delay)</h3>
-            <p class="text-body-md text-on-surface-variant leading-relaxed mt-1">
-              Setiap aktivitas di Ide Main dilengkapi <strong>skrip percakapan orang tua (parent-script)</strong>. Bunda tahu persis kata apa yang perlu diucapkan untuk menstimulasi respon komunikasi dua arah (*serve-and-return*).
-            </p>
-          </div>
-        </div>
-        <!-- Masalah 4 -->
-        <div class="neo-card-hover kenapa-card bg-surface-container-lowest neo-border rounded-2xl p-5 neo-shadow flex items-start gap-3.5">
-          <div class="w-11 h-11 rounded-xl bg-[#BAF0DD] neo-border neo-shadow-sm flex items-center justify-center shrink-0 text-xl">
-            ❤️
-          </div>
-          <div class="flex-1">
-            <h3 class="font-black text-[16px] text-on-surface">Anak adalah Amanah, Butuh Hadir Sepenuh Hati</h3>
-            <p class="text-body-md text-on-surface-variant leading-relaxed mt-1">
-              Masa keemasan (*golden age*) 0–5 tahun tidak akan terulang dua kali. Bukan kegiatan yang mewah, anak hanya butuh <strong>10–15 menit kehadiran penuh Bunda &amp; Ayah</strong> tanpa tatapan ke layar ponsel.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- 3. INTERACTIVE QUICK FINDER (DEMO RINGKAS) -->
-    <section class="py-10 px-margin max-w-[1100px] mx-auto" id="finder">
-      <div class="bg-surface-container neo-border rounded-2xl p-6 md:p-8 neo-shadow">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
-          <div>
-            <span
-              class="bg-secondary-container text-on-secondary-fixed text-[11px] font-black px-2.5 py-0.5 rounded border border-on-surface uppercase inline-flex items-center gap-1.5"
-            >
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
-              </svg>
-              <span>Coba Langsung</span>
-            </span>
-            <h2 class="text-headline-md font-black text-on-surface mt-1">Cari Ide Stimulasi Dalam 2 Detik</h2>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <!-- Controls -->
-          <div class="md:col-span-6 space-y-4">
-            <div>
-              <label
-                class="text-[12px] font-black uppercase text-on-surface-variant block mb-1.5 flex items-center gap-1.5"
-              >
-                <span
-                  class="w-5 h-5 rounded-full bg-on-surface text-surface text-[11px] inline-flex items-center justify-center font-bold"
-                  >1</span
-                >
-                Usia Anak
-              </label>
-              <div class="flex flex-wrap gap-2" id="age-selector">
-                <button
-                  class="age-btn chip-interactive px-3 py-1.5 rounded-full font-black text-[12px] bg-surface-container-lowest border border-on-surface text-on-surface"
-                  data-age="6-9"
-                >
-                  6–9 Bulan
-                </button>
-                <button
-                  class="age-btn chip-interactive px-3 py-1.5 rounded-full font-black text-[12px] bg-surface-container-lowest border border-on-surface text-on-surface"
-                  data-age="9-12"
-                >
-                  9–12 Bulan
-                </button>
-                <button
-                  class="age-btn chip-interactive px-3 py-1.5 rounded-full font-black text-[12px] bg-secondary-container neo-border neo-shadow-sm text-on-surface chip-active"
-                  data-age="12-18"
-                >
-                  12–18 Bulan
-                </button>
-                <button
-                  class="age-btn chip-interactive px-3 py-1.5 rounded-full font-black text-[12px] bg-surface-container-lowest border border-on-surface text-on-surface"
-                  data-age="18-24"
-                >
-                  18–24 Bulan
-                </button>
-                <button
-                  class="age-btn chip-interactive px-3 py-1.5 rounded-full font-black text-[12px] bg-surface-container-lowest border border-on-surface text-on-surface"
-                  data-age="24-36"
-                >
-                  2–3 Tahun
-                </button>
-                <button
-                  class="age-btn chip-interactive px-3 py-1.5 rounded-full font-black text-[12px] bg-surface-container-lowest border border-on-surface text-on-surface"
-                  data-age="36-48"
-                >
-                  3–4 Tahun
-                </button>
-                <button
-                  class="age-btn chip-interactive px-3 py-1.5 rounded-full font-black text-[12px] bg-surface-container-lowest border border-on-surface text-on-surface"
-                  data-age="48-60"
-                >
-                  4–5 Tahun
-                </button>
-              </div>
-            </div>
-            <div>
-              <label
-                class="text-[12px] font-black uppercase text-on-surface-variant block mb-1.5 flex items-center gap-1.5"
-              >
-                <span
-                  class="w-5 h-5 rounded-full bg-on-surface text-surface text-[11px] inline-flex items-center justify-center font-bold"
-                  >2</span
-                >
-                Benda di Rumah
-              </label>
-              <div class="flex flex-wrap gap-2" id="mat-selector">
-                <button
-                  class="mat-btn chip-interactive px-3.5 py-1.5 rounded-full font-black text-[13px] bg-tertiary-container neo-border neo-shadow-sm text-on-surface chip-active"
-                  data-mat="kardus"
-                >
-                  Kardus / Kotak
-                </button>
-                <button
-                  class="mat-btn chip-interactive px-3.5 py-1.5 rounded-full font-black text-[13px] bg-surface-container-lowest border border-on-surface text-on-surface"
-                  data-mat="air"
-                >
-                  Air &amp; Baskom
-                </button>
-                <button
-                  class="mat-btn chip-interactive px-3.5 py-1.5 rounded-full font-black text-[13px] bg-surface-container-lowest border border-on-surface text-on-surface"
-                  data-mat="dapur"
-                >
-                  Alat Dapur
-                </button>
-              </div>
-            </div>
-            <div class="pt-1 text-[12px] text-on-surface-variant font-medium flex items-center gap-1.5">
-              <svg class="w-4 h-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <path d="M12 16v-4M12 8h.01" />
-              </svg>
-              <span>Hasil simulasi di samping berubah otomatis secara instan.</span>
-            </div>
-          </div>
-          <!-- Output Result Card (mirrors app activity screen) -->
-          <div class="md:col-span-6">
-            <div
-              class="bg-surface-container-lowest neo-border rounded-xl neo-shadow-lg relative overflow-hidden transition-all duration-200"
-              id="result-card"
-            >
-              <div class="result-fade-in" id="result-content">
-                <div class="flex items-center justify-center h-28 bg-primary-container/40 border-b-2 border-on-surface">
-                  <span class="text-5xl" id="res-emoji">📦</span>
-                </div>
-                <div class="p-5">
-                  <div class="flex justify-between items-center gap-2 mb-2">
-                    <span
-                      class="bg-primary-container text-[11px] font-black px-2.5 py-0.5 rounded border border-on-surface"
-                      id="res-category"
-                      >Sensorik &amp; Sebab-akibat (1–3 thn)</span
-                    >
-                    <span
-                      class="text-[12px] font-black text-on-surface-variant flex items-center gap-1 shrink-0"
-                      id="res-time"
-                    >
-                      <svg class="w-3.5 h-3.5 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="12" cy="12" r="10" />
-                        <polyline points="12 6 12 12 16 14" />
-                      </svg>
-                      <span>5 Menit</span>
-                    </span>
-                  </div>
-                  <h3 class="font-black text-[19px] text-on-surface leading-tight" id="res-title">
-                    Tebak Bunyi Isi Kotak
-                  </h3>
-                  <div class="mt-2.5 flex flex-wrap gap-1.5 text-[11px] font-black" id="res-meta"></div>
-                  <p class="mt-3.5 text-[11px] font-black uppercase tracking-wide text-on-surface-variant">
-                    Yang dibutuhkan
-                  </p>
-                  <div class="mt-1.5 flex flex-wrap gap-1.5 text-[12px] font-bold" id="res-tools"></div>
-                  <p class="mt-3 text-[11px] font-black uppercase tracking-wide text-on-surface-variant">
-                    Yang dilatih
-                  </p>
-                  <div class="mt-1.5 flex flex-wrap gap-1.5 text-[12px] font-bold" id="res-skills"></div>
-                  <div class="mt-3.5 p-3 rounded-xl bg-secondary-container/60 border-2 border-on-surface/20">
-                    <p class="text-[10px] font-black uppercase tracking-wide">💬 Yang bisa dikatakan</p>
-                    <p
-                      class="text-[13px] font-bold italic mt-1 text-on-surface leading-relaxed"
-                      id="res-script"
-                    >
-                      "Dengar! Ada bunyi di dalam kotak."
-                    </p>
-                  </div>
-                  <a
-                    class="neo-btn w-full mt-4 bg-primary-container text-on-surface neo-border rounded-full py-2.5 text-center font-black text-[13px] neo-shadow-sm flex items-center justify-center gap-1.5"
-                    id="res-link"
-                    href="https://play.idemain.my.id/#/activity/tebak-bunyi-kotak-rahasia"
-                  >
-                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3" />
-                    </svg>
-                    <span>Buka Panduan Lengkap di Aplikasi</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- 5. PREVIEW LAYAR HP (SCREENSHOT APLIKASI) -->
-    <section class="py-10 px-margin max-w-[1100px] mx-auto" id="pratinjau">
-      <div class="text-center max-w-xl mx-auto mb-8">
+    <!-- 4. LIHAT APLIKASI -->
+    <section class="py-8 md:py-10 px-margin max-w-[1100px] mx-auto" id="lihat-aplikasi">
+      <div class="text-center max-w-2xl mx-auto mb-8">
         <div
           class="inline-block bg-tertiary-container px-3 py-0.5 rounded-full neo-border font-extrabold text-[12px] mb-2 neo-shadow-sm"
         >
-          Nyaman Dioperasikan 1 Tangan
+          Isi Aplikasinya
         </div>
-        <h2 class="text-headline-md font-black text-on-surface">Intip Tampilan di Layar HP Bunda</h2>
+        <h2 class="text-headline-md font-black text-on-surface">Buka. Pilih. Main.</h2>
         <p class="text-[14px] text-on-surface-variant mt-1.5">
-          Didesain khusus untuk jempol Bunda saat tangan satunya lagi menggendong atau menemani si kecil.
-        </p>
-      </div>
-      <div class="flex gap-5 overflow-x-auto pb-6 pt-2 px-2 snap-x snap-mandatory">
-        <!-- Screen 1: Beranda -->
-        <div class="snap-center shrink-0 w-[240px] sm:w-[260px] flex flex-col items-center">
-          <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-2 neo-shadow cursor-default">
-            <img
-              alt="Tampilan Beranda Ide Main"
-              class="w-full rounded-xl block aspect-[390/844] object-cover"
-              loading="lazy"
-              src="screenshots/home.png"
-            />
-          </div>
-          <div class="text-center mt-3">
-            <span
-              class="inline-block bg-primary-container neo-border neo-shadow-sm rounded-full px-2.5 py-0.5 text-[11px] font-black"
-              >1. Jurnal 5 Aktivitas Harian</span
-            >
-          </div>
-        </div>
-        <!-- Screen 2: Koleksi -->
-        <div class="snap-center shrink-0 w-[240px] sm:w-[260px] flex flex-col items-center">
-          <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-2 neo-shadow cursor-default">
-            <img
-              alt="Tampilan Koleksi Ide Main"
-              class="w-full rounded-xl block aspect-[390/844] object-cover"
-              loading="lazy"
-              src="screenshots/library.png"
-            />
-          </div>
-          <div class="text-center mt-3">
-            <span
-              class="inline-block bg-secondary-container neo-border neo-shadow-sm rounded-full px-2.5 py-0.5 text-[11px] font-black"
-              >2. 1.200+ Ide &amp; Filter Bahan</span
-            >
-          </div>
-        </div>
-        <!-- Screen 3: Detail Aktivitas -->
-        <div class="snap-center shrink-0 w-[240px] sm:w-[260px] flex flex-col items-center">
-          <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-2 neo-shadow cursor-default">
-            <img
-              alt="Tampilan Panduan Aktivitas"
-              class="w-full rounded-xl block aspect-[390/844] object-cover"
-              loading="lazy"
-              src="screenshots/activity.png"
-            />
-          </div>
-          <div class="text-center mt-3">
-            <span
-              class="inline-block bg-tertiary-container neo-border neo-shadow-sm rounded-full px-2.5 py-0.5 text-[11px] font-black"
-              >3. Panduan Langkah &amp; Skrip Bicara</span
-            >
-          </div>
-        </div>
-        <!-- Screen 4: Progress -->
-        <div class="snap-center shrink-0 w-[240px] sm:w-[260px] flex flex-col items-center">
-          <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-2 neo-shadow cursor-default">
-            <img
-              alt="Tampilan Progres Perkembangan"
-              class="w-full rounded-xl block aspect-[390/844] object-cover"
-              loading="lazy"
-              src="screenshots/progress.png"
-            />
-          </div>
-          <div class="text-center mt-3">
-            <span
-              class="inline-block bg-[#BAF0DD] neo-border neo-shadow-sm rounded-full px-2.5 py-0.5 text-[11px] font-black"
-              >4. Riwayat &amp; Catatan Jurnal</span
-            >
-          </div>
-        </div>
-        <!-- Screen 5: Profil -->
-        <div class="snap-center shrink-0 w-[240px] sm:w-[260px] flex flex-col items-center">
-          <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-2 neo-shadow cursor-default">
-            <img
-              alt="Tampilan Profil Akun"
-              class="w-full rounded-xl block aspect-[390/844] object-cover"
-              loading="lazy"
-              src="screenshots/profil.png"
-            />
-          </div>
-          <div class="text-center mt-3">
-            <span
-              class="inline-block bg-[#FFC7D3] neo-border neo-shadow-sm rounded-full px-2.5 py-0.5 text-[11px] font-black"
-              >5. Multi-Anak &amp; Profil</span
-            >
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5.5 PRICE ANCHORING & PERBANDINGAN NILAI -->
-    <section class="py-10 px-margin max-w-[1100px] mx-auto" id="perbandingan">
-      <div class="text-center max-w-xl mx-auto mb-8">
-        <div
-          class="inline-block bg-secondary-container px-3 py-0.5 rounded-full neo-border font-extrabold text-[12px] mb-2 neo-shadow-sm"
-        >
-          Perbandingan Investasi
-        </div>
-        <h2 class="text-headline-md font-black text-on-surface">Berapa Biaya Menghibur Si Kecil?</h2>
-        <p class="text-[14px] text-on-surface-variant">
-          Bandingkan biaya mainan sekali pakai vs stimulasi tanpa batas seumur hidup anak.
+          Tiga ide sudah menunggu setiap hari, sesuai usia si kecil. Screenshot di bawah diambil langsung dari
+          aplikasi.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto items-stretch">
-        <!-- Opsi 1: Mainan Sekali Pakai -->
-        <div class="bg-surface-bright neo-border rounded-2xl p-5 neo-shadow flex flex-col justify-between opacity-85">
-          <div>
-            <div class="text-2xl mb-1">🧸</div>
-            <h3 class="font-black text-[16px] text-on-surface">Mainan Plastik Toko</h3>
-            <p class="text-[20px] font-black text-error mt-2">Rp 75.000 – 150.000</p>
-            <p class="text-[11px] font-bold text-on-surface-variant">Per mainan baru</p>
-            <ul class="space-y-2 text-[12px] text-on-surface-variant mt-4">
-              <li class="flex items-start gap-1.5">
-                <span class="text-error font-black">✕</span>
-                <span>Anak bosan dalam 2–5 hari</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-error font-black">✕</span>
-                <span>Menumpuk sampah plastik di rumah</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-error font-black">✕</span>
-                <span>Anak pasif hanya menonton lampu &amp; bunyi</span>
-              </li>
-            </ul>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-9">
+        <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-5 neo-shadow">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span
+              class="w-9 h-9 rounded-xl bg-candy-yellow/50 neo-border flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <span class="text-lg">🎲</span>
+            </span>
+            <h3 class="text-[16px] font-black text-on-surface leading-snug">Tiga Ide Siap Tiap Hari</h3>
           </div>
-          <div class="mt-4 pt-3 border-t border-surface-variant text-[11px] font-bold text-on-surface-variant text-center">
-            Biaya boros berulang
-          </div>
+          <p class="text-[13px] font-medium text-on-surface-variant leading-relaxed">
+            Bermain, Belajar, Kemandirian. Disesuaikan usia, waktu, dan benda yang ada di rumah.
+          </p>
         </div>
+        <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-5 neo-shadow">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span
+              class="w-9 h-9 rounded-xl bg-candy-sky/50 neo-border flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <span class="text-lg">⏱️</span>
+            </span>
+            <h3 class="text-[16px] font-black text-on-surface leading-snug">Mode Main + Timer</h3>
+          </div>
+          <p class="text-[13px] font-medium text-on-surface-variant leading-relaxed">
+            Langkah permainan, hitung mundur, dan kalimat siap ucap. Taruh HP-nya, lalu bundalah fokus menatap si kecil.
+          </p>
+        </div>
+        <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-5 neo-shadow">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span
+              class="w-9 h-9 rounded-xl bg-candy-mint/50 neo-border flex items-center justify-center shrink-0"
+              aria-hidden="true"
+            >
+              <span class="text-lg">📖</span>
+            </span>
+            <h3 class="text-[16px] font-black text-on-surface leading-snug">Cerita Main Mingguan</h3>
+          </div>
+          <p class="text-[13px] font-medium text-on-surface-variant leading-relaxed">
+            Tulis satu kalimat setelah main. Terkumpul jadi rekap mingguan untuk mengevaluasi tumbuh kembang si kecil.
+          </p>
+        </div>
+      </div>
 
-        <!-- Opsi 2: Kursus / Playgroup -->
-        <div class="bg-surface-bright neo-border rounded-2xl p-5 neo-shadow flex flex-col justify-between opacity-85">
-          <div>
-            <div class="text-2xl mb-1">🏫</div>
-            <h3 class="font-black text-[16px] text-on-surface">Playgroup / Kelas Bayi</h3>
-            <p class="text-[20px] font-black text-error mt-2">Rp 350.000 – 750.000</p>
-            <p class="text-[11px] font-bold text-on-surface-variant">Per bulan / term</p>
-            <ul class="space-y-2 text-[12px] text-on-surface-variant mt-4">
-              <li class="flex items-start gap-1.5">
-                <span class="text-error font-black">✕</span>
-                <span>Jadwal kaku &amp; harus antar-jemput</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-error font-black">✕</span>
-                <span>Anak rentan rewel jika lelah di jalan</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-error font-black">✕</span>
-                <span>Hanya 1–2 jam per minggu</span>
-              </li>
-            </ul>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <figure class="flex flex-col">
+          <div class="rounded-2xl neo-border neo-shadow bg-surface-container overflow-hidden">
+            <img
+              alt="Beranda Ide Main menampilkan tiga ide harian untuk anak"
+              class="w-full block"
+              loading="lazy"
+              src="screenshots/home.webp"
+              width="390"
+              height="844"
+            />
           </div>
-          <div class="mt-4 pt-3 border-t border-surface-variant text-[11px] font-bold text-on-surface-variant text-center">
-            Komitmen biaya tinggi
+          <figcaption class="mt-2 text-[12px] font-black text-on-surface text-center leading-snug">
+            Tiga ide siap hari ini
+          </figcaption>
+        </figure>
+        <figure class="flex flex-col">
+          <div class="rounded-2xl neo-border neo-shadow bg-surface-container overflow-hidden">
+            <img
+              alt="Mode Main dengan hitung mundur 10 menit dan langkah-langkah permainan"
+              class="w-full block"
+              loading="lazy"
+              src="screenshots/mode-main.webp"
+              width="390"
+              height="844"
+            />
           </div>
-        </div>
-
-        <!-- Opsi 3: Ide Main PRO (Pemenang Mutlak) -->
-        <div class="bg-primary-container neo-border rounded-2xl p-5 neo-shadow-lg flex flex-col justify-between relative ring-2 ring-on-surface">
-          <div class="absolute -top-3 right-3 bg-error text-on-error neo-border rounded-full px-2.5 py-0.5 text-[10px] font-black">
-            PILIHAN TERBAIK
+          <figcaption class="mt-2 text-[12px] font-black text-on-surface text-center leading-snug">
+            Panduan + timer, lalu HP taruh
+          </figcaption>
+        </figure>
+        <figure class="flex flex-col">
+          <div class="rounded-2xl neo-border neo-shadow bg-surface-container overflow-hidden">
+            <img
+              alt="Jurnal berisi aktivitas selesai dan catatan hari ini"
+              class="w-full block"
+              loading="lazy"
+              src="screenshots/progress.webp"
+              width="390"
+              height="844"
+            />
           </div>
-          <div>
-            <div class="text-2xl mb-1">⭐</div>
-            <h3 class="font-black text-[17px] text-on-surface">Ide Main PRO</h3>
-            <p class="text-[24px] font-black text-on-surface mt-2">Rp 25.000</p>
-            <p class="text-[11px] font-black text-on-surface">Sekali bayar seumur hidup anak</p>
-            <ul class="space-y-2 text-[12px] font-bold text-on-surface mt-4">
-              <li class="flex items-start gap-1.5">
-                <span class="text-primary font-black">✓</span>
-                <span><strong>1.200+ ide bermain</strong> &amp; jurnal harian</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-primary font-black">✓</span>
-                <span>Cukup benda di rumah (Rp 0 bahan)</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-primary font-black">✓</span>
-                <span>Bebas main kapan saja di rumah</span>
-              </li>
-              <li class="flex items-start gap-1.5">
-                <span class="text-primary font-black">✓</span>
-                <span>Standar pediatrik resmi WHO &amp; CDC</span>
-              </li>
-            </ul>
+          <figcaption class="mt-2 text-[12px] font-black text-on-surface text-center leading-snug">
+            Catat respons si kecil tiap hari
+          </figcaption>
+        </figure>
+        <figure class="flex flex-col">
+          <div class="rounded-2xl neo-border neo-shadow bg-surface-container overflow-hidden">
+            <img
+              alt="Bantuan cepat SOS untuk anak rewel dengan pilihan situasi"
+              class="w-full block"
+              loading="lazy"
+              src="screenshots/sos.webp"
+              width="390"
+              height="844"
+            />
           </div>
-          <div class="mt-4 pt-3 border-t border-on-surface/20 text-[11px] font-black text-on-surface text-center">
-            Setara 1 mangkok bakso untuk 5 tahun
-          </div>
-        </div>
+          <figcaption class="mt-2 text-[12px] font-black text-on-surface text-center leading-snug">
+            Bantuan cepat saat rewel
+          </figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 6. PRICING CARD (FREEMIUM VS PRO) -->
-    <section class="py-10 px-margin max-w-[1100px] mx-auto" id="paket">
+    <!-- 5. PRICING -->
+    <section class="py-8 md:py-10 px-margin max-w-[1100px] mx-auto" id="paket">
       <div class="text-center max-w-xl mx-auto mb-8">
         <div
           class="inline-block bg-primary-container px-3 py-0.5 rounded-full neo-border font-extrabold text-[12px] mb-2 neo-shadow-sm"
         >
           Pilihan Akses
         </div>
-        <h2 class="text-headline-md font-black text-on-surface">Mulai Gratis, Beli Sekali Selamanya</h2>
+        <h2 class="text-headline-md font-black text-on-surface">Coba Dulu, Kalau Cocok Buka Semuanya</h2>
         <p class="text-[14px] text-on-surface-variant">
-          Investasi sekali untuk stimulasi tanpa batas seumur hidup anak.
+          Investasi sekali, pakai sampai anak usia 5 tahun.
         </p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto items-stretch">
-        <!-- Starter Gratis -->
         <div
           class="neo-card-hover bg-surface-bright neo-border rounded-2xl p-6 neo-shadow flex flex-col justify-between"
         >
@@ -902,7 +527,7 @@
             <h3 class="text-[22px] font-black text-on-surface">Gratis Selamanya</h3>
             <div class="my-3 py-2 border-y border-surface-variant">
               <span class="text-[32px] font-black text-on-surface">Rp 0</span>
-              <p class="text-[12px] text-on-surface-variant">Langsung pakai tanpa daftar kartu kredit</p>
+              <p class="text-[12px] text-on-surface-variant">Langsung pakai, gratis selamanya</p>
             </div>
             <ul class="space-y-2.5 text-[13px] font-medium text-on-surface">
               <li class="flex items-center gap-2">
@@ -910,28 +535,14 @@
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
-                <span><strong>2 ide bermain</strong> tiap rentang usia</span>
+                <span><strong>12 ide pembuka gratis</strong> + <strong>3 ide harian</strong> (Bermain, Belajar, Kemandirian)</span>
               </li>
               <li class="flex items-center gap-2">
                 <svg class="w-4 h-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
-                <span>5 rekomendasi harian otomatis</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="w-4 h-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
-                </svg>
-                <span>Catatan riwayat &amp; progres</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="w-4 h-4 shrink-0 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
-                </svg>
-                <span>Bisa offline tanpa iklan</span>
+                <span><strong>1 profil anak</strong></span>
               </li>
             </ul>
           </div>
@@ -944,14 +555,14 @@
             </a>
           </div>
         </div>
-        <!-- Versi PRO Rp 25.000 -->
+
         <div
           class="neo-card-hover bg-primary-container neo-border rounded-2xl p-6 pt-7 neo-shadow-lg flex flex-col justify-between relative overflow-visible mt-2 md:mt-0"
         >
           <div
-            class="absolute -top-3.5 right-4 z-10 bg-error text-on-error neo-border rounded-full px-3 py-0.5 text-[11px] font-black shadow-[2px_2px_0_0_#1e1b17] animate-pulse"
+            class="absolute -top-3.5 right-4 z-10 bg-error text-on-error neo-border rounded-full px-3 py-0.5 text-[11px] font-black neo-shadow-sm animate-pulse"
           >
-            HEMAT 75%
+            HEMAT 67%
           </div>
           <div>
             <div class="flex justify-between items-center mb-2">
@@ -959,15 +570,16 @@
                 class="text-[12px] font-black uppercase px-2.5 py-0.5 rounded border border-on-surface bg-surface-container-lowest"
                 >Akses PRO Penuh</span
               >
-              <span class="text-[12px] font-black text-on-surface line-through">Rp 100.000</span>
+              <span class="text-[12px] font-black text-on-surface line-through">Rp 149.000</span>
             </div>
             <h3 class="text-[22px] font-black text-on-surface">Akses Lengkap Selamanya</h3>
             <div class="my-3 py-2 border-y border-on-surface/20">
               <div class="flex items-baseline gap-1">
-                <span class="text-[32px] font-black text-on-surface">Rp 25.000</span>
+                <span class="text-[32px] font-black text-on-surface">Rp 49.000</span>
                 <span class="text-[12px] font-bold text-on-surface">/ sekali bayar</span>
               </div>
               <p class="text-[12px] font-extrabold text-on-surface">Bebas kuota selamanya tanpa langganan</p>
+              <p class="text-[11px] font-bold text-on-surface/70 mt-1">Bandingkan: aplikasi luar mematok langganan Rp 100 ribuan per bulan. Ini sekali bayar.</p>
             </div>
             <ul class="space-y-2.5 text-[13px] font-bold text-on-surface">
               <li class="flex items-center gap-2">
@@ -975,42 +587,28 @@
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
-                <span>Buka SEMUA <strong>1.200+ Aktivitas &amp; Ide Main</strong> (6 bln – 5 thn)</span>
+                <span>Buka SEMUA <strong>1.225 ide</strong>: 525 Bermain + 700 Bank Belajar &amp; Kemandirian (6 bln – 5 thn)</span>
               </li>
               <li class="flex items-center gap-2">
                 <svg class="w-4 h-4 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
-                <span>Akses <strong>700+ Bank Belajar &amp; Kemandirian</strong></span>
+                <span>Cari &amp; filter Koleksi: usia, benda di rumah, durasi, energi — semua hasil terbuka</span>
               </li>
               <li class="flex items-center gap-2">
                 <svg class="w-4 h-4 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
-                <span>Filter bahan benda di rumah (kardus, ember, spons, air)</span>
+                <span>Multi profil anak + mode main bersama kakak-adik</span>
               </li>
               <li class="flex items-center gap-2">
                 <svg class="w-4 h-4 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                   <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
-                <span>Mode main bersama kakak-adik</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="w-4 h-4 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
-                </svg>
-                <span>Checklist tumbuh kembang standar dokter anak (WHO &amp; CDC)</span>
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="w-4 h-4 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
-                </svg>
-                <span>Tanpa biaya langganan bulanan selamanya</span>
+                <span>Jurnal, riwayat, tonggak perkembangan &amp; Cerita Main Mingguan</span>
               </li>
             </ul>
           </div>
@@ -1019,7 +617,7 @@
               class="neo-btn shimmer-btn w-full bg-surface-container-lowest hover:bg-surface-container-low text-on-surface neo-border rounded-full py-3 text-center font-black text-[14px] neo-shadow block"
               href="https://play.idemain.my.id/#/onboarding"
             >
-              Beli Akses PRO Rp 25.000
+              Beli Akses PRO Rp 49.000
             </a>
             <p class="text-center text-[11px] font-bold text-on-surface mt-2 flex items-center justify-center gap-1.5">
               <svg class="w-3.5 h-3.5 shrink-0 text-on-surface" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">
@@ -1032,86 +630,63 @@
       </div>
     </section>
 
-    <!-- 6.5 SOCIAL PROOF & TESTIMONI ORANG TUA -->
-    <section class="py-10 px-margin max-w-[1100px] mx-auto" id="testimoni">
+    <!-- 6. TESTIMONI -->
+    <section class="py-8 md:py-10 px-margin max-w-[1100px] mx-auto" id="testimoni">
       <div class="text-center max-w-xl mx-auto mb-8">
         <div
           class="inline-block bg-[#BAF0DD] px-3 py-0.5 rounded-full neo-border font-extrabold text-[12px] mb-2 neo-shadow-sm"
         >
-          Cerita Bunda &amp; Ayah
+          Cerita Bunda
         </div>
-        <h2 class="text-headline-md font-black text-on-surface">Keluarga Bahagia Tanpa Screen Time</h2>
+        <h2 class="text-headline-md font-black text-on-surface">Kata Bunda yang Sudah Mencoba</h2>
         <p class="text-[14px] text-on-surface-variant">
           Pengalaman nyata para orang tua mendampingi si kecil di rumah.
         </p>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <!-- Testimoni 1 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto">
         <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-5 neo-shadow flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-1 text-[#F28C38] mb-3 text-sm">
               ★★★★★
             </div>
             <p class="text-[14px] text-on-surface leading-relaxed font-medium">
-              “Awalnya sempat putus asa karena anak sering tantrum kalau HP diambil. Begitu coba ide tebak bunyi sendok &amp; baskom air, Nara ketawa lepas sampai 20 menit! Sekarang setiap pagi anak yang ngajak: <em>'Bunda, main apa hari ini?'</em>”
+              &ldquo;MashaaAllah... saya suka sekali aplikasi ide.main ini.. Memang saya sering kebinggungan cari ide
+              bermain buat si kecil, yg sudah umur 2th. Sering aku belikan mainan di online tapi baru di pake bentar
+              sudah bosen.. MashaaAllah semoga apk ide main, makin berkembang, dan banyak peminatnya baarokallahu
+              fikum..&rdquo;
             </p>
           </div>
           <div class="flex items-center gap-3 mt-4 pt-3 border-t border-surface-variant">
-            <div class="w-9 h-9 rounded-full bg-secondary-container neo-border flex items-center justify-center font-black text-sm">
-              A
-            </div>
             <div>
-              <p class="text-[13px] font-black text-on-surface">Bunda Alisha</p>
-              <p class="text-[11px] font-bold text-on-surface-variant">Ibu dari Nara (18 bulan), Jakarta</p>
+              <p class="text-[13px] font-black text-on-surface">Ummu Abdullah</p>
+              <p class="text-[11px] font-bold text-on-surface-variant">Ibu dari anak usia 2 tahun</p>
             </div>
           </div>
         </div>
 
-        <!-- Testimoni 2 -->
         <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-5 neo-shadow flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-1 text-[#F28C38] mb-3 text-sm">
               ★★★★★
             </div>
             <p class="text-[14px] text-on-surface leading-relaxed font-medium">
-              “Paling ngebantu buat bapak-bapak kayak saya. Kalau disuruh jaga anak pas istri istirahat suka bingung mau ngapain. Di Ide Main tinggal pilih bahan kardus bekas di gudang, langsung jadi rintangan seru. Rp 25.000 ini investasi terbaik!”
+              &ldquo;Alhamdulillah dengan adanya IdeMain saya jadi ada inspirasi bermain/stimulasi untuk anak saya.
+              Karna sebelumnya sering kehabisan/buntu ide mau ngajak anak main apa. Soalnya semua barang dirumah udah
+              dieksplor. Tp ternyata dr semua barang yg dieksplor bisa lebih dikreasikan lg penggunaannya. Terimakasih
+              IdeMain, Semoga kedepannya bisa lebih baik dan bermanfaat&rdquo;
             </p>
           </div>
           <div class="flex items-center gap-3 mt-4 pt-3 border-t border-surface-variant">
-            <div class="w-9 h-9 rounded-full bg-tertiary-container neo-border flex items-center justify-center font-black text-sm">
-              F
-            </div>
             <div>
-              <p class="text-[13px] font-black text-on-surface">Ayah Fathir</p>
-              <p class="text-[11px] font-bold text-on-surface-variant">Ayah dari Arkan (3 tahun), Surabaya</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Testimoni 3 -->
-        <div class="neo-card-hover bg-surface-container-lowest neo-border rounded-2xl p-5 neo-shadow flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-1 text-[#F28C38] mb-3 text-sm">
-              ★★★★★
-            </div>
-            <p class="text-[14px] text-on-surface leading-relaxed font-medium">
-              “Skrip percakapannya juara banget! Dulu saya bingung mau ngomong apa ke anak pas main. Begitu ikuti panduan kata di aplikasi, anak jadi cepat meniru kosakata baru. Dokter anak kami bahkan memuji perkembangan bicaranya.”
-            </p>
-          </div>
-          <div class="flex items-center gap-3 mt-4 pt-3 border-t border-surface-variant">
-            <div class="w-9 h-9 rounded-full bg-[#BAF0DD] neo-border flex items-center justify-center font-black text-sm">
-              D
-            </div>
-            <div>
-              <p class="text-[13px] font-black text-on-surface">Bunda Diandra</p>
-              <p class="text-[11px] font-bold text-on-surface-variant">Ibu dari Kiana (2.5 tahun), Bandung</p>
+              <p class="text-[13px] font-black text-on-surface">Bunda Ina</p>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <!-- 7. FAQ RINGKAS (INTERACTIVE ACCORDION DENGAN TRANSISI HALUS) -->
-    <section class="py-10 px-margin max-w-[800px] mx-auto" id="faq">
+
+    <!-- 7. FAQ -->
+    <section class="py-8 md:py-10 px-margin max-w-[800px] mx-auto" id="faq">
       <div class="text-center mb-6">
         <div
           class="inline-block bg-secondary-container px-3 py-0.5 rounded-full neo-border font-extrabold text-[12px] mb-2 neo-shadow-sm"
@@ -1121,7 +696,6 @@
         <h2 class="text-headline-sm font-black text-on-surface">Tanya Jawab Singkat</h2>
       </div>
       <div class="space-y-3" id="faq-accordion">
-        <!-- FAQ 1 -->
         <div
           class="faq-item bg-surface-container-lowest neo-border rounded-xl neo-shadow overflow-hidden transition-all duration-200"
         >
@@ -1131,7 +705,16 @@
             type="button"
           >
             <span>Apakah anak menatap layar HP?</span>
-            <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300 transform rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300 transform rotate-180"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
@@ -1145,29 +728,7 @@
             </p>
           </div>
         </div>
-        <!-- FAQ 2 -->
-        <div
-          class="faq-item bg-surface-container-lowest neo-border rounded-xl neo-shadow overflow-hidden transition-all duration-200"
-        >
-          <button
-            aria-expanded="false"
-            class="faq-toggle w-full text-left p-4 font-bold text-[16px] text-on-surface flex items-center justify-between gap-3 focus:outline-none focus-visible:bg-surface-container-low transition-colors"
-            type="button"
-          >
-            <span>Benarkah fitur inti bisa dibuka offline tanpa kuota internet?</span>
-            <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-          <div
-            class="faq-content transition-[max-height,opacity] duration-300 ease-in-out px-4 overflow-hidden"
-            style="max-height: 0px; opacity: 0"
-          >
-            <p class="pb-4 text-[14px] text-on-surface-variant border-t border-surface-variant pt-3 leading-relaxed">
-              Ya, setelah Ide Main dipasang di Layar Utama dan dibuka sekali saat online. Aktivitas, data anak, riwayat, dan progress tersimpan di perangkat sehingga tetap bisa dibuka tanpa kuota. Jika Bunda masuk dengan Google, perubahan otomatis disinkronkan saat online; login, pembayaran, avatar, dan WhatsApp tetap membutuhkan internet.
-            </p>
-          </div>
-        </div>
+
         <div
           class="faq-item bg-surface-container-lowest neo-border rounded-xl neo-shadow overflow-hidden transition-all duration-200"
         >
@@ -1176,8 +737,17 @@
             class="faq-toggle w-full text-left p-4 font-bold text-[16px] text-on-surface flex items-center justify-between gap-3 focus:outline-none focus-visible:bg-surface-container transition-colors"
             type="button"
           >
-            <span>Bagaimana cara memasang Ide Main di Android atau iPhone?</span>
-            <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <span>Bisakah dipakai offline, dan bagaimana cara memasangnya di HP?</span>
+            <svg
+              class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
@@ -1186,7 +756,11 @@
             style="max-height: 0px; opacity: 0"
           >
             <div class="pb-4 text-[14px] text-on-surface-variant border-t border-surface-variant pt-3 leading-relaxed">
-              <p class="font-black text-on-surface">Android — Chrome atau Samsung Internet</p>
+              <p>
+                Bisa. Aktivitas, data anak, riwayat, dan jurnal tersimpan di perangkat, jadi tetap bisa dibuka tanpa
+                kuota. Yang tetap butuh internet: masuk dengan Google, pembayaran, dan penyimpanan di akun.
+              </p>
+              <p class="font-black text-on-surface mt-3">Android — Chrome atau Samsung Internet</p>
               <ol class="list-decimal pl-5 mt-1 space-y-1">
                 <li>Buka Ide Main langsung di browser, bukan dari preview Instagram atau Facebook.</li>
                 <li>Ketuk menu tiga titik di pojok kanan atas.</li>
@@ -1198,21 +772,29 @@
                 <li>Ketuk tombol <strong>Bagikan</strong>.</li>
                 <li>Pilih <strong>Tambahkan ke Layar Utama</strong>, lalu tekan <strong>Tambah</strong>.</li>
               </ol>
-              <p class="mt-3">Setelah selesai, buka Ide Main dari ikon di Layar Utama. Pastikan perangkat sedang online saat memasang.</p>
             </div>
           </div>
         </div>
-        <!-- FAQ 3 -->
+
         <div
           class="faq-item bg-surface-container-lowest neo-border rounded-xl neo-shadow overflow-hidden transition-all duration-200"
         >
           <button
             aria-expanded="false"
-            class="faq-toggle w-full text-left p-4 font-bold text-[16px] text-on-surface flex items-center justify-between gap-3 focus:outline-none focus-visible:bg-surface-container-low transition-colors"
+            class="faq-toggle w-full text-left p-4 font-bold text-[16px] text-on-surface flex items-center justify-between gap-3 focus:outline-none focus-visible:bg-surface-container transition-colors"
             type="button"
           >
             <span>Apakah alat dan bahan mainnya butuh biaya tambahan?</span>
-            <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
@@ -1221,22 +803,31 @@
             style="max-height: 0px; opacity: 0"
           >
             <p class="pb-4 text-[14px] text-on-surface-variant border-t border-surface-variant pt-3 leading-relaxed">
-              Sama sekali tidak. Prinsip utama Ide Main adalah <em>zero waste &amp; zero cost</em>. Semua ide memakai
-              barang yang sudah ada di rumah: baskom, air, spons cuci, kardus bekas, sendok, bantal, dan beras.
+              Sama sekali tidak. Semua ide memakai barang yang sudah ada di rumah: baskom, air, spons cuci, kardus
+              bekas, sendok, bantal, dan beras.
             </p>
           </div>
         </div>
-        <!-- FAQ 4 -->
+
         <div
           class="faq-item bg-surface-container-lowest neo-border rounded-xl neo-shadow overflow-hidden transition-all duration-200"
         >
           <button
             aria-expanded="false"
-            class="faq-toggle w-full text-left p-4 font-bold text-[16px] text-on-surface flex items-center justify-between gap-3 focus:outline-none focus-visible:bg-surface-container-low transition-colors"
+            class="faq-toggle w-full text-left p-4 font-bold text-[16px] text-on-surface flex items-center justify-between gap-3 focus:outline-none focus-visible:bg-surface-container transition-colors"
             type="button"
           >
             <span>Bagaimana cara pembayaran paket PRO?</span>
-            <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <polyline points="6 9 12 15 18 9" />
             </svg>
           </button>
@@ -1245,12 +836,13 @@
             style="max-height: 0px; opacity: 0"
           >
             <p class="pb-4 text-[14px] text-on-surface-variant border-t border-surface-variant pt-3 leading-relaxed">
-              Scan QRIS sebesar Rp 25.000 lewat BCA, Mandiri, GoPay, OVO, ShopeePay, dan lainnya. Sekali bayar, aktif
-              selamanya tanpa langganan bulanan.
+              Scan QRIS sebesar Rp 49.000 lewat BCA, Mandiri, BRI, BNI, GoPay, OVO, DANA, dan ShopeePay. Sekali bayar,
+              aktif selamanya tanpa langganan bulanan. Kamu akan diminta masuk dengan Google dulu, supaya akses PRO
+              tersimpan di akunmu dan aktif di semua HP. Data si kecil tetap tersimpan di HP Bunda dan patuh UU PDP No.
+              27/2022.
             </p>
           </div>
         </div>
-        <!-- FAQ 5: Sumber Standar WHO & CDC -->
         <div
           class="faq-item bg-surface-container-lowest neo-border rounded-xl neo-shadow overflow-hidden transition-all duration-200"
         >
@@ -1259,7 +851,7 @@
             class="faq-toggle w-full text-left p-4 font-bold text-[16px] text-on-surface flex items-center justify-between gap-3 focus:outline-none focus-visible:bg-surface-container-low transition-colors"
             type="button"
           >
-            <span>Mengapa stimulasi Ide Main merujuk standar WHO &amp; CDC?</span>
+            <span>Apakah pembayaran PRO bisa dikembalikan?</span>
             <svg class="faq-arrow w-5 h-5 shrink-0 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9" />
             </svg>
@@ -1269,576 +861,113 @@
             style="max-height: 0px; opacity: 0"
           >
             <p class="pb-4 text-[14px] text-on-surface-variant border-t border-surface-variant pt-3 leading-relaxed">
-              Seluruh 1.200+ aktivitas di Ide Main disusun berpedoman pada kerangka resmi <strong>WHO/UNICEF Care for Child Development (CCD)</strong> dan <strong>CDC Developmental Milestones (AAP)</strong>. Tujuannya memastikan stimulasi motorik, sensorik, bahasa, dan sosial-emosional tepat sasaran sesuai usia biologis si kecil. Dokter anak menekankan bahwa interaksi langsung orang tua dengan benda di rumah jauh lebih efektif membangun sinaps otak anak dibandingkan tontonan layar atau mainan berlampu.
+              Tidak bisa. Pembayaran sekali bayar tidak dapat dikembalikan — itu sebabnya versi gratisnya bebas dicoba
+              dulu sampai Bunda yakin sebelum membeli.
             </p>
           </div>
         </div>
       </div>
     </section>
-    <!-- 8. TRUST BANNER PRIVASI -->
-    <section class="pb-10 px-margin max-w-[1100px] mx-auto" id="privasi">
-      <div class="bg-surface-container neo-border rounded-2xl p-5 md:p-6 neo-shadow">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div class="flex items-center gap-3.5">
-            <div
-              class="w-11 h-11 rounded-xl bg-tertiary-container neo-border flex items-center justify-center shrink-0 shadow-[2px_2px_0_0_#1e1b17]"
-            >
-              <svg
-                class="w-6 h-6 text-on-surface"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#D7F5A8" />
-                <path d="m9 12 2 2 4-4" stroke="#1e1b17" stroke-width="2.5" />
-              </svg>
-            </div>
-            <div>
-              <p class="font-black text-[15px] text-on-surface">Data Si Kecil Aman, 100% Milik Bunda</p>
-              <p class="text-[13px] text-on-surface-variant mt-0.5">
-                Tersimpan di HP Bunda. Tanpa iklan, tanpa pelacak, dan patuh UU PDP No. 27/2022.
-              </p>
-            </div>
-          </div>
+
+    <!-- 8. FINAL CTA -->
+    <section class="py-8 md:py-10 px-margin max-w-[1100px] mx-auto" id="cta-akhir">
+      <div class="bg-primary-container neo-border rounded-2xl p-7 md:p-10 neo-shadow-lg text-center">
+        <h2 class="text-headline-md md:text-headline-lg font-black text-on-surface leading-tight text-balance">
+          Hari Ini Mau Main Apa dengan Si Kecil?
+        </h2>
+        <p class="mt-3 text-[15px] md:text-body-md font-bold text-on-surface max-w-[46ch] mx-auto leading-relaxed">
+          Jangan tunggu kehabisan ide. Buka Ide Main, pilih satu ide sesuai usia si kecil, lalu mainlah bersama. HP
+          hanya jadi panduan; setelah itu yang berjalan adalah momen kalian berdua.
+        </p>
+        <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
           <a
-            class="neo-btn bg-surface-container-lowest text-on-surface neo-border rounded-full px-3.5 py-1.5 text-[12px] font-black neo-shadow-sm shrink-0"
-            href="mailto:support@idemain.my.id"
+            class="neo-btn shimmer-btn bg-surface-container-lowest text-on-surface neo-border rounded-2xl px-6 py-3.5 font-black text-[15px] neo-shadow flex items-center justify-center gap-2"
+            href="https://play.idemain.my.id/#/onboarding"
           >
-            Bantuan: support@idemain.my.id
+            <span>Cari Ide Main Sekarang</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </a>
+          <a
+            class="neo-btn bg-surface-container-lowest/60 text-on-surface neo-border rounded-2xl px-5 py-3.5 font-black text-[15px] neo-shadow flex items-center justify-center gap-2"
+            href="#paket"
+          >
+            <span>Lihat Paket PRO</span>
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M19 12l-7 7-7-7" />
+            </svg>
           </a>
         </div>
+        <p class="mt-5 text-[14px] font-extrabold text-on-surface">
+          &ldquo;Bunda nggak harus punya banyak mainan. Bunda hanya perlu punya ide.&rdquo;
+        </p>
       </div>
     </section>
-    <!-- 9. FOOTER MINIMALIS -->
-    <footer class="border-t-2 border-on-surface bg-surface-container-high py-6 px-margin">
-      <div
-        class="max-w-[1100px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left"
-      >
-        <div class="flex items-center gap-2">
-          <img
-            alt="Logo Ide Main"
-            class="w-7 h-7 rounded-lg bg-primary-container neo-border object-contain p-0.5"
-            height="28"
-            src="img/logo.webp"
-            onerror="this.onerror=null; this.src='img/logo.png';"
-            width="28"
-          />
-          <span class="font-black text-[16px] text-on-surface">Ide Main</span>
-          <span class="text-on-surface-variant text-[13px]">© <span id="tahun-hak-cipta">2026</span> Ide Main</span>
+
+    <!-- 9. FOOTER + PRIVASI -->
+    <footer class="border-t-2 border-on-surface bg-surface-container-high py-5 px-margin">
+      <div class="max-w-[1100px] mx-auto flex flex-col gap-4">
+        <div
+          class="flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left"
+        >
+          <div class="flex items-center gap-2">
+            <img
+              alt="Logo Ide Main"
+              class="w-7 h-7 rounded-lg bg-primary-container neo-border object-contain p-0.5"
+              height="28"
+              src="img/logo.png"
+              width="28"
+            />
+            <span class="font-black text-[16px] text-on-surface">Ide Main</span>
+            <span class="text-on-surface-variant text-[13px]"
+              >&copy; <span id="tahun-hak-cipta">2026</span> Ide Main</span
+            >
+          </div>
+          <div class="flex items-center gap-4 text-[13px] font-bold text-on-surface">
+            <a
+              class="hover:text-primary transition-colors"
+              href="https://www.facebook.com/profile.php?id=61594848421966"
+              target="_blank"
+              rel="noopener"
+              aria-label="Facebook Ide Main"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a
+              class="hover:text-primary transition-colors"
+              href="https://www.instagram.com/idemain.app/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram Ide Main"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a class="hover:text-primary transition-colors" href="mailto:support@idemain.my.id" aria-label="Email Ide Main">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </a>
+          </div>
         </div>
-        <div class="flex items-center gap-4 text-[13px] font-bold text-on-surface">
-          <a class="hover:text-primary transition-colors" href="https://play.idemain.my.id/#/onboarding">Coba Gratis</a>
-          <a class="hover:text-primary transition-colors" href="#paket">Beli Akses PRO</a>
-          <a class="hover:underline" href="mailto:support@idemain.my.id">support@idemain.my.id</a>
-        </div>
+        <p
+          class="border-t border-on-surface/15 pt-4 text-center text-[12px] font-bold text-on-surface-variant leading-relaxed"
+        >
+          Data Si Kecil aman, 100% milik Bunda — tersimpan di HP, tanpa iklan, tanpa pelacak, patuh UU PDP No. 27/2022.
+        </p>
       </div>
     </footer>
-    <!-- Interactive Scripts: Simulator & Smooth Accordion -->
+
     <script>
-      // Contoh aktivitas nyata dari src/data/activities.ts (469 ide)
-      const sampleIdeas = {
-        "6-9-kardus": {
-                "id": "intip-wajah-dari-kardus",
-                "emoji": "📦",
-                "title": "Intip Wajah dari Balik Kardus",
-                "cat": "Sosial-emosional & Bahasa (6–9 bulan)",
-                "age": "6–9 bulan, 9–12 bulan",
-                "durationMin": 5,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "kardus"
-                ],
-                "skills": [
-                        "Sosial-emosional",
-                        "Bahasa",
-                        "Kognitif"
-                ],
-                "script": "\"Mana Bunda?\""
-        },
-        "6-9-air": {
-                "id": "celup-celup-air",
-                "emoji": "🪣",
-                "title": "Celup-Celup Air",
-                "cat": "Sensorik & Sebab-akibat (6–9 bulan)",
-                "age": "6–9 bulan, 9–12 bulan",
-                "durationMin": 10,
-                "energy": "Tenang",
-                "location": "Indoor",
-                "materials": [
-                        "ember",
-                        "air",
-                        "bola"
-                ],
-                "skills": [
-                        "Sensorik",
-                        "Sebab-akibat",
-                        "Motorik halus"
-                ],
-                "script": "\"Plung!\""
-        },
-        "6-9-dapur": {
-                "id": "denting-mangkuk-bunyi",
-                "emoji": "🥣",
-                "title": "Bunyi Ting-Ting Gelas",
-                "cat": "Sensorik & Sebab-akibat (6–9 bulan)",
-                "age": "6–9 bulan, 9–12 bulan, 12–18 bulan",
-                "durationMin": 5,
-                "energy": "Tenang",
-                "location": "Indoor",
-                "materials": [
-                        "gelas",
-                        "sendok"
-                ],
-                "skills": [
-                        "Sensorik",
-                        "Sebab-akibat"
-                ],
-                "script": "\"Ting! Dengar suaranya?\""
-        },
-        "9-12-kardus": {
-                "id": "dorong-kardus",
-                "emoji": "📦",
-                "title": "Dorong Kardus",
-                "cat": "Motorik kasar & Bahasa (9–12 bulan)",
-                "age": "9–12 bulan, 12–18 bulan",
-                "durationMin": 10,
-                "energy": "Aktif",
-                "location": "Indoor",
-                "materials": [
-                        "kardus besar"
-                ],
-                "skills": [
-                        "Motorik kasar",
-                        "Bahasa"
-                ],
-                "script": "\"Kamu dorong!\""
-        },
-        "9-12-air": {
-                "id": "celup-celup-air",
-                "emoji": "🪣",
-                "title": "Celup-Celup Air",
-                "cat": "Sensorik & Sebab-akibat (9–12 bulan)",
-                "age": "6–9 bulan, 9–12 bulan",
-                "durationMin": 10,
-                "energy": "Tenang",
-                "location": "Indoor",
-                "materials": [
-                        "ember",
-                        "air",
-                        "bola"
-                ],
-                "skills": [
-                        "Sensorik",
-                        "Sebab-akibat",
-                        "Motorik halus"
-                ],
-                "script": "\"Plung!\""
-        },
-        "9-12-dapur": {
-                "id": "masuk-keluar",
-                "emoji": "🟠",
-                "title": "Masuk & Keluar",
-                "cat": "Motorik halus & Bahasa (9–12 bulan)",
-                "age": "9–12 bulan, 12–18 bulan",
-                "durationMin": 10,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "mangkuk",
-                        "benda kecil aman"
-                ],
-                "skills": [
-                        "Motorik halus",
-                        "Bahasa",
-                        "Sebab-akibat"
-                ],
-                "script": "\"Ini bola.\""
-        },
-        "12-18-kardus": {
-                "id": "dorong-kardus",
-                "emoji": "📦",
-                "title": "Dorong Kardus",
-                "cat": "Motorik kasar & Bahasa (12–18 bulan)",
-                "age": "9–12 bulan, 12–18 bulan",
-                "durationMin": 10,
-                "energy": "Aktif",
-                "location": "Indoor",
-                "materials": [
-                        "kardus besar"
-                ],
-                "skills": [
-                        "Motorik kasar",
-                        "Bahasa"
-                ],
-                "script": "\"Kamu dorong!\""
-        },
-        "12-18-air": {
-                "id": "meremas-kantong-gel",
-                "emoji": "🧊",
-                "title": "Remas Kantong Gel Dingin",
-                "cat": "Sensorik & Motorik halus (12–18 bulan)",
-                "age": "6–9 bulan, 9–12 bulan, 12–18 bulan",
-                "durationMin": 5,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "kantong plastik",
-                        "air kental"
-                ],
-                "skills": [
-                        "Sensorik",
-                        "Motorik halus"
-                ],
-                "script": "\"Kenyal sekali di dalam plastik!\""
-        },
-        "12-18-dapur": {
-                "id": "masuk-keluar",
-                "emoji": "🟠",
-                "title": "Masuk & Keluar",
-                "cat": "Motorik halus & Bahasa (12–18 bulan)",
-                "age": "9–12 bulan, 12–18 bulan",
-                "durationMin": 10,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "mangkuk",
-                        "benda kecil aman"
-                ],
-                "skills": [
-                        "Motorik halus",
-                        "Bahasa",
-                        "Sebab-akibat"
-                ],
-                "script": "\"Ini bola.\""
-        },
-        "18-24-kardus": {
-                "id": "tebak-bunyi-kotak-rahasia",
-                "emoji": "📦",
-                "title": "Tebak Bunyi Isi Kotak",
-                "cat": "Sensorik & Sebab-akibat (18–24 bulan)",
-                "age": "12–18 bulan, 18–24 bulan",
-                "durationMin": 5,
-                "energy": "Tenang",
-                "location": "Indoor",
-                "materials": [
-                        "kotak",
-                        "sendok"
-                ],
-                "skills": [
-                        "Sensorik",
-                        "Sebab-akibat"
-                ],
-                "script": "\"Dengar! Ada bunyi di dalam kotak.\""
-        },
-        "18-24-air": {
-                "id": "pindah-air-spons",
-                "emoji": "🧽",
-                "title": "Pindahkan Air Pakai Spons",
-                "cat": "Motorik halus & Sensorik (18–24 bulan)",
-                "age": "12–18 bulan, 18–24 bulan",
-                "durationMin": 15,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "spons",
-                        "mangkuk",
-                        "air"
-                ],
-                "skills": [
-                        "Motorik halus",
-                        "Sensorik",
-                        "Sebab-akibat"
-                ],
-                "script": "\"Celupkan sponsnya biar kenyang air.\""
-        },
-        "18-24-dapur": {
-                "id": "menyortir-benda",
-                "emoji": "🧺",
-                "title": "Menyortir Benda",
-                "cat": "Sebab-akibat & Bahasa (18–24 bulan)",
-                "age": "18–24 bulan",
-                "durationMin": 15,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "benda beraneka",
-                        "mangkuk"
-                ],
-                "skills": [
-                        "Sebab-akibat",
-                        "Bahasa",
-                        "Motorik halus"
-                ],
-                "script": "\"Ini bola, taruh di sini.\""
-        },
-        "24-36-kardus": {
-                "id": "meronce-cincin-kardus-ke-tali",
-                "emoji": "⭕",
-                "title": "Meronce Cincin Kardus ke Tali",
-                "cat": "Motorik halus & Konsentrasi (2–3 tahun)",
-                "age": "2–3 tahun",
-                "durationMin": 10,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "kardus"
-                ],
-                "skills": [
-                        "Motorik halus",
-                        "Konsentrasi",
-                        "Koordinasi mata-tangan"
-                ],
-                "script": "\"Pegang ujung talinya dengan jemarimu.\""
-        },
-        "24-36-air": {
-                "id": "menyiram-tanaman-gelas-plastik-kecil",
-                "emoji": "🪴",
-                "title": "Menyiram Bunga dengan Cangkir Kecil",
-                "cat": "Tanggung jawab & Rasa syukur (2–3 tahun)",
-                "age": "18–24 bulan, 2–3 tahun",
-                "durationMin": 15,
-                "energy": "Santai",
-                "location": "Outdoor",
-                "materials": [
-                        "gelas plastik",
-                        "air"
-                ],
-                "skills": [
-                        "Tanggung jawab",
-                        "Rasa syukur",
-                        "Motorik halus",
-                        "peduli-lingkungan"
-                ],
-                "script": "\"Pegang cangkir airmu dengan hati-hati ya penyayang tanaman cilik.\""
-        },
-        "24-36-dapur": {
-                "id": "cuci-piring-gelas-plastik-busa",
-                "emoji": "🧽",
-                "title": "Cuci Gelas Plastik Berbusa",
-                "cat": "Kemandirian & Tanggung jawab (2–3 tahun)",
-                "age": "2–3 tahun",
-                "durationMin": 15,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "gelas",
-                        "wadah"
-                ],
-                "skills": [
-                        "Kemandirian",
-                        "Tanggung jawab",
-                        "Motorik halus"
-                ],
-                "script": "\"Ayo bantu Bunda cuci gelas plastik bersih-bersih!\""
-        },
-        "36-48-kardus": {
-                "id": "jepit-jemuran-pelangi",
-                "emoji": "🌈",
-                "title": "Jepit Jemuran Pelangi Kardus",
-                "cat": "Motorik halus & Klasifikasi (3–4 tahun)",
-                "age": "3–4 tahun",
-                "durationMin": 15,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "kardus",
-                        "jepitan jemuran"
-                ],
-                "skills": [
-                        "Motorik halus",
-                        "Klasifikasi",
-                        "Kekuatan jari"
-                ],
-                "script": "\"Tekan ujungnya kuat-kuat dengan jempol dan telunjuk ya.\""
-        },
-        "36-48-air": {
-                "id": "perahu-kertas-tiup-air",
-                "emoji": "⛵",
-                "title": "Balapan Perahu Kertas Tiup",
-                "cat": "Motorik oral & Koordinasi napas (3–4 tahun)",
-                "age": "3–4 tahun",
-                "durationMin": 15,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "kertas",
-                        "baskom",
-                        "air"
-                ],
-                "skills": [
-                        "Motorik oral",
-                        "Koordinasi napas",
-                        "Sebab-akibat"
-                ],
-                "script": "\"Tarik napas panjang lewat hidung, lalu tiup perlahan: wuuush!\""
-        },
-        "36-48-dapur": {
-                "id": "tebak-benda-dalam-kaus-kaki",
-                "emoji": "🧦",
-                "title": "Kantong Rahasia Rabaan Kaus Kaki",
-                "cat": "Sensorik taktil & Kognitif (3–4 tahun)",
-                "age": "3–4 tahun",
-                "durationMin": 15,
-                "energy": "Tenang",
-                "location": "Indoor",
-                "materials": [
-                        "kaus kaki",
-                        "sendok",
-                        "balok",
-                        "bola"
-                ],
-                "skills": [
-                        "Sensorik taktil",
-                        "Kognitif",
-                        "Bahasa"
-                ],
-                "script": "\"Coba raba dengan kedua tanganmu, bentuknya panjang atau bulat?\""
-        },
-        "48-60-kardus": {
-                "id": "pasar-sayur-hitung-koin",
-                "emoji": "🥕",
-                "title": "Pasar Sayur Rumahan dan Hitung Koin",
-                "cat": "Kognitif & Konsep angka (4–5 tahun)",
-                "age": "3–4 tahun, 4–5 tahun",
-                "durationMin": 20,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "kardus",
-                        "keranjang",
-                        "sayur"
-                ],
-                "skills": [
-                        "Kognitif",
-                        "Konsep angka",
-                        "Bahasa",
-                        "Sosial-emosional"
-                ],
-                "script": "\"Selamat pagi penjual cilik, apakah ada tomat merah yang segar hari ini?\""
-        },
-        "48-60-air": {
-                "id": "terapung-atau-tenggelam-baskom",
-                "emoji": "🚢",
-                "title": "Uji Terapung dan Tenggelam di Baskom",
-                "cat": "Kognitif & Sebab-akibat (4–5 tahun)",
-                "age": "3–4 tahun, 4–5 tahun",
-                "durationMin": 15,
-                "energy": "Santai",
-                "location": "Indoor",
-                "materials": [
-                        "baskom",
-                        "air",
-                        "sendok",
-                        "daun"
-                ],
-                "skills": [
-                        "Kognitif",
-                        "Sebab-akibat",
-                        "Rasa syukur"
-                ],
-                "script": "\"Pegang daun kering ini, terasa ringan ya. Coba taruh di atas air.\""
-        },
-        "48-60-dapur": {
-                "id": "detektif-bunyi-mata-tertutup",
-                "emoji": "👂",
-                "title": "Detektif Bunyi Tebak Suara Rumah",
-                "cat": "Auditori spasial & Daya fokus (4–5 tahun)",
-                "age": "3–4 tahun, 4–5 tahun",
-                "durationMin": 15,
-                "energy": "Tenang",
-                "location": "Indoor",
-                "materials": [
-                        "kain",
-                        "gelas",
-                        "sendok",
-                        "kertas"
-                ],
-                "skills": [
-                        "Auditori spasial",
-                        "Daya fokus",
-                        "Rasa syukur"
-                ],
-                "script": "\"Pasang telingamu baik-baik ya detektif, dengarkan dengan seksama.\""
-        }
-};
-
-      let selectedAge = '12-18';
-      let selectedMat = 'kardus';
-
-      const contentWrapper = document.getElementById('result-content');
-      const el = (id) => document.getElementById(id);
-      const chip = (text) =>
-        `<span class="inline-flex items-center gap-1 bg-surface-container border border-on-surface/25 rounded px-2 py-0.5">${text}</span>`;
-
-      function updateFinder(animate = true) {
-        const key = `${selectedAge}-${selectedMat}`;
-        const item = sampleIdeas[key] || sampleIdeas['12-18-kardus'];
-
-        if (animate && contentWrapper) {
-          contentWrapper.classList.remove('result-fade-in');
-          void contentWrapper.offsetWidth;
-          contentWrapper.classList.add('result-fade-in');
-        }
-
-        el('res-emoji').textContent = item.emoji;
-        el('res-title').textContent = item.title;
-        el('res-category').textContent = item.cat;
-        el('res-time').innerHTML = `<svg class="w-3.5 h-3.5 shrink-0 text-primary inline-block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span>${item.durationMin} Menit</span>`;
-        el('res-meta').innerHTML = [
-          chip(`👶 ${item.age}`),
-          chip(`⏱ ${item.durationMin} menit`),
-          chip(`${item.location === 'outdoor' ? '🌳' : '🏠'} ${item.location}`),
-          chip(`⚡ ${item.energy}`)
-        ].join('');
-        el('res-tools').innerHTML = item.materials.map((m) => chip(`📦 ${m}`)).join('');
-        el('res-skills').innerHTML = item.skills
-          .map(
-            (s) =>
-              `<span class="inline-flex items-center bg-tertiary-container border border-on-surface/25 rounded-full px-2 py-0.5 font-bold">${s}</span>`
-          )
-          .join('');
-        el('res-script').textContent = item.script;
-        el('res-link').href = `https://play.idemain.my.id/#/activity/${item.id}`;
-      }
-
-      // Bind Age Buttons
-      document.querySelectorAll('.age-btn').forEach((btn) => {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.age-btn').forEach((b) => {
-            b.className =
-              'age-btn chip-interactive px-3 py-1.5 rounded-full font-black text-[12px] bg-surface-container-lowest border border-on-surface text-on-surface';
-          });
-          this.className =
-            'age-btn chip-interactive px-3 py-1.5 rounded-full font-black text-[12px] bg-secondary-container neo-border neo-shadow-sm text-on-surface chip-active';
-          selectedAge = this.getAttribute('data-age');
-          updateFinder(true);
-        });
-      });
-
-      // Bind Material Buttons
-      document.querySelectorAll('.mat-btn').forEach((btn) => {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('.mat-btn').forEach((b) => {
-            b.className =
-              'mat-btn chip-interactive px-3.5 py-1.5 rounded-full font-black text-[13px] bg-surface-container-lowest border border-on-surface text-on-surface';
-          });
-          this.className =
-            'mat-btn chip-interactive px-3.5 py-1.5 rounded-full font-black text-[13px] bg-tertiary-container neo-border neo-shadow-sm text-on-surface chip-active';
-          selectedMat = this.getAttribute('data-mat');
-          updateFinder(true);
-        });
-      });
-
-      updateFinder(false);
-
       document.getElementById('tahun-hak-cipta').textContent = new Date().getFullYear();
 
-      // Accordion Interaction with Smooth Height & Rotation
       document.querySelectorAll('.faq-toggle').forEach((button) => {
         button.addEventListener('click', function () {
           const isExpanded = this.getAttribute('aria-expanded') === 'true';
@@ -1846,13 +975,11 @@
           const arrow = this.querySelector('.faq-arrow');
 
           if (isExpanded) {
-            // Close
             this.setAttribute('aria-expanded', 'false');
             content.style.maxHeight = '0px';
             content.style.opacity = '0';
             if (arrow) arrow.classList.remove('rotate-180');
           } else {
-            // Open
             this.setAttribute('aria-expanded', 'true');
             content.style.maxHeight = content.scrollHeight + 'px';
             content.style.opacity = '1';
