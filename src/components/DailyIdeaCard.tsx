@@ -34,15 +34,19 @@ interface DailyIdeaCardProps {
 
 export const DailyIdeaCard = ({ cat, idea, index, onBrowse, onManual }: DailyIdeaCardProps) => {
   const TileIcon = TILE_ICON[cat]
+  const meta = CATEGORY_META[cat]
   const slot = CIRCADIAN_SLOT_META[SLOT_OF_CATEGORY[cat]]
 
   return (
     <section
       data-testid={`daily-cat-${cat}`}
-      className="card-enter border-t border-white pb-1 pt-2.5 first:border-t-0"
+      className={`card-enter border-t border-white pb-1 pt-2.5 first:border-t-0 ${meta.field}`}
       style={{ animationDelay: `${index * 70}ms` }}
     >
-      <h3 className="truncate px-3.5 text-xs font-black tracking-wide text-ink/75">{slot.badge}</h3>
+      <h3 className="truncate px-3.5 text-xs font-black tracking-wide">
+        <span className="text-ink/70">{slot.time}</span>
+        <span className={meta.text}>{` · ${slot.focus}`}</span>
+      </h3>
 
       {idea ? (
         <a
@@ -52,7 +56,7 @@ export const DailyIdeaCard = ({ cat, idea, index, onBrowse, onManual }: DailyIde
         >
           <span
             aria-hidden="true"
-            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset ring-ink/10 ${CATEGORY_META[cat].tile}`}
+            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset ring-ink/20 ${meta.tile}`}
           >
             <TileIcon className="h-8 w-8" />
           </span>
@@ -68,8 +72,9 @@ export const DailyIdeaCard = ({ cat, idea, index, onBrowse, onManual }: DailyIde
             </span>
           </span>
           <span
-            className={`shrink-0 rounded-full border border-ink/10 px-2 py-1 text-xs font-black leading-none ${
-              idea.done ? 'bg-candy-mint text-pine-deep' : 'bg-candy-peach text-ink'
+            data-pil={idea.done ? 'selesai' : 'mulai'}
+            className={`shrink-0 rounded-full border border-ink/15 px-2 py-1 text-xs font-black leading-none ${
+              idea.done ? 'bg-candy-mint text-pine-deep' : 'bg-white text-ink'
             }`}
           >
             {idea.done ? 'Selesai' : 'Mulai'}

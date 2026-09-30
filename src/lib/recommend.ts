@@ -112,18 +112,21 @@ export const circadianSlotForHour = (hour: number): CircadianSlotKey => {
 export const CIRCADIAN_SLOT_META = {
   pagi: {
     label: 'Pagi',
+    time: 'Direkomendasikan pagi',
     category: 'belajar' as const,
     focus: 'Belajar',
     badge: 'Direkomendasikan pagi · Belajar'
   },
   siang_sore: {
     label: 'Siang/Sore',
+    time: 'Direkomendasikan siang/sore',
     category: 'bermain' as const,
     focus: 'Bermain',
     badge: 'Direkomendasikan siang/sore · Bermain'
   },
   malam: {
     label: 'Malam',
+    time: 'Direkomendasikan malam',
     category: 'mandiri' as const,
     focus: 'Kemandirian',
     badge: 'Direkomendasikan malam · Kemandirian'

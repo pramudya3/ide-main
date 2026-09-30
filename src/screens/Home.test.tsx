@@ -390,6 +390,44 @@ describe('dasbor 3 kategori', () => {
     }
   })
 
+  it('tiap sub bagian memakai warna kategorinya sendiri, bukan satu warna untuk semua', () => {
+    setProStatus(true)
+    const host = renderScreen(<Home />)
+    const warna: Record<string, string> = {
+      belajar: 'bg-candy-sky-soft',
+      bermain: 'bg-candy-peach-soft',
+      mandiri: 'bg-candy-lime-soft'
+    }
+    for (const [cat, cls] of Object.entries(warna)) {
+      const sub = host.querySelector(`[data-testid="daily-cat-${cat}"]`)!
+      expect(sub.className).toContain(cls)
+    }
+    const kepala = host.querySelector('[data-testid="daily-kepala"]')!
+    for (const cls of Object.values(warna)) {
+      expect(kepala.className).not.toContain(cls)
+    }
+    expect(host.querySelector('[data-testid="daily-unit"]')!.className).toContain('bg-sage-soft')
+  })
+
+  it('label waktu tetap netral sementara nama kategori memakai warna section', () => {
+    const host = renderScreen(<Home />)
+    const h3 = host.querySelector('[data-testid="daily-cat-belajar"] h3')!
+    expect(h3.textContent).toBe('Direkomendasikan pagi · Belajar')
+    const parts = [...h3.querySelectorAll('span')].map((s) => [s.textContent ?? '', s.className])
+    expect(parts[0][1]).toContain('text-ink/70')
+    expect(parts[1][1]).toContain('text-sky-900')
+  })
+
+  it('pil status netral di semua sub bagian agar tidak tenggelam di warna section', () => {
+    const host = renderScreen(<Home />)
+    for (const cat of ['belajar', 'bermain', 'mandiri']) {
+      const pil = host.querySelector(`[data-testid="daily-cat-${cat}"] [data-pil="mulai"]`)!
+      expect(pil.className).toContain('bg-white')
+      expect(pil.className).not.toContain('candy-peach')
+      expect(pil.className).not.toContain('candy-lime')
+    }
+  })
+
   it('tidak ada pil kuning Waktu Sekarang di dalam blok', () => {
     setProStatus(true)
     const host = renderScreen(<Home />)

@@ -19744,10 +19744,10 @@ export const CATEGORIES = ['bermain', 'belajar', 'mandiri'] as const
 
 export type Category = (typeof CATEGORIES)[number]
 
-export const CATEGORY_META: Record<Category, { label: string; tile: string; text: string }> = {
-  bermain: { label: 'Bermain', tile: 'bg-candy-peach', text: 'text-orange-900' },
-  belajar: { label: 'Belajar', tile: 'bg-candy-sky', text: 'text-sky-900' },
-  mandiri: { label: 'Kemandirian', tile: 'bg-candy-lime', text: 'text-lime-900' }
+export const CATEGORY_META: Record<Category, { label: string; tile: string; field: string; text: string }> = {
+  bermain: { label: 'Bermain', tile: 'bg-candy-peach', field: 'bg-candy-peach-soft', text: 'text-orange-900' },
+  belajar: { label: 'Belajar', tile: 'bg-candy-sky', field: 'bg-candy-sky-soft', text: 'text-sky-900' },
+  mandiri: { label: 'Kemandirian', tile: 'bg-candy-lime', field: 'bg-candy-lime-soft', text: 'text-lime-900' }
 }
 
 const CATEGORY_KEYWORDS: Array<{ category: Category; keys: string[] }> = [

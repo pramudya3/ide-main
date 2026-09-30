@@ -365,7 +365,7 @@ export const Home = () => {
         ) : null}
 
         <div data-testid="daily-unit" className="overflow-hidden rounded-3xl bg-sage-soft">
-          <div className="px-4 pt-3.5">
+          <div data-testid="daily-kepala" className="px-4 pt-3.5 pb-2">
             <div className="flex items-start gap-3">
               <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white">
                 <CentangBulatan className="h-6 w-6" />
@@ -399,7 +399,7 @@ export const Home = () => {
             </div>
           </div>
 
-          <div className="mt-3 pb-2">
+          <div className="mt-1">
             {SLOT_ORDER.map((cat, i) => (
               <DailyIdeaCard
                 key={cat}
