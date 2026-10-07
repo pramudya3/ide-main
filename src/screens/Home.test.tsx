@@ -120,6 +120,35 @@ describe('Home', () => {
     expect(titik[2].className).toContain('bg-ink/15')
   })
 
+  it('counter berubah menjadi 1 dari 3 saat aktivitas bermain rekomendasi selesai dimainkan', async () => {
+    const { addPlayRecord, setLastPlayedId } = await import('../store/store')
+    setProStatus(true)
+    const host0 = renderScreen(<Home />)
+    const initialBermainHref = host0.querySelector('[data-idea-open="bermain"]')!.getAttribute('href')!
+    const playedId = initialBermainHref.replace('#/activity/', '')
+    addPlayRecord(playedId, { category: 'bermain' })
+    setLastPlayedId(playedId)
+    sessionStorage.setItem('pick_next_play_idea', 'true')
+
+    const host = renderScreen(<Home />)
+    const progres = host.querySelector('[data-testid="daily-progress"]')!
+    expect(progres.getAttribute('aria-label')).toBe('1 dari 3 aktivitas selesai')
+    const nextBermainHref = host.querySelector('[data-idea-open="bermain"]')!.getAttribute('href')!
+    expect(nextBermainHref).not.toBe(initialBermainHref)
+  })
+
+  it('counter tetap mendeteksi selesai bermain untuk record legacy tanpa field category', async () => {
+    const { addPlayRecord } = await import('../store/store')
+    setProStatus(true)
+    const host0 = renderScreen(<Home />)
+    const playedId = host0.querySelector('[data-idea-open="bermain"]')!.getAttribute('href')!.replace('#/activity/', '')
+    addPlayRecord(playedId)
+
+    const host = renderScreen(<Home />)
+    const progres = host.querySelector('[data-testid="daily-progress"]')!
+    expect(progres.getAttribute('aria-label')).toBe('1 dari 3 aktivitas selesai')
+  })
+
   it('kartu yang sudah selesai tidak lagi menampilkan baris Sudah selesai hari ini', async () => {
     const { addPlayRecord } = await import('../store/store')
     const host0 = renderScreen(<Home />)
@@ -524,6 +553,25 @@ describe('beranda wireframe', () => {
     expect(favorit.textContent).toContain('Dimainkan 2×')
     expect(host.querySelector('[data-testid="tips-bunda"]')!.textContent).toContain('Tips untuk Bunda')
     expect(host.querySelector('[data-testid="quote-tumbuh"]')!.textContent).toContain('waktu berkualitas bersama')
+  })
+
+  it('klik Lihat semua di seksi tips bunda membuka TipsModal', () => {
+    const host = renderScreen(<Home />)
+    const tipsSection = host.querySelector('[data-testid="tips-bunda"]')!
+    const lihatSemuaBtn = [...tipsSection.querySelectorAll('button')].find((b) => b.textContent?.includes('Lihat semua'))
+    expect(lihatSemuaBtn).not.toBeUndefined()
+    expect(host.querySelector('[role="dialog"]')).toBeNull()
+    clickOn(lihatSemuaBtn!)
+    expect(host.querySelector('[role="dialog"]')).not.toBeNull()
+    expect(host.querySelector('#tips-modal-title')!.textContent).toContain('Tips untuk Bunda')
+  })
+
+  it('klik kartu aktivitas menyimpan target seksi ke sessionStorage untuk restorasi scroll', () => {
+    const host = renderScreen(<Home />)
+    const link = host.querySelector('[data-idea-open="bermain"]') as HTMLAnchorElement
+    expect(link).not.toBeNull()
+    clickOn(link)
+    expect(sessionStorage.getItem('home_scroll_target')).toBe('daily-cat-bermain')
   })
 
   it('favorit jujur saat belum ada pengulangan', () => {

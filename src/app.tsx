@@ -45,6 +45,13 @@ export default function App() {
   }, [ready, authLoading, child, route])
 
   useEffect(() => {
+    if (route.name === 'home') {
+      const savedTarget = sessionStorage.getItem('home_scroll_target')
+      const savedY = sessionStorage.getItem('home_scroll_y') || sessionStorage.getItem('home_last_scroll_y')
+      if (savedTarget || (savedY !== null && !Number.isNaN(Number(savedY)) && Number(savedY) >= 0)) {
+        return
+      }
+    }
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
   }, [route.name, route.id])
 

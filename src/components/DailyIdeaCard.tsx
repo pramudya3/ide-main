@@ -39,7 +39,7 @@ export const DailyIdeaCard = ({ cat, idea, index, onBrowse }: DailyIdeaCardProps
   return (
     <section
       data-testid={`daily-cat-${cat}`}
-      className={`card-enter border-t border-white pb-1 pt-2.5 first:border-t-0 ${meta.field}`}
+      className={`card-enter border-t border-white pb-0.5 pt-2 first:border-t-0 ${meta.field}`}
       style={{ animationDelay: `${index * 70}ms` }}
     >
       <h3 className="truncate px-3.5 text-xs font-black tracking-wide">
@@ -51,13 +51,13 @@ export const DailyIdeaCard = ({ cat, idea, index, onBrowse }: DailyIdeaCardProps
         <a
           href={idea.href}
           data-idea-open={cat}
-          className="flex min-h-[68px] items-center gap-2.5 px-3.5 py-2 transition-colors active:bg-white/50"
+          className="flex min-h-[62px] items-center gap-2.5 px-3.5 py-1.5 transition-colors active:bg-white/50"
         >
           <span
             aria-hidden="true"
-            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-3xl ring-1 ring-inset ring-ink/20 ${meta.tile}`}
+            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-2xl ring-1 ring-inset ring-ink/20 ${meta.tile}`}
           >
-            {idea.emoji ?? <TileIcon className="h-8 w-8" />}
+            {idea.emoji ?? <TileIcon className="h-7 w-7" />}
           </span>
           <span className="min-w-0 flex-1">
             <span data-judul-ide className="block text-base font-black leading-snug text-ink line-clamp-2">

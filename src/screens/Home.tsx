@@ -4,7 +4,7 @@ import { Btn, Card } from '../components/Ui'
 import { DailyIdeaCard, type DailyIdea } from '../components/DailyIdeaCard'
 import { ChildRail } from '../components/ChildRail'
 import { CentangBulatan, Chevron, Kamera, ParentChild, WajahSedih } from '../components/icons'
-import { ACTIVITIES, ACTIVITY_EMOJI, SKILL_META, eligibleActivities, type Category } from '../data/activities'
+import { ACTIVITIES, ACTIVITY_EMOJI, SKILL_META, eligibleActivities, categoryFor, type Category } from '../data/activities'
 import { bucketLabel, childBucket, monthsBetween } from '../lib/child'
 import { dailyTopByCategory, dailyBankTop, dailyList, applyDefaults, jointPool, nextAlternative, circadianSlotForHour, type CircadianSlotKey } from '../lib/recommend'
 import { favoriteList, leastPlayedSkill, recordsInWeek, suggestBalanced, tipsFor, weeklySkills } from '../lib/homeInsights'
@@ -32,6 +32,7 @@ import { PaywallModal } from '../components/PaywallModal'
 import { InstallModal, isStandalone } from '../components/InstallModal'
 import { ChildModal } from '../components/ChildModal'
 import { SosModal } from '../components/SosModal'
+import { TipsModal } from '../components/TipsModal'
 import { bucketForMonths } from '../lib/child'
 
 const SLOT_ORDER: Category[] = ['belajar', 'bermain', 'mandiri']
@@ -161,9 +162,72 @@ export const Home = () => {
   }, [isPro])
 
   const [childModalOpen, setChildModalOpen] = useState(false)
+  const [tipsModalOpen, setTipsModalOpen] = useState(false)
   const [photoChildId, setPhotoChildId] = useState<string | null>(null)
   const photoOwner = photoChildId ?? active[0]?.id ?? ''
   const ownerNotes = useJournalNotes(photoOwner)
+
+  useEffect(() => {
+    const onScroll = () => {
+      try {
+        sessionStorage.setItem('home_last_scroll_y', String(window.scrollY))
+      } catch {}
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  useEffect(() => {
+    try {
+      const savedYStr = sessionStorage.getItem('home_scroll_y')
+      const fallbackYStr = sessionStorage.getItem('home_last_scroll_y')
+      const targetId = sessionStorage.getItem('home_scroll_target')
+
+      sessionStorage.removeItem('home_scroll_y')
+      sessionStorage.removeItem('home_last_scroll_y')
+      sessionStorage.removeItem('home_scroll_target')
+
+      const yVal = savedYStr !== null ? Number(savedYStr) : fallbackYStr !== null ? Number(fallbackYStr) : NaN
+      if (!Number.isNaN(yVal) && yVal >= 0) {
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: yVal, left: 0, behavior: 'instant' as ScrollBehavior })
+          setTimeout(() => {
+            if (Math.abs(window.scrollY - yVal) > 40) {
+              window.scrollTo({ top: yVal, left: 0, behavior: 'instant' as ScrollBehavior })
+            }
+          }, 50)
+        })
+        return
+      }
+
+      if (targetId) {
+        const el = document.querySelector(`[data-testid="${targetId}"]`)
+        if (el) {
+          requestAnimationFrame(() => {
+            el.scrollIntoView({ behavior: 'instant', block: 'nearest' })
+          })
+        }
+      }
+    } catch {}
+  }, [])
+
+  const handleHomeClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const anchor = (e.target as HTMLElement).closest('a')
+    if (!anchor) return
+    const href = anchor.getAttribute('href')
+    if (href && (href.startsWith('#/activity/') || href.startsWith('#/library') || href.startsWith('#/progress'))) {
+      try {
+        const section = anchor.closest('section')
+        if (section?.getAttribute('data-testid')) {
+          sessionStorage.setItem('home_scroll_target', section.getAttribute('data-testid')!)
+        }
+        sessionStorage.setItem('home_scroll_y', String(window.scrollY))
+        sessionStorage.setItem('home_last_scroll_y', String(window.scrollY))
+      } catch {}
+    }
+  }
 
   const tryAddChild = () => {
     if (!canAddChild(children.length, isPro)) {
@@ -236,7 +300,11 @@ export const Home = () => {
   const isCategoryDone = (cat: 'bermain' | 'belajar' | 'mandiri'): boolean => {
     const act = cat === 'bermain' ? featured : tops[cat]
     if (act && doneIds.has(act.id)) return true
-    return todayRecords.some((r) => r.category === cat)
+    if (todayRecords.some((r) => r.category === cat)) return true
+    return todayRecords.some((r) => {
+      const found = ACTIVITIES.find((a) => a.id === r.activityId)
+      return found && categoryFor(found) === cat
+    })
   }
 
   const doneCount = (['bermain', 'belajar', 'mandiri'] as const).filter(isCategoryDone).length
@@ -368,50 +436,51 @@ export const Home = () => {
 
   return (
     <AppShell active="home" hideSos>
-      <section
-        data-testid="greeting-card"
-        className="relative mt-1 overflow-hidden rounded-3xl border border-border-subtle bg-cream-soft px-4 py-4"
-        style={{
-          backgroundImage: 'url(/img/beranda-sapaan.webp)',
-          backgroundSize: '58% auto',
-          backgroundPosition: 'right center',
-          backgroundRepeat: 'no-repeat'
-        }}
-      >
-        <div className="relative z-10">
-          <div className="flex items-center gap-3">
-            <img
-              src="/img/logo.webp"
-              alt="Logo Ide Main"
-              className="h-11 w-11 shrink-0 rounded-2xl border border-border-subtle bg-white object-cover"
-              decoding="async"
-              width={192}
-              height={192}
-            />
-            <div className="min-w-0 flex-1">
-              <p className="text-base font-black leading-tight text-ink">
-                {greetingForHour(new Date().getHours())}, Bunda!
-              </p>
-              <p className="mt-0.5 text-xs font-bold leading-snug text-ink/75">{dateLine(dateIso)}</p>
+      <div onClick={handleHomeClick}>
+        <section
+          data-testid="greeting-card"
+          className="relative mt-1 overflow-hidden rounded-3xl border border-border-subtle bg-cream-soft px-3.5 py-3.5"
+          style={{
+            backgroundImage: 'url(/img/beranda-sapaan.webp)',
+            backgroundSize: '58% auto',
+            backgroundPosition: 'right center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        >
+          <div className="relative z-10">
+            <div className="flex items-center gap-3">
+              <img
+                src="/img/logo.webp"
+                alt="Logo Ide Main"
+                className="h-11 w-11 shrink-0 rounded-2xl border border-border-subtle bg-white object-cover"
+                decoding="async"
+                width={192}
+                height={192}
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-base font-black leading-tight text-ink">
+                  {greetingForHour(new Date().getHours())}, Bunda!
+                </p>
+                <p className="mt-0.5 text-xs font-bold leading-snug text-ink/75">{dateLine(dateIso)}</p>
+              </div>
+            </div>
+            <div className="mt-3 max-w-[62%]">
+              <h1 className="text-2xl font-black leading-[1.15] tracking-tight text-balance text-ink">
+                Stimulasi apa hari ini?
+              </h1>
             </div>
           </div>
-          <div className="mt-4 max-w-[62%]">
-            <h1 className="text-2xl font-black leading-[1.15] tracking-tight text-balance text-ink">
-              Stimulasi apa hari ini?
-            </h1>
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <ChildRail
-        profiles={children}
-        activeIds={active.map((c) => c.id)}
-        isoNow={dateIso}
-        onToggle={toggleActiveId}
-        onAdd={tryAddChild}
-      />
+        <ChildRail
+          profiles={children}
+          activeIds={active.map((c) => c.id)}
+          isoNow={dateIso}
+          onToggle={toggleActiveId}
+          onAdd={tryAddChild}
+        />
 
-      <div id="idea-slot" className="mt-4">
+        <div id="idea-slot" className="mt-3">
         {active.length > 1 ? (
           <p className="mb-2.5 inline-block rounded-full border-2 border-ink bg-candy-lime px-2.5 py-0.5 text-xs font-black">
             Main bersama: {active.map((a) => a.name).join(' & ')}
@@ -499,11 +568,11 @@ export const Home = () => {
 
       <AktivitasFavorit name={namaDepan} items={favorit} />
 
-      <TipsBunda tip={tipBunda} />
+      <TipsBunda tip={tipBunda} onOpenAll={() => setTipsModalOpen(true)} />
 
       <QuoteTumbuh />
 
-      <section data-testid="momen-hari-ini" aria-label="Momen hari ini" className="card card-enter border-border-subtle bg-white p-4 mt-4">
+      <section data-testid="momen-hari-ini" aria-label="Momen hari ini" className="card card-enter border-border-subtle bg-white p-3.5 mt-3">
         <div className="flex items-center gap-2">
           <Kamera className="h-7 w-7 shrink-0" />
           <p className="flex-1 text-base font-black text-ink">Momen Hari Ini</p>
@@ -513,7 +582,7 @@ export const Home = () => {
           </a>
         </div>
         {children.length > 1 ? (
-          <div className="mt-2.5 mb-1">
+          <div className="mt-2 mb-1">
             <p className="text-xs font-black uppercase tracking-wide text-ink/50 mb-1.5">Momen siapa?</p>
             <div className="flex flex-wrap gap-2">
               {children.map((c) => {
@@ -537,17 +606,17 @@ export const Home = () => {
           childId={photoOwner}
           iso={isoNow}
           photoAlt="Momen hari ini"
-          className="mt-2.5"
+          className="mt-2"
         />
-        <p className="mt-2.5 text-xs font-bold text-ink/50">Abadikan momen kecil hari ini</p>
+        <p className="mt-2 text-xs font-bold text-ink/50">Abadikan momen kecil hari ini</p>
       </section>
 
       <button
         type="button"
         onClick={() => setSosOpen(true)}
-        className="card card-enter mt-4 flex w-full min-h-[72px] items-center gap-3 border-border-subtle bg-candy-peach/30 p-4 text-left"
+        className="card card-enter mt-3 flex w-full min-h-[64px] items-center gap-3 border-border-subtle bg-candy-peach/30 p-3 text-left"
       >
-        <WajahSedih className="h-11 w-11 shrink-0" />
+        <WajahSedih className="h-10 w-10 shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block text-base font-black text-ink leading-snug">Si kecil sedang rewel?</span>
           <span className="mt-0.5 block text-xs font-bold text-ink/60">Temukan aktivitas yang bisa menenangkannya.</span>
@@ -556,7 +625,7 @@ export const Home = () => {
       </button>
 
       {!isPro ? (
-        <div className="card card-candy-yellow mt-4 flex items-center justify-between gap-3 p-4">
+        <div className="card card-candy-yellow mt-3 flex items-center justify-between gap-3 p-3.5">
           <div className="min-w-0 flex-1">
             <span className="rounded-full border border-ink/10 bg-white px-2 py-0.5 text-xs font-black uppercase tracking-wider text-ink">
               PRO {PRO_PRICE_LABEL}
@@ -573,6 +642,7 @@ export const Home = () => {
           </button>
         </div>
       ) : null}
+      </div>
 
       <PaywallModal
         open={paywallOpen}
@@ -584,6 +654,7 @@ export const Home = () => {
         onClose={() => setInstallOpen(false)}
       />
       <SosModal open={sosOpen} onClose={() => setSosOpen(false)} />
+      <TipsModal open={tipsModalOpen} onClose={() => setTipsModalOpen(false)} />
       <ChildModal
         open={childModalOpen}
         child={null}

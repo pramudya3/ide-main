@@ -16,6 +16,17 @@ export const BottomNav = ({ active }: { active: RouteName }) => (
       <a
         key={name}
         href={`#/${name}`}
+        onClick={(e) => {
+          if (active === name && name === 'home') {
+            e.preventDefault()
+            try {
+              sessionStorage.removeItem('home_scroll_y')
+              sessionStorage.removeItem('home_last_scroll_y')
+              sessionStorage.removeItem('home_scroll_target')
+            } catch {}
+            window.scrollTo({ top: 0, behavior: 'smooth' })
+          }
+        }}
         className={`flex flex-col items-center gap-1 py-1 px-3.5 min-h-[48px] justify-center transition-colors ${
           active === name ? 'text-ink font-black' : 'text-ink/45 font-bold hover:text-ink/70'
         }`}

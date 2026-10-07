@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest'
 import { act } from 'react'
 import { Onboarding } from './Onboarding'
 import { getChild, getConsent, resetStore, storeReady } from '../store/store'
+import { PRIVACY_VERSION } from '../data/legal'
 import { clickOn, renderScreen, submitForm, typeInto, changeDatePicker } from '../test/render'
 
 const isoMonthsAgo = (months: number): string => {
@@ -67,7 +68,7 @@ describe('Onboarding', () => {
     const host = renderScreen(<Onboarding />)
     expect(getConsent()).toBeNull()
     clickStart(host)
-    expect(getConsent()).toMatchObject({ v: 1 })
+    expect(getConsent()).toMatchObject({ v: PRIVACY_VERSION })
     typeInto(host.querySelector('#child-name') as HTMLInputElement, 'Raka')
     const lahir = isoMonthsAgo(14)
     changeDatePicker(host, 'child-birthdate', lahir)
@@ -88,7 +89,7 @@ describe('Onboarding', () => {
     expect(host.textContent).not.toContain('Tamu')
     clickOn(finishBtn!)
     expect(getChild()).toMatchObject({ name: 'Raka', bucket: '12-18', birthDate: lahir, defaultDuration: '5', items: ['bola', 'kardus'] })
-    expect(getConsent()).toMatchObject({ v: 1 })
+    expect(getConsent()).toMatchObject({ v: PRIVACY_VERSION })
     expect(location.hash).toBe('#/home')
   })
 

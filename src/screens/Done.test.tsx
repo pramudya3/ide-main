@@ -62,6 +62,7 @@ describe('Done', () => {
     clickOn(saveBtn!);
     expect(getHistory()).toHaveLength(1);
     expect(getHistory()[0].mood).toBe('tertarik');
+    expect(getHistory()[0].category).toBe('bermain');
     expect(location.hash).toBe('#/progress');
   });
 
@@ -71,6 +72,7 @@ describe('Done', () => {
     clickOn(skipBtn!);
     expect(getHistory()).toHaveLength(1);
     expect(getHistory()[0].mood).toBeUndefined();
+    expect(getHistory()[0].category).toBe('bermain');
     expect(location.hash).toBe('#/progress');
   });
 

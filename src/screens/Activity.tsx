@@ -77,7 +77,7 @@ export const Activity = ({ id }: { id: string }) => {
       setRunning(false)
       if (activity && recordedRef.current !== activity.id) {
         recordedRef.current = activity.id
-        addPlayRecord(activity.id)
+        addPlayRecord(activity.id, { category: categoryFor(activity) })
         setLastPlayedId(activity.id)
         try {
           sessionStorage.setItem('pick_next_play_idea', 'true')

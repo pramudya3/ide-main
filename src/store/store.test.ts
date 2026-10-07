@@ -15,6 +15,7 @@ import {
   getTombstones, getWorkspaceId, importLocalData, setWorkspace, LOCAL_WORKSPACE
 } from './store'
 import { localIso } from '../lib/child'
+import { PRIVACY_VERSION } from '../data/legal'
 
 const ISO = (d: Date): string => localIso(d)
 
@@ -446,7 +447,7 @@ describe('consent', () => {
   it('null sebelum setuju, terisi setelah setConsent', () => {
     expect(getConsent()).toBeNull()
     setConsent()
-    expect(getConsent()).toMatchObject({ v: 1 })
+    expect(getConsent()).toMatchObject({ v: PRIVACY_VERSION })
     expect(typeof getConsent()?.at).toBe('string')
   })
 

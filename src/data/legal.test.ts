@@ -10,9 +10,19 @@ describe('legal', () => {
     expect(all).toContain('hima:')
   })
 
+  it('kebijakan privasi menegaskan foto disimpan lokal dan tidak diunggah ke cloud', () => {
+    const all = PRIVACY_SECTIONS.flatMap((s) => s.body).join(' ')
+    expect(all).toContain('hima:photos')
+    expect(all).toContain('100% LOKAL')
+    expect(all).toMatch(/tidak pernah/i)
+    expect(all).toContain('90 hari')
+    expect(all).toContain('6–60 bulan')
+  })
+
   it('syarat menyebut keselamatan dan pembayaran', () => {
     const all = TERMS_SECTIONS.flatMap((s) => s.body).join(' ')
     expect(all).toContain('ampingi')
     expect(all).toContain('QRIS')
+    expect(all).toContain('6–60 bulan')
   })
 })

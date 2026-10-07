@@ -6,3 +6,4 @@ dev-dist/
 .env.local
 threads/
 .impeccable/
+.playwright-mcp/

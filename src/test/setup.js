@@ -1,3 +1,11 @@
-import { beforeEach } from 'vitest'
+import { beforeEach, afterEach } from 'vitest'
+import { cleanupScreens } from './render'
 
-beforeEach(() => localStorage.clear())
+beforeEach(() => {
+  localStorage.clear()
+})
+
+afterEach(() => {
+  cleanupScreens()
+  localStorage.clear()
+})

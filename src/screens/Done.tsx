@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AppShell } from '../components/AppShell'
-import { ACTIVITIES, ACTIVITY_EMOJI } from '../data/activities'
+import { ACTIVITIES, ACTIVITY_EMOJI, categoryFor } from '../data/activities'
 import { findBankActivity } from '../data/bankActivities'
 import { navigate } from '../router/useHashRoute'
 import { addPlayRecord, isoToday, setLastPlayedId, updatePlayRecordFeedback } from '../store/store'
@@ -46,8 +46,13 @@ export const Done = ({ id }: { id: string }) => {
       autoRecorded = sessionStorage.getItem('auto_recorded_play') === `${activity.id}|${isoToday()}`
     } catch {}
     const note = noteRef.current?.value.trim() ?? ''
+    const mainActivity = ACTIVITIES.find((a) => a.id === id)
     const payload = {
-      ...(bank ? { source: 'bank' as const, category: bank.category, title: bank.title } : {}),
+      ...(bank
+        ? { source: 'bank' as const, category: bank.category, title: bank.title }
+        : mainActivity
+          ? { category: categoryFor(mainActivity) }
+          : {}),
       ...(extras ?? {}),
       ...(note ? { note } : {})
     }
