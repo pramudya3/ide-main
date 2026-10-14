@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useCallback } from 'react'
 import { useEscapeKey } from './useEscapeKey'
 import { Sos } from './icons'
 import { useActiveChildren } from '../store/useStore'
@@ -94,16 +94,14 @@ export const SosModal = ({ open, onClose }: SosModalProps) => {
     }
   }, [open, activeChildren.length])
 
-  useEscapeKey(open, () => {
-    handleClose()
-  })
-
-  if (!open) return null
-
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
     setStep('breathe')
     onClose()
-  }
+  }, [onClose])
+
+  useEscapeKey(open, handleClose)
+
+  if (!open) return null
 
   const situationMap = ageGroup === 'under2' ? UNDER2_SITUATIONS : ABOVE2_SITUATIONS
   const current = situationMap[selectedKey] ?? Object.values(situationMap)[0]

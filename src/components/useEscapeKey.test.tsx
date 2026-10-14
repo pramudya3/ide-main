@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { act } from 'react'
+import { act, useState } from 'react'
 import { renderScreen, cleanupScreens } from '../test/render'
 import { useEscapeKey, useModalBack, _resetModalStackForTest } from './useEscapeKey'
 
@@ -77,6 +77,38 @@ describe('useModalBack & useEscapeKey', () => {
     })
 
     expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('tetap menutup modal via popstate meskipun parent me-render ulang dengan fungsi callback baru', () => {
+    let callCount = 0
+    const historyBackSpy = vi.spyOn(window.history, 'back')
+    let triggerRender: () => void = () => {}
+
+    const Parent = () => {
+      const [count, setCount] = useState(1)
+      triggerRender = () => setCount((c) => c + 1)
+      useEscapeKey(true, () => {
+        callCount = count
+      })
+      return <div>Render {count}</div>
+    }
+
+    renderScreen(<Parent />)
+    act(() => {
+      triggerRender()
+    })
+    act(() => {
+      triggerRender()
+    })
+
+    expect(historyBackSpy).not.toHaveBeenCalled()
+
+    act(() => {
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+
+    expect(callCount).toBe(3)
+    historyBackSpy.mockRestore()
   })
 
   it('useModalBack adalah alias yang identik dengan useEscapeKey', () => {

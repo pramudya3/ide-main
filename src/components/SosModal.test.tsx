@@ -1,9 +1,12 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { act } from 'react'
 import { SosModal } from './SosModal'
 import { clickOn, renderScreen } from '../test/render'
 import { addChild, resetStore, storeReady } from '../store/store'
+import { _resetModalStackForTest } from './useEscapeKey'
 
 beforeEach(async () => {
+  _resetModalStackForTest()
   document.body.innerHTML = ''
   await storeReady
   await resetStore()
@@ -75,5 +78,46 @@ describe('SosModal', () => {
     expect(closeBtn).not.toBeNull()
     clickOn(closeBtn!)
     expect(onClose).toHaveBeenCalled()
+  })
+
+  it('menutup modal saat menerima event popstate (gestur back / swipe back)', () => {
+    const onClose = vi.fn()
+    renderScreen(<SosModal open={true} onClose={onClose} />)
+
+    act(() => {
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('menutup modal via popstate meskipun pengguna sudah melangkah ke alur aksi penenang', () => {
+    const onClose = vi.fn()
+    const host = renderScreen(<SosModal open={true} onClose={onClose} />)
+
+    clickOn([...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Lanjut: Bantu Si Kecil'))!)
+    expect(host.textContent).toContain('Langkah 2: Pilih Situasi')
+
+    const situationBtn = host.querySelector('button p.font-black')
+    expect(situationBtn).not.toBeNull()
+    clickOn(situationBtn!)
+    expect(host.textContent).toContain('Langkah 3: Aksi Penenang')
+
+    act(() => {
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+
+    expect(onClose).toHaveBeenCalledTimes(1)
+  })
+
+  it('menutup modal saat tombol Escape ditekan', () => {
+    const onClose = vi.fn()
+    renderScreen(<SosModal open={true} onClose={onClose} />)
+
+    act(() => {
+      window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    })
+
+    expect(onClose).toHaveBeenCalledTimes(1)
   })
 })

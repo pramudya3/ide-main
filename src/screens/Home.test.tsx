@@ -1,8 +1,12 @@
 import { describe, it, expect, beforeEach } from 'vitest'
+import { act } from 'react'
 import { Home, greetingForHour } from './Home'
 import { addChild, storeReady, resetStore, updateChild, getChildren, getHistory, isoToday, setDayPhoto, setProStatus, getChild } from '../store/store'
 import { clickOn, renderScreen, typeInto, submitForm, changeDatePicker } from '../test/render'
+import { _resetModalStackForTest } from '../components/useEscapeKey'
+
 beforeEach(async () => {
+  _resetModalStackForTest()
   document.body.innerHTML = ''
   sessionStorage.clear()
   await storeReady
@@ -644,5 +648,21 @@ describe('main bersama', () => {
     host = renderScreen(<Home />)
     expect(host.textContent).toContain('Dinda')
     expect(host.textContent).not.toContain('Raka & Dinda')
+  })
+
+  it('seksi kartu si kecil sedang rewel membuka SOS modal dan gestur back (popstate) menutupnya', () => {
+    const host = renderScreen(<Home />)
+    const sosCard = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Si kecil sedang rewel?'))
+    expect(sosCard).toBeDefined()
+    expect(host.textContent).not.toContain('Bantuan Cepat (SOS) Anak Rewel')
+
+    clickOn(sosCard!)
+    expect(host.textContent).toContain('Bantuan Cepat (SOS) Anak Rewel')
+
+    act(() => {
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+
+    expect(host.textContent).not.toContain('Bantuan Cepat (SOS) Anak Rewel')
   })
 })

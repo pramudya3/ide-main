@@ -82,7 +82,7 @@ export const useEscapeKey = (active: boolean, onClose: () => void): void => {
         }
       }
     }
-  }, [active, onClose])
+  }, [active])
 }
 
 export const useModalBack = useEscapeKey
