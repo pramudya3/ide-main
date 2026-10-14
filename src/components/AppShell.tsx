@@ -13,32 +13,37 @@ const tabs: Array<{ name: RouteName; label: string; Icon: typeof Home }> = [
 export const BottomNav = ({ active }: { active: RouteName }) => (
   <nav
     aria-label="Navigasi Utama"
-    className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] inset-x-4 z-20 max-w-md mx-auto rounded-3xl border border-border-subtle bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.08)] grid grid-cols-4 p-1.5"
+    className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] inset-x-4 z-20 max-w-md mx-auto rounded-3xl border-2 border-ink bg-white shadow-[3px_3px_0px_rgba(45,42,38,1)] grid grid-cols-4 p-1.5 gap-1"
   >
-    {tabs.map(({ name, label, Icon }) => (
-      <a
-        key={name}
-        href={`#/${name}`}
-        aria-current={active === name ? 'page' : undefined}
-        onClick={(e) => {
-          if (active === name && name === 'home') {
-            e.preventDefault()
-            try {
-              sessionStorage.removeItem('home_scroll_y')
-              sessionStorage.removeItem('home_last_scroll_y')
-              sessionStorage.removeItem('home_scroll_target')
-            } catch {}
-            window.scrollTo({ top: 0, behavior: 'smooth' })
-          }
-        }}
-        className={`flex flex-col items-center justify-center gap-1 py-1 px-1 min-h-[48px] w-full rounded-2xl transition-colors ${
-          active === name ? 'text-ink font-black' : 'text-ink/45 font-bold hover:text-ink/70'
-        }`}
-      >
-        <Icon className={`w-6 h-6 transition-transform ${active === name ? 'scale-105' : ''}`} />
-        <span className="text-[11px] font-extrabold leading-none">{label}</span>
-      </a>
-    ))}
+    {tabs.map(({ name, label, Icon }) => {
+      const isActive = active === name
+      return (
+        <a
+          key={name}
+          href={`#/${name}`}
+          aria-current={isActive ? 'page' : undefined}
+          onClick={(e) => {
+            if (isActive && name === 'home') {
+              e.preventDefault()
+              try {
+                sessionStorage.removeItem('home_scroll_y')
+                sessionStorage.removeItem('home_last_scroll_y')
+                sessionStorage.removeItem('home_scroll_target')
+              } catch {}
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+            }
+          }}
+          className={`flex flex-col items-center justify-center gap-1 py-1.5 px-1 min-h-[48px] w-full rounded-2xl transition-all ${
+            isActive
+              ? 'bg-candy-yellow border border-ink text-ink font-black shadow-[1.5px_1.5px_0px_rgba(45,42,38,1)]'
+              : 'border border-transparent text-ink/75 font-extrabold hover:text-ink hover:bg-paper/60'
+          }`}
+        >
+          <Icon className={`w-5 h-5 shrink-0 transition-transform ${isActive ? 'scale-105' : ''}`} />
+          <span className="text-xs font-extrabold leading-none">{label}</span>
+        </a>
+      )
+    })}
   </nav>
 )
 

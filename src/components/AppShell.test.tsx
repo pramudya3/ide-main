@@ -77,6 +77,8 @@ describe('AppShell', () => {
     expect(nav).not.toBeNull()
     expect(nav?.getAttribute('aria-label')).toBe('Navigasi Utama')
     expect(nav?.className).toContain('grid-cols-4')
+    expect(nav?.className).toContain('border-2')
+    expect(nav?.className).toContain('border-ink')
 
     const links = nav?.querySelectorAll('a')
     expect(links?.length).toBe(4)
@@ -84,8 +86,12 @@ describe('AppShell', () => {
     const activeLink = host.querySelector('a[aria-current="page"]')
     expect(activeLink).not.toBeNull()
     expect(activeLink?.getAttribute('href')).toBe('#/library')
+    expect(activeLink?.className).toContain('bg-candy-yellow')
+    expect(activeLink?.className).toContain('border-ink')
 
     const homeLink = host.querySelector('a[href="#/home"]')
     expect(homeLink?.getAttribute('aria-current')).toBeNull()
+    expect(homeLink?.className).toContain('text-ink/75')
+    expect(homeLink?.querySelector('span')?.className).toContain('text-xs')
   })
 })
