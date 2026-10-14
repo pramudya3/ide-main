@@ -15,7 +15,23 @@ export const guardRoute = (hasChild: boolean, name: RouteName): RouteName | null
   return null
 }
 
+export const hasInternalHistory = (): boolean => {
+  try {
+    return Number(sessionStorage.getItem('internal_nav_count') || 0) > 0
+  } catch {
+    return false
+  }
+}
+
+export const markInternalNav = (): void => {
+  try {
+    const current = Number(sessionStorage.getItem('internal_nav_count') || 0)
+    sessionStorage.setItem('internal_nav_count', String(current + 1))
+  } catch {}
+}
+
 export const navigate = (path: string): void => {
+  markInternalNav()
   location.hash = path
 }
 
@@ -26,7 +42,10 @@ export const replace = (path: string): void => {
 export const useHashRoute = (): Route => {
   const [route, setRoute] = useState<Route>(() => parseRoute())
   useEffect(() => {
-    const onChange = () => setRoute(parseRoute())
+    const onChange = () => {
+      markInternalNav()
+      setRoute(parseRoute())
+    }
     window.addEventListener('hashchange', onChange)
     return () => window.removeEventListener('hashchange', onChange)
   }, [])

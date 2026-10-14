@@ -80,7 +80,18 @@ export const Done = ({ id }: { id: string }) => {
 
   return (
     <AppShell active="home" hideNav={true}>
-      <div className="card text-center mt-2 p-6">
+      <div className="flex items-center justify-between mb-2">
+        <button
+          type="button"
+          onClick={() => navigate('#/home')}
+          aria-label="Tutup dan kembali ke beranda"
+          className="btn btn-white min-h-[44px] px-3.5 text-xs font-extrabold inline-flex items-center gap-1.5"
+        >
+          ✕ Tutup
+        </button>
+      </div>
+
+      <div className="card text-center mt-1 p-6">
         <p className="emoji-kid text-6xl">{emoji}</p>
         <h1 className="mt-3 text-2xl font-black tracking-tight text-ink">
           {bank?.category === 'mandiri' ? 'Bagus Sekali!' : 'Hebat!'}

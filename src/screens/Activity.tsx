@@ -5,7 +5,7 @@ import { ACTIVITIES, ACTIVITY_EMOJI, CATEGORY_META, ENERGY_META, SKILL_META, cat
 import { findBankActivity } from '../data/bankActivities'
 import { bucketLabel, childBucket } from '../lib/child'
 import { allLibraryActivities } from '../lib/filter'
-import { navigate } from '../router/useHashRoute'
+import { hasInternalHistory, navigate } from '../router/useHashRoute'
 import { addPlayRecord, isoToday, setLastPlayedId } from '../store/store'
 import { useActiveChildren, useIsPro } from '../store/useStore'
 import { isActivityFree, PRO_PRICE_LABEL } from '../lib/pro'
@@ -104,7 +104,11 @@ export const Activity = ({ id }: { id: string }) => {
   }
 
   const goBack = () => {
-    if (window.history.length > 1) {
+    const isInternal = typeof document !== 'undefined' && (
+      (Boolean(document.referrer) && document.referrer.startsWith(window.location.origin)) ||
+      hasInternalHistory()
+    )
+    if (isInternal && window.history.length > 1) {
       window.history.back()
     } else {
       navigate('#/home')
@@ -117,6 +121,7 @@ export const Activity = ({ id }: { id: string }) => {
         <button
           type="button"
           onClick={goBack}
+          aria-label="Kembali ke halaman sebelumnya"
           className="btn btn-white min-h-[44px] px-3.5 text-xs font-extrabold inline-flex items-center gap-1.5"
         >
           <Chevron className="w-4 h-4" /> Kembali
@@ -124,6 +129,7 @@ export const Activity = ({ id }: { id: string }) => {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            aria-label="Bagikan aktivitas ini"
             className="btn btn-white min-h-[44px] px-3.5 text-xs font-extrabold inline-flex items-center gap-1.5"
             onClick={() => shareActivity(activity)}
           >

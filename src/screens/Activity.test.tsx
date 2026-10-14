@@ -85,4 +85,13 @@ describe('Activity', () => {
     expect(shareBtn).not.toBeUndefined()
     expect(shareBtn?.className).toContain('min-h-[44px]')
   })
+
+  it('tombol kembali navigasi ke #/home jika dibuka dari luar tanpa riwayat internal', () => {
+    sessionStorage.removeItem('internal_nav_count')
+    location.hash = '#/activity/masuk-keluar'
+    const host = renderScreen(<Activity id="masuk-keluar" />)
+    const backBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Kembali'))
+    clickOn(backBtn!)
+    expect(location.hash).toBe('#/home')
+  })
 })

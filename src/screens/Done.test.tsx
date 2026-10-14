@@ -169,4 +169,14 @@ describe('Done', () => {
     expect(records[0].category).toBe('mandiri');
     expect(records[0].mood).toBe('tertarik');
   });
+
+  it('tombol tutup memungkinkan pengguna keluar langsung ke beranda', () => {
+    location.hash = '#/selesai/masuk-keluar';
+    const done = renderScreen(<Done id="masuk-keluar" />);
+    const closeBtn = [...done.querySelectorAll('button')].find((b) => b.textContent?.includes('Tutup'));
+    expect(closeBtn).not.toBeUndefined();
+    expect(closeBtn?.getAttribute('aria-label')).toBe('Tutup dan kembali ke beranda');
+    clickOn(closeBtn!);
+    expect(location.hash).toBe('#/home');
+  });
 });
