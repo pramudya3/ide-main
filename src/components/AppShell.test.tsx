@@ -66,4 +66,26 @@ describe('AppShell', () => {
       expect(host.querySelector('nav'), `halaman ${active} kehilangan nav`).not.toBeNull()
     }
   })
+
+  it('nav bawah mendistribusikan tab via grid 4 kolom dengan atribut a11y', () => {
+    const host = renderScreen(
+      <AppShell active="library">
+        <div>Konten</div>
+      </AppShell>
+    )
+    const nav = host.querySelector('nav')
+    expect(nav).not.toBeNull()
+    expect(nav?.getAttribute('aria-label')).toBe('Navigasi Utama')
+    expect(nav?.className).toContain('grid-cols-4')
+
+    const links = nav?.querySelectorAll('a')
+    expect(links?.length).toBe(4)
+
+    const activeLink = host.querySelector('a[aria-current="page"]')
+    expect(activeLink).not.toBeNull()
+    expect(activeLink?.getAttribute('href')).toBe('#/library')
+
+    const homeLink = host.querySelector('a[href="#/home"]')
+    expect(homeLink?.getAttribute('aria-current')).toBeNull()
+  })
 })

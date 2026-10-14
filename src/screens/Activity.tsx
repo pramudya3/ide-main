@@ -117,14 +117,14 @@ export const Activity = ({ id }: { id: string }) => {
         <button
           type="button"
           onClick={goBack}
-          className="btn btn-white min-h-[40px] px-3.5 text-xs font-extrabold inline-flex items-center gap-1.5"
+          className="btn btn-white min-h-[44px] px-3.5 text-xs font-extrabold inline-flex items-center gap-1.5"
         >
           <Chevron className="w-4 h-4" /> Kembali
         </button>
         <div className="flex items-center gap-2">
           <button
             type="button"
-            className="btn btn-white min-h-[40px] px-3.5 text-xs font-extrabold inline-flex items-center gap-1.5"
+            className="btn btn-white min-h-[44px] px-3.5 text-xs font-extrabold inline-flex items-center gap-1.5"
             onClick={() => shareActivity(activity)}
           >
             Bagikan
@@ -283,7 +283,7 @@ export const Activity = ({ id }: { id: string }) => {
       <div className="h-36" aria-hidden="true" />
 
       {mode === 'detail' ? (
-        <div className="fixed bottom-0 inset-x-0 z-30 bg-gradient-to-t from-paper via-paper/95 to-transparent pb-6 pt-5 px-4 backdrop-blur-sm">
+        <div className="fixed bottom-0 inset-x-0 z-30 bg-gradient-to-t from-paper via-paper/95 to-transparent pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pt-5 px-4 backdrop-blur-sm">
           <div className="max-w-md mx-auto flex flex-col gap-2.5">
             {isFree ? (
               bankActivity ? (
@@ -392,7 +392,7 @@ export const Activity = ({ id }: { id: string }) => {
             </div>
           </div>
 
-          <div className="fixed bottom-0 inset-x-0 z-50 bg-gradient-to-t from-pine-deep via-pine-deep/95 to-transparent pb-6 pt-4 px-4">
+          <div className="fixed bottom-0 inset-x-0 z-50 bg-gradient-to-t from-pine-deep via-pine-deep/95 to-transparent pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] pt-4 px-4">
             <div className="max-w-md mx-auto w-full">
               <button
                 type="button"

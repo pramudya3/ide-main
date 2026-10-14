@@ -11,11 +11,15 @@ const tabs: Array<{ name: RouteName; label: string; Icon: typeof Home }> = [
 ]
 
 export const BottomNav = ({ active }: { active: RouteName }) => (
-  <nav className="fixed bottom-4 inset-x-4 z-20 max-w-md mx-auto rounded-3xl border border-border-subtle bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.08)] flex justify-between px-2 py-2">
+  <nav
+    aria-label="Navigasi Utama"
+    className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] inset-x-4 z-20 max-w-md mx-auto rounded-3xl border border-border-subtle bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.08)] grid grid-cols-4 p-1.5"
+  >
     {tabs.map(({ name, label, Icon }) => (
       <a
         key={name}
         href={`#/${name}`}
+        aria-current={active === name ? 'page' : undefined}
         onClick={(e) => {
           if (active === name && name === 'home') {
             e.preventDefault()
@@ -27,7 +31,7 @@ export const BottomNav = ({ active }: { active: RouteName }) => (
             window.scrollTo({ top: 0, behavior: 'smooth' })
           }
         }}
-        className={`flex flex-col items-center gap-1 py-1 px-3.5 min-h-[48px] justify-center transition-colors ${
+        className={`flex flex-col items-center justify-center gap-1 py-1 px-1 min-h-[48px] w-full rounded-2xl transition-colors ${
           active === name ? 'text-ink font-black' : 'text-ink/45 font-bold hover:text-ink/70'
         }`}
       >
@@ -56,12 +60,12 @@ export const AppShell = ({
 
   return (
     <div className={`${fullHeight ? 'h-dvh max-h-dvh overflow-hidden' : 'min-h-dvh'} bg-paper text-ink max-w-md mx-auto flex flex-col`}>
-      <main className={`flex-1 flex min-h-0 flex-col px-4 pt-4 ${hideNav ? (fullHeight ? 'pb-0' : 'pb-6') : 'pb-32'}`}>
+      <main className={`flex-1 flex min-h-0 flex-col px-4 pt-4 ${hideNav ? (fullHeight ? 'pb-0' : 'pb-6') : 'pb-[calc(8rem+env(safe-area-inset-bottom,0px))]'}`}>
         {children}
       </main>
 
       {!hideNav && !hideSos && active === 'home' ? (
-        <div className="fixed bottom-24 inset-x-4 z-30 max-w-md mx-auto pointer-events-none flex justify-end">
+        <div className="fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom,0px))] inset-x-4 z-30 max-w-md mx-auto pointer-events-none flex justify-end">
           <button
             type="button"
             onClick={() => setSosOpen(true)}

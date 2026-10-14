@@ -74,4 +74,15 @@ describe('Activity', () => {
     clickOn(doneBtn!)
     expect(location.hash).toBe('#/selesai/bank-mandiri-18-24-01')
   })
+
+  it('tombol kembali dan bagikan memenuhi standar target sentuh min-h-[44px]', () => {
+    const host = renderScreen(<Activity id="masuk-keluar" />)
+    const backBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Kembali'))
+    expect(backBtn).not.toBeUndefined()
+    expect(backBtn?.className).toContain('min-h-[44px]')
+
+    const shareBtn = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Bagikan'))
+    expect(shareBtn).not.toBeUndefined()
+    expect(shareBtn?.className).toContain('min-h-[44px]')
+  })
 })
